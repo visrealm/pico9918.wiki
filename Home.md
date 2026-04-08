@@ -51,6 +51,7 @@ The PICO9918 replaces the TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible V
 ### Development
 * **[[Building from Source]]** - Build instructions for firmware and configurator
 * **[[Firmware Architecture]]** - Technical internals, PIO, DMA, memory layout
+* **[[F18A Programmers Reference]]** - F18A enhanced registers, ECM, GPU, palette RAM
 * **[[SCART Output Reference]]** - PAL/NTSC timing and voltage specifications
 
 ## Purchasing

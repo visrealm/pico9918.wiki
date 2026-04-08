@@ -30,4 +30,5 @@
 **Development**
 * [[Building from Source]]
 * [[Firmware Architecture]]
+* [[F18A Programmers Reference]]
 * [[SCART Output Reference]]

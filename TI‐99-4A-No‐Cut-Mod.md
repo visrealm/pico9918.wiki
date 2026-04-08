@@ -6,6 +6,8 @@ The no-cut mod for the TI-99/4A allows installing the PICO9918 without permanent
 
 The mod replaces the original A/V DIN connector on the TI-99/4A motherboard with a custom PCB that passes through the original signals while adding a connector for the PICO9918 cable.
 
+![No-cut mod PCB installed in TI-99/4A](images/nocut-ti99-installed-pcb.jpg)
+
 ## PCB
 
 There is now a single PCB (v1.3) for both JST and FFC connector types.
@@ -48,6 +50,8 @@ Fit and solder the original A/V connector to the **top** side of the no-cut PCB'
 
 Fit and solder the entire no-cut assembly to your TI-99/4A main board via the spacer.
 
+![No-cut mod installed without enclosure](images/nocut-ti99-installed-bare.jpg)
+
 ## Enclosure
 
 The vent holes on black versus beige TI-99/4A models are slightly different. Select the correct enclosure top for your model:
@@ -60,8 +64,22 @@ The vent holes on black versus beige TI-99/4A models are slightly different. Sel
 
 Print the enclosure top and bottom in the same orientation. STL files are available in [`nocut/ti99/stl/`](https://github.com/visrealm/pico9918/tree/main/nocut/ti99/stl).
 
+![3D print build plate layout](images/pico9918-nocut-ti99-build-plate.png)
+
 ### Assembly
 
 The case is held together with 4x screws:
 * Screw hole diameter: 2.4mm (3/32")
 * Recommended: 4G x 3/8 self-tapping screws (some flexibility in sizes)
+
+![Enclosure top view - black variant](images/nocut-ti99-enclosure-1.jpg)
+
+![Enclosure interior view](images/nocut-ti99-enclosure-2.jpg)
+
+### Finished Result
+
+![Finished no-cut mod with black enclosure](images/nocut-ti99-enclosure-3.jpg)
+
+![Finished no-cut mod with beige enclosure](images/nocut-ti99-installed-enclosure.jpg)
+
+![Finished no-cut mod - rear angle view](images/nocut-ti99-installed-enclosure-2.jpeg)

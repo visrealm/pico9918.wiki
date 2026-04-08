@@ -39,7 +39,7 @@ The lite configurator allows modification of clock rate, scanlines, sprite limit
 
 ## Technical Notes
 
-* The NABU addresses the VDP at standard Z80 I/O ports
+* The NABU addresses the VDP at I/O ports `$A0` (data) and `$A1` (register/status)
 * The NABU uses a Z80 CPU with its own clock source
 * GROMCLK and CPUCLK outputs from the PICO9918 are not used
 * The NABU MAME build target includes a special testing flag for emulator validation

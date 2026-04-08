@@ -1,171 +1,296 @@
 # Firmware Architecture
 
-This page documents the internal architecture of the PICO9918 firmware for developers and those interested in the technical details.
+This page documents the internal architecture of the PICO9918 firmware — how the RP2040 and RP2350 hardware features are utilized to implement a fully-featured TMS9918A-compatible VDP.
 
-## Overview
+The PICO9918 is a demanding real-time application. It must simultaneously:
+- Capture every host CPU read/write on the TMS9918A bus with sub-microsecond latency
+- Generate pixel-accurate VGA (or SCART RGB) output at precise timing
+- Emulate the TMS9918A display engine (tiles, sprites, bitmap layer) each scanline
+- Run a TMS9900 GPU emulator on demand
+- Generate clock signals for the host system's CPU and GROM
 
-The PICO9918 firmware runs on either the RP2040 (dual ARM Cortex-M0+) or RP2350 (dual ARM Cortex-M33) and uses both cores, all four PIO state machines, DMA, and flash storage to provide real-time TMS9918A emulation with VGA/SCART/HDMI output.
-
-**Current version:** v1.1.1
+All of this runs on a dual-core microcontroller with no operating system, using the RP2040's PIO (Programmable I/O) state machines and DMA to offload the time-critical I/O from the CPU cores.
 
 ## Dual-Core Architecture
 
-### Core 0 - VDP Emulation & GPU
+The two CPU cores have clearly separated responsibilities:
 
-* TMS9918A register and VRAM emulation via vrEmuTms9918 library
-* F18A TMS9900 GPU program execution
-* Configuration management
-* Flash read/write operations
-* Temperature monitoring
+### Core 0 — GPU and Configuration
 
-### Core 1 - Video Output & Bus Interface
+Core 0 is the "main" core. After initialization, it enters `gpuLoop()` which runs indefinitely:
 
-* PIO state machine management for TMS9918A bus interface
-* VGA/SCART scanline rendering pipeline
-* Hardware version detection
-* GPIO interrupt handling (reset)
-* DMA-driven video output
+- **TMS9900 GPU emulation** — When a GPU trigger occurs (via register write, VSYNC, or HSYNC), Core 0 executes the TMS9900 instruction emulator (`run9900()`) implemented in ARM Thumb assembly. This runs until the GPU program executes an `IDLE` instruction or hits a fault.
+- **Flash operations** — Firmware update writes (triggered via register 63) are handled here, as flash erase/write requires careful timing and disables XIP (execute-in-place).
+- **Configuration saves** — Writing configuration to flash when the save flag is set.
+- **Temperature monitoring** — Reads the on-chip temperature sensor every 64 frames and updates status register 13.
+
+### Core 1 — Bus Interface and Display
+
+Core 1 handles all real-time I/O:
+
+- **TMS9918A bus interface** — Sets up the PIO state machines that capture host CPU reads and writes. The PIO interrupt handler (`pio_irq_handler`) runs on Core 1, processing each bus transaction in real time.
+- **VGA scanline rendering** — Runs `vgaLoop()`, which receives scanline requests from the DMA interrupt handler via the multicore FIFO. For each scanline, it calls the TMS9918A display emulator to generate a row of pixels, then converts palette indices to 12-bit BGR for VGA output.
+- **Interrupt management** — Drives the /INT output pin based on VDP status (frame interrupts, horizontal interrupts, sprite collisions).
+- **Reset handling** — On hardware v0.4+, monitors the /RST pin and reinitializes the VDP state on hardware reset.
+
+### Inter-Core Communication
+
+The cores communicate through the RP2040's hardware multicore FIFO (SIO):
+
+- **DMA ISR → Core 1:** The DMA interrupt handler pushes scanline numbers, end-of-frame messages, and vertical timing events into the FIFO. Core 1's `vgaLoop()` blocks on `multicore_fifo_pop_blocking()` waiting for these.
+- **Core 0 → Core 1:** At startup, Core 0 pushes a sync message to signal Core 1 that VGA initialization is complete and rendering can begin.
+- **Shared memory:** Both cores share access to the TMS9918A emulation state (VRAM, registers, status registers). The PIO interrupt handler on Core 1 directly calls the TMS9918A emulator functions to process reads and writes. Core 0's GPU emulator also accesses VRAM directly. The GPU runs between scanlines or during blanking, and the critical sections are short enough that conflicts are avoided.
 
 ## Initialization Sequence
 
 ### Core 0 (`main()`)
 
-1. Initialize GPIO pins
-2. Set safe clock speed (preset 0: 252 MHz)
-3. Initialize vrEmuTms9918 emulation library
-4. Launch Core 1
-5. Read configuration from flash
-6. Handle clock preset testing/validation (10-second stability test for new presets)
-7. Initialize GROMCLK and CPUCLK PIO outputs
-8. Set up DMA for display
-9. Initialize VGA output
-10. Initialize temperature sensor (ADC channel 4 or 8 depending on package)
-11. Initialize diagnostic overlays
-12. Enter GPU execution loop
+1. Set safe clock speed (preset 0: 252 MHz)
+2. Initialize vrEmuTms9918 emulation library
+3. Launch Core 1
+4. Read configuration from flash
+5. Handle clock preset testing/validation (10-second stability test for new presets)
+6. Initialize GROMCLK and CPUCLK PIO outputs
+7. Set up DMA channel for display border fill
+8. Initialize VGA output (PIO programs, DMA channels, timing parameters)
+9. Initialize temperature sensor
+10. Initialize diagnostic overlays
+11. Signal Core 1 that VGA is ready
+12. Initialize GPU
+13. Enter `gpuLoop()` — runs forever on Core 0
 
 ### Core 1 (`proc1Entry()`)
 
-1. Initialize TMS9918A PIO interfaces (write, read, GROMCLK, CPUCLK state machines)
-2. Detect hardware version (V0.3, V1.0+, V2.0+)
-3. Set up GPIO interrupt for reset pin
-4. Signal Core 0 that initialization is complete
-5. Enter VGA scanline rendering loop
+1. Initialize GPIO pins (data bus, control signals, /INT output)
+2. Set up TMS9918A PIO state machines (write, read)
+3. Release /INT pin (held low during init)
+4. Detect hardware version
+5. Set up GPIO interrupt for reset pin (v0.4+ only)
+6. Wait for Core 0 ready signal
+7. Enter `vgaLoop()` — runs forever on Core 1
 
 ## PIO State Machines
 
-All four PIO state machines on PIO1 are used:
+The PICO9918 uses both PIO blocks with a total of 6 state machines:
 
-| SM | Name | Purpose | Program |
-|----|------|---------|---------|
-| 0 | `tmsWriteSm` | Capture TMS9918 write operations | tms9918.pio |
-| 1 | `tmsReadSm` | Supply TMS9918 read data (read-ahead) | tms9918.pio |
-| 2 | `tmsGromClkSm` | Output GROM clock | clocks.pio |
-| 3 | `tmsCpuClkSm` | Output CPU clock | clocks.pio |
+### PIO1 — TMS9918A Bus Interface
 
-### Write State Machine (SM0)
+PIO1 is dedicated to the TMS9918A bus, running two state machines that continuously monitor the bus control signals.
 
-Captures writes from the host CPU to the VDP:
+#### SM0: tmsWrite (4 instructions)
 
-1. Wait for /CSW to go active (low)
-2. Capture initial pin state (data bus + control signals)
-3. Poll until /CSW goes high (write complete)
-4. Debounce for ~32ns
-5. Verify /CSW is still high (no bounce)
-6. Push initial and final states to FIFO (16 bits each)
+Captures host CPU writes to the VDP:
 
-The MODE pin determines whether the write is to the data port (MODE=0) or register/address port (MODE=1).
+1. Waits for /CSW to go LOW (write active), with an 8-cycle delay for signal settling
+2. Captures the 16-bit pin state (CD0-7 data bus + MODE + control signals)
+3. Waits for /CSW to go HIGH (write complete)
+4. Captures the final pin state and auto-pushes to RX FIFO
 
-### Read State Machine (SM1)
+The two 16-bit snapshots are packed into a single 32-bit FIFO word. The PIO RX FIFO triggers an interrupt, and the handler extracts the data byte and MODE bit to determine whether this is a data write or an address/register write.
 
-Supplies data for host CPU reads:
+**Clock divider:** 1.0 (full system clock — must react as fast as possible)
 
-1. Wait for /CSR to go high (inactive)
-2. Monitor /CSR going low (read request)
-3. Debounce for ~32ns
-4. Read MODE pin to determine data or status read
-5. Output data byte on CD0-CD7
-6. Push result back via FIFO with CSR/CSW/MODE state
+#### SM1: tmsRead (20 instructions)
 
-### Clock State Machines (SM2, SM3)
+Provides data to the host CPU on reads, using a read-ahead buffer:
 
-Simple toggle programs that generate square wave clock outputs:
+1. When /CSR is HIGH (idle), continuously drains the TX FIFO for the latest read-ahead value prepared by software
+2. When /CSR goes LOW (read active):
+   - Sets CD0-7 pins to output mode
+   - Checks the MODE pin to determine read type
+   - If MODE=0: outputs the data byte
+   - If MODE=1: outputs the status register byte
+3. Captures the final pin state and pushes to RX FIFO
+4. Returns CD0-7 to input mode
+
+The key innovation is the **read-ahead mechanism**: the TX FIFO always contains a pre-computed 32-bit word with pin direction, data value, and status value. After every bus transaction (read or write), the interrupt handler immediately updates the read-ahead value. This means the PIO can respond to reads with virtually zero latency — the data is already waiting.
+
+**Read-ahead format (32 bits):**
+```
+Bits 23-16: Status register value
+Bits 15-8:  Data read-ahead value
+Bits 7-0:   Pin direction mask (0xFF = all inputs when idle)
+```
+
+**Clock divider:** 4.0 (slower than write — the host CPU needs time to read the data bus)
+
+### PIO0 — VGA Output and Clock Generation
+
+PIO0 handles display output and host system clock generation using all 4 state machines:
+
+#### SM0: vga_sync (4 instructions)
+
+Generates horizontal and vertical sync signals:
+
+1. Pulls a 32-bit timing word from the TX FIFO (fed by DMA)
+2. Extracts a 14-bit delay count, 2-bit sync pin states, and a 16-bit instruction
+3. Outputs the HSYNC/VSYNC pin levels
+4. Executes the embedded instruction (fires IRQ4 at the start of active display)
+5. Delays for the specified number of PIO cycles
+
+Each scanline is described by 4 DMA words: active display, front porch, sync pulse, and back porch. The DMA handler switches between three data buffers (active, porch, sync) depending on the vertical position.
+
+**Sync data word format:**
+```
+Bits 31-16: Instruction (e.g., irq set 4 to signal RGB SM)
+Bit 15:     VSYNC level
+Bit 14:     HSYNC level
+Bits 13-0:  Delay in PIO cycles
+```
+
+#### SM1: vga_rgb (5 instructions)
+
+Outputs 12-bit RGB pixel data:
+
+1. Clears the RGB output pins
+2. Waits for IRQ4 from the sync SM (signals start of active display)
+3. Outputs pixel data from the TX FIFO at the calculated pixel clock rate
+4. Loops for all pixels in the scanline
+
+The pixel output timing is controlled by a delay embedded in the output instruction, calculated at initialization to match the pixel clock for the chosen display mode.
+
+**Pixel format:** 16 bits per output — 12-bit BGR (4 bits each for Blue, Green, Red)
+
+#### SM2: GROM Clock / SM3: CPU Clock
+
+Simple 2-instruction toggle programs generating host system clocks:
+
+| Clock | SM | Frequency | Derivation |
+|-------|-----|-----------|------------|
+| GROMCLK | SM2 | 447,443 Hz | 10,738,635 / 24 |
+| CPUCLK | SM3 | 3,579,545 Hz | 10,738,635 / 3 |
+
+Both are derived from the TMS9918A crystal frequency (**10,738,635 Hz**) via PIO clock dividers.
+
+**Pin assignments (v0.4+):** GROMCLK = GPIO 25, CPUCLK = GPIO 24
+**Pin assignments (v0.3):** GROMCLK = GPIO 29, CPUCLK = GPIO 23
+
+## DMA Channels
+
+Three DMA channels handle continuous data transfer without CPU intervention:
+
+| Channel | Purpose | Source | Destination | Trigger |
+|---------|---------|--------|-------------|---------|
+| 0 (syncDmaChan) | VGA sync timing | Sync data arrays | PIO0 SM0 TX FIFO | PIO DREQ |
+| 1 (rgbDmaChan) | VGA pixel data | Double-buffered scanline arrays | PIO0 SM1 TX FIFO | PIO DREQ |
+| 2 (dma32) | Background fill | Single 32-bit color value | VGA scanline buffer | Manual |
+
+### Channel 0: VGA Sync
+
+Cycles through `syncDataSync[]`, `syncDataPorch[]`, or `syncDataActive[]` (4 words each) depending on the current vertical position. Fires DMA_IRQ_0 on completion, which updates the vertical line tracking and selects the next buffer.
+
+### Channel 1: VGA RGB
+
+Transfers from double-buffered scanline arrays (`rgbDataBuffer[0]` and `rgbDataBuffer[1]`). Each word carries 2 pixels (32 bits = 2 x 16-bit BGR). Fires DMA_IRQ_0 on completion, triggering a request for the next scanline.
+
+### Channel 2: Background Fill
+
+Reads a single 32-bit background color value (no increment) and writes it across the scanline buffer (with increment). Used to quickly fill border regions with the VDP background color each scanline.
+
+## Interrupts
+
+| IRQ | Source | Core | Handler | Purpose |
+|-----|--------|------|---------|---------|
+| PIO1_IRQ_0 | PIO1 RX FIFO | 1 | `pio_irq_handler()` | Process TMS9918A bus reads/writes |
+| DMA_IRQ_0 | DMA channels 0, 1 | 1 | `dmaIrqHandler()` | Manage VGA sync and RGB output timing |
+| IO_IRQ_BANK0 | GPIO 23 edge | 1 | `gpioIrqHandler()` | Hardware reset (v0.4+ only) |
+
+### PIO1_IRQ_0 — Bus Transactions
+
+Triggered when the TMS9918A bus PIO state machines have data in their RX FIFOs:
+
+- **Write FIFO not empty:** A host write has been captured. Calls the TMS9918A emulator's write function (`vrEmuTms9918WriteAddrImpl` or `vrEmuTms9918WriteDataImpl`), updates the /INT pin state, and refreshes the read-ahead buffer.
+- **Read FIFO not empty:** A host read has completed. For data reads, advances the read-ahead pointer. For status reads, clears the appropriate interrupt/collision flags and updates /INT. Refreshes the read-ahead buffer.
+
+This handler is marked `__not_in_flash_func` to run from RAM, avoiding flash access latency.
+
+### DMA_IRQ_0 — Display Timing
+
+- **Sync DMA complete:** Advances the vertical line counter. Selects the appropriate sync data buffer. At the end of vertical back porch, signals Core 1 to begin rendering. At front porch, signals end-of-active-display.
+- **RGB DMA complete:** Advances the display line counter. Handles 2x Y-scaling (each TMS9918A scanline output twice for VGA). Applies CRT scanline darkening on alternate lines when enabled. Requests the next scanline from Core 1 via multicore FIFO.
+
+### IO_IRQ_BANK0 — Hardware Reset
+
+On v0.4+, a falling edge on GPIO 23 (/RST) triggers a full VDP reset: clears emulation state, drains PIO FIFOs, restores saved palette, reinitializes /INT.
+
+## Display Pipeline
 
 ```
-set pins, 1      ; clock high
-set pins, 0      ; clock low
+DMA ISR (sync)          DMA ISR (rgb)           Core 1 (vgaLoop)
+     │                       │                        │
+     │  vertical timing      │                        │
+     ├──────────────────────►│                        │
+     │                       │  push line request     │
+     │                       ├──────────────────────►│
+     │                       │                        │ vrEmuTms9918ScanLine()
+     │                       │                        │   ├─ bitmap layer
+     │                       │                        │   ├─ sprite rendering
+     │                       │                        │   ├─ tile layer 2
+     │                       │                        │   ├─ tile layer 1
+     │                       │                        │   └─ palette → BGR12
+     │                       │                        │
+     │                       │  DMA reads buffer      │ writes to rgbDataBuffer[]
+     │                       │◄─────────────────────┤
+     │                       │                        │
+     │                       │  outputs to PIO RGB SM │
+     │                       ├──────────────────────►VGA pins
 ```
 
-Clock dividers are set dynamically based on the TMS crystal frequency:
+1. The **sync DMA** drives horizontal/vertical timing continuously
+2. When the **RGB DMA** finishes outputting a scanline, it requests the next one
+3. **Core 1** renders the requested scanline using the TMS9918A emulator
+4. The rendered pixels are written to a double-buffered array
+5. The **RGB DMA** picks up the new buffer and feeds it to the PIO for output
 
-| Clock | Frequency | Derivation |
-|-------|-----------|------------|
-| **GROMCLK** | 447,443 Hz | 10,738,635 / 24 |
-| **CPUCLK** | 3,579,545 Hz | 10,738,635 / 3 |
-
-The base crystal frequency is **10,738,635 Hz** (standard TMS9918A crystal).
-
-## GPIO Pin Assignments
-
-### TMS9918A Bus Interface
-
-| GPIO | Signal | TMS Pin | Direction | Notes |
-|------|--------|---------|-----------|-------|
-| 14 | CD7 | 24 | Bidirectional | Data bus bit 7 |
-| 15 | CD6 | 23 | Bidirectional | Data bus bit 6 |
-| 16 | CD5 | 22 | Bidirectional | Data bus bit 5 |
-| 17 | CD4 | 21 | Bidirectional | Data bus bit 4 |
-| 18 | CD3 | 20 | Bidirectional | Data bus bit 3 |
-| 19 | CD2 | 19 | Bidirectional | Data bus bit 2 |
-| 20 | CD1 | 18 | Bidirectional | Data bus bit 1 |
-| 21 | CD0 | 17 | Bidirectional | Data bus bit 0 |
-| 22 | /INT | 16 | Output | Interrupt (active low) |
-| 23 | RST | 34 | Output | Reset (v0.4+ only) |
-| 25 | GROMCLK | 37 | Output | GROM clock (v0.4+) |
-| 24 | CPUCLK | 38 | Output | CPU clock (v0.4+) |
-| 26 | /CSR | 15 | Input | Chip select read |
-| 27 | /CSW | 14 | Input | Chip select write |
-| 28 | MODE | 13 | Input | Data/register select |
-| 29 | MODE1 | - | Input | F18A mode (v0.4+) |
-
-> **Note:** v0.3 uses different GPIO assignments for GROMCLK (GPIO 29) and CPUCLK (GPIO 23) due to the external Pi Pico module layout.
-
-### VGA Output
-
-| GPIO | Signal | Bits |
-|------|--------|------|
-| 0-1 | Sync | H-sync, V-sync |
-| 2-5 | Red | 4-bit (16 levels) |
-| 6-9 | Green | 4-bit (16 levels) |
-| 10-13 | Blue | 4-bit (16 levels) |
-
-## Video Output Pipeline
+The double-buffer scheme allows Core 1 to render line N+1 while DMA is still outputting line N. If Core 1 falls behind (rendering takes too long), frames are dropped and tracked.
 
 ### VGA Mode (640x480 @ 60Hz)
 
-The VGA output uses two PIO programs on PIO0:
+| Parameter | Horizontal | Vertical |
+|-----------|------------|----------|
+| Active pixels | 640 | 480 |
+| Front porch | 16 | 10 |
+| Sync pulse | 96 | 2 |
+| Back porch | 48 | 33 |
+| **Total** | **800** | **525** |
+| Pixel clock | 25.175 MHz | |
+| Frame rate | | 60 Hz |
 
-* **vga_sync** - DMA-driven sync pulse generation (H-sync and V-sync)
-* **vga_rgb** - DMA-driven RGB color data output
-
-**Rendering pipeline per scanline:**
-
-1. Calculate display borders based on mode (24 or 30 rows x 8 pixels)
-2. Render top/bottom border with splash screen or diagnostic overlays
-3. Call `vrEmuTms9918ScanLine()` to generate TMS scanline into `tmsScanlineBuffer[264]`
-4. Convert color indices to BGR16 via palette RAM cache (`pram[]`)
-5. Output RGB pixels via DMA (ping-pong double buffering with two 640-pixel 16-bit buffers)
-6. Apply 2x vertical scaling (240 virtual pixels mapped to 480 display lines)
-
-**Pixel format:** BGR565 (5 bits blue, 6 bits green, 5 bits red) in 16-bit words.
+The TMS9918A's 256x192 (or 256x240 in row-30 mode) output is centered in the 640x480 frame with borders filled using the VDP background color. 2x horizontal and 2x vertical scaling maps each TMS pixel to a 2x2 VGA pixel block.
 
 ### SCART Mode
 
-| Variant | Resolution | Pixel Clock | Field Rate |
-|---------|-----------|-------------|------------|
-| NTSC | 720x480i | 13.5 MHz | 60 Hz |
-| PAL | 720x576i | 13.5 MHz | 50 Hz |
+| Variant | Resolution | Field Rate |
+|---------|-----------|------------|
+| NTSC | 720x480i | 60 Hz |
+| PAL | 720x576i | 50 Hz |
 
-SCART mode uses 1x vertical scaling (no doubling) and interlaced output. See [[SCART Output Reference]] for detailed timing specifications.
+SCART mode uses 1x vertical scaling (no doubling) and interlaced output. See [[SCART Output Reference]] for detailed timing.
+
+## GPU Implementation
+
+The TMS9900 GPU is implemented as an instruction emulator written in ARM Thumb assembly:
+
+- **RP2040 (Cortex-M0+):** `thumb9900_m0.S`
+- **RP2350 (Cortex-M33):** `thumb9900_m33.S`
+
+The GPU has full read/write access to the 64KB VRAM address space, including the memory-mapped registers at `0x6000` and status registers at `0xB000`.
+
+### GPU Triggering
+
+| Trigger | Source | Condition |
+|---------|--------|-----------|
+| Register write | Writing LSB to R55 | Always (when unlocked) |
+| VSYNC | End of frame | R50 bit 5 set |
+| HSYNC | Every scanline | R50 bit 6 set |
+
+### Memory Protection and DMA
+
+The ARM MPU (Memory Protection Unit) is configured to guard a region at VRAM address `0x8000`. When the GPU program accesses this address, a hard fault is triggered. The fault handler intercepts the access and performs the requested DMA block transfer using parameters at `0x8000`-`0x8008`.
+
+### GPU Preload
+
+At initialization, a default GPU program is loaded into GRAM at `0x4000`. This program implements the startup splash screen display and version string output. It serves as a functional test that the GPU is working correctly.
 
 ## Configuration Storage
 
@@ -181,7 +306,7 @@ Configuration survives firmware updates because the firmware occupies the lower 
 
 ### Configuration Structure (256 bytes)
 
-**Hardware detection (read-only):**
+**Hardware detection (read-only, bytes 0-6):**
 
 | Byte | Name | Values |
 |------|------|--------|
@@ -193,7 +318,7 @@ Configuration survives firmware updates because the firmware occupies the lower 
 | 5 | `CONF_DISP_DRIVER` | 0 = VGA, 1 = NTSC SCART, 2 = PAL SCART |
 | 6 | `CONF_FLASH_STATUS` | Reserved for flash operations |
 
-**User-configurable:**
+**User-configurable (bytes 8+):**
 
 | Byte | Name | Range | Default |
 |------|------|-------|---------|
@@ -205,82 +330,22 @@ Configuration survives firmware updates because the firmware occupies the lower 
 | 18 | `CONF_DIAG_PERFORMANCE` | 0-1 | 0 |
 | 19 | `CONF_DIAG_PALETTE` | 0-1 | 0 |
 | 20 | `CONF_DIAG_ADDRESS` | 0-1 | 0 |
-| 128-159 | `CONF_PALETTE_IDX_0` - `CONF_PALETTE_IDX_15` | 16 x 2 bytes | Default TMS9918A palette |
-| 255 | `CONF_SAVE_TO_FLASH` | 0-1 | 0 |
-
-**Sprite limit encoding:** The `CONF_SCANLINE_SPRITES` value maps as `1 << (2 + value)`: 0 = no limit, 1 = 8 sprites, 2 = 16 sprites, 3 = 32 sprites.
+| 128-159 | `CONF_PALETTE_IDX_0..15` | 16 x 2 bytes | Default TMS9918A palette |
+| 255 | `CONF_SAVE_TO_FLASH` | 0-1 | 0 (trigger) |
 
 ### Clock Presets
 
-| Preset ID | PLL Frequency | Dividers | Core Voltage | Final Clock |
-|-----------|--------------|----------|-------------|-------------|
+| Preset | PLL Frequency | Dividers | Core Voltage | System Clock |
+|--------|--------------|----------|-------------|--------------|
 | 0 | 1,512 MHz | 6, 1 | 1.15V | 252 MHz |
 | 1 | 1,512 MHz | 5, 1 | 1.20V | 302.4 MHz |
 | 2 | 1,056 MHz | 3, 1 | 1.30V | 352 MHz |
 
-When a new clock preset is selected, the firmware runs a 10-second (600-frame) stability test. The `CONF_CLOCK_TESTED` byte records which preset last passed successfully; if the system fails to boot at a higher preset, it falls back to the last known good preset.
+When a new clock preset is selected, the firmware runs a 10-second (600-frame) stability test. The `CONF_CLOCK_TESTED` byte records which preset last passed successfully; if the system fails to boot at a higher preset, it falls back to the last known good.
 
-## Hardware Version Detection
+### Firmware Updates
 
-The firmware detects the hardware version at startup:
-
-* **V0.3**: Detected by checking GPIO_RESET pin pull-up/pull-down behavior (external Pi Pico module)
-* **V1.0+**: Reset pin driven externally (integrated RP2040)
-* **V2.0+**: Automatically detected via `PICO_RP2350` compile-time macro (RP2350 processor)
-
-## TMS9918A Emulation
-
-The emulation is provided by the [vrEmuTms9918](https://github.com/visrealm/vrEmuTms9918) library (C99, zero external dependencies).
-
-### Display Modes
-
-| Mode | Resolution | Colors | Sprites | Pattern Size |
-|------|-----------|--------|---------|--------------|
-| Graphics I | 256x192 | 16 colors, 2 per 8x1 block | 32 (8x8 or 16x16) | 8x8 |
-| Graphics II | 256x192 | 16 colors, 2 per 8x1 line | 32 (8x8 or 16x16) | 8x8 (3 sections) |
-| Multicolor | 64x48 (rendered as 256x192) | 16 colors per 4x4 block | 32 (8x8 or 16x16) | 8x8 |
-| Text | 240x192 (40 columns x 24 rows) | 2 colors | None | 6x8 |
-| 80-Column (F18A) | 480x192 (80 columns x 24 rows) | 2 colors | None | 6x8 |
-
-### Interrupt Sources
-
-| Flag | Bit | Description |
-|------|-----|-------------|
-| STATUS_INT | 7 | Vertical sync interrupt (cleared when status register read) |
-| STATUS_5S | 6 | 5th sprite on scanline detected |
-| STATUS_COL | 5 | Sprite collision detected |
-
-### VRAM Layout (16KB)
-
-VRAM table addresses are configured via registers R2-R6:
-
-| Register | Table | Address Calculation |
-|----------|-------|-------------------|
-| R2 | Name table | (R2 & 0x0F) << 10 |
-| R3 | Color table | R3 << 6 (Graphics I) or R3 & 0x80 << 6 (Graphics II) |
-| R4 | Pattern table | (R4 & 0x07) << 11 (Graphics I) or (R4 & 0x04) << 11 (Graphics II) |
-| R5 | Sprite attribute table | (R5 & 0x7F) << 7 |
-| R6 | Sprite pattern table | (R6 & 0x07) << 11 |
-
-## F18A GPU
-
-The F18A GPU emulates a TMS9900 processor executing code stored in VRAM. The implementation uses ARM Thumb assembly (Cortex-M0+ for RP2040 in `thumb9900_m0.S`, Cortex-M33 for RP2350 in `thumb9900_m33.S`).
-
-### GPU Execution
-
-* GPU triggered by writing bit 5 of register 0x32
-* Program loaded from VRAM address `>4000` or `>4800` (512-byte preload areas)
-* Executes until bit 0 of register 0x38 is set (stop flag)
-* Memory Protection Unit (MPU) guards a 32-byte page at VRAM + 0x8000
-* Hard fault handler restarts GPU on invalid memory access
-
-### GPU DMA
-
-The GPU provides a DMA engine at VRAM + 0x8000 for block memory operations.
-
-## Flash Operations (Firmware Update)
-
-The firmware supports receiving UF2 firmware updates via the [[Configurator]]:
+The firmware supports receiving UF2 updates via the [[Configurator]]:
 
 | Property | Value |
 |----------|-------|
@@ -291,24 +356,48 @@ The firmware supports receiving UF2 firmware updates via the [[Configurator]]:
 | Max blocks | 1024 |
 | Write retries | Up to 5 with verification |
 
-Flash status is exposed via TMS status register 2:
+## GPIO Pin Mapping
 
-| Bits | Field | Values |
-|------|-------|--------|
-| 7 | Running | Operation in progress |
-| 6-5 | Retry count | 0-3 |
-| 4-2 | Error code | 0=OK, 1=Header, 2=Sequence, 3=Full, 4=Size, 5=Verify |
-| 1-0 | Status code | 0=Idle, 1=Validating, 2=Erasing, 3=Writing |
+| GPIO | Signal | TMS Pin | Direction | Notes |
+|------|--------|---------|-----------|-------|
+| 0 | HSYNC | — | Output | VGA horizontal sync |
+| 1 | VSYNC | — | Output | VGA vertical sync |
+| 2-5 | RED 0-3 | — | Output | VGA red (4-bit) |
+| 6-9 | GREEN 0-3 | — | Output | VGA green (4-bit) |
+| 10-13 | BLUE 0-3 | — | Output | VGA blue (4-bit) |
+| 14-21 | CD7-CD0 | 24-17 | Bidir | 8-bit data bus |
+| 22 | /INT | 16 | Output | Interrupt (active low) |
+| 23 | /RST (v0.4+) | 34 | Input | Reset (active low) |
+| 24 | CPUCLK (v0.4+) | 38 | Output | CPU clock (~3.58 MHz) |
+| 25 | GROMCLK (v0.4+) | 37 | Output | GROM clock (~447 kHz) |
+| 26 | /CSR | 15 | Input | Chip select read (active low) |
+| 27 | /CSW | 14 | Input | Chip select write (active low) |
+| 28 | MODE | 13 | Input | 0 = data, 1 = address/status |
+| 29 | MODE1 (v0.4+) | — | Input | Extended mode (V9938 support) |
 
-## Key Constants
+> **v0.3 differences:** GPIO 23 = CPUCLK, GPIO 29 = GROMCLK, no hardware reset pin.
 
-```
-TMS_CRYSTAL_FREQ_HZ    = 10,738,635  (TMS9918A crystal frequency)
-TMS9918_PIXELS_X       = 256         (TMS horizontal resolution)
-TMS9918_PIXELS_Y       = 192         (TMS vertical resolution)
-VIRTUAL_PIXELS_X       = 640 (VGA) / 720 (SCART)
-VIRTUAL_PIXELS_Y       = 240 (VGA) / 288 (PAL) / 240 (NTSC)
-VRAM_SIZE              = 16,384      (16KB)
-CONFIG_BYTES           = 256
-SHOW_DIAGNOSTICS_FRAMES = 900        (~15 seconds at 60fps)
-```
+## RP2040 vs RP2350 Differences
+
+Most hardware features (PIO, DMA, GPIO, multicore) use the standard Pico SDK and work identically on both. Key differences:
+
+| Feature | RP2040 | RP2350 |
+|---------|--------|--------|
+| CPU core | Cortex-M0+ | Cortex-M33 |
+| GPU assembly | `thumb9900_m0.S` | `thumb9900_m33.S` |
+| MPU format | ARMv6-M (RBAR/RASR) | ARMv8-M (RBAR/RLAR) |
+| Temperature ADC | Input 4 | Input 8 (QFN80 package) |
+| UF2 family ID | `0xE48BFF56` | `0xE48BFF59` (ARM Secure) |
+| Integer divider | SIO hardware divider | M33 integer divider |
+
+## Resource Summary
+
+| Resource | Used | Total | Purpose |
+|----------|------|-------|---------|
+| CPU cores | 2 | 2 | Core 0: GPU + config; Core 1: bus + display |
+| PIO blocks | 2 | 2 | PIO0: VGA + clocks; PIO1: TMS9918A bus |
+| PIO state machines | 6 | 8 | PIO0: SM0-3; PIO1: SM0-1 |
+| DMA channels | 3 | 12 | Sync, RGB, background fill |
+| Interrupts | 3 | — | PIO1_IRQ_0, DMA_IRQ_0, IO_IRQ_BANK0 |
+| Flash | 4 KB | 2 MB | Configuration (top sector) |
+| GPIO pins | ~26 | 30 | Data bus, control, VGA, clocks |

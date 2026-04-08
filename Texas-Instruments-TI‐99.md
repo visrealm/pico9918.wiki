@@ -21,14 +21,16 @@ The PICO9918 replaces the TMS9918A (or TMS9918 in the TI-99/4) in its 40-pin DIP
 
 ### GROMCLK and CPUCLK
 
-The TI-99/4A relies on the VDP to provide two critical clock signals:
+The TI-99/4A relies on the VDP to provide clock signals used by other components on the mainboard:
 
 | Signal | Frequency | Purpose |
 |--------|-----------|---------|
 | **GROMCLK** | ~447 kHz (crystal / 24) | Clocks the GROM chips (graphics ROM) |
-| **CPUCLK** | ~3.58 MHz (crystal / 3) | Clocks the TMS9900 CPU |
+| **CPUCLK** | ~3.58 MHz (crystal / 3) | Clocks the TMS9919 sound chip (and optionally GROMs) |
 
-The PICO9918 generates both of these signals using dedicated PIO state machines, derived from the standard TMS9918A crystal frequency of **10,738,635 Hz**. These signals are critical - without them, the TI-99 will not boot.
+The TMS9900 CPU itself is **not** clocked by the VDP — it receives its clock from the TIM9904 clock generator, which has its own crystal oscillator. The name "CPUCLK" is a misnomer inherited from the TMS9918A datasheet.
+
+The PICO9918 generates both GROMCLK and CPUCLK using dedicated PIO state machines, derived from the standard TMS9918A crystal frequency of **10,738,635 Hz**. GROMCLK is essential — without it, the GROMs cannot be read and the TI-99 will not boot.
 
 ### No-Cut Mod
 
@@ -93,4 +95,4 @@ The configurator uses the following TI-99 keyboard mappings:
 * The TI-99 uses memory-mapped VDP access at addresses `>8800` (read data), `>8802` (read status), `>8C00` (write data), `>8C02` (write register/address)
 * The TMS9900 CPU is a 16-bit processor with word-aligned memory - the TI-99/4A configurator uses a custom workspace at `>8300` rather than the standard GPL workspace
 * Memory constraints: TI-99/4A non-banked binaries are limited to 24KB; the configurator uses 8KB bank switching to fit firmware update data
-* The PICO9918 provides CPUCLK and GROMCLK - these are essential for the TI-99 to operate
+* The PICO9918 provides GROMCLK (essential for GROM access) and CPUCLK (used by the TMS9919 sound chip). The TMS9900 CPU clock comes from the TIM9904, not the VDP

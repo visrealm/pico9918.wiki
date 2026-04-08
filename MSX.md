@@ -50,7 +50,7 @@ The MSX has **full configurator** support with two ROM mapper variants:
 |----------|-------|
 | ROM format | `.rom` |
 | Banking | 16KB banks (Konami mapper) |
-| Mapper registers | Even-numbered bank registers |
+| Mapper registers | Bank select at `$8000` and `$A000` (even/odd page pairs) |
 | Features | Full (configuration + firmware updates) |
 
 Both mapper variants provide the same functionality. Use whichever mapper your cartridge hardware or flash cart supports. The configurator ROMs can be loaded via any MSX cartridge loading method (flash cart, MegaFlashROM, SD-based solutions, etc.).
