@@ -554,6 +554,39 @@ An independent second tile layer, enabled by R49 bit 7:
 * **Position-based attributes:** R50 bit 1
 * **Shares the same pattern generator table as T1**
 
+### Scroll Page Addressing
+
+When scrolling is enabled, the tile layers can address more than one screenful of name table data. The page mechanism works by toggling address bits in the name table base address. The color table automatically derives its page offset from the name table address — you only need to set the name table register to select pages.
+
+**How it works:**
+
+Each name table page is 1KB (32 columns x 32 rows, or 32 x 30 in row-30 mode). The name table base address set by R02 (for T1) or R10 (for T2) points to the first page. Additional pages are accessed by flipping address bits:
+
+| Page Type | Address Bit Toggled | Effect |
+|-----------|-------------------|--------|
+| Horizontal page (HPSIZE) | Bit 10 (XOR `0x400`) | Second 1KB page, 1KB above the first |
+| Vertical page (VPSIZE) | Bit 11 (XOR `0x800`) | Second 1KB page, 2KB above the first |
+
+**Horizontal paging:** When the horizontal scroll tile offset reaches column 32 (the end of the first page), the name table address is XOR'd with `0x400` to switch to the second horizontal page. This gives a virtual screen 64 tiles (512 pixels) wide.
+
+**Vertical paging:** When the vertical scroll offset causes the Y position to wrap past the bottom of the display (192 or 240 pixels), and VPSIZE is enabled, the name table address is XOR'd with `0x800`. This allows seamless vertical wraparound between two pages.
+
+**Color table page tracking:**
+
+The color table uses the same page address bits as the name table, but you do not need to change the color table register (R03 / R11) when switching pages. The page offset bits come from the name table address automatically. Set R03 to the base color table address and it will track the correct page. When position-based attributes are enabled (R50 bit 1), the color/attribute table additionally follows the per-row offset from the name table.
+
+The pattern table (R04) is always shared across all pages.
+
+**Example — T1 two-page horizontal scroll:**
+
+```
+R02 = 0x06        ; Name table at 0x1800 (page 0)
+                   ; Page 1 is automatically at 0x1800 ^ 0x400 = 0x1C00
+R03 = 0x00        ; Color table at 0x0000 (base — page bits come from name table)
+R29 bit 1 = 1      ; HPSIZE1: enable 2-page horizontal mode
+R27 = scroll value  ; Horizontal scroll (tile offset + pixel offset)
+```
+
 ## Bitmap Layer
 
 An independent pixel-mapped layer for bitmap graphics.
@@ -797,23 +830,3 @@ int detect_f18a(void)
 ```
 
 > **Note:** Writing to registers 54 and 55 on a stock TMS9918A maps to registers 6 and 7 (only the low 3 bits of the register number are used). After a failed detection, restore these to appropriate values for your application.
-
-## Key Constants
-
-```
-BASE_VRAM_SIZE         = 16,384   (16 KB standard)
-VRAM_SIZE              = 65,536   (64 KB F18A mode)
-VRAM_MASK              = 0x3FFF   (base VRAM address mask)
-TMS_REGISTERS          = 64       (F18A mode)
-TMS_STATUS_REGISTERS   = 16       (F18A mode)
-MAX_SPRITES            = 32
-MAX_SCANLINE_SPRITES   = 4        (default strict limit)
-GRAPHICS_NUM_COLS      = 32
-GRAPHICS_NUM_ROWS      = 24       (30 in row-30 mode)
-TEXT_NUM_COLS           = 40       (80 in 80-column mode)
-PATTERN_BYTES          = 8        (bytes per pattern)
-SPRITE_ATTR_BYTES      = 4
-LAST_SPRITE_YPOS       = 0xD0     (0xF0 in row-30 mode)
-F18A_ID                = 0xE8     (status register 1 value)
-UNLOCK_VALUE           = 0x1C     (written to R57 twice)
-```
