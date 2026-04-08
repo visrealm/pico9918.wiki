@@ -14,7 +14,7 @@
 * [[TI‐99 4A No‐Cut Mod]]
 
 **Supported Devices**
-* [[Supported Devices|Overview]]
+* [[Supported Devices]]
 * [[ColecoVision]]
 * [[Texas Instruments TI‐99]]
 * [[MSX]]
