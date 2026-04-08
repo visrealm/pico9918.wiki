@@ -94,7 +94,7 @@ These registers are always accessible, whether locked or unlocked.
 | 0 | 0 | 1 | 0 | Graphics II |
 | 1 | 0 | 0 | 0 | Text (40 column) |
 | 0 | 1 | 0 | 0 | Multicolor |
-| 1 | 0 | 0 | 1 | Text 80-column (requires unlock + R49 bit 6) |
+| 1 | 0 | 0 | 1 | Text 80-column |
 
 ### Register 02 (0x02) - Name Table Base Address
 
@@ -354,9 +354,54 @@ Writes the specified value to the configuration option selected by R58. Only wri
 
 Used by the [[Configurator]] for firmware updates via the VDP interface. Reads one UF2 frame (512 bytes). Will not execute if the GPU is currently running (sets error status in SR02).
 
+## Reading Status Registers
+
+The TMS9918A has a single status port. On a standard TMS9918A, reading this port always returns status register 0 (S0). The F18A extends this to 16 status registers (S0-S15), selected via R15.
+
+### How It Works
+
+1. **S0 (default):** When R15 bits 3-0 are `0` (the power-on default), reading the status port returns S0 — the standard TMS9918A status with interrupt, 5th-sprite, and collision flags. **Reading S0 has side effects:** it clears the interrupt flag, resets the collision/5th-sprite bits, and clears the data port palette mode.
+
+2. **S1-S15:** To read an extended status register, first write the desired register number (1-15) to R15 bits 3-0. Then read the status port — it will return the selected status register **without** the S0 side effects (no interrupt flag clearing).
+
+### Example: Reading Status Register 1 (F18A Detection)
+
+```
+; Requires F18A to be unlocked first (R15 is an extended register)
+
+; Step 1: Select status register 1
+write 0x01 to register 15     ; R15 bits 3-0 = 1 (select S1)
+
+; Step 2: Read the status port
+value = read status port       ; returns S1, not S0
+
+; Step 3: Check the result
+if (value == 0xE8):
+    ; PICO9918 detected
+else if ((value & 0xE0) == 0xE0):
+    ; Real F18A detected
+
+; Step 4: Restore S0 selection (important!)
+write 0x00 to register 15     ; R15 bits 3-0 = 0 (back to S0)
+```
+
+> **Important:** After reading an extended status register, you should restore R15 to `0x00` so that subsequent status port reads return S0 again. If you leave R15 pointing at a non-zero register, the host system's interrupt handler will read the wrong status register and interrupts will not be acknowledged.
+
+### TMS9900 Assembly Example
+
+```
+; Read status register 1 (assumes F18A unlocked, using TI-99/4A I/O)
+      LI   R0,>0F01          ; R15 = 0x01 (select S1)
+      BL   @VWTR             ; Write register
+      MOVB @VDPSTA,R1        ; Read status port → R1 MSB has S1
+      LI   R0,>0F00          ; R15 = 0x00 (restore S0 selection)
+      BL   @VWTR             ; Write register
+      ; R1 MSB now contains S1 value
+```
+
 ## Status Registers
 
-Status register 0 is always accessible. Registers 1-15 require setting the status register select via R15.
+Status register 0 is always accessible. Registers 1-15 require [[selecting the status register|#reading-status-registers]] via R15.
 
 ### Status Register 0 - Standard Status
 
@@ -370,6 +415,8 @@ Status register 0 is always accessible. Registers 1-15 require setting the statu
 Reading S0 (when R15 bits 3-0 = 0) clears the interrupt flag, resets the data port palette mode, and resets the 5th sprite / collision flags to `0x1F`.
 
 ### Status Register 1 - F18A Identification
+
+See [[Reading Status Registers|#reading-status-registers]] for how to select and read this register.
 
 | Bit | Name | Description |
 |-----|------|-------------|
@@ -710,28 +757,46 @@ After each data port read or write, the address pointer is incremented by the si
 
 ## VDP Detection Code
 
-Example detection sequence (pseudocode):
+The widely accepted method for detecting an F18A or PICO9918 is to use a self-modifying GPU program. A tiny 6-byte TMS9900 program is written to VRAM and triggered via the GPU. If the F18A/PICO9918 is present, the GPU executes the program which clears its own first instruction — proving the GPU exists. On a stock TMS9918A, the GPU registers (54 and 55) map to registers 6 and 7, so no GPU executes and the program bytes remain unchanged.
+
+### GPU Detection Program (TMS9900 Machine Code)
 
 ```
-; Detect F18A / PICO9918
-; 1. Attempt unlock
-write 0x1C to register 57     ; first unlock
-write 0x1C to register 57     ; second unlock
-
-; 2. Restore register 1 to sane value (unlock writes affected it on real 9918A)
-write 0xE0 to register 01     ; 16K RAM, display active, interrupts enabled
-
-; 3. Check status register 1
-write 0x01 to register 15     ; select status register 1
-status = read status port
-if (status == 0xE8):
-    ; F18A-compatible VDP detected (PICO9918)
-else if ((status & 0xE0) == 0xE0):
-    ; Real F18A detected
-
-; 4. Re-lock if desired
-write 0x80 to register 50     ; reset / re-lock (palette preserved)
+>3F00:  04E0 3F00    CLR  @>3F00    ; clear the word at >3F00 (this instruction itself)
+>3F04:  0340         IDLE           ; halt the GPU
 ```
+
+Total: 6 bytes. The `CLR @>3F00` instruction zeroes address `>3F00`, which is the opcode of the `CLR` instruction itself. After the GPU runs, the byte at `>3F00` will be `>00`. If no GPU is present, it remains `>04` (the high byte of the `CLR` opcode).
+
+### C Example
+
+```c
+const uint8_t gpu_detect[] = { 0x04, 0xE0, 0x3F, 0x00, 0x03, 0x40 };
+
+// Returns: 0 = stock TMS9918A, 1 = F18A, 2 = PICO9918
+int detect_f18a(void)
+{
+    vdp_wreg(57, 0x1C);                      // unlock (x2)
+    vdp_wreg(57, 0x1C);
+    vdp_wreg(1, 0xE0);                       // restore R01 (unlock clobbered it on stock VDP)
+    vdp_vwrite(0x3F00, gpu_detect, 6);        // load GPU program
+    vdp_wreg(54, 0x3F);                       // GPU PC = >3F00
+    vdp_wreg(55, 0x00);                       // trigger GPU
+
+    if (vdp_vread(0x3F00) != 0x00) {
+        vdp_wreg(6, 0x00);                    // restore R06/R07 (R54/R55 mapped to these on stock VDP)
+        vdp_wreg(7, 0xF0);
+        return 0;                              // stock TMS9918A
+    }
+
+    vdp_wreg(15, 0x01);                       // select S1
+    uint8_t sr1 = vdp_status_read();
+    vdp_wreg(15, 0x00);                        // restore S0 selection
+    return (sr1 == 0xE8) ? 2 : 1;             // PICO9918 or real F18A
+}
+```
+
+> **Note:** Writing to registers 54 and 55 on a stock TMS9918A maps to registers 6 and 7 (only the low 3 bits of the register number are used). After a failed detection, restore these to appropriate values for your application.
 
 ## Key Constants
 
