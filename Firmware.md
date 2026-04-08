@@ -27,7 +27,7 @@ If you want to build the firmware yourself, see [[Building from Source]].
 The same process is used for:
 * Initial firmware installation
 * Firmware updates
-* Applying configuration files from the [[Configurator|web-based configurator]]
+* Applying configuration files from the [[Configurator#web-based-configurator]]
 
 > **Note:** Your configuration is stored at the top of flash memory (address 0x1FF000) and is preserved across firmware updates.
 
