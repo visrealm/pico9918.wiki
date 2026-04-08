@@ -2,6 +2,13 @@
 
 **[[Home]]**
 
+**Hardware**
+* [[Hardware]]
+* [[Hardware Setup]]
+* [[Digital AV Dongle]]
+* [[TI-99 4A No-Cut Mod]]
+* [[SCART Output Reference]]
+
 **Supported Devices**
 * [[Supported Devices]]
 * [[ColecoVision]]
@@ -16,21 +23,14 @@
 * [[Powertran Cortex]]
 * [[Homebrew Projects]]
 
-**Hardware**
-* [[Hardware]]
-* [[Hardware Setup]]
-* [[Digital AV Dongle]]
-* [[TI-99 4A No-Cut Mod]]
-* [[SCART Output Reference]]
-
-**Configurator**
-* [[Configurator]]
-* [[Diagnostic Overlays]]
-
 **Firmware**
 * [[Firmware]]
 * [[Building from Source]]
 * [[Firmware Architecture]]
 
-**Programming for the PICO9918**
+**Configurator**
+* [[Configurator]]
+* [[Diagnostic Overlays]]
+
+**Programming**
 * [[F18A Programmers Reference]]
