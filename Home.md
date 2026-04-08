@@ -32,14 +32,14 @@ The PICO9918 replaces the TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible V
 * **[[Hardware]]** - Hardware variants and PCB revision history
 * **[[Digital AV Dongle]]** - HDMI dongle for video and audio output
 * **[[Hardware Setup]]** - FFC connector, jumpers and pin configuration
-* **[[TI‐99 4A No‐Cut Mod]]** - No-cut installation mod for the TI-99/4A
+* **[[TI-99 4A No-Cut Mod]]** - No-cut installation mod for the TI-99/4A
 
 ### Supported Devices
 * **[[Supported Devices]]** - Overview of all compatible systems
 * **[[ColecoVision]]** - ColecoVision, Coleco ADAM, CV-NUC+, Dina
-* **[[Texas Instruments TI‐99]]** - TI-99/4, TI-99/4A, TI-99/4QI, TI-99/22
+* **[[Texas Instruments TI-99]]** - TI-99/4, TI-99/4A, TI-99/4QI, TI-99/22
 * **[[MSX]]** - Casio, Gradiente, National, Sharp, Sony, Toshiba, Yamaha MSX systems
-* **[[Sega SG‐1000]]** - SG-1000, SG-1000 II, SC-3000
+* **[[Sega SG-1000]]** - SG-1000, SG-1000 II, SC-3000
 * **[[NABU Personal Computer]]**
 * **[[Memotech MTX]]**
 * **[[Sord M5]]**

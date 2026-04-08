@@ -34,7 +34,7 @@ The PICO9918 generates both GROMCLK and CPUCLK using dedicated PIO state machine
 
 ### No-Cut Mod
 
-For a non-destructive installation that preserves the original A/V connector while adding PICO9918 output, see [[TI‐99 4A No‐Cut Mod]].
+For a non-destructive installation that preserves the original A/V connector while adding PICO9918 output, see [[TI-99 4A No-Cut Mod]].
 
 ## F18A Compatibility
 

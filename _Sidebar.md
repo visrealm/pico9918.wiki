@@ -2,23 +2,12 @@
 
 **[[Home]]**
 
-**Getting Started**
-* [[Firmware]]
-* [[Configurator]]
-* [[Diagnostic Overlays]]
-
-**Hardware**
-* [[Hardware]]
-* [[Digital AV Dongle]]
-* [[Hardware Setup]]
-* [[TI‐99 4A No‐Cut Mod]]
-
 **Supported Devices**
 * [[Supported Devices]]
 * [[ColecoVision]]
-* [[Texas Instruments TI‐99]]
+* [[Texas Instruments TI-99]]
 * [[MSX]]
-* [[Sega SG‐1000]]
+* [[Sega SG-1000]]
 * [[NABU Personal Computer]]
 * [[Memotech MTX]]
 * [[Sord M5]]
@@ -27,8 +16,21 @@
 * [[Powertran Cortex]]
 * [[Homebrew Projects]]
 
-**Development**
+**Hardware**
+* [[Hardware]]
+* [[Hardware Setup]]
+* [[Digital AV Dongle]]
+* [[TI-99 4A No-Cut Mod]]
+* [[SCART Output Reference]]
+
+**Configurator**
+* [[Configurator]]
+* [[Diagnostic Overlays]]
+
+**Firmware**
+* [[Firmware]]
 * [[Building from Source]]
 * [[Firmware Architecture]]
+
+**Programming for the PICO9918**
 * [[F18A Programmers Reference]]
-* [[SCART Output Reference]]
