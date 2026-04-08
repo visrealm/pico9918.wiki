@@ -62,37 +62,12 @@ The GPU supports DMA operations through a command structure at VRAM offset `0x80
 
 ## Configurator
 
-The TI-99/4A has **full configurator** support, including firmware updates.
+The TI-99/4A has **full configurator** support (`.bin`, 8KB banks), including firmware updates. Pre-built ROMs are available from the [Releases](https://github.com/visrealm/pico9918/releases) page. See [[Configurator]] for details.
 
-| Property | Value |
-|----------|-------|
-| CPU | TMS9900 @ 3.0 MHz |
-| Configurator tier | Full (configuration + firmware updates) |
-| ROM format | `.bin` (8KB-banked cartridge) |
-| Banking | 8KB banks (up to 32 banks) |
-| Assembler | XAS99 + linkticart |
-| Requirement | 32KB Memory Expansion |
-
-The configurator ROM requires a **32KB Memory Expansion** to be present. It can be loaded via flash cartridge, FinalGROM, or any other cartridge loading method.
-
-### TI-99 Input Mapping
-
-The configurator uses the following TI-99 keyboard mappings:
-
-| Action | Keys |
-|--------|------|
-| Navigate up | E or joystick up |
-| Navigate down | X or joystick down |
-| Navigate left | S or joystick left |
-| Navigate right | D or joystick right |
-| OK/Select | Space, Enter, or Fire |
-| Cancel | Q |
-
-> **Note:** On the TI-99/4A, CTRL is mapped to controller button 2, and FCTN is mapped to a secondary controller input.
+> **Requirement:** The configurator ROM requires a **32KB Memory Expansion**. It can be loaded via flash cartridge, FinalGROM, or any other cartridge loading method.
 
 ## Technical Notes
 
 * The TI-99 uses memory-mapped VDP access at addresses `>8800` (read data), `>8802` (read status), `>8C00` (write data), `>8C02` (write register/address)
-* The TMS9900 CPU is a 16-bit processor with word-aligned memory - the TI-99/4A configurator uses a custom workspace at `>8300` rather than the standard GPL workspace
-* Memory constraints: TI-99/4A non-banked binaries are limited to 24KB; the configurator uses 8KB bank switching to fit firmware update data
+* The TMS9900 CPU is a 16-bit processor with word-aligned memory access
 * The PICO9918 provides GROMCLK (essential for GROM access) and CPUCLK (used by the TMS9919 sound chip). The TMS9900 CPU clock comes from the TIM9904, not the VDP

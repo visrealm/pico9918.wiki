@@ -17,25 +17,7 @@ The NABU PC was a Canadian home computer from the early 1980s, originally design
 
 ## Configurator
 
-The NABU has a **lite configurator** (settings only, no firmware updates).
-
-| Property | Value |
-|----------|-------|
-| CPU | Zilog Z80 |
-| Configurator tier | Lite (settings only) |
-| ROM format | `.nabu` |
-| Banking | None |
-| Assembler | GASM80 (Z80 assembler) |
-
-A NABU MAME variant is also available for testing in emulation:
-
-| Property | Value |
-|----------|-------|
-| ROM format | `.npz` (zipped package) |
-| Build flag | `-DTMS9918_TESTING=1` |
-| Purpose | MAME emulator testing |
-
-The lite configurator allows modification of clock rate, scanlines, sprite limits, palette, and [[diagnostic overlays|Diagnostic Overlays]]. For firmware updates, use the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html).
+The NABU has a **lite configurator** (`.nabu`, settings only, no firmware updates). A NABU MAME variant (`.npz`) is also available for emulator testing. For firmware updates, use the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html). See [[Configurator]] for details.
 
 ## Technical Notes
 

@@ -11,13 +11,14 @@ The PICO9918 is fully compatible with the ColecoVision family of consoles. The o
 
 ## Installation
 
-The PICO9918 drops directly into the TMS9928A 40-pin DIP socket on the ColecoVision motherboard. No modifications to the console are required.
+The ColecoVision's TMS9928A is soldered directly to the motherboard — it is **not** socketed by default. A 40-pin DIP socket must be installed before the PICO9918 can be used.
 
 1. Power off and open the ColecoVision console
-2. Carefully remove the existing TMS9928A from its socket
-3. Insert the PICO9918 in the same orientation (pin 1 aligned)
-4. Connect the VGA dongle, [[Digital AV Dongle]], or SCART cable
-5. Close the console and power on
+2. Desolder the existing TMS9928A from the motherboard
+3. Solder a 40-pin DIP socket in its place
+4. Insert the PICO9918 into the socket (pin 1 aligned)
+5. Connect the VGA dongle, [[Digital AV Dongle]], or SCART cable
+6. Close the console and power on
 
 ## Expansion Module 1 Compatibility
 
@@ -27,28 +28,7 @@ See [[Hardware Setup#CPU and GRM Jumpers]] for instructions on cutting and resto
 
 ## Configurator
 
-The ColecoVision has **full configurator** support, including firmware updates.
-
-| Property | Value |
-|----------|-------|
-| CPU | Zilog Z80 @ 3.58 MHz |
-| Configurator tier | Full (configuration + firmware updates) |
-| ROM format | `.rom` (standard ColecoVision ROM) |
-| Banking | 16KB banks |
-| Assembler | GASM80 (Z80 assembler) |
-
-The configurator ROM can be loaded using any cartridge loading method supported by your ColecoVision setup (flash cart, SD card adapter, etc.).
-
-### Configurator Features
-
-* Clock rate preset selection
-* CRT scanline effect toggle
-* Scanline sprite limit adjustment
-* Palette customization (TMS9918A, V9938, Greyscale, Sepia)
-* [[Diagnostic Overlays]] configuration
-* Firmware update capability (combined RP2040/RP2350 firmware)
-
-Pre-built configurator ROMs are available from the [Releases](https://github.com/visrealm/pico9918/releases) page.
+The ColecoVision has **full configurator** support (`.rom`, 16KB banks), including firmware updates. Pre-built ROMs are available from the [Releases](https://github.com/visrealm/pico9918/releases) page. See [[Configurator]] for details.
 
 [![PICO9918 Configurator on ColecoVision](https://img.visualrealmsoftware.com/youtube/thumb/PBArYupT9qM)](https://youtu.be/PBArYupT9qM?t=9)
 

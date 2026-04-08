@@ -33,34 +33,12 @@ Other MSX1 computers using a TMS9918A or TMS9928A in a standard 40-pin DIP socke
 
 ## Configurator
 
-The MSX has **full configurator** support with two ROM mapper variants:
+The MSX has **full configurator** support (`.rom`, 16KB banks), including firmware updates. Two mapper variants are available:
 
-### ASCII16 Mapper
+* **ASCII16** — The most widely compatible mapper. Use this if unsure.
+* **Konami** — Some flash carts or cartridge solutions may prefer the Konami mapper format.
 
-| Property | Value |
-|----------|-------|
-| ROM format | `.rom` |
-| Banking | 16KB banks (ASCII16 mapper) |
-| Mapper registers | Standard MSX ASCII16 bank selection |
-| Features | Full (configuration + firmware updates) |
-
-### Konami Mapper
-
-| Property | Value |
-|----------|-------|
-| ROM format | `.rom` |
-| Banking | 16KB banks (Konami mapper) |
-| Mapper registers | Bank select at `$8000` and `$A000` (even/odd page pairs) |
-| Features | Full (configuration + firmware updates) |
-
-Both mapper variants provide the same functionality. Use whichever mapper your cartridge hardware or flash cart supports. The configurator ROMs can be loaded via any MSX cartridge loading method (flash cart, MegaFlashROM, SD-based solutions, etc.).
-
-### Which Mapper to Choose
-
-* **ASCII16** - The most widely compatible mapper. Use this if unsure.
-* **Konami** - Some flash carts or cartridge solutions may prefer the Konami mapper format.
-
-Pre-built configurator ROMs for both mappers are available from the [Releases](https://github.com/visrealm/pico9918/releases) page.
+Both provide the same functionality. Pre-built ROMs for both mappers are available from the [Releases](https://github.com/visrealm/pico9918/releases) page. See [[Configurator]] for details.
 
 ## Technical Notes
 
@@ -68,7 +46,6 @@ Pre-built configurator ROMs for both mappers are available from the [Releases](h
 * The MSX1 BIOS initializes and uses the VDP directly - the PICO9918 is transparent to the BIOS
 * MSX computers use a Z80 CPU with its own clock source; the CPUCLK output from the PICO9918 is not used
 * The GROMCLK output is not used by MSX systems (GROMs are TI-specific)
-* The configurator is compiled with CVBasic targeting the MSX platform, using GASM80 as the Z80 assembler
 
 ## MSX2 Note
 

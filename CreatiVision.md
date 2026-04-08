@@ -22,17 +22,7 @@ The VTech CreatiVision was a home video game console / computer hybrid released 
 
 ## Configurator
 
-The CreatiVision has a **lite configurator** (settings only, no firmware updates).
-
-| Property | Value |
-|----------|-------|
-| CPU | MOS 6502 @ 2 MHz |
-| Configurator tier | Lite (settings only) |
-| ROM format | `.bin` (binary) |
-| Banking | None |
-| Assembler | GASM80 (via CVBasic 6502 target) |
-
-The lite configurator allows modification of clock rate, scanlines, sprite limits, palette, and [[diagnostic overlays|Diagnostic Overlays]]. The sprite test feature is disabled on this platform. For firmware updates, use the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html).
+The CreatiVision has a **lite configurator** (`.bin`, settings only, no firmware updates). The sprite test feature is disabled on this platform. For firmware updates, use the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html). See [[Configurator]] for details.
 
 ## Technical Notes
 

@@ -19,17 +19,7 @@ The PICO9918 is compatible with Sega's first generation of home consoles and com
 
 ## Configurator
 
-The SG-1000/SC-3000 has a **lite configurator** (settings only, no firmware updates).
-
-| Property | Value |
-|----------|-------|
-| CPU | Zilog Z80 @ 3.58 MHz |
-| Configurator tier | Lite (settings only) |
-| ROM format | `.sg` |
-| Banking | None |
-| Assembler | GASM80 (Z80 assembler) |
-
-The lite configurator allows you to modify clock rate, scanlines, sprite limits, palette, and [[diagnostic overlays|Diagnostic Overlays]], but does not support firmware updates. Use the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html) to generate firmware update UF2 files instead.
+The SG-1000/SC-3000 has a **lite configurator** (`.sg`, settings only, no firmware updates). For firmware updates, use the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html). See [[Configurator]] for details.
 
 ## Technical Notes
 
