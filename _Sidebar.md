@@ -11,17 +11,17 @@
 
 **Supported Devices**
 * [[Supported Devices]]
-* [[ColecoVision]]
-* [[Texas Instruments TI-99]]
-* [[MSX]]
-* [[Sega SG-1000]]
-* [[NABU Personal Computer]]
-* [[Memotech MTX]]
-* [[Sord M5]]
-* [[Tomy Tutor]]
-* [[CreatiVision]]
-* [[Powertran Cortex]]
-* [[Homebrew Projects]]
+  * [[ColecoVision]]
+  * [[Texas Instruments TI-99]]
+  * [[MSX]]
+  * [[Sega SG-1000]]
+  * [[NABU Personal Computer]]
+  * [[Memotech MTX]]
+  * [[Sord M5]]
+  * [[Tomy Tutor]]
+  * [[CreatiVision]]
+  * [[Powertran Cortex]]
+  * [[Homebrew Projects]]
 
 **Firmware**
 * [[Firmware]]
