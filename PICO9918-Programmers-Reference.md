@@ -145,7 +145,7 @@ All flash operations report progress via SR2. Poll until bit 7 clears, then chec
 
 ## Program Data Storage (PICO9918)
 
-The PICO9918 provides persistent storage for game saves, high scores, and other program data. Each program identifies itself with a 128-bit GUID, so multiple programs can store data independently. Up to 256 programs can store data simultaneously.
+The PICO9918 provides persistent storage for game saves, high scores, and other program data. Each program identifies itself with a 128-bit GUID, so multiple programs can store data independently. Up to ~4096 programs can store data simultaneously.
 
 ### VRAM Block Format (256 bytes)
 
@@ -208,8 +208,8 @@ if (value AND 0x80): goto .poll
 | Property | Value |
 |----------|-------|
 | Data per program | 220 bytes |
-| Maximum programs | 256 |
-| Flash region | 64 KB at flash offset 0x100000 |
+| Maximum programs | ~4096 |
+| Flash region | ~1 MB at flash offset 0x100000 |
 
 ### Example Game
 
