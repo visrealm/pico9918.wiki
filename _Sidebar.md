@@ -30,7 +30,9 @@
 
 **Configurator**
 * [[Configurator]]
+* [[Configurator Technical Reference]]
 * [[Diagnostic Overlays]]
 
 **Programming**
 * [[F18A Programmers Reference]]
+* [[PICO9918 Programmers Reference]]

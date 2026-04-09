@@ -55,15 +55,15 @@ Both modes use interlaced output at 13.5 MHz pixel clock. The PICO9918 uses 1x v
 
 ### Vertical Sync Pulse Structure
 
-Each field's vsync region consists of three pulse groups.
+Each field's vsync region consists of three pulse groups: pre-equalizing, long sync, and post-equalizing.
 
-#### Field 1 (lines 623-5)
+#### Field 1
 
 ```
 [6 pre-equalizing] [5 long sync] [5 post-equalizing]
 ```
 
-#### Field 2 (lines 311-317)
+#### Field 2
 
 ```
 [5 pre-equalizing] [5 long sync] [4 post-equalizing]
@@ -78,13 +78,12 @@ Each field's vsync region consists of three pulse groups.
 
 ## SCART Voltage Levels
 
-### Composite / Sync (Pin 20)
+### Sync (Pin 20)
 
 | Level | Voltage |
 |-------|---------|
-| White | 1.0 V |
-| Black | 0.3 V |
 | Sync (active low) | 0 V |
+| Black | 0.3 V |
 
 ### RGB Channels (Pin 15 = R, Pin 11 = G, Pin 7 = B)
 
@@ -114,15 +113,3 @@ Each field's vsync region consists of three pulse groups.
 ### Load Impedance
 
 All signal lines present **75 Ohm** at the TV end.
-
-## Implementation Notes
-
-1. **Back porch must always be present** - even in RGB mode (no composite colour needed), the 8 us back porch gap is required for timing
-2. **RGB blanking** - pull RGB lines to 0V during hsync (4 us) and back porch (8 us), i.e. first 12 us of each line
-3. **Non-interlaced simplification** - repeat Field 1 sync pattern every field; frequency error (~0.08 mHz) is negligible
-4. **Pin 16 resistor** - use 100 Ohm in series from a 5V source to assert RGB mode; the 75 Ohm TV load divides it to ~2.1V within the 1-3V activation range
-5. **Visible area** - target 288 visible lines for safety; tested hardware showed 266 starting 28 lines after vsync
-
-## Source
-
-Timing reference from [Retroleum PAL TV Timing and Voltages](https://blog.retroleum.co.uk/electronics-articles/pal-tv-timing-and-voltages/).

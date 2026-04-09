@@ -10,7 +10,7 @@ Pre-built firmware is available from the [Releases](https://github.com/visrealm/
 
 Firmware filenames follow the pattern:
 ```
-pico9918[pro]-[vga|rgbs-ntsc480i|rgbs-pal576i]-v1.1.1[-branch][-diag].uf2
+pico9918-[vga|rgbs-ntsc480i|rgbs-pal576i]-v1.1.1.uf2
 ```
 
 The **combined** UF2 file (`pico9918-vga-<version>.uf2`) works on both RP2040 (PICO9918) and RP2350 (PICO9918 PRO) hardware - this is the recommended download for most users.
@@ -20,7 +20,7 @@ If you want to build the firmware yourself, see [[Building from Source]].
 ## Installing Firmware
 
 1. Hold the **BOOT** (BOOTSEL) button while plugging the Pico into a PC via USB
-2. A new USB drive will appear with the volume label **RPI-RP2**
+2. A new USB drive will appear with the volume label **RPI-RP2** (RP2040) or **RP2350** (PICO9918 PRO)
 3. Drag the `.uf2` file onto the drive
 4. The Pico will restart and disconnect automatically
 
@@ -40,7 +40,7 @@ The same process is used for:
 | Resolution | 640x480 @ 60Hz progressive |
 | Pixel clock | 25.175 MHz |
 | Color depth | 12-bit RGB (4 bits per channel, 4096 colors) |
-| Scaling | 2x vertical (240 virtual pixels mapped to 480 lines) |
+| Scaling | 2x vertical (240 virtual pixels mapped to 480 lines; 1x in 48/60 row modes) |
 | Output pins | GPIO 0-13 (sync + RGB) |
 
 This is the default output mode. Connect via the on-board VGA connector (v0.3) or via VGA/HDMI dongle through the FFC connector (v1.2+).
@@ -72,7 +72,7 @@ The TMS9918A emulation is provided by the [vrEmuTms9918 library](https://github.
 | Graphics II | 256x192 | 16 colors, 2 per 8x1 line | 32 | Three independent pattern sections |
 | Multicolor | 64x48 (rendered 256x192) | 16 per 4x4 block | 32 | Low-resolution color blocks |
 | Text | 240x192 (40 col x 24 rows) | 2 colors | None | 6x8 character cells |
-| 80-Column (F18A) | 480x192 (80 col x 24 rows) | 2 colors | None | F18A enhanced text mode |
+| 80-Column (F18A) | 480x192 (80 col x 24 rows) | 2 colors | 32 | F18A enhanced text mode |
 
 ### Sprite System
 
@@ -103,7 +103,7 @@ The PICO9918 includes F18A-compatible features in firmware v1.0.0+. The F18A is 
 * **Unlock/lock mechanism** - Standard F18A unlock sequence via register 57
 * **Extended registers** - Standard R0-R7 plus F18A registers R10, R11, R15, R19, R24-R35, R48-R51, R54-R59, R63
 * **TMS9900 GPU** - Executes TMS9900 machine code stored in VRAM, implemented in ARM assembly
-* **80-column text mode** - Extended text mode (register 0x31 bit 6)
+* **80-column text mode** - Extended text mode via R0 bit 2 (M4)
 * **Extended palette** - 64 palette RAM entries with alpha channel
 * **16 status registers** - Standard S0 plus F18A extended S1-S15
 * **GPU DMA engine** - Block memory operations via command structure at VRAM + 0x8000

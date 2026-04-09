@@ -29,8 +29,8 @@ PCB files are available in [`nocut/ti99/pcb/`](https://github.com/visrealm/pico9
 
 ### 1. Print and assemble the PCB spacer
 
-1. Print the 3D printed spacer: `stl/pico9918-nocut-ti99-pcb-spacer.stl`
-2. Print 2x copies of the assembly spacer jig: `stl/pico9918-nocut-ti99-pcb-spacer-jig.stl`
+1. Print the [3D printed spacer](https://github.com/visrealm/pico9918/blob/main/nocut/ti99/stl/pico9918-nocut-ti99-pcb-spacer.stl)
+2. Print 2x copies of the [assembly spacer jig](https://github.com/visrealm/pico9918/blob/main/nocut/ti99/stl/pico9918-nocut-ti99-pcb-spacer-jig.stl)
 3. Insert 8x standard dupont pins from a male pin header into the spacer's 8 holes
 4. Using the assembly jigs on either side of the spacer, clamp the entire assembly together in a vice. This will space the pins centrally in the spacer.
 
@@ -56,13 +56,13 @@ Fit and solder the entire no-cut assembly to your TI-99/4A main board via the sp
 
 The vent holes on black versus beige TI-99/4A models are slightly different. Select the correct enclosure top for your model:
 
-* **Beige** enclosure top
-* **Black** enclosure top
-* **Generic** enclosure bottom (same for both)
+* [**Beige** enclosure top](https://github.com/visrealm/pico9918/blob/main/nocut/ti99/stl/pico9918-nocut-ti99-case-top-beige.stl)
+* [**Black** enclosure top](https://github.com/visrealm/pico9918/blob/main/nocut/ti99/stl/pico9918-nocut-ti99-case-top-black.stl)
+* [**Generic** enclosure bottom](https://github.com/visrealm/pico9918/blob/main/nocut/ti99/stl/pico9918-nocut-ti99-case-bottom.stl) (same for both)
 
 ### Printing
 
-Print the enclosure top and bottom in the same orientation. STL files are available in [`nocut/ti99/stl/`](https://github.com/visrealm/pico9918/tree/main/nocut/ti99/stl).
+Print the enclosure top and bottom in the same orientation. All STL files are available in [`nocut/ti99/stl/`](https://github.com/visrealm/pico9918/tree/main/nocut/ti99/stl).
 
 ![3D print build plate layout](images/pico9918-nocut-ti99-build-plate.png)
 

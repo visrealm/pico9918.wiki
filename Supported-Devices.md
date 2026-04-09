@@ -52,14 +52,20 @@ So far, there aren't any known incompatible devices.
 
 The PICO9918 replaces the following VDP variants:
 
-| VDP | Video Output | Region |
-|-----|-------------|--------|
-| TMS9918 | Composite (NTSC) | North America |
-| TMS9918A | Composite (NTSC) | North America |
-| TMS9928A | Y/Pb/Pr component | International |
-| TMS9929A | Composite (PAL) | Europe/Australia |
+| VDP |
+|-----|
+| TMS9118 |
+| TMS9118A |
+| TMS9128 |
+| TMS9129 |
+| TMS9918 |
+| TMS9918A |
+| TMS9928A |
+| TMS9929A |
 
 All variants share the same 40-pin DIP pinout and are register-compatible. The PICO9918 outputs VGA (or SCART/HDMI via dongles) regardless of which variant it replaces.
+
+> **Note:** The TMS9118, TMS9128, and TMS9129 variants may require their CPUCLK and/or GROMCLK jumpers to be removed or reconfigured. See [[Hardware Setup#CPU and GRM Jumpers]] for details.
 
 ---
 

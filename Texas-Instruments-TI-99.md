@@ -38,25 +38,9 @@ For a non-destructive installation that preserves the original A/V connector whi
 
 ## F18A Compatibility
 
-The TI-99 is the primary platform for F18A compatibility. The PICO9918 includes F18A-compatible features in firmware v1.0.0+, including:
+The TI-99 is the primary platform for F18A compatibility. The PICO9918 includes F18A-compatible features in firmware v1.0.0+, including extended registers, TMS9900 GPU emulation, 80-column text mode, extended palette, and more.
 
-* **F18A unlock/lock mechanism** - Accessing enhanced registers via the standard unlock sequence (writing to register 57)
-* **Extended registers** - Registers 0-7 (standard) plus F18A registers 10, 11, 15, 19, 24-35, 48-51, 54-59, 63
-* **TMS9900 GPU emulation** - The on-board "GPU" executes TMS9900 machine code stored in VRAM, hand-crafted in ARM assembly by JasonACT
-* **80-column text mode** - F18A enhanced text mode (register 0x31 bit 6)
-* **Extended palette** - 64 palette RAM entries
-* **16 status registers** - Standard S0 plus F18A extended S1-S15
-
-The GPU supports DMA operations through a command structure at VRAM offset `0x8000`:
-
-| Offset | Size | Field |
-|--------|------|-------|
-| +0x00 | 2 bytes | Source VRAM address (big-endian) |
-| +0x02 | 2 bytes | Destination VRAM address (big-endian) |
-| +0x04 | 1 byte | Width |
-| +0x05 | 1 byte | Height |
-| +0x06 | 1 byte | Stride |
-| +0x07 | 1 byte | Parameters (bit 0: source increment, bit 1: dest direction) |
+See [[F18A Programmers Reference]] for full details on F18A enhanced features.
 
 [![PICO9918 F18A mode demo](https://img.visualrealmsoftware.com/youtube/thumb/TabTIPL1xQY)](https://youtu.be/TabTIPL1xQY)
 
