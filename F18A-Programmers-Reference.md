@@ -57,7 +57,7 @@ Writing any value with bit 7 set to register 50 performs a reset (re-locks F18A,
 
 **Detection:**
 
-Status register 1 returns `0xE8` when F18A mode is available (`0xE0` = F18A identifier, `0x08` = emulation marker indicating this is not real F18A hardware).
+Status register 1 returns `0xE8` when F18A mode is available (`0xE0` = F18A identifier, `0x08` = emulation marker indicating this is in fact a PICO9918).
 
 ## Standard Registers (R00-R07)
 
