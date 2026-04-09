@@ -68,7 +68,7 @@ These registers are always accessible, whether locked or unlocked.
 | Bit | Name | Description |
 |-----|------|-------------|
 | 7-4 | - | Reserved (0) |
-| 3 | IE1 | Horizontal interrupt enable (0 = disabled, 1 = enabled; requires R19 ≠ 0) |
+| 3 | M5 | Extended row mode select **(PICO9918)** |
 | 2 | M4 | 80-column text mode select |
 | 1 | M3 | Graphics II mode select |
 | 0 | EVD | External VDP enable (0 = disabled, 1 = enabled) |
@@ -172,7 +172,7 @@ When bits 3-0 are 0, reading the status port returns standard S0 (with the usual
 |------|-------------|
 | 7-0 | Scanline number for horizontal interrupt (0 = disabled) |
 
-When non-zero and R00 IE1 is enabled, a horizontal interrupt is generated when the VDP reaches the specified scanline. The HF flag in status register 1 (bit 0) is set when the interrupt triggers.
+When non-zero, a horizontal interrupt is generated when the VDP reaches the specified scanline. The HF flag in status register 1 (bit 0) is set when the interrupt triggers.
 
 ### Register 24 (0x18) - Palette Select
 

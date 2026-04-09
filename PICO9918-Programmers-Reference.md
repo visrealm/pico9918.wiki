@@ -14,9 +14,9 @@ Set R49 bit 6 (ROW30) to enable 30-row mode (240 active lines). The sprite Y ter
 
 ### Row 48 and Row 60 (PICO9918)
 
-These extended modes use R0 bit 3 (IE1) together with R49 bit 6 (ROW30) to select the row count:
+These extended modes use R0 bit 3 (M5) together with R49 bit 6 (ROW30) to select the row count:
 
-| R0 bit 3 (IE1) | R49 bit 6 (ROW30) | Rows | Active Lines | Vertical Scaling |
+| R0 bit 3 (M5) | R49 bit 6 (ROW30) | Rows | Active Lines | Vertical Scaling |
 |----------------|--------------------|------|-------------|-----------------|
 | 0 | 0 | 24 | 192 | 2x |
 | 0 | 1 | 30 | 240 | 2x |
@@ -122,30 +122,104 @@ write 0xFF to R58          ; select option 255 (save trigger)
 write 0x01 to R59          ; trigger flash save
 ```
 
-## Firmware Update via VDP (PICO9918)
+## Register 63 (0x3F) - Flash Control (PICO9918)
 
-The PICO9918 supports firmware updates through the VDP register interface, used by the [[Configurator]] on platforms with ROM banking support.
-
-### Register 63 (0x3F) - Firmware Update Control
+R63 provides access to the PICO9918's onboard flash for both program data storage and firmware updates. Writing to R63 triggers a flash operation. The GPU must not be running (R56 must be 0) or the operation is rejected with error code 5 (Busy).
 
 | Bit | Description |
 |-----|-------------|
-| 7 | Execute firmware update operation |
-| 6 | Operation type (0 = verify, 1 = write) |
-| 5-0 | Address for 256-byte page access |
-
-Writing to R63 reads one UF2 frame (512 bytes) from the data previously written to VRAM. The operation will not execute if the GPU is currently running.
+| 7 | Direction (0 = read, 1 = write) |
+| 6 | Mode (0 = program data, 1 = firmware update) |
+| 5-0 | VRAM address MSB — the 256-byte data block is at `(R63 & 0x3F) << 8` in VRAM |
 
 ### Status Register 2 - Flash Operation Status
 
-During firmware operations, SR2 reports progress:
+All flash operations report progress via SR2. Poll until bit 7 clears, then check the error code.
 
 | Bits | Field | Values |
 |------|-------|--------|
 | 7 | Running | Operation in progress |
 | 6-5 | Retry count | 0-3 |
-| 4-2 | Error code | 0=OK, 1=Header, 2=Sequence, 3=Size, 4=Verify, 5=Busy |
+| 4-2 | Error code | 0=OK, 1=Header, 2=Sequence/Full, 3=Size, 4=Verify, 5=Busy |
 | 1-0 | Status | 0=Idle, 1=Validating, 2=Erasing, 3=Writing |
+
+## Program Data Storage (PICO9918)
+
+The PICO9918 provides persistent storage for game saves, high scores, and other program data. Each program identifies itself with a 128-bit GUID, so multiple programs can store data independently. Up to 256 programs can store data simultaneously.
+
+### VRAM Block Format (256 bytes)
+
+Before triggering a read or write, prepare a 256-byte block in VRAM:
+
+| Offset | Size | Contents |
+|--------|------|----------|
+| 0-3 | 4 bytes | Block ID hint (little-endian). Set to `0xFFFFFFFF` on first use. After a successful read, the firmware writes the actual block index here — cache it for future operations. |
+| 4-19 | 16 bytes | 128-bit GUID — unique identifier for this program |
+| 20-35 | 16 bytes | Program name (human-readable, padded to 16 bytes) |
+| 36-255 | 220 bytes | Program data (arbitrary format) |
+
+The GUID is the primary key. Generate a unique GUID for your program (any standard UUID generator will do) and embed it as constant data.
+
+### Reading Program Data
+
+1. Prepare the VRAM block with the GUID, program name, and block ID hint (`0xFFFFFFFF` if first time)
+2. Disable VDP interrupts
+3. Write to R63 with bit 7 = 0, bit 6 = 0, bits 5-0 = VRAM address MSB
+4. Poll SR2 (select via R15) until bit 7 clears
+5. Check SR2 error code (bits 4-2) for success
+6. Read bytes 0-3 from VRAM to cache the block ID for future operations
+7. Read your data from bytes 36-255
+8. Re-enable VDP interrupts
+
+If the GUID is not found in flash, a new block is allocated and the block ID is written back — the data area will be uninitialized.
+
+### Writing Program Data
+
+1. Prepare the VRAM block with the GUID, program name, block ID hint, and your data at bytes 36-255
+2. Disable VDP interrupts
+3. Write to R63 with bit 7 = 1, bit 6 = 0, bits 5-0 = VRAM address MSB
+4. Poll SR2 until bit 7 clears
+5. Check SR2 error code for success
+6. Re-enable VDP interrupts
+
+### Example
+
+```
+; Save 2 bytes of high score data to flash
+; VRAM block prepared at address 0x1F00 with GUID, name, and data
+
+; Write program data
+write 0x00 to R56          ; ensure GPU is stopped
+write 0x9F to R63          ; bit7=1 (write), bit6=0 (program data), 0x1F = VRAM 0x1F00
+
+; Poll SR2
+.poll:
+write 0x02 to R15          ; select status register 2
+value = read status port
+write 0x00 to R15          ; restore S0 selection
+if (value AND 0x80): goto .poll
+
+; Check error code in bits 4-2
+; 0 = success
+```
+
+### Storage Limits
+
+| Property | Value |
+|----------|-------|
+| Data per program | 220 bytes |
+| Maximum programs | 256 |
+| Flash region | 64 KB at flash offset 0x100000 |
+
+### Example Game
+
+[RetroPIPE](https://github.com/visrealm/retropipe) demonstrates program data storage for saving high scores.
+
+## Firmware Update via VDP (PICO9918)
+
+The PICO9918 supports firmware updates through the VDP register interface, used by the [[Configurator]] on platforms with ROM banking support.
+
+To trigger a firmware update operation, write to R63 with bit 6 = 1. See [[Configurator Technical Reference#Firmware Update Protocol]] for the full protocol.
 
 ## Status Register 13 - Temperature (PICO9918)
 
