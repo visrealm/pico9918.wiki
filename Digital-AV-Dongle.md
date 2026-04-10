@@ -18,6 +18,14 @@ The dongle is available to purchase either with a new PICO9918 PRO or separately
 
 The dongle connects via a 12-pin 0.5mm pitch FFC cable. See [[Hardware Setup#FFC Connector]] for detailed cable connection instructions.
 
+## Audio Wiring
+
+The dongle has two audio wires that need to be connected to the host system's mainboard to pass audio through to the HDMI output.
+
+| System | Wiring Guide |
+|--------|-------------|
+| **TI-99/4A** | [[Texas Instruments TI-99#HDMI Dongle Audio Wiring]] |
+
 ## PCB Design
 
 The HDMI dongle PCB design files are available in the [`pcb/hdmi/`](https://github.com/visrealm/pico9918/tree/main/pcb/hdmi) directory of the repository.
