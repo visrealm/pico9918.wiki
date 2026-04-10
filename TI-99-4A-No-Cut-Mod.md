@@ -56,9 +56,9 @@ Fit and solder the entire no-cut assembly to your TI-99/4A main board via the sp
 
 The vent holes on black versus beige TI-99/4A models are slightly different. Select the correct enclosure top for your model:
 
-* [**Beige** enclosure top](https://github.com/visrealm/pico9918/blob/main/nocut/ti99/stl/pico9918-nocut-ti99-case-top-beige.stl)
-* [**Black** enclosure top](https://github.com/visrealm/pico9918/blob/main/nocut/ti99/stl/pico9918-nocut-ti99-case-top-black.stl)
-* [**Generic** enclosure bottom](https://github.com/visrealm/pico9918/blob/main/nocut/ti99/stl/pico9918-nocut-ti99-case-bottom.stl) (same for both)
+* [**Beige** enclosure top](https://github.com/visrealm/pico9918/blob/main/nocut/ti99/stl/pico9918-nocut-ti99-beige-top.stl)
+* [**Black** enclosure top](https://github.com/visrealm/pico9918/blob/main/nocut/ti99/stl/pico9918-nocut-ti99-black-top.stl)
+* [**Generic** enclosure bottom](https://github.com/visrealm/pico9918/blob/main/nocut/ti99/stl/pico9918-nocut-ti99-bottom.stl) (same for both)
 
 ### Printing
 
