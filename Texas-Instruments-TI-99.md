@@ -36,6 +36,14 @@ The PICO9918 generates both GROMCLK and CPUCLK using dedicated PIO state machine
 
 For a non-destructive installation that preserves the original A/V connector while adding PICO9918 output, see [[TI-99 4A No-Cut Mod]].
 
+## HDMI Dongle Audio Wiring
+
+The [[Digital AV Dongle]] has two audio wires that need to be connected to the TI-99/4A mainboard to pass the computer's audio through to the HDMI output. Without this connection, the HDMI output will have video only.
+
+The image below highlights several possible connection points on the TI-99/4A mainboard near the audio jack. You can choose either of the highlighted **AUDIO-IN** pads for the audio signal, and either of the highlighted **GROUND** pads for the ground connection.
+
+![TI-99/4A mainboard audio connection points](images/ti99_audio.jpg)
+
 ## F18A Compatibility
 
 The TI-99 is the primary platform for F18A compatibility. The PICO9918 includes F18A-compatible features in firmware v1.0.0+, including extended registers, TMS9900 GPU emulation, 80-column text mode, extended palette, and more.
