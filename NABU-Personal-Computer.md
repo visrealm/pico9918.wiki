@@ -15,6 +15,21 @@ The NABU PC was a Canadian home computer from the early 1980s, originally design
 5. Connect video output (VGA dongle, [[Digital AV Dongle]], or SCART)
 6. Reassemble and power on
 
+## No-Cut Mod
+
+A 3D-printable no-cut mod is available for the NABU, allowing you to route the PICO9918's video output through the rear panel without modifying the case. Four variants are available to cover different output and connector configurations:
+
+* **VGA** — rear panel cover with VGA cutout
+* **VGA + USB boot** — VGA with USB boot button access
+* **HDMI** — rear panel cover with HDMI cutout
+* **HDMI + USB boot** — HDMI with USB boot button access
+
+![NABU no-cut mod rear](images/nabu-nocut-back.jpg)
+
+![NABU no-cut mod installed](images/nabu-install.jpg)
+
+STL files are available in [`nocut/nabu/stl/`](https://github.com/visrealm/pico9918/tree/main/nocut/nabu/stl).
+
 ## Configurator
 
 The NABU has a **lite configurator** (`.nabu`, settings only, no firmware updates). A NABU MAME variant (`.npz`) is also available for emulator testing. For firmware updates, use the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html). See [[Configurator]] for details.

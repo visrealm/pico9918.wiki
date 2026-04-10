@@ -20,6 +20,17 @@ The VTech CreatiVision was a home video game console / computer hybrid released 
 5. Connect video output (VGA dongle, [[Digital AV Dongle]], or SCART)
 6. Reassemble and power on
 
+## No-Cut Mod
+
+A 3D-printable no-cut mod is available for the CreatiVision, allowing you to route the PICO9918's video output through the rear panel without modifying the case. Two variants are available:
+
+* **VGA only** — rear panel cover with a VGA cutout
+* **VGA + RCA** — rear panel cover with VGA and RCA cutouts
+
+![CreatiVision no-cut mod](images/creativision_nocut.jpg)
+
+STL files are available in [`nocut/creativision/stl/`](https://github.com/visrealm/pico9918/tree/main/nocut/creativision/stl).
+
 ## Configurator
 
 The CreatiVision has a **lite configurator** (`.bin`, settings only, no firmware updates). The sprite test feature is disabled on this platform. For firmware updates, use the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html). See [[Configurator]] for details.
