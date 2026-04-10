@@ -36,6 +36,8 @@ The PICO9918 generates both GROMCLK and CPUCLK using dedicated PIO state machine
 
 For a non-destructive installation that preserves the original A/V connector while adding PICO9918 output, see [[TI-99 4A No-Cut Mod]].
 
+![No-cut mod installed on TI-99/4A](images/nocut-ti99-installed-enclosure.jpg)
+
 ## HDMI Dongle Audio Wiring
 
 The [[Digital AV Dongle]] has two audio wires that need to be connected to the TI-99/4A mainboard to pass the computer's audio through to the HDMI output. Without this connection, the HDMI output will have video only.
