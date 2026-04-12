@@ -19,6 +19,8 @@ If you want to build the firmware yourself, see [[Building from Source]].
 
 ## Installing Firmware
 
+> **Note:** For PICO9918 version 1.2 and old, it's recommended to remove the PICO9918 from your device before connecting USB. For v1.3 and newer hardware (including PRO), that isn't necessary. The newer devices can be updated in place as long as the host system is powered off.
+
 1. Hold the **BOOT** (BOOTSEL) button while plugging the Pico into a PC via USB
 2. A new USB drive will appear with the volume label **RPI-RP2** (RP2040) or **RP2350** (PICO9918 PRO)
 3. Drag the `.uf2` file onto the drive
