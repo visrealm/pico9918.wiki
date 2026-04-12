@@ -18,10 +18,10 @@ The Casio MX-10 has the TMS9118 **soldered directly to the board** rather than s
 6. Close the computer and power on
 
 ![Casio MX-10 board with original TMS9918A removed](images/casio_mx10_1_guidry.jpg)
-*Image credit: Jon Guidry*
 
 ![PICO9918 installed in a Casio MX-10](images/casio_mx10_3_guidry.jpg)
-*Image credit: Jon Guidry*
+
+*Image credits: Jon Guidry*
 
 ## Configurator
 
