@@ -25,10 +25,9 @@ The VTech CreatiVision was a home video game console / computer hybrid released 
 
 ## No-Cut Mod
 
-A 3D-printable no-cut mod is available for the CreatiVision, allowing you to route the PICO9918's video output through the rear panel without modifying the case. Two variants are available:
+A 3D-printable no-cut mod is available for the CreatiVision, allowing you to route the PICO9918's video output through the rear panel without modifying the case.
 
-* **VGA only** — rear panel cover with a VGA cutout
-* **VGA + RCA** — rear panel cover with VGA and RCA cutouts
+* **VGA only** — rear panel cover with VGA and RCA cutouts
 
 ![CreatiVision no-cut mod](images/creativision_nocut.jpg)
 
