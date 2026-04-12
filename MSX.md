@@ -1,6 +1,6 @@
 # MSX
 
-The PICO9918 is compatible with a wide range of MSX computers. The original MSX standard uses either a [[TMS9918 Family|TMS9918A]] (NTSC regions) or [[TMS9918 Family|TMS9928A]] (international/PAL regions) VDP.
+The PICO9918 is compatible with a wide range of MSX computers. The original MSX standard uses either a [[TMS9918A|TMS9918 Family]] (NTSC regions) or [[TMS9928A|TMS9918 Family]] (international/PAL regions) VDP.
 
 ## Compatible Models
 
