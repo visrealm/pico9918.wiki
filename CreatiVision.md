@@ -1,6 +1,6 @@
 # CreatiVision
 
-The VTech CreatiVision uses a TMS9918-family VDP and is compatible with the PICO9918.
+The VTech CreatiVision uses a [[TMS9918 Family|TMS9918-family]] VDP and is compatible with the PICO9918.
 
 ## Compatible Models
 
@@ -19,6 +19,9 @@ The VTech CreatiVision was a home video game console / computer hybrid released 
 4. Insert the PICO9918 in the same orientation (pin 1 aligned)
 5. Connect video output (VGA dongle, [[Digital AV Dongle]], or SCART)
 6. Reassemble and power on
+
+![PICO9918 installed in a CreatiVision](images/creativision_troy.jpg)
+*Image credit: Troy Schrapel*
 
 ## No-Cut Mod
 

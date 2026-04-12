@@ -1,6 +1,6 @@
 # Texas Instruments TI-99
 
-The PICO9918 is fully compatible with the Texas Instruments TI-99 family. The TI-99 was the original home of the TMS9918A VDP, and the PICO9918 provides the most complete compatibility with this platform, including F18A enhanced features and the TMS9900 GPU.
+The PICO9918 is fully compatible with the Texas Instruments TI-99 family. The TI-99 was the original home of the [[TMS9918 Family|TMS9918A]] VDP, and the PICO9918 provides the most complete compatibility with this platform, including F18A enhanced features and the TMS9900 GPU.
 
 ## Compatible Models
 
@@ -18,6 +18,11 @@ The PICO9918 replaces the TMS9918A (or TMS9918 in the TI-99/4) in its 40-pin DIP
 3. Insert the PICO9918 in the same orientation (pin 1 aligned)
 4. Connect the VGA dongle, [[Digital AV Dongle]], or SCART cable
 5. Close the console and power on
+
+### TI-99/4
+
+![PICO9918 installed in a TI-99/4](images/ti99-4-1-guidry.jpg)
+*Image credit: Jon Guidry*
 
 ### GROMCLK and CPUCLK
 

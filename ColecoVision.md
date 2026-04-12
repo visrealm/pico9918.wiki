@@ -1,6 +1,6 @@
 # ColecoVision
 
-The PICO9918 is fully compatible with the ColecoVision family of consoles. The original ColecoVision uses a **TMS9928A** VDP (the Y/Pb/Pr variant of the TMS9918A).
+The PICO9918 is fully compatible with the ColecoVision family of consoles. The original ColecoVision uses a [[TMS9918 Family|**TMS9928A**]] VDP (the Y/Pb/Pr variant of the TMS9918A).
 
 ## Compatible Models
 

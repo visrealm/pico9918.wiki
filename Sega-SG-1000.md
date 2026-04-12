@@ -1,6 +1,6 @@
 # Sega SG-1000
 
-The PICO9918 is compatible with Sega's first generation of home consoles and computers, which use the TMS9918A VDP.
+The PICO9918 is compatible with Sega's first generation of home consoles and computers, which use the [[TMS9918 Family|TMS9918A]] VDP.
 
 ## Compatible Models
 
@@ -16,6 +16,11 @@ The PICO9918 is compatible with Sega's first generation of home consoles and com
 4. Insert the PICO9918 in the same orientation (pin 1 aligned)
 5. Connect video output (VGA dongle, [[Digital AV Dongle]], or SCART)
 6. Reassemble and power on
+
+### SC-3000
+
+![PICO9918 installed in a Sega SC-3000](images/sc3000_1_marc_macrae.jpg)
+*Image credit: Marc Macrae*
 
 ## Configurator
 

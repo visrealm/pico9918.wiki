@@ -1,6 +1,6 @@
 # Tomy Tutor
 
-The Tomy Tutor family of computers uses a **TMS9918A** VDP and is compatible with the PICO9918.
+The Tomy Tutor family of computers uses a [[TMS9918 Family|**TMS9918A**]] VDP and is compatible with the PICO9918.
 
 ## Compatible Models
 

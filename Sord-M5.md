@@ -1,6 +1,6 @@
 # Sord M5
 
-The [Sord M5](https://en.wikipedia.org/wiki/Sord_M5) uses a TMS9918A VDP and is compatible with the PICO9918.
+The [Sord M5](https://en.wikipedia.org/wiki/Sord_M5) uses a [[TMS9918 Family|TMS9918A]] VDP and is compatible with the PICO9918.
 
 ## About the Sord M5
 

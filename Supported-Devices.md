@@ -48,14 +48,13 @@ The PICO9918 [[Configurator]] is available in different tiers depending on the p
 
 So far, there aren't any known incompatible devices.
 
-## TMS9918A Family VDP Variants
+## [[TMS9918 Family]] VDP Variants
 
 The PICO9918 replaces the following VDP variants:
 
 | VDP |
 |-----|
 | TMS9118 |
-| TMS9118A |
 | TMS9128 |
 | TMS9129 |
 | TMS9918 |

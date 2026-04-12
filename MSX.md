@@ -1,12 +1,12 @@
 # MSX
 
-The PICO9918 is compatible with a wide range of MSX computers. The original MSX standard uses either a TMS9918A (NTSC regions) or TMS9928A (international/PAL regions) VDP.
+The PICO9918 is compatible with a wide range of MSX computers. The original MSX standard uses either a [[TMS9918 Family|TMS9918A]] (NTSC regions) or [[TMS9918 Family|TMS9928A]] (international/PAL regions) VDP.
 
 ## Compatible Models
 
 The following MSX computers have been tested and confirmed working:
 
-* [Casio MX-10](https://www.msx.org/wiki/Casio_MX-10)
+* [Casio MX-10](https://www.msx.org/wiki/Casio_MX-10) — see also [[Casio MX-10]]
 * [Casio PV-7](https://www.msx.org/wiki/Casio_PV-7)
 * [Casio PV-16](https://www.msx.org/wiki/Casio_PV-16)
 * [Gradiente Expert XP-800](https://www.msx.org/wiki/Gradiente_Expert_XP-800)

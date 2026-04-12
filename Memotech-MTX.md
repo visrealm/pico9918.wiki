@@ -1,6 +1,6 @@
 # Memotech MTX
 
-The [Memotech MTX500](https://en.wikipedia.org/wiki/Memotech_MTX) uses a **TMS9929A** VDP (the PAL variant of the TMS9918A) and is compatible with the PICO9918.
+The [Memotech MTX500](https://en.wikipedia.org/wiki/Memotech_MTX) uses a [[TMS9918 Family|**TMS9929A**]] VDP (the PAL variant of the TMS9918A) and is compatible with the PICO9918.
 
 ## About the MTX
 
@@ -14,6 +14,9 @@ The Memotech MTX series was a line of home computers produced by Memotech Ltd in
 4. Insert the PICO9918 in the same orientation (pin 1 aligned)
 5. Connect video output (VGA dongle, [[Digital AV Dongle]], or SCART)
 6. Reassemble and power on
+
+![PICO9918 installed in a Memotech MTX500](images/mtx500_1_roy_antaw.jpg)
+*Image credit: Roy Antaw*
 
 ## Configurator
 
