@@ -1,6 +1,6 @@
 # Texas Instruments TI-99
 
-The PICO9918 is fully compatible with the Texas Instruments TI-99 family. The TI-99 was the original home of the [[TMS9918 Family|TMS9918A]] VDP, and the PICO9918 provides the most complete compatibility with this platform, including F18A enhanced features and the TMS9900 GPU.
+The PICO9918 is fully compatible with the Texas Instruments TI-99 family. The TI-99 was the original home of the [[TMS9918A|TMS9918 Family]] VDP, and the PICO9918 provides the most complete compatibility with this platform, including F18A enhanced features and the TMS9900 GPU.
 
 ## Compatible Models
 
