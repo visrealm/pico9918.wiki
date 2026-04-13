@@ -2,7 +2,7 @@
 
 This page is a programmer's reference for the F18A-compatible enhanced features available on the PICO9918 (firmware v1.0.0+). The F18A is an FPGA-based TMS9918A replacement created by Matthew Hagerty. The PICO9918 implements many of its enhanced features.
 
-The F18A extensions are fully backwards-compatible. When locked (the default state at power-on), the PICO9918 behaves as a standard TMS9918A. Enhanced features are only available after performing the [[unlock sequence|#unlock-mechanism]].
+The F18A extensions are fully backwards-compatible. When locked (the default state at power-on), the PICO9918 behaves as a standard TMS9918A. Enhanced features are only available after performing the [Unlock-sequence](#unlock-sequenece).
 
 > Items marked **(PICO9918)** are specific to the PICO9918 and are not present on the original F18A hardware.
 
@@ -32,7 +32,7 @@ On the PICO9918, the full 64KB address space is backed by RAM **(PICO9918)**. Th
 
 The base VRAM at `0x0000`-`0x3FFF` remains accessible via the standard VRAM address mask (`0x3FFF`) for normal TMS9918A operations. The extended address space is only accessible to the GPU.
 
-## Unlock Mechanism
+## Unlock Sequence
 
 F18A enhanced features are accessed by unlocking the extended register set. The unlock sequence writes the value `0x1C` to register 57 twice:
 
@@ -136,7 +136,7 @@ Address = `(R06 & 0x07) << 11`
 
 ## F18A Enhanced Registers (R08-R63)
 
-These registers are only accessible when F18A mode is [[unlocked|#unlock-mechanism]].
+These registers are only accessible when F18A mode is [unlocked](#unlock-mechanism).
 
 ### Register 10 (0x0A) - Name Table 2 Base Address
 
@@ -275,7 +275,7 @@ Number of rows for bitmap layer rendering. The bitmap is rendered from R34 (top 
 | 6 | AI | Auto-increment palette index after write |
 | 5-0 | PAL_IDX | Palette entry index (0-63) |
 
-When bit 7 is set, subsequent writes to the data port are directed to palette RAM instead of VRAM. Each palette entry requires two data port writes (low byte first, then high byte). See [[#palette-ram|Palette RAM]] for the color format.
+When bit 7 is set, subsequent writes to the data port are directed to palette RAM instead of VRAM. Each palette entry requires two data port writes (low byte first, then high byte). See [Palette RAM](#palette-ram) for the color format.
 
 When auto-increment (bit 6) is set, the palette index in bits 5-0 advances after each complete 2-byte entry write, allowing sequential palette fills without re-writing R47.
 
@@ -334,7 +334,7 @@ Low byte of the GPU program start address. **Writing this register triggers GPU 
 
 ### Register 57 (0x39) - F18A Unlock
 
-Write `0x1C` twice consecutively to unlock F18A enhanced features. Any other write to any register between the two writes cancels the unlock sequence. Once unlocked, any further write to register 57 re-locks the F18A. See [[#unlock-mechanism|Unlock Mechanism]].
+Write `0x1C` twice consecutively to unlock F18A enhanced features. Any other write to any register between the two writes cancels the unlock sequence. Once unlocked, any further write to register 57 re-locks the F18A. See [Unlock Sequence](#unlock-sequence).
 
 ### Register 58 (0x3A) - Configuration Option Index (PICO9918)
 
@@ -401,7 +401,7 @@ write 0x00 to register 15     ; R15 bits 3-0 = 0 (back to S0)
 
 ## Status Registers
 
-Status register 0 is always accessible. Registers 1-15 require [[selecting the status register|#reading-status-registers]] via R15.
+Status register 0 is always accessible. Registers 1-15 require [selecting the status register](#reading-status-registers) via R15.
 
 ### Status Register 0 - Standard Status
 
@@ -416,7 +416,7 @@ Reading S0 (when R15 bits 3-0 = 0) clears the interrupt flag, resets the data po
 
 ### Status Register 1 - F18A Identification
 
-See [[Reading Status Registers|#reading-status-registers]] for how to select and read this register.
+See [Reading Status Registers](#reading-status-registers) for how to select and read this register.
 
 | Bit | Name | Description |
 |-----|------|-------------|
