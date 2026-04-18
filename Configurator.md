@@ -11,10 +11,13 @@ All configurators support the following settings:
 | **Clock rate** | Preset 0-2 | 252 MHz (default), 302.4 MHz, or 352 MHz |
 | **CRT scanlines** | On/Off | Simulated CRT scanline effect |
 | **Scanline sprite limit** | 0-3 | No limit (0), 8 (1), 16 (2), or 32 (3) sprites per scanline |
-| **Default palette** | Preset or custom | TMS9918A, V9938, Greyscale, Sepia, or 16 custom 12-bit RGB colors |
+| **Default palette** | Preset or custom | TMS9918A, V9938, EGA, Greyscale, Sepia, or 16 custom 12-bit RGB colors |
 | **Diagnostic overlays** | 4 individual flags | Registers, Performance, Palette, Address |
+| **Device mode** | TMS9918A / TMS992xA / TMS9118 / TMS912x | Web configurator only. Sets GROMCLK/CPUCLK pin behaviour to match the original VDP. See [[TMS9918 Family#device-mode-configuration]] |
 
 See [[Diagnostic Overlays]] for detailed information about each overlay type.
+
+> **Note:** Device mode is intentionally web-only. It should be set via USB before installing the PICO9918, so it can't be accidentally changed from within a working system via the ROM configurator.
 
 ## Native Configurator
 
@@ -69,16 +72,18 @@ The [Web-based PICO9918 Configurator](https://visrealm.github.io/pico9918/config
 
 1. Open the [configuration tool](https://visrealm.github.io/pico9918/config/index.html) in your web browser
 2. Configure display settings (scanlines, sprite limit, clock preset)
-3. Optionally expand the palette editor to customize colors or select a preset
-4. Optionally expand diagnostic overlays and enable desired overlays
-5. Review the configuration summary at the bottom
-6. Click **"Generate & Download UF2"**
-7. Install the file via BOOTSEL mode (see [[Firmware#Installing Firmware]])
+3. Optionally set the [[TMS9918 Family#device-mode-configuration|device mode]] to match the VDP you're replacing
+4. Optionally expand the palette editor to customize colors or select a preset
+5. Optionally expand diagnostic overlays and enable desired overlays
+6. Review the configuration summary at the bottom
+7. Click **"Generate & Download UF2"**
+8. Install the file via BOOTSEL mode (see [[Firmware#Installing Firmware]])
 
 ### Features
 
 * **Display settings** - CRT scanlines, sprite limit (4/8/16/32), clock frequency (252/302.4/352 MHz)
-* **Palette editor** - 16-color customization with presets (TMS9918A, V9938, Greyscale, Sepia)
+* **Device mode** - Match GROMCLK/CPUCLK pin behaviour to the TMS9918 family variant being replaced (web-only setting)
+* **Palette editor** - 16-color customization with presets (TMS9918A, V9938, EGA, Greyscale, Sepia)
 * **Diagnostic overlays** - Enable registers, performance, palette, and address overlays
 * **Live configuration summary** - Real-time preview of all settings
 * **Dual-target output** - Generated UF2 works on both RP2040 and RP2350
@@ -91,6 +96,7 @@ The [Web-based PICO9918 Configurator](https://visrealm.github.io/pico9918/config
 |--------|-------------|
 | **TMS9918A** | Original colorful TMS9918A palette (default) |
 | **V9938** | MSX2 V9938 palette - slightly different color values |
+| **EGA** | IBM EGA 16-colour palette |
 | **Greyscale** | 16 levels of grey |
 | **Sepia** | Vintage warm brown tones |
 

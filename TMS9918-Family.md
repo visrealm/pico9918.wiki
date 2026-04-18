@@ -64,6 +64,21 @@ Only the TMS9918 and TMS9918A provide both signals. The TMS9928A/9929A have GROM
 
 The PICO9918 replaces all variants in this family. See [[Supported Devices]] for a full list of tested systems.
 
+### Device Mode Configuration
+
+From firmware v1.1.1, the PICO9918 can be configured to match the GROMCLK / CPUCLK pin behaviour of the specific TMS9918 family variant it is replacing. This is set via the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html) only — it is deliberately not exposed in the ROM-based configurator, so it cannot be accidentally changed from inside a working system. Set the device mode over USB **before installing** the PICO9918, then use the native configurator on the target machine for day-to-day settings.
+
+| Device | Pin 37 | Pin 38 | Notes |
+|---|---|---|---|
+| **TMS9918A** | GROMCLK (~447 kHz) | CPUCLK (~3.58 MHz) | Default. Use for TMS9918 / TMS9918A (e.g. TI-99/4, TI-99/4A, ColecoVision, SG-1000) |
+| **TMS992xA** | GROMCLK (~447 kHz) | pulled low | CPUCLK output disabled. Use for TMS9928A / TMS9929A (e.g. MSX, Coleco PAL, Memotech, Spectravideo) |
+| **TMS9118** | pulled low | CPUCLK (~3.58 MHz) | GROMCLK output disabled. Use for TMS9118 (revised DRAM, composite) |
+| **TMS912x** | CPUCLK (~3.58 MHz) | pulled low | CPUCLK on pin 37 instead of pin 38. Use for TMS9128 / TMS9129 |
+
+To pick the right mode, find your original VDP in the [Chip Variants](#chip-variants) table above and match the GROMCLK / CPUCLK columns to the rows here.
+
+If you need to fully disconnect either signal (e.g. when another source on the board drives the same net), use the [CPU and GRM jumpers](https://github.com/visrealm/pico9918/wiki/Hardware-Setup#cpu-and-grm-jumpers) instead of — or in addition to — the device mode setting.
+
 ## External Links
 
 * [TMS9918 on Wikipedia](https://en.wikipedia.org/wiki/TMS9918)
