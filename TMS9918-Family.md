@@ -70,10 +70,10 @@ From firmware v1.1.1, the PICO9918 can be configured to match the GROMCLK / CPUC
 
 | Device | Pin 37 | Pin 38 | Notes |
 |---|---|---|---|
-| **TMS9918A** | GROMCLK (~447 kHz) | CPUCLK (~3.58 MHz) | Default. Use for TMS9918 / TMS9918A (e.g. TI-99/4, TI-99/4A, ColecoVision, SG-1000) |
-| **TMS992xA** | GROMCLK (~447 kHz) | pulled low | CPUCLK output disabled. Use for TMS9928A / TMS9929A (e.g. MSX, Coleco PAL, Memotech, Spectravideo) |
-| **TMS9118** | pulled low | CPUCLK (~3.58 MHz) | GROMCLK output disabled. Use for TMS9118 (revised DRAM, composite) |
-| **TMS912x** | CPUCLK (~3.58 MHz) | pulled low | CPUCLK on pin 37 instead of pin 38. Use for TMS9128 / TMS9129 |
+| **TMS9918A** | GROMCLK (~447 kHz) | CPUCLK (~3.58 MHz) | Default.  |
+| **TMS992xA** | GROMCLK (~447 kHz) | pulled low | CPUCLK output disabled. |
+| **TMS9118** | pulled low | CPUCLK (~3.58 MHz) | GROMCLK output disabled.  |
+| **TMS912x** | CPUCLK (~3.58 MHz) | pulled low | CPUCLK on pin 37 |
 
 To pick the right mode, find your original VDP in the [Chip Variants](#chip-variants) table above and match the GROMCLK / CPUCLK columns to the rows here.
 
