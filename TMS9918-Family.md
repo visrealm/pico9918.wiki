@@ -62,7 +62,7 @@ Only the TMS9918 and TMS9918A provide both signals. The TMS9928A/9929A have GROM
 
 ## PICO9918 Compatibility
 
-The PICO9918 replaces all variants in this family. It accepts any TMS9918-family crystal frequency and generates VGA (or SCART/HDMI via dongles) output regardless of which variant it replaces. See [[Supported Devices]] for a full list of tested systems.
+The PICO9918 replaces all variants in this family. See [[Supported Devices]] for a full list of tested systems.
 
 ## External Links
 
