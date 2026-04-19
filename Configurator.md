@@ -72,7 +72,7 @@ The [Web-based PICO9918 Configurator](https://visrealm.github.io/pico9918/config
 
 1. Open the [configuration tool](https://visrealm.github.io/pico9918/config/index.html) in your web browser
 2. Configure display settings (scanlines, sprite limit, clock preset)
-3. Optionally set the [[TMS9918 Family#device-mode-configuration|device mode]] to match the VDP you're replacing
+3. Optionally set the [[device mode|TMS9918 Family#device-mode-configuration]] to match the VDP you're replacing
 4. Optionally expand the palette editor to customize colors or select a preset
 5. Optionally expand diagnostic overlays and enable desired overlays
 6. Review the configuration summary at the bottom
