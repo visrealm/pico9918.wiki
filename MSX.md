@@ -6,12 +6,13 @@ The PICO9918 is compatible with a wide range of MSX computers. The original MSX 
 
 The following MSX computers have been tested and confirmed working:
 
-* [Casio MX-10](https://www.msx.org/wiki/Casio_MX-10) — see also [[Casio MX-10]]
+* [Casio MX-10](https://www.msx.org/wiki/Casio_MX-10) - see also [[Casio MX-10]]
 * [Casio PV-7](https://www.msx.org/wiki/Casio_PV-7)
 * [Casio PV-16](https://www.msx.org/wiki/Casio_PV-16)
 * [Gradiente Expert XP-800](https://www.msx.org/wiki/Gradiente_Expert_XP-800)
 * [National CF-2700](https://www.msx.org/wiki/National_CF-2700)
 * [Sharp HB-8000](https://www.msx.org/wiki/Sharp_HB-8000)
+* [Spectravideo SVI-728](https://www.msx.org/wiki/Spectravideo_SVI-728) - see also [[Spectravideo SVI-728]]
 * [Sony HB-75](https://www.msx.org/wiki/Sony_HB-75)
 * [Toshiba HX-10](https://www.msx.org/wiki/Toshiba_HX-10)
 * [Toshiba HX-21](https://www.msx.org/wiki/Toshiba_HX-21)
@@ -21,6 +22,8 @@ The following MSX computers have been tested and confirmed working:
 Other MSX1 computers using a TMS9918A or TMS9928A in a standard 40-pin DIP socket should also be compatible.
 
 ## Installation
+
+**Important:** Check your device's existing VDP model. You may need to apply [[device type configuration|TMS9918-Family#device-mode-configuration]] prior to installation.
 
 1. Power off and open the MSX computer
 2. Locate the TMS9918A/TMS9928A VDP (40-pin DIP package)
