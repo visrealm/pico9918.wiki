@@ -16,8 +16,6 @@ The SCART RGB A/V dongle is compatible with all FFC-equipped PICO9918 boards:
 * **PICO9918 v1.3**
 * **PICO9918 v1.2**
 
-The dongle is available to purchase either with a new PICO9918 PRO or separately from [Lectronz](https://lectronz.com/stores/visrealm), [Tindie](https://www.tindie.com/search/?q=PICO9918) or [ArcadeShopper](https://www.arcadeshopper.com/wp/store/#!/~/search/keyword=*PICO9918*).
-
 ## What's in the Kit
 
 * PICO9918 SCART RGB A/V dongle
@@ -32,14 +30,6 @@ An FFC cable and the SCART cable itself are **not** included — see below.
 The dongle connects to the PICO9918 via a 12-pin 0.5 mm pitch FFC cable (same cable used by the [[Digital AV Dongle]] and VGA dongle). If you already have one fitted, it can be reused. FFC cables are available as an option when purchasing.
 
 See [[Hardware Setup#FFC Connector]] for detailed cable connection instructions.
-
-### SCART Cable
-
-Video and audio exit the dongle via a **10-pin Mini-DIN socket** that matches the pinout used by the **Sega Saturn SCART cable**. These cables are readily available from retro gaming suppliers and online marketplaces.
-
-![Sega Saturn SCART cable](images/sega-saturn-scart.jpg)
-
-Plug the Mini-DIN end into the dongle and the SCART end into your display or upscaler.
 
 ## Audio Wiring
 
@@ -72,14 +62,20 @@ The dongle's Mini-DIN output follows the standard Sega Saturn RGB SCART pinout. 
 
 Composite sync is driven on pin 8 (typically fed to SCART pin 20 via the cable). RGB blanking during sync and back porch is handled on-board by the dongle.
 
+### SCART Cable
+
+Video and audio exit the dongle via a **10-pin Mini-DIN socket** that matches the pinout used by the **Sega Saturn SCART cable**. These cables are readily available from retro gaming suppliers and online marketplaces.
+
+<img src="images/sega-saturn-scart.jpg" alt="Sega Saturn SCART cable" width="400">
+
+Plug the Mini-DIN end into the dongle and the SCART end into your display or upscaler.
+
 ## Installation
 
 1. Fit an FFC cable between the PICO9918's FFC connector and the SCART dongle. See [[Hardware Setup#FFC Connector]].
 2. Solder the supplied 2-pin header to the audio tap point on your host system's mainboard and plug in the audio lead (optional — video works without this).
 3. Connect a Sega Saturn SCART cable from the dongle's 10-pin Mini-DIN socket to your SCART display or upscaler.
 4. Power on. The PICO9918 will detect the dongle and switch to SCART RGBs output automatically.
-
-![PICO9918 PRO with HDMI, VGA and SCART dongles](images/pro-with-dongles-2.jpg)
 
 ## Output Format
 
