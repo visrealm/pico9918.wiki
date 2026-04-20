@@ -6,8 +6,8 @@
 * [[Hardware]]
 * [[Hardware Setup]]
 * [[Digital AV Dongle]]
+* [[SCART AV Dongle]]
 * [[TI-99 4A No-Cut Mod]]
-* [[SCART Output Reference]]
 
 **Supported Devices**
 * [[Supported Devices]]
@@ -39,3 +39,4 @@
 
 **Reference**
 * [[TMS9918 Family]]
+* [[SCART Output Reference]]
