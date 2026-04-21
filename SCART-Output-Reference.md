@@ -4,6 +4,12 @@ The PICO9918 supports SCART RGBs output in both PAL and NTSC timing modes. This 
 
 SCART output is enabled at compile time with the `-DPICO9918_SCART_RGBS=ON` flag. See [[Building from Source]] for build instructions.
 
+## Auto detection
+
+The SCART dongle is automatically detected at power-on by testing continuity between the HSYNC and VSYNC signals. If the signals are deemed to be connected, the PICO9918 will enter SCART output mode. On the dongle, the two signals are connected via a 1kΩ resistor. 
+
+Once the output mode is detected, the auto-detection routine is NOT re-run, so you must power off your device to change output dongles.
+
 ## Output Modes
 
 | Mode | Resolution | Field Rate | Build Flag |
