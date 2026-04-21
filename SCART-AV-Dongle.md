@@ -6,6 +6,8 @@ The SCART RGB A/V dongle provides RGB video and audio output directly to any SCA
 
 When fitted, the SCART dongle is automatically detected by the PICO9918 and outputs a clean RGB PAL 576i @ 50 Hz signal by default. NTSC 480i @ 60 Hz output is also supported — see [[SCART Output Reference]] for timing details and build flags.
 
+The auto-detection only occurs on first power-up. If the dongle is swapped while the PICO9918 is powered, the output signals will not change.
+
 > **Note:** Requires PICO9918 firmware v1.2.0 or newer.
 
 ## Compatibility
