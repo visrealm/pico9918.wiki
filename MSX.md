@@ -10,6 +10,7 @@ The following MSX computers have been tested and confirmed working:
 * [Casio PV-7](https://www.msx.org/wiki/Casio_PV-7)
 * [Casio PV-16](https://www.msx.org/wiki/Casio_PV-16)
 * [Gradiente Expert XP-800](https://www.msx.org/wiki/Gradiente_Expert_XP-800)
+* [JFF (by Skoti)](https://github.com/konkotgit/JFF)
 * [National CF-2700](https://www.msx.org/wiki/National_CF-2700)
 * [Sharp HB-8000](https://www.msx.org/wiki/Sharp_HB-8000)
 * [Spectravideo SVI-728](https://www.msx.org/wiki/Spectravideo_SVI-728) - see also [[Spectravideo SVI-728]]
