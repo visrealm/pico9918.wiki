@@ -234,7 +234,7 @@ if (value AND 0x80): goto .poll
 
 The PICO9918 supports firmware updates through the VDP register interface, used by the [[Configurator]] on platforms with ROM banking support.
 
-To trigger a firmware update operation, write to R63 with bit 6 = 1. See [[Configurator Technical Reference#Firmware Update Protocol]] for the full protocol.
+To trigger a firmware update operation, write to R63 with bit 6 = 1. See [[Firmware Update Protocol|Configurator Technical Reference#Firmware Update Protocol]] for the full protocol.
 
 ## Status Register 13 - Temperature (PICO9918)
 
