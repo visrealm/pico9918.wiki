@@ -12,7 +12,7 @@ If ordering replacement cables from a third party, look for **12-pin 0.5mm pitch
 
 ![FFC connector with open latch](images/ffc_0.jpg)
 
-**Step 1** — Open the FFC connector latch by lifting the locking tab upward.
+**Step 1** — Open the FFC connector latch by lifting the locking tab upward. Do not force or over-extend the locking tab.
 
 ![Inserting the FFC cable](images/ffc_1.jpg)
 
