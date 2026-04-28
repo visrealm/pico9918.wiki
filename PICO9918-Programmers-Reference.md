@@ -43,6 +43,21 @@ The opaque flag is bit 4 of sprite attribute byte 3 (the color byte), and only a
 
 When set, transparent pixels within the sprite are drawn as the background color from palette entry 0, making the sprite fully opaque.
 
+## Reset (PICO9918)
+
+Writing any value with bit 7 set to register 50 (R50, VR_RST) performs a soft reset — re-locking the F18A and restoring all registers to their power-on defaults. On the original F18A, the palette is always preserved across this reset.
+
+The PICO9918 extends this behavior using bit 6 of the written value:
+
+| R50 write | Behavior |
+|-----------|----------|
+| `0x80` (bit 7 only) | Reset registers, palette preserved (F18A-compatible) |
+| `0xC0` (bits 7 and 6) | Reset registers **and** reset palette to defaults **(PICO9918)** |
+
+Bit 6 is ignored by the original F18A, so software targeting both devices can safely write `0xC0` when a full reset (including palette) is desired — F18A hardware will reset registers only, while PICO9918 will additionally restore the default palette.
+
+After a reset, the F18A is locked again. The [[unlock sequence|F18A-Programmers-Reference#unlock-mechanism]] must be repeated to access enhanced features.
+
 ## Configuration Registers (PICO9918)
 
 The PICO9918 exposes its configuration settings through two F18A extended registers (R58 and R59) and a status register (SR12), allowing software to read and modify configuration at runtime.
