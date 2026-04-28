@@ -252,4 +252,4 @@ On the original F18A, the GPU address space has defined regions with gaps betwee
 | `0x7002`-`0xAFFF` | ~16 KB | GRAM3 |
 | `0xB010`-`0xFFFF` | ~20 KB | GRAM4 |
 
-See [[F18A Programmers Reference#Memory Map (F18A Mode)]] for the full address space layout.
+See [[Memory Map (F18A Mode)|F18A Programmers Reference#Memory Map (F18A Mode)]] for the full address space layout.
