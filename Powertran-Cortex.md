@@ -1,6 +1,6 @@
 # Powertran Cortex
 
-The [Powertran Cortex](http://powertrancortex.com/) uses a [[TMS9918 Family|TMS9918A]] VDP and is compatible with the PICO9918.
+The [Powertran Cortex](http://powertrancortex.com/) uses a [[TMS9918A|TMS9918 Family#TMS9918A]] VDP and is compatible with the PICO9918.
 
 ## About the Powertran Cortex
 
