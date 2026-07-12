@@ -1,6 +1,6 @@
 # NABU Personal Computer
 
-The [NABU Personal Computer](https://en.wikipedia.org/wiki/NABU_Network) uses a [[TMS9918 Family|TMS9918A]] VDP and is fully compatible with the PICO9918.
+The [NABU Personal Computer](https://en.wikipedia.org/wiki/NABU_Network) uses a [[TMS9918A|TMS9918 Family#TMS9918A]] VDP and is fully compatible with the PICO9918.
 
 ## About the NABU
 
@@ -15,6 +15,8 @@ The NABU PC was a Canadian home computer from the early 1980s, originally design
 5. Connect video output (VGA dongle, [[Digital AV Dongle]], or SCART)
 6. Reassemble and power on
 
+![NABU no-cut mod installed](images/nabu-install.jpg)
+
 ## No-Cut Mod
 
 A 3D-printable no-cut mod is available for the NABU, allowing you to route the PICO9918's video output through the rear panel without modifying the case. Four variants are available to cover different output and connector configurations:
@@ -25,8 +27,6 @@ A 3D-printable no-cut mod is available for the NABU, allowing you to route the P
 * **HDMI + USB boot** — HDMI with USB boot button access
 
 ![NABU no-cut mod rear](images/nabu-nocut-back.jpg)
-
-![NABU no-cut mod installed](images/nabu-install.jpg)
 
 STL files are available in [`nocut/nabu/stl/`](https://github.com/visrealm/pico9918/tree/main/nocut/nabu/stl).
 
