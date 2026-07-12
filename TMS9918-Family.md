@@ -3,6 +3,7 @@
 The TMS9918 is a Video Display Processor (VDP) designed by Texas Instruments, first released in 1979. It was used in a wide range of home computers and game consoles throughout the 1980s. The PICO9918 is a drop-in replacement for all variants in this family.
 
 ![TMS9918A chip](images/TMS9918A_01.jpg)
+
 *By [Baz1521](https://en.wikipedia.org/wiki/ja:User:Baz1521) at [Japanese Wikipedia](https://en.wikipedia.org/wiki/ja:) - Own work by the original uploader, [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/), [Link](https://commons.wikimedia.org/w/index.php?curid=117939584)*
 
 ## Product Family
@@ -27,7 +28,7 @@ The model number encodes key characteristics:
 | Chip | Output | Input | Timing | GFX II | DRAM | GROMCLK | CPUCLK | Notes |
 |------|-------------|-------------|--------|--------|------|---------|--------|-------|
 | TMS9918 | Composite | Composite | 60 Hz NTSC | No | 8x 4164 | Pin 37 | Pin 38 | Original. Only used in TI-99/4 |
-| TMS9918A | Composite | Composite | 60 Hz NTSC | Yes | 8x 4164 | Pin 37 | Pin 38 | Most common variant |
+| <a>TMS9918A</a> | Composite | Composite | 60 Hz NTSC | Yes | 8x 4164 | Pin 37 | Pin 38 | Most common variant |
 | TMS9928A | Y/R-Y/B-Y | - | 60 Hz NTSC | Yes | 8x 4164 | Pin 37 | - | Component output, NTSC timing |
 | TMS9929A | Y/R-Y/B-Y | - | 50 Hz PAL | Yes | 8x 4164 | Pin 37 | - | Component output, PAL timing |
 | TMS9118 | Composite | Composite | 60 Hz NTSC | Yes | 2x 4416 | - | Pin 38 | Revised DRAM interface |
