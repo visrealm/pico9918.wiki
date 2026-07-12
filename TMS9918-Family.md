@@ -28,7 +28,7 @@ The model number encodes key characteristics:
 | Chip | Output | Input | Timing | GFX II | DRAM | GROMCLK | CPUCLK | Notes |
 |------|-------------|-------------|--------|--------|------|---------|--------|-------|
 | TMS9918 | Composite | Composite | 60 Hz NTSC | No | 8x 4164 | Pin 37 | Pin 38 | Original. Only used in TI-99/4 |
-| <a>TMS9918A</a> | Composite | Composite | 60 Hz NTSC | Yes | 8x 4164 | Pin 37 | Pin 38 | Most common variant |
+| <a id="TMS9918A"></a>TMS9918A | Composite | Composite | 60 Hz NTSC | Yes | 8x 4164 | Pin 37 | Pin 38 | Most common variant |
 | TMS9928A | Y/R-Y/B-Y | - | 60 Hz NTSC | Yes | 8x 4164 | Pin 37 | - | Component output, NTSC timing |
 | TMS9929A | Y/R-Y/B-Y | - | 50 Hz PAL | Yes | 8x 4164 | Pin 37 | - | Component output, PAL timing |
 | TMS9118 | Composite | Composite | 60 Hz NTSC | Yes | 2x 4416 | - | Pin 38 | Revised DRAM interface |
