@@ -1,6 +1,6 @@
 # Casio MX-10
 
-The [Casio MX-10](https://www.msx.org/wiki/Casio_MX-10) is an MSX1 computer that uses a [[TMS9118|TMS9918 Family]] VDP and is compatible with the PICO9918. For general MSX information, see the [[MSX]] page.
+The [Casio MX-10](https://www.msx.org/wiki/Casio_MX-10) is an MSX1 computer that uses a [TMS9118](TMS9918-Family#TMS9118) VDP and is compatible with the PICO9918. For general MSX information, see the [[MSX]] page.
 
 ## About the Casio MX-10
 
@@ -25,9 +25,9 @@ The Casio MX-10 has the TMS9118 **soldered directly to the board** rather than s
 
 ## Configurator
 
-As an MSX computer, the Casio MX-10 has **full configurator** support using the MSX configurator ROMs. Both **ASCII16** and **Konami** mapper variants are available. See [[MSX#Configurator]] and [[Configurator]] for details.
+As an MSX computer, the Casio MX-10 has **full configurator** support using the MSX configurator ROMs. Both **ASCII16** and **Konami** mapper variants are available. See [MSX Configurator](MSX#configurator) and [[Configurator]] for details.
 
 ## Technical Notes
 
 * The Casio MX-10 uses NTSC video timing with a TMS9118 VDP
-* See [[MSX#Technical Notes]] for general MSX VDP technical details
+* See [MSX Technical Notes](MSX#technical-notes) for general MSX VDP technical details

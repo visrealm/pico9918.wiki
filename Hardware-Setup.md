@@ -34,7 +34,7 @@ If ordering replacement cables from a third party, look for **12-pin 0.5mm pitch
 
 The PICO9918 v1.x boards include solder jumpers for configuring the CPU clock and GRM clock outputs. In some cases, it may be necessary to cut the CPU jumper to ensure compatibility with TMS992xA devices. One example is using the ColecoVision Expansion Module 1 with your ColecoVision.
 
-> **Tip:** From firmware v1.1.1, the same pins can be disabled in software via the [[device mode setting|TMS9918 Family#device-mode-configuration]] in the web configurator. Prefer that over cutting a jumper unless you need the signal fully disconnected.
+> **Tip:** From firmware v1.1.1, the same pins can be disabled in software via the [device mode setting](TMS9918-Family#device-mode-configuration) in the web configurator. Prefer that over cutting a jumper unless you need the signal fully disconnected.
 
 ### Jumper Locations
 

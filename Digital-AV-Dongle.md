@@ -16,7 +16,7 @@ The dongle is available to purchase either with a new PICO9918 PRO or separately
 
 ## Connection
 
-The dongle connects via a 12-pin 0.5mm pitch FFC cable. See [[Hardware Setup#FFC Connector]] for detailed cable connection instructions.
+The dongle connects via a 12-pin 0.5mm pitch FFC cable. See [Hardware Setup](Hardware-Setup#ffc-connector) for detailed cable connection instructions.
 
 ## Audio Wiring
 
@@ -24,7 +24,7 @@ The dongle has two audio wires that need to be connected to the host system's ma
 
 | System | Wiring Guide |
 |--------|-------------|
-| **TI-99/4A** | [[Texas Instruments TI-99#HDMI Dongle Audio Wiring]] |
+| **TI-99/4A** | [HDMI Dongle Audio Wiring](Texas-Instruments-TI-99#hdmi-dongle-audio-wiring) |
 
 ## PCB Design
 

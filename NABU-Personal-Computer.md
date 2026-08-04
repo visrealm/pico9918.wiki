@@ -1,6 +1,6 @@
 # NABU Personal Computer
 
-The [NABU Personal Computer](https://en.wikipedia.org/wiki/NABU_Network) uses a [[TMS9918A|TMS9918 Family#TMS9918A]] VDP and is fully compatible with the PICO9918.
+The [NABU Personal Computer](https://en.wikipedia.org/wiki/NABU_Network) uses a [TMS9918A](TMS9918-Family#TMS9918A) VDP and is fully compatible with the PICO9918.
 
 ## About the NABU
 

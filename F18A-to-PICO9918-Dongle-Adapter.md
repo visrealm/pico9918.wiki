@@ -34,7 +34,7 @@ The adapter is compatible with the following PICO9918 accessories (not included)
 The adapter has an FFC connector on each side:
 
 * **F18A side** — connects to the F18A MkI's 22-pin FFC output cable.
-* **PICO9918 side** — connects to a [[PICO9918 FFC cable|Hardware Setup#ffc-connector]] (12-pin, 0.5mm pitch), which then plugs into your VGA dongle, HDMI dongle, or no-cut kit.
+* **PICO9918 side** — connects to a [PICO9918 FFC cable](Hardware-Setup#ffc-connector) (12-pin, 0.5mm pitch), which then plugs into your VGA dongle, HDMI dongle, or no-cut kit.
 
 Two additional headers are broken out on the board:
 
@@ -46,7 +46,7 @@ Two additional headers are broken out on the board:
 ## Installation
 
 1. Connect the F18A MkI's 22-pin FFC output cable to the adapter's F18A-side FFC connector.
-2. Connect the included (or an optional longer) PICO9918 FFC cable between the adapter's PICO9918-side FFC connector and your chosen accessory — VGA dongle, [[HDMI dongle|Digital AV Dongle]], or [[no-cut kit|TI-99 4A No-Cut Mod]].
+2. Connect the included (or an optional longer) PICO9918 FFC cable between the adapter's PICO9918-side FFC connector and your chosen accessory — VGA dongle, [HDMI dongle](Digital-AV-Dongle), or [no-cut kit](TI-99-4A-No-Cut-Mod).
 3. If using the HDMI dongle, connect the supplied 5V power lead to the adapter's `+5V`/`GND` header and wire the F18A's audio output to the `AOUT`/`AGND` header for audio pass-through.
 4. Power on your F18A-equipped system as usual.
 
@@ -54,5 +54,5 @@ Two additional headers are broken out on the board:
 
 * [[Digital AV Dongle]] — HDMI output dongle
 * [[TI-99 4A No-Cut Mod]] — no-cut installation for the TI-99/4A
-* [[Hardware Setup#ffc-connector]] — FFC cable connection instructions
+* [FFC Connector](Hardware-Setup#ffc-connector) — FFC cable connection instructions
 * [[F18A Programmers Reference]] — F18A enhanced register reference

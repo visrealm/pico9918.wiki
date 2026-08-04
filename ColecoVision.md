@@ -1,6 +1,6 @@
 # ColecoVision
 
-The PICO9918 is fully compatible with the ColecoVision family of consoles. The original ColecoVision uses a [[TMS9918 Family|**TMS9928A**]] VDP (the Y/Pb/Pr variant of the TMS9918A).
+The PICO9918 is fully compatible with the ColecoVision family of consoles. The original ColecoVision uses a [**TMS9928A**](TMS9918-Family) VDP (the Y/Pb/Pr variant of the TMS9918A).
 
 ## Compatible Models
 
@@ -24,7 +24,7 @@ The ColecoVision's TMS9928A is soldered directly to the motherboard — it is **
 
 The ColecoVision Expansion Module 1 (Atari 2600 adapter) may require the **CPU jumper** to be cut on PICO9918 v1.x boards. This is needed to ensure compatibility with TMS992xA timing requirements when the expansion module is active.
 
-See [[Hardware Setup#CPU and GRM Jumpers]] for instructions on cutting and restoring jumpers.
+See [CPU and GRM Jumpers](Hardware-Setup#cpu-and-grm-jumpers) for instructions on cutting and restoring jumpers.
 
 ## Configurator
 
