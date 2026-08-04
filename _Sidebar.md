@@ -5,7 +5,7 @@
 **Hardware**
 * [[Hardware]]
 * [[Hardware Setup]]
-* [[Digital AV Dongle|XX]]
+* [[|Digital AV (HDMI) Dongle|Digital AV Dongle]]
 * [[SCART AV Dongle]]
 * [[TI-99 4A No-Cut Mod]]
 * [[F18A to PICO9918 Dongle Adapter]]
