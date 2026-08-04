@@ -33,7 +33,7 @@ The adapter is compatible with the following PICO9918 accessories (not included)
 
 The adapter has an FFC connector on each side:
 
-* **F18A side** — connects to the F18A MkI's 22-pin FFC output cable (arrow points toward this side).
+* **F18A side** — connects to the F18A MkI's 22-pin FFC output cable.
 * **PICO9918 side** — connects to a [[Hardware Setup#ffc-connector|PICO9918 FFC cable]] (12-pin, 0.5mm pitch), which then plugs into your VGA dongle, HDMI dongle, or no-cut kit.
 
 Two additional headers are broken out on the board:
