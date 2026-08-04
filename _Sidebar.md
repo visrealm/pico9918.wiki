@@ -7,6 +7,7 @@
 * [[Hardware Setup]]
 * [[Digital AV Dongle]]
 * [[SCART AV Dongle]]
+* [[F18A to PICO9918 Dongle Adapter]]
 * [[TI-99 4A No-Cut Mod]]
 
 **Supported Devices**
