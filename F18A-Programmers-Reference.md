@@ -641,6 +641,53 @@ In F18A mode, sprite attribute byte 3 (color) gains additional functionality:
 
 When R49 bit 6 is set (30-row mode), the sprite Y terminator changes from `0xD0` (208) to `0xF0` (240) to accommodate the extended display area.
 
+## Layer Priorities
+
+When unlocked, the F18A composites up to five sources into each pixel: sprites, tile layer 2, tile layer 1, the bitmap layer, and the backdrop color. Priority is resolved per pixel rather than per layer, so the same tile layer can appear both above and below sprites on one scanline depending on the attributes of the tiles involved.
+
+### Tile Attribute Byte (ECM1-3)
+
+In ECM1-3 the color table entry for a tile becomes an attribute byte:
+
+| Bit | Name | Description |
+|-----|------|-------------|
+| 7 | PRI | Tile has priority over sprites |
+| 6 | FLIP-X | Flip the tile horizontally |
+| 5 | FLIP-Y | Flip the tile vertically |
+| 4 | TRANS | Treat color index 0 as transparent |
+| 3-0 | PS | Palette select (see Enhanced Color Modes) |
+
+In ECM0 this byte keeps its standard meaning of a foreground / background color pair, so none of these flags are available. ECM0 tiles can still gain priority as a whole layer through T2_PRI.
+
+### Resolution Order
+
+Each pixel is resolved in two stages.
+
+**Stage 1 - tiles and the bitmap layer:**
+
+1. T1 supplies the initial pixel.
+2. T2 replaces it wherever T2 has a non-transparent pixel.
+3. The surviving tile pixel carries a priority flag, set when either the tile's PRI attribute bit is set, or the pixel came from T2 and T2_PRI (R50 bit 0) is clear.
+4. The bitmap layer replaces the tile pixel when the bitmap layer is enabled, the pixel lies inside its area, the bitmap pixel is not transparent, and either BML_PRI (R31 bit 6) is set or the tile pixel is transparent.
+5. If the bitmap layer supplied the pixel, the priority flag is cleared.
+
+**Stage 2 - sprites:**
+
+| Condition | Result |
+|-----------|--------|
+| Stage 1 pixel exists and has priority | Stage 1 pixel |
+| Sprite pixel present | Sprite pixel |
+| Stage 1 pixel exists | Stage 1 pixel |
+| Otherwise | Backdrop color (R07) |
+
+### Notes
+
+* **The bitmap layer is never drawn above sprites.** BML_PRI positions the bitmap layer against tiles only. Because a bitmap pixel clears the priority flag, a sprite wins over the bitmap layer even where BML_PRI is set and the tile beneath it had priority.
+* **Transparent pixels forfeit priority.** A transparent tile pixel has nothing to prioritize, so sprites, the bitmap layer and the backdrop show through it regardless of the PRI bit.
+* **T2_PRI is active low.** Clearing R50 bit 0 places T2 above sprites unconditionally; setting it makes T2 obey the per-tile PRI bit in the same way as T1.
+* **A non-priority bitmap layer still shows through transparent tiles.** With BML_PRI clear the bitmap layer sits below the tile layers, but it remains visible wherever the tile pixel above it is transparent.
+* **Sprite to sprite priority** is unchanged from the TMS9918A: the lowest numbered sprite in the attribute table wins.
+
 ## Palette RAM
 
 The F18A provides 64 palette entries organized as 4 palettes of 16 colors each.
