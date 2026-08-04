@@ -13,7 +13,7 @@ All configurators support the following settings:
 | **Scanline sprite limit** | 0-3 | No limit (0), 8 (1), 16 (2), or 32 (3) sprites per scanline |
 | **Default palette** | Preset or custom | TMS9918A, V9938, EGA, Greyscale, Sepia, or 16 custom 12-bit RGB colors |
 | **Diagnostic overlays** | 4 individual flags | Registers, Performance, Palette, Address |
-| **Device mode** | TMS9918A / TMS992xA / TMS9118 / TMS912x | Web configurator only. Sets GROMCLK/CPUCLK pin behaviour to match the original VDP. See [[TMS9918 Family#device-mode-configuration]] |
+| **Device mode** | TMS9918A / TMS992xA / TMS9118 / TMS912x | Web configurator only. Sets GROMCLK/CPUCLK pin behaviour to match the original VDP. See [[TMS9918 Family#device-mode-configuration|Device Mode Configuration]] |
 
 See [[Diagnostic Overlays]] for detailed information about each overlay type.
 
@@ -72,12 +72,12 @@ The [Web-based PICO9918 Configurator](https://visrealm.github.io/pico9918/config
 
 1. Open the [configuration tool](https://visrealm.github.io/pico9918/config/index.html) in your web browser
 2. Configure display settings (scanlines, sprite limit, clock preset)
-3. Optionally set the [[device mode|TMS9918 Family#device-mode-configuration]] to match the VDP you're replacing
+3. Optionally set the [[TMS9918 Family#device-mode-configuration|device mode]] to match the VDP you're replacing
 4. Optionally expand the palette editor to customize colors or select a preset
 5. Optionally expand diagnostic overlays and enable desired overlays
 6. Review the configuration summary at the bottom
 7. Click **"Generate & Download UF2"**
-8. Install the file via BOOTSEL mode (see [[Firmware#Installing Firmware]])
+8. Install the file via BOOTSEL mode (see [[Firmware#installing-firmware|Installing Firmware]])
 
 ### Features
 

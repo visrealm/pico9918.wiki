@@ -1,6 +1,6 @@
 # Memotech MTX
 
-The [Memotech MTX500](https://en.wikipedia.org/wiki/Memotech_MTX) uses a [[TMS9929A|TMS9918 Family]] VDP (the PAL variant of the TMS9918A) and is compatible with the PICO9918.
+The [Memotech MTX500](https://en.wikipedia.org/wiki/Memotech_MTX) uses a [[TMS9918 Family|TMS9929A]] VDP (the PAL variant of the TMS9918A) and is compatible with the PICO9918.
 
 ## About the MTX
 

@@ -29,7 +29,7 @@ If you want to build the firmware yourself, see [[Building from Source]].
 The same process is used for:
 * Initial firmware installation
 * Firmware updates
-* Applying configuration files from the [[Configurator#web-based-configurator]]
+* Applying configuration files from the [[Configurator#web-based-configurator|Web-based Configurator]]
 
 > **Note:** Your configuration is stored at the top of flash memory (address 0x1FF000) and is preserved across firmware updates.
 
@@ -128,7 +128,7 @@ The firmware supports persistent configuration stored in flash. Options include:
 
 See [[Configurator]] for how to modify these settings, and [[Diagnostic Overlays]] for detailed overlay documentation.
 
-Configuration is stored at flash address `0x1FF000` (top 4KB of 2MB flash) and survives firmware updates. See [[Firmware Architecture#Configuration Storage]] for the full configuration byte map.
+Configuration is stored at flash address `0x1FF000` (top 4KB of 2MB flash) and survives firmware updates. See [[Firmware Architecture#configuration-storage|Configuration Storage]] for the full configuration byte map.
 
 ## Clock Presets
 

@@ -1,6 +1,6 @@
 # PICO9918 Programmer's Reference
 
-This page documents programming features that are specific to the PICO9918 and are not present on the original F18A hardware. All features on this page require the F18A [[unlock sequence|F18A-Programmers-Reference#unlock-mechanism]] to be active.
+This page documents programming features that are specific to the PICO9918 and are not present on the original F18A hardware. All features on this page require the F18A [[F18A Programmers Reference#unlock-sequence|unlock sequence]] to be active.
 
 For the full F18A-compatible register set, see [[F18A Programmers Reference]].
 
@@ -56,7 +56,7 @@ The PICO9918 extends this behavior using bit 6 of the written value:
 
 Bit 6 is ignored by the original F18A, so software targeting both devices can safely write `0xC0` when a full reset (including palette) is desired — F18A hardware will reset registers only, while PICO9918 will additionally restore the default palette.
 
-After a reset, the F18A is locked again. The [[unlock sequence|F18A-Programmers-Reference#unlock-mechanism]] must be repeated to access enhanced features.
+After a reset, the F18A is locked again. The [[F18A Programmers Reference#unlock-sequence|unlock sequence]] must be repeated to access enhanced features.
 
 ## Configuration Registers (PICO9918)
 
@@ -234,7 +234,7 @@ if (value AND 0x80): goto .poll
 
 The PICO9918 supports firmware updates through the VDP register interface, used by the [[Configurator]] on platforms with ROM banking support.
 
-To trigger a firmware update operation, write to R63 with bit 6 = 1. See [[Firmware Update Protocol|Configurator Technical Reference#Firmware Update Protocol]] for the full protocol.
+To trigger a firmware update operation, write to R63 with bit 6 = 1. See [[Configurator Technical Reference#firmware-update-protocol|Firmware Update Protocol]] for the full protocol.
 
 ## Status Register 13 - Temperature (PICO9918)
 
@@ -252,4 +252,4 @@ On the original F18A, the GPU address space has defined regions with gaps betwee
 | `0x7002`-`0xAFFF` | ~16 KB | GRAM3 |
 | `0xB010`-`0xFFFF` | ~20 KB | GRAM4 |
 
-See [[Memory Map (F18A Mode)|F18A Programmers Reference#Memory Map (F18A Mode)]] for the full address space layout.
+See [[F18A Programmers Reference#memory-map-f18a-mode|Memory Map (F18A Mode)]] for the full address space layout.
