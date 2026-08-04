@@ -80,4 +80,4 @@ Color 0 (transparent) is always black. Each color is stored as 2 bytes (big-endi
 
 ### Configuration Byte Map
 
-The configuration structure matches the firmware's flash layout. See [[Firmware Architecture#configuration-structure-256-bytes|Configuration Structure]] for the complete byte map.
+The configuration structure matches the firmware's flash layout. See [[Firmware Architecture#Configuration Structure (256 bytes)]] for the complete byte map.

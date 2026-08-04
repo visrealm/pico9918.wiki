@@ -64,7 +64,7 @@ The PICO9918 replaces the following VDP variants:
 
 All variants share the same 40-pin DIP pinout and are register-compatible. The PICO9918 outputs VGA (or SCART/HDMI via dongles) regardless of which variant it replaces.
 
-> **Note:** The TMS9118, TMS9128, and TMS9129 variants may require their CPUCLK and/or GROMCLK jumpers to be removed or reconfigured. See [[Hardware Setup#cpu-and-grm-jumpers|CPU and GRM Jumpers]] for details.
+> **Note:** The TMS9118, TMS9128, and TMS9129 variants may require their CPUCLK and/or GROMCLK jumpers to be removed or reconfigured. See [[Hardware Setup#CPU and GRM Jumpers]] for details.
 
 ---
 

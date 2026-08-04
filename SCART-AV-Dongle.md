@@ -31,7 +31,7 @@ An FFC cable and the SCART cable itself are **not** included — see below.
 
 The dongle connects to the PICO9918 via a 12-pin 0.5 mm pitch FFC cable (same cable used by the [[Digital AV Dongle]] and VGA dongle). If you already have one fitted, it can be reused. FFC cables are available as an option when purchasing.
 
-See [[Hardware Setup#ffc-connector|Hardware Setup]] for detailed cable connection instructions.
+See [[Hardware Setup#FFC Connector]] for detailed cable connection instructions.
 
 ## Audio Wiring
 
@@ -39,7 +39,7 @@ The dongle includes a 2-pin JST lead which carries mono audio from the host syst
 
 | System | Wiring Guide |
 |--------|-------------|
-| **TI-99/4A** | [[Texas Instruments TI-99#hdmi-dongle-audio-wiring|HDMI Dongle Audio Wiring]] (same audio tap point as the HDMI dongle) |
+| **TI-99/4A** | [[Texas Instruments TI-99#HDMI Dongle Audio Wiring]] (same audio tap point as the HDMI dongle) |
 
 If the audio lead is left disconnected the video signal still works normally; only the audio pins on the SCART connector will be silent.
 
@@ -74,7 +74,7 @@ Plug the Mini-DIN end into the dongle and the SCART end into your display or ups
 
 ## Installation
 
-1. Fit an FFC cable between the PICO9918's FFC connector and the SCART dongle. See [[Hardware Setup#ffc-connector|Hardware Setup]].
+1. Fit an FFC cable between the PICO9918's FFC connector and the SCART dongle. See [[Hardware Setup#FFC Connector]].
 2. Solder the supplied 2-pin header to the audio tap point on your host system's mainboard and plug in the audio lead (optional — video works without this).
 3. Connect a Sega Saturn SCART cable from the dongle's 10-pin Mini-DIN socket to your SCART display or upscaler.
 4. Power on. The PICO9918 will detect the dongle and switch to SCART RGBs output automatically.

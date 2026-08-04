@@ -1,6 +1,6 @@
 # MSX
 
-The PICO9918 is compatible with a wide range of MSX computers. The original MSX standard uses either a [[TMS9918 Family|TMS9918A]] (NTSC regions) or [[TMS9918 Family|TMS9928A]] (international/PAL regions) VDP.
+The PICO9918 is compatible with a wide range of MSX computers. The original MSX standard uses either a [[TMS9918A|TMS9918 Family]] (NTSC regions) or [[TMS9928A|TMS9918 Family]] (international/PAL regions) VDP.
 
 ## Compatible Models
 
@@ -24,7 +24,7 @@ Other MSX1 computers using a TMS9918A or TMS9928A in a standard 40-pin DIP socke
 
 ## Installation
 
-**Important:** Check your device's existing VDP model. You may need to apply [[TMS9918 Family#device-mode-configuration|device type configuration]] prior to installation.
+**Important:** Check your device's existing VDP model. You may need to apply [[device type configuration|TMS9918-Family#device-mode-configuration]] prior to installation.
 
 1. Power off and open the MSX computer
 2. Locate the TMS9918A/TMS9928A VDP (40-pin DIP package)
@@ -53,4 +53,4 @@ Both provide the same functionality. Pre-built ROMs for both mappers are availab
 
 ## MSX2 Note
 
-The PICO9918 replaces the MSX1 VDP only. MSX2 and later systems use the V9938/V9958 which have a different (and incompatible) pinout. The **MDE1 pin** on the PICO9918 v1.x is reserved for future V9938 support - see [[Hardware Setup#mde1-pin|MDE1 Pin]].
+The PICO9918 replaces the MSX1 VDP only. MSX2 and later systems use the V9938/V9958 which have a different (and incompatible) pinout. The **MDE1 pin** on the PICO9918 v1.x is reserved for future V9938 support - see [MDE1 Pin](Hardware-Setup#MDE1-Pin).

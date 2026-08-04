@@ -24,7 +24,7 @@ The ColecoVision's TMS9928A is soldered directly to the motherboard — it is **
 
 The ColecoVision Expansion Module 1 (Atari 2600 adapter) may require the **CPU jumper** to be cut on PICO9918 v1.x boards. This is needed to ensure compatibility with TMS992xA timing requirements when the expansion module is active.
 
-See [[Hardware Setup#cpu-and-grm-jumpers|CPU and GRM Jumpers]] for instructions on cutting and restoring jumpers.
+See [[Hardware Setup#CPU and GRM Jumpers]] for instructions on cutting and restoring jumpers.
 
 ## Configurator
 
