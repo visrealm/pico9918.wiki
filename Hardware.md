@@ -34,13 +34,15 @@ The [v0.3 board is also available as a PCBWay Project](https://www.pcbway.com/pr
 
 How the pieces fit together on the two current revisions. Signals are drawn as groups rather than individual lines, and the two diagrams share a layout so the differences line up.
 
+Both are SVG - click either one to open it full size (ctrl-click or middle-click for a new tab).
+
 ### v1.3 (RP2040)
 
-![PICO9918 v1.3 block diagram](images/pico9918-block-v1-3.svg)
+[![PICO9918 v1.3 block diagram](images/pico9918-block-v1-3.svg)](images/pico9918-block-v1-3.svg)
 
 ### PRO v2.0 (RP2350)
 
-![PICO9918 PRO v2.0 block diagram](images/pico9918-block-v2-0.svg)
+[![PICO9918 PRO v2.0 block diagram](images/pico9918-block-v2-0.svg)](images/pico9918-block-v2-0.svg)
 
 ### What changes between them
 
