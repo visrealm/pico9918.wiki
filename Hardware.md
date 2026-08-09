@@ -52,9 +52,19 @@ How the pieces fit together on the two current revisions. Signals are drawn as g
 | Buffer next to the MCU | U4, 74LVC245A on 3V3 | U5, 74HC245 on 5V0 |
 | AV output | 12-pin FPC plus a 6-pin header | 12-pin FPC |
 
+AV output on both is 4-bit RGB per channel from a resistor ladder, plus HSYNC and VSYNC.
+
 Everything else is common. U6, U9 and the power chain are wired the same way on both boards, and the `/CSR` delay chain through U6 is identical - which is why MODE and strobe timing is bit-for-bit the same on the two revisions. See [[Host Bus Timing]] for what that means cycle by cycle.
 
 The one asymmetry worth knowing about is the buffer adjacent to the MCU. On v1.3 that is U4, a 74LVC245A running on 3V3. On v2.0 that stage is gone and U5 - a 74HC245 running on 5V0 - lands directly on the RP2354A.
+
+### `/BOE` and reset behaviour
+
+`/BOE` is the output enable for the data buffers. It is generated on the board by U9 from the host's `RST` line rather than driven by the MCU, and it is active whenever the host is not in reset. During reset the data buffers and `/INT` stop driving, and R29 and R30 hold both lines high.
+
+The two clock channels are not gated this way - `1OE` and `2OE` are tied to +5V0 - so GROMCLK and CPUCLK keep running even while the host is held in reset. This is what the 74AHC126 was chosen for; earlier boards used a 74HC08, which could not release the data and interrupt lines.
+
+`/BOE` is a reset-time control only. The one per-cycle bus control is U5's `DIR`, which is wired to `/CSR_L`.
 
 ---
 
@@ -72,7 +82,7 @@ The one asymmetry worth knowing about is the buffer adjacent to the MCU. On v1.3
 ### v1.3 (2025-07-02)
 
 * Added LM66200 dual perfect diode to allow connecting USB while installed
-* Replaced 74HC08 with a 74ACT126 to make data and interrupt lines float on reset
+* Replaced 74HC08 with a 74AHC126 to make data and interrupt lines float on reset
 * Data lines remain active slightly longer after /CSR goes high
 
 ### v1.2 (2024-11-26)
