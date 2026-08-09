@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420" role="img" aria-label="Write cycle: MODE is sampled about 4 nanoseconds after CSW falls, well inside the 30 nanosecond hold window, and the data byte is captured just before CSW rises, well inside the 100 nanosecond setup window">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.w{fill:none;stroke:var(--ink)}.wa{fill:none;stroke:var(--alt)}.ws{fill:none;stroke:var(--signal)}.wf{fill:none;stroke:var(--faint)}
+.g{stroke:var(--grid)}.bx{fill:none;stroke:var(--rule)}.fs{fill:var(--signal)}.fa{fill:var(--alt)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<rect class="bg" width="840" height="420" fill="#ffffff"/>
+<defs>
+<marker id="wa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<polygon class="fa" points="0,1 10,5 0,9" fill="#2f6d7d"/></marker>
+</defs>
+
+<!-- axis: x = 150 + t*3.0, 0..220 ns -->
+<g class="g" stroke="#c9c6be" stroke-width="1" stroke-dasharray="2 4">
+<line x1="300" y1="56" x2="300" y2="318"/><line x1="450" y1="56" x2="450" y2="318"/>
+<line x1="600" y1="56" x2="600" y2="318"/><line x1="750" y1="56" x2="750" y2="318"/>
+</g>
+<g class="tf" font-size="10" text-anchor="middle" fill="#8a929a">
+<text x="150" y="48">0</text><text x="300" y="48">50</text><text x="450" y="48">100</text>
+<text x="600" y="48">150</text><text x="750" y="48">200 ns</text>
+</g>
+
+<g class="t" font-size="12" text-anchor="end" fill="#191d21">
+<text x="140" y="86">/CSW_L</text>
+<text x="140" y="152">MODE</text>
+<text x="140" y="224">CD0-7</text>
+<text x="140" y="296">PIO</text>
+</g>
+
+<!-- /CSW low for the 200 ns nominal -->
+<polyline class="w" points="60,66 150,66 150,96 750,96 750,66 830,66" fill="none" stroke="#191d21" stroke-width="2"/>
+<text class="tm" x="450" y="114" font-size="11" text-anchor="middle" fill="#5f686f">tw(WL) = 200 ns nominal</text>
+
+<!-- MODE guaranteed window, 0 to 30 ns -->
+<rect x="150" y="132" width="90" height="34" fill="#2f6d7d" fill-opacity="0.16"/>
+<rect class="bx" x="150" y="132" width="90" height="34" fill="none" stroke="#2f6d7d"/>
+<line class="wf" x1="240" y1="132" x2="830" y2="132" stroke="#8a929a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line class="wf" x1="240" y1="166" x2="830" y2="166" stroke="#8a929a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text class="tf" x="540" y="154" font-size="11" text-anchor="middle" fill="#8a929a">not specified beyond here</text>
+<g stroke="#2f6d7d" stroke-width="1.4">
+<line class="wa" x1="150" y1="182" x2="240" y2="182" marker-end="url(#wa1)"/>
+<line class="wa" x1="150" y1="177" x2="150" y2="187"/>
+</g>
+<text class="ta" x="248" y="186" font-size="11" fill="#2f6d7d">th(WL-A) = 30 ns</text>
+
+<!-- MODE sampled at ~4 ns -->
+<line class="ws" x1="162" y1="124" x2="162" y2="202" stroke="#b26a12" stroke-width="1.6"/>
+<circle class="fs" cx="162" cy="149" r="4.5" fill="#b26a12"/>
+<text class="ts" x="170" y="208" font-size="11" font-weight="700" fill="#b26a12">sampled at ~4 ns, 26 ns of margin</text>
+
+<!-- CD0-7 -->
+<polygon class="w" points="200,224 208,210 736,210 744,224 736,238 208,238" fill="none" stroke="#191d21" stroke-width="2"/>
+<text class="t" x="460" y="228" font-size="11" text-anchor="middle" fill="#191d21">write data</text>
+<g stroke="#2f6d7d" stroke-width="1.4">
+<line class="wa" x1="450" y1="254" x2="750" y2="254" marker-end="url(#wa1)"/>
+<line class="wa" x1="450" y1="249" x2="450" y2="259"/>
+</g>
+<text class="ta" x="458" y="270" font-size="11" fill="#2f6d7d">tsu(D-WH) = 100 ns minimum</text>
+
+<!-- data captured just before the rise -->
+<line class="ws" x1="738" y1="202" x2="738" y2="260" stroke="#b26a12" stroke-width="1.6"/>
+<circle class="fs" cx="738" cy="224" r="4.5" fill="#b26a12"/>
+<text class="ts" x="732" y="198" font-size="11" font-weight="700" text-anchor="end" fill="#b26a12">captured 4-16 ns before the rise</text>
+
+<!-- PIO phase bar: entry 24 ns, poll, exit 32 ns -->
+<rect x="150" y="284" width="72" height="22" fill="#b26a12" fill-opacity="0.22"/>
+<rect class="bx" x="150" y="284" width="72" height="22" fill="none" stroke="#b26a12"/>
+<rect class="bx" x="222" y="284" width="528" height="22" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="486" y="300" font-size="11" text-anchor="middle" fill="#5f686f">poll loop, 3 cycles per pass</text>
+<rect class="bx" x="750" y="284" width="80" height="22" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="790" y="300" font-size="10.5" text-anchor="middle" fill="#5f686f">32 ns exit</text>
+<text class="ts" x="150" y="322" font-size="10.5" fill="#b26a12">24 ns entry window</text>
+
+<line x1="60" y1="350" x2="830" y2="350" stroke="#dedcd6" stroke-width="1"/>
+<text class="tm" x="60" y="370" font-size="11" fill="#5f686f">MODE and the data bus are sampled together at the falling edge. The GPIO sync delay cancels between the</text>
+<text class="tm" x="60" y="388" font-size="11" fill="#5f686f">wait and the read, so the captured value reflects the bus about one PIO cycle after the edge. The byte written</text>
+<text class="tm" x="60" y="406" font-size="11" fill="#5f686f">to VRAM comes from the poll loop's last capture before /CSW rose, not from that first sample.</text>
+</svg>

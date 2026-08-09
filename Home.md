@@ -58,6 +58,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 ### Reference
 * **[[TMS9918 Family]]** - TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible VDPs
 * **[[SCART Output Reference]]** - PAL/NTSC timing and voltage specifications
+* **[[Host Bus Timing]]** - read and write cycle timing against the TMS9918A datasheet
 
 ## Purchasing
 
