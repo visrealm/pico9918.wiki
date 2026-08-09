@@ -30,6 +30,34 @@ The [v0.3 board is also available as a PCBWay Project](https://www.pcbway.com/pr
 
 ---
 
+## Block Diagrams
+
+How the pieces fit together on the two current revisions. Signals are drawn as groups rather than individual lines, and the two diagrams share a layout so the differences line up.
+
+### v1.3 (RP2040)
+
+![PICO9918 v1.3 block diagram](images/pico9918-block-v1-3.svg)
+
+### PRO v2.0 (RP2350)
+
+![PICO9918 PRO v2.0 block diagram](images/pico9918-block-v2-0.svg)
+
+### What changes between them
+
+| | v1.3 | PRO v2.0 |
+|---|---|---|
+| MCU | RP2040, 2 PIO blocks | RP2354A, 3 PIO blocks |
+| Flash | W25Q16, external QSPI | 2MB on-die |
+| Data path | two hops: U5 then U4 | one hop: U5 |
+| Buffer next to the MCU | U4, 74LVC245A on 3V3 | U5, 74HC245 on 5V0 |
+| AV output | 12-pin FPC plus a 6-pin header | 12-pin FPC |
+
+Everything else is common. U6, U9 and the power chain are wired the same way on both boards, and the `/CSR` delay chain through U6 is identical - which is why MODE and strobe timing is bit-for-bit the same on the two revisions. See [[Host Bus Timing]] for what that means cycle by cycle.
+
+The one asymmetry worth knowing about is the buffer adjacent to the MCU. On v1.3 that is U4, a 74LVC245A running on 3V3. On v2.0 that stage is gone and U5 - a 74HC245 running on 5V0 - lands directly on the RP2354A.
+
+---
+
 ## Revision History
 
 ### PRO v2.0 (2026-03-09)
