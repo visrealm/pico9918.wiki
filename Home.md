@@ -31,6 +31,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 ### Hardware
 * **[[Hardware]]** - Hardware variants and PCB revision history
 * **[[Hardware Setup]]** - FFC connector, jumpers and pin configuration
+* **[[Schematics]]** - Component-level schematics for the PRO v2.0 board
 * **[[Digital AV Dongle]]** - HDMI dongle for video and audio output
 * **[[SCART AV Dongle]]** - SCART RGB dongle with Sega 10-pin Mini-DIN output
 * **[[F18A to PICO9918 Dongle Adapter]]** - Adapter to use F18A MkI with PICO9918 dongles and the no-cut kit

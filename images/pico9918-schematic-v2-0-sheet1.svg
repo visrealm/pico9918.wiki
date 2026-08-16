@@ -1,0 +1,611 @@
+<svg id="p9918-s1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 1200" width="1760" height="1200" role="img" aria-label="Schematic sheet 1 of the PICO9918 v2.0: host headers, level shifters U5, U6 and U9, the /CSR delay chain, the flat-flex video connector and the RGB resistor ladder.">
+<title>PICO9918 v2.0 - schematic sheet 1 of 2</title>
+<desc>Host interface sheet: the TMS9918A socket headers H1-H4, the three level-shifting buffers U6 (control in), U5 (data transceiver) and U9 (clock, interrupt and reset out), the /CSR delay chain through four channels of U6, the FPC1 flat-flex video connector, the twelve-resistor RGB ladder, the two activity LEDs and the local rail decoupling.</desc>
+<style>
+#p9918-s1 { color:#14171c; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; max-width:100%; height:auto; }
+#p9918-s1 .bg    { fill:#fbfbfa; }
+#p9918-s1 .panel { fill:currentColor; fill-opacity:.02; stroke:currentColor; stroke-opacity:.18; stroke-width:1; }
+#p9918-s1 .body  { fill:currentColor; fill-opacity:.05; stroke:currentColor; stroke-opacity:.5; stroke-width:1.2; }
+#p9918-s1 .cbody { fill:currentColor; fill-opacity:.05; stroke:currentColor; stroke-opacity:.55; stroke-width:1.15; }
+#p9918-s1 .fill  { fill:currentColor; fill-opacity:.5; stroke:currentColor; stroke-opacity:.55; stroke-width:1; }
+#p9918-s1 .oc    { fill:#fbfbfa; stroke:currentColor; stroke-opacity:.55; stroke-width:1.15; }
+#p9918-s1 .w     { fill:none; stroke:currentColor; stroke-opacity:.5; stroke-width:1.15; stroke-linecap:round; stroke-linejoin:round; }
+#p9918-s1 .pw    { fill:none; stroke:currentColor; stroke-opacity:.5; stroke-width:1.15; stroke-linecap:round; }
+#p9918-s1 .pl    { fill:none; stroke:currentColor; stroke-opacity:.55; stroke-width:1.4; stroke-linecap:round; }
+#p9918-s1 .brg   { fill:none; stroke:currentColor; stroke-opacity:.45; stroke-width:2.6; stroke-linecap:round; }
+#p9918-s1 .gs    { fill:none; stroke:currentColor; stroke-opacity:.45; stroke-width:1.15; stroke-linecap:round; }
+#p9918-s1 .dip   { fill:none; stroke:currentColor; stroke-opacity:.3; stroke-width:1.2; stroke-dasharray:6 4; }
+#p9918-s1 .tick  { fill:none; stroke:currentColor; stroke-opacity:.26; stroke-width:1.15; stroke-linecap:round; }
+#p9918-s1 .pnx   { font-size:7.5px; fill:currentColor; fill-opacity:.3; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; }
+#p9918-s1 .nc    { fill:none; stroke:currentColor; stroke-opacity:.38; stroke-width:1.3; stroke-linecap:round; }
+#p9918-s1 .ar    { fill:none; stroke:currentColor; stroke-opacity:.45; stroke-width:1; stroke-linecap:round; }
+#p9918-s1 .j     { fill:currentColor; fill-opacity:.62; }
+#p9918-s1 .lead  { fill:none; stroke:currentColor; stroke-opacity:.6; stroke-width:1.15; stroke-linecap:round; }
+#p9918-s1 .rb    { fill:none; stroke:currentColor; stroke-opacity:.75; stroke-width:1.9; stroke-linecap:round; }
+#p9918-s1 .lb    { fill:currentColor; font-size:9.5px; font-weight:600; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; }
+#p9918-s1 .h1    { font-size:21px; font-weight:650; fill:currentColor; }
+#p9918-s1 .h2    { font-size:12.5px; fill:currentColor; fill-opacity:.6; }
+#p9918-s1 .ph    { font-size:10.5px; font-weight:700; letter-spacing:.13em; fill:currentColor; fill-opacity:.75; }
+#p9918-s1 .nt    { font-size:9px; fill:currentColor; fill-opacity:.58; }
+#p9918-s1 .nd    { font-size:9.5px; fill:currentColor; fill-opacity:.72; }
+#p9918-s1 .nh    { font-size:9.5px; font-weight:680; fill:currentColor; fill-opacity:.85; }
+#p9918-s1 .pn    { font-size:7.5px; fill:currentColor; fill-opacity:.5; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; }
+#p9918-s1 .nm    { font-size:9px; font-weight:600; fill:currentColor; fill-opacity:.82; }
+#p9918-s1 .rd    { font-size:8.5px; font-weight:650; fill:currentColor; fill-opacity:.72; }
+#p9918-s1 .rv    { font-size:7.5px; fill:currentColor; fill-opacity:.8; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; }
+#p9918-s1 .rf    { font-size:9.5px; font-weight:650; fill:currentColor; fill-opacity:.8; }
+#p9918-s1 .pt    { font-size:8.5px; fill:currentColor; fill-opacity:.55; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; }
+#p9918-s1 .tb    { font-size:9px; fill:currentColor; fill-opacity:.62; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; }
+#p9918-s1 .tk    { font-size:9px; fill:currentColor; fill-opacity:.45; }
+#p9918-s1 .wm    { font-size:26px; font-weight:750; letter-spacing:.02em; fill:currentColor; fill-opacity:.9; }
+#p9918-s1 .dn { color:#14171c; }
+#p9918-s1 .d5 { color:#b3660b; }
+#p9918-s1 .d3 { color:#0d6f8c; }
+#p9918-s1 .dv { color:#7256b8; }
+#p9918-s1 .dp { color:#a8434f; }
+#p9918-s1 .rule { stroke:currentColor; stroke-opacity:.18; stroke-width:1; }
+@media (prefers-color-scheme: dark) {
+  #p9918-s1 { color:#e6e8ec; }
+  #p9918-s1 .bg { fill:#12151a; }
+  #p9918-s1 .oc { fill:#12151a; }
+  #p9918-s1 .dn { color:#e6e8ec; }
+  #p9918-s1 .d5 { color:#f0a541; }
+  #p9918-s1 .d3 { color:#4cc0e0; }
+  #p9918-s1 .dv { color:#b39cf0; }
+  #p9918-s1 .dp { color:#f0929c; }
+}
+</style>
+<rect class="bg" x="0" y="0" width="1760" height="1200" rx="0"/>
+<text class="h1" x="28" y="42">PICO9918 v2.0 · sheet 1 of 2</text>
+<text class="h2" x="28" y="64">TMS9918A host interface, level shifting and analogue video out</text>
+<rect class="panel" x="28" y="88" width="352" height="798" rx="8"/><text class="ph" x="44" y="112">HOST INTERFACE</text><text class="nt" x="44" y="130">Four headers, drawn where they sit in the socket. The board plugs into a</text>
+<text class="nt" x="44" y="144">DIP-40 TMS9918A socket, so every net on this side is 5 V.</text>
+<path class="dip" d="M128 176 H186 A9 9 0 0 0 204 176 H262 V710 H128 Z"/>
+<text class="rf" x="195" y="446" text-anchor="middle">TMS9918A</text>
+<text class="nt" x="195" y="462" text-anchor="middle">DIP-40 SOCKET</text>
+<rect class="body" x="132" y="183" width="26" height="52" rx="3"/>
+<rect class="body" x="132" y="443" width="26" height="260" rx="3"/>
+<rect class="body" x="232" y="183" width="26" height="208" rx="3"/>
+<rect class="body" x="232" y="599" width="26" height="104" rx="3"/>
+<text class="rf" x="145" y="260" text-anchor="middle">H1</text>
+<text class="rf" x="145" y="432" text-anchor="middle">H2</text>
+<text class="rf" x="245" y="416" text-anchor="middle">H4</text>
+<text class="rf" x="245" y="588" text-anchor="middle">H3</text>
+<path class="pw" d="M132 196 H116"/>
+<text class="pn" x="124" y="192" text-anchor="middle">1</text>
+<text class="pn" x="154" y="199.2" text-anchor="end">2</text>
+<path class="pw" d="M132 222 H116"/>
+<text class="pn" x="124" y="218" text-anchor="middle">2</text>
+<text class="pn" x="154" y="225.2" text-anchor="end">1</text>
+<path class="tick" d="M128 248 H122"/>
+<text class="pnx" x="124" y="244" text-anchor="middle">3</text>
+<path class="tick" d="M128 274 H122"/>
+<text class="pnx" x="124" y="270" text-anchor="middle">4</text>
+<path class="tick" d="M128 300 H122"/>
+<text class="pnx" x="124" y="296" text-anchor="middle">5</text>
+<path class="tick" d="M128 326 H122"/>
+<text class="pnx" x="124" y="322" text-anchor="middle">6</text>
+<path class="tick" d="M128 352 H122"/>
+<text class="pnx" x="124" y="348" text-anchor="middle">7</text>
+<path class="tick" d="M128 378 H122"/>
+<text class="pnx" x="124" y="374" text-anchor="middle">8</text>
+<path class="tick" d="M128 404 H122"/>
+<text class="pnx" x="124" y="400" text-anchor="middle">9</text>
+<path class="tick" d="M128 430 H122"/>
+<text class="pnx" x="124" y="426" text-anchor="middle">10</text>
+<path class="pw" d="M132 456 H116"/>
+<text class="pn" x="124" y="452" text-anchor="middle">11</text>
+<text class="pn" x="154" y="459.2" text-anchor="end">1</text>
+<g class="d5"><path class="lead" d="M116 456 H108"/><text class="lb" x="105" y="459.4" text-anchor="end">MODE1</text></g>
+<path class="pw" d="M132 482 H116"/>
+<text class="pn" x="124" y="478" text-anchor="middle">12</text>
+<text class="pn" x="154" y="485.2" text-anchor="end">2</text>
+<path class="w" d="M116 482 H104"/>
+<path class="gs" d="M104 482 V487 M97.5 487 H110.5 M100 490.5 H108 M102.25 494 H105.75"/>
+<path class="pw" d="M132 508 H116"/>
+<text class="pn" x="124" y="504" text-anchor="middle">13</text>
+<text class="pn" x="154" y="511.2" text-anchor="end">3</text>
+<g class="d5"><path class="lead" d="M116 508 H108"/><text class="lb" x="105" y="511.4" text-anchor="end">MODE</text></g>
+<path class="pw" d="M132 534 H116"/>
+<text class="pn" x="124" y="530" text-anchor="middle">14</text>
+<text class="pn" x="154" y="537.2" text-anchor="end">4</text>
+<g class="d5"><path class="lead" d="M116 534 H108"/><text class="lb" x="105" y="537.4" text-anchor="end">/CSW</text></g>
+<path class="pw" d="M132 560 H116"/>
+<text class="pn" x="124" y="556" text-anchor="middle">15</text>
+<text class="pn" x="154" y="563.2" text-anchor="end">5</text>
+<g class="d5"><path class="lead" d="M116 560 H108"/><text class="lb" x="105" y="563.4" text-anchor="end">/CSR</text></g>
+<path class="pw" d="M132 586 H116"/>
+<text class="pn" x="124" y="582" text-anchor="middle">16</text>
+<text class="pn" x="154" y="589.2" text-anchor="end">6</text>
+<g class="d5"><path class="lead" d="M116 586 H108"/><text class="lb" x="105" y="589.4" text-anchor="end">/INT</text></g>
+<path class="pw" d="M132 612 H116"/>
+<text class="pn" x="124" y="608" text-anchor="middle">17</text>
+<text class="pn" x="154" y="615.2" text-anchor="end">7</text>
+<g class="d5"><path class="lead" d="M116 612 H108"/><text class="lb" x="105" y="615.4" text-anchor="end">CD7</text></g>
+<path class="pw" d="M132 638 H116"/>
+<text class="pn" x="124" y="634" text-anchor="middle">18</text>
+<text class="pn" x="154" y="641.2" text-anchor="end">8</text>
+<g class="d5"><path class="lead" d="M116 638 H108"/><text class="lb" x="105" y="641.4" text-anchor="end">CD6</text></g>
+<path class="pw" d="M132 664 H116"/>
+<text class="pn" x="124" y="660" text-anchor="middle">19</text>
+<text class="pn" x="154" y="667.2" text-anchor="end">9</text>
+<g class="d5"><path class="lead" d="M116 664 H108"/><text class="lb" x="105" y="667.4" text-anchor="end">CD5</text></g>
+<path class="pw" d="M132 690 H116"/>
+<text class="pn" x="124" y="686" text-anchor="middle">20</text>
+<text class="pn" x="154" y="693.2" text-anchor="end">10</text>
+<g class="d5"><path class="lead" d="M116 690 H108"/><text class="lb" x="105" y="693.4" text-anchor="end">CD4</text></g>
+<g class="dp"><path class="lead" d="M48 196 V186"/><path class="rb" d="M40 186 H56"/><text class="lb" x="48" y="179" text-anchor="middle">+5V0</text></g>
+<circle class="j" cx="48" cy="196" r="2.4"/>
+<path class="w" d="M48 196 V222"/>
+<path class="w" d="M116 196 H104"/>
+<rect class="cbody" x="69" y="190.5" width="28" height="11" rx="1.5"/><path class="w" d="M62 196 H69 M97 196 H104"/><text class="rd" x="83" y="186" text-anchor="middle">R21</text><text class="rv" x="83" y="199.2" text-anchor="middle">1k</text>
+<path class="w" d="M48 196 H62"/>
+<path class="w" d="M116 222 H104"/>
+<rect class="cbody" x="69" y="216.5" width="28" height="11" rx="1.5"/><path class="w" d="M62 222 H69 M97 222 H104"/><text class="rd" x="83" y="240" text-anchor="middle">R20</text><text class="rv" x="83" y="225.2" text-anchor="middle">1k</text>
+<path class="w" d="M48 222 H62"/>
+<path class="pw" d="M258 196 H274"/>
+<text class="pn" x="266" y="192" text-anchor="middle">40</text>
+<text class="pn" x="236" y="199.2">8</text>
+<path class="nc" d="M278 192 L286 200 M278 200 L286 192"/>
+<path class="pw" d="M258 222 H274"/>
+<text class="pn" x="266" y="218" text-anchor="middle">39</text>
+<text class="pn" x="236" y="225.2">7</text>
+<path class="nc" d="M278 218 L286 226 M278 226 L286 218"/>
+<path class="pw" d="M258 248 H274"/>
+<text class="pn" x="266" y="244" text-anchor="middle">38</text>
+<text class="pn" x="236" y="251.2">6</text>
+<path class="w" d="M274 248 H280"/>
+<path class="w" d="M280 248 H290 M302 248 H312"/><path class="pl" d="M290 243 V253 M302 243 V253"/><path class="brg" d="M290 244 A7 7 0 0 1 302 244"/><text class="rd" x="296" y="233" text-anchor="middle">SB1</text>
+<path class="w" d="M312 248 H318"/>
+<g class="d5"><path class="lead" d="M318 248 H326"/><text class="lb" x="329" y="251.4">CPUCLK</text></g>
+<path class="pw" d="M258 274 H274"/>
+<text class="pn" x="266" y="270" text-anchor="middle">37</text>
+<text class="pn" x="236" y="277.2">5</text>
+<path class="w" d="M274 274 H280"/>
+<path class="w" d="M280 274 H290 M302 274 H312"/><path class="pl" d="M290 269 V279 M302 269 V279"/><path class="brg" d="M290 270 A7 7 0 0 1 302 270"/><text class="rd" x="296" y="292" text-anchor="middle">SB2</text>
+<path class="w" d="M312 274 H318"/>
+<g class="d5"><path class="lead" d="M318 274 H326"/><text class="lb" x="329" y="277.4">GROMCLK</text></g>
+<path class="pw" d="M258 300 H274"/>
+<text class="pn" x="266" y="296" text-anchor="middle">36</text>
+<text class="pn" x="236" y="303.2">4</text>
+<path class="nc" d="M278 296 L286 304 M278 304 L286 296"/>
+<path class="pw" d="M258 326 H274"/>
+<text class="pn" x="266" y="322" text-anchor="middle">35</text>
+<text class="pn" x="236" y="329.2">3</text>
+<path class="nc" d="M278 322 L286 330 M278 330 L286 322"/>
+<path class="pw" d="M258 352 H274"/>
+<text class="pn" x="266" y="348" text-anchor="middle">34</text>
+<text class="pn" x="236" y="355.2">2</text>
+<g class="d5"><path class="lead" d="M274 352 H282"/><text class="lb" x="285" y="355.4">RST</text></g>
+<path class="pw" d="M258 378 H274"/>
+<text class="pn" x="266" y="374" text-anchor="middle">33</text>
+<text class="pn" x="236" y="381.2">1</text>
+<g class="dp"><path class="lead" d="M274 378 H284"/><path class="rb" d="M284 370 V386"/><text class="lb" x="289" y="381.4">VDP+5V0</text></g>
+<path class="tick" d="M262 404 H268"/>
+<text class="pnx" x="266" y="400" text-anchor="middle">32</text>
+<path class="tick" d="M262 430 H268"/>
+<text class="pnx" x="266" y="426" text-anchor="middle">31</text>
+<path class="tick" d="M262 456 H268"/>
+<text class="pnx" x="266" y="452" text-anchor="middle">30</text>
+<path class="tick" d="M262 482 H268"/>
+<text class="pnx" x="266" y="478" text-anchor="middle">29</text>
+<path class="tick" d="M262 508 H268"/>
+<text class="pnx" x="266" y="504" text-anchor="middle">28</text>
+<path class="tick" d="M262 534 H268"/>
+<text class="pnx" x="266" y="530" text-anchor="middle">27</text>
+<path class="tick" d="M262 560 H268"/>
+<text class="pnx" x="266" y="556" text-anchor="middle">26</text>
+<path class="tick" d="M262 586 H268"/>
+<text class="pnx" x="266" y="582" text-anchor="middle">25</text>
+<path class="pw" d="M258 612 H274"/>
+<text class="pn" x="266" y="608" text-anchor="middle">24</text>
+<text class="pn" x="236" y="615.2">4</text>
+<g class="d5"><path class="lead" d="M274 612 H282"/><text class="lb" x="285" y="615.4">CD0</text></g>
+<path class="pw" d="M258 638 H274"/>
+<text class="pn" x="266" y="634" text-anchor="middle">23</text>
+<text class="pn" x="236" y="641.2">3</text>
+<g class="d5"><path class="lead" d="M274 638 H282"/><text class="lb" x="285" y="641.4">CD1</text></g>
+<path class="pw" d="M258 664 H274"/>
+<text class="pn" x="266" y="660" text-anchor="middle">22</text>
+<text class="pn" x="236" y="667.2">2</text>
+<g class="d5"><path class="lead" d="M274 664 H282"/><text class="lb" x="285" y="667.4">CD2</text></g>
+<path class="pw" d="M258 690 H274"/>
+<text class="pn" x="266" y="686" text-anchor="middle">21</text>
+<text class="pn" x="236" y="693.2">1</text>
+<g class="d5"><path class="lead" d="M274 690 H282"/><text class="lb" x="285" y="693.4">CD3</text></g>
+<text class="ph" x="44" y="748">SOCKET MAP</text>
+<text class="nd" x="44" y="768">Numbered as the package is: 1-20 down the left, 40-21 down the right.</text>
+<text class="nd" x="44" y="782">Ticks mark the 16 positions the board leaves open - it only needs the</text>
+<text class="nd" x="44" y="796">CPU side of the part, not the VRAM bus or the video output.</text>
+<text class="nd" x="44" y="818">H1-H4 are snapped out of one 1x40 2.54 mm male strip (LCSC C9742), so a</text>
+<text class="nd" x="44" y="832">single strip covers a board exactly: 2 + 10 + 4 + 8 fitted, 16 left over.</text>
+<text class="nd" x="44" y="854">H1 pulls positions 1 and 2 to +5 V through 1k. MODE1 sits on position 11,</text>
+<text class="nd" x="44" y="868">which is not one of the TMS9918A CPU interface pins.</text>
+<rect class="panel" x="28" y="902" width="352" height="270" rx="8"/><text class="ph" x="44" y="926">BLINKENLIGHTS</text><text class="nt" x="44" y="944">Cathode-side drive: each LED lights while its MCU pin is low, i.e. while</text>
+<text class="nt" x="44" y="958">the host is mid-cycle. R = read strobe, W = write strobe.</text>
+<g class="dp"><path class="lead" d="M78 1024 V1014"/><path class="rb" d="M70 1014 H86"/><text class="lb" x="78" y="1007" text-anchor="middle">+3V3</text></g>
+<path class="w" d="M78 1024 V1104"/>
+<circle class="j" cx="78" cy="1024" r="2.4"/>
+<path class="w" d="M78 1024 H115"/>
+<rect class="cbody" x="122" y="1018.5" width="28" height="11" rx="1.5"/><path class="w" d="M115 1024 H122 M150 1024 H157"/><text class="rd" x="136" y="1014" text-anchor="middle">R25</text><text class="rv" x="136" y="1027.2" text-anchor="middle">1k</text>
+<path class="w" d="M157 1024 H185"/>
+<path class="w" d="M185 1024 H196 M208 1024 H219"/><path class="fill" d="M196 1017 L208 1024 L196 1031 Z"/><path class="pl" d="M208 1017 V1031"/><path class="ar" d="M199 1015 L206 1008 M206 1008 l-3.4 .4 M206 1008 l-.4 3.4"/><path class="ar" d="M205 1015 L212 1008 M212 1008 l-3.4 .4 M212 1008 l-.4 3.4"/><text class="rd" x="200" y="1004" text-anchor="middle">LED2</text><text class="rv" x="202" y="1043" text-anchor="middle">W</text>
+<path class="w" d="M219 1024 H236"/>
+<g class="d3"><path class="lead" d="M236 1024 H244"/><text class="lb" x="247" y="1027.4">/CSW_L</text></g>
+<path class="w" d="M78 1104 H115"/>
+<rect class="cbody" x="122" y="1098.5" width="28" height="11" rx="1.5"/><path class="w" d="M115 1104 H122 M150 1104 H157"/><text class="rd" x="136" y="1094" text-anchor="middle">R24</text><text class="rv" x="136" y="1107.2" text-anchor="middle">1k</text>
+<path class="w" d="M157 1104 H185"/>
+<path class="w" d="M185 1104 H196 M208 1104 H219"/><path class="fill" d="M196 1097 L208 1104 L196 1111 Z"/><path class="pl" d="M208 1097 V1111"/><path class="ar" d="M199 1095 L206 1088 M206 1088 l-3.4 .4 M206 1088 l-.4 3.4"/><path class="ar" d="M205 1095 L212 1088 M212 1088 l-3.4 .4 M212 1088 l-.4 3.4"/><text class="rd" x="200" y="1084" text-anchor="middle">LED1</text><text class="rv" x="202" y="1123" text-anchor="middle">R</text>
+<path class="w" d="M219 1104 H236"/>
+<g class="d3"><path class="lead" d="M236 1104 H244"/><text class="lb" x="247" y="1107.4">/CSR_L</text></g>
+<rect class="panel" x="400" y="88" width="500" height="452" rx="8"/><text class="ph" x="416" y="112">INPUTS · U6 · 74LVC245ABQ</text><text class="nt" x="416" y="130">Host control lines down to the MCU. DIR = GND (B to A) and OE# = GND, so it is</text>
+<text class="nt" x="416" y="148">always enabled and always pointing one way.</text>
+<rect class="body" x="600" y="164" width="140" height="242" rx="4"/>
+<text class="rf" x="670" y="156" text-anchor="middle">U6</text>
+<path class="pw" d="M584 175 H600"/><text class="pn" x="592" y="171" text-anchor="middle">1</text><text class="nm" x="607" y="178.4">DIR</text>
+<path class="pw" d="M584 197 H600"/><text class="pn" x="592" y="193" text-anchor="middle">2</text><text class="nm" x="607" y="200.4">A0</text>
+<path class="pw" d="M584 219 H600"/><text class="pn" x="592" y="215" text-anchor="middle">3</text><text class="nm" x="607" y="222.4">A1</text>
+<path class="pw" d="M584 241 H600"/><text class="pn" x="592" y="237" text-anchor="middle">4</text><text class="nm" x="607" y="244.4">A2</text>
+<path class="pw" d="M584 263 H600"/><text class="pn" x="592" y="259" text-anchor="middle">5</text><text class="nm" x="607" y="266.4">A3</text>
+<path class="pw" d="M584 285 H600"/><text class="pn" x="592" y="281" text-anchor="middle">6</text><text class="nm" x="607" y="288.4">A4</text>
+<path class="pw" d="M584 307 H600"/><text class="pn" x="592" y="303" text-anchor="middle">7</text><text class="nm" x="607" y="310.4">A5</text>
+<path class="pw" d="M584 329 H600"/><text class="pn" x="592" y="325" text-anchor="middle">8</text><text class="nm" x="607" y="332.4">A6</text>
+<path class="pw" d="M584 351 H600"/><text class="pn" x="592" y="347" text-anchor="middle">9</text><text class="nm" x="607" y="354.4">A7</text>
+<path class="pw" d="M584 373 H600"/><text class="pn" x="592" y="369" text-anchor="middle">10</text><text class="nm" x="607" y="376.4">GND</text>
+<path class="pw" d="M740 175 H756"/><text class="pn" x="748" y="171" text-anchor="middle">20</text><text class="nm" x="733" y="178.4" text-anchor="end">VCC</text>
+<path class="pw" d="M740 197 H756"/><text class="pn" x="748" y="193" text-anchor="middle">19</text><text class="nm" x="733" y="200.4" text-anchor="end">OE#</text>
+<path class="pw" d="M740 219 H756"/><text class="pn" x="748" y="215" text-anchor="middle">18</text><text class="nm" x="733" y="222.4" text-anchor="end">B0</text>
+<path class="pw" d="M740 241 H756"/><text class="pn" x="748" y="237" text-anchor="middle">17</text><text class="nm" x="733" y="244.4" text-anchor="end">B1</text>
+<path class="pw" d="M740 263 H756"/><text class="pn" x="748" y="259" text-anchor="middle">16</text><text class="nm" x="733" y="266.4" text-anchor="end">B2</text>
+<path class="pw" d="M740 285 H756"/><text class="pn" x="748" y="281" text-anchor="middle">15</text><text class="nm" x="733" y="288.4" text-anchor="end">B3</text>
+<path class="pw" d="M740 307 H756"/><text class="pn" x="748" y="303" text-anchor="middle">14</text><text class="nm" x="733" y="310.4" text-anchor="end">B4</text>
+<path class="pw" d="M740 329 H756"/><text class="pn" x="748" y="325" text-anchor="middle">13</text><text class="nm" x="733" y="332.4" text-anchor="end">B5</text>
+<path class="pw" d="M740 351 H756"/><text class="pn" x="748" y="347" text-anchor="middle">12</text><text class="nm" x="733" y="354.4" text-anchor="end">B6</text>
+<path class="pw" d="M740 373 H756"/><text class="pn" x="748" y="369" text-anchor="middle">11</text><text class="nm" x="733" y="376.4" text-anchor="end">B7</text>
+<path class="pw" d="M740 395 H756"/><text class="pn" x="748" y="391" text-anchor="middle">21</text><text class="nm" x="733" y="398.4" text-anchor="end">EP</text>
+<path class="w" d="M584 175 H568"/>
+<path class="gs" d="M568 175 V180 M561.5 180 H574.5 M564 183.5 H572 M566.25 187 H569.75"/>
+<g class="d3"><path class="lead" d="M584 197 H576"/><text class="lb" x="573" y="200.4" text-anchor="end">MODE1_L</text></g>
+<g class="d3"><path class="lead" d="M584 219 H576"/><text class="lb" x="573" y="222.4" text-anchor="end">MODE_L</text></g>
+<g class="d3"><path class="lead" d="M584 241 H576"/><text class="lb" x="573" y="244.4" text-anchor="end">/CSW_L</text></g>
+<g class="d3"><path class="lead" d="M584 329 H576"/><text class="lb" x="573" y="332.4" text-anchor="end">/CSR_L</text></g>
+<g class="d3"><path class="lead" d="M584 351 H576"/><text class="lb" x="573" y="354.4" text-anchor="end">RST_L</text></g>
+<g class="d3"><path class="lead" d="M584 263 H576"/><text class="lb" x="573" y="266.4" text-anchor="end">CSRd1</text></g>
+<g class="d3"><path class="lead" d="M584 285 H576"/><text class="lb" x="573" y="288.4" text-anchor="end">CSRd2</text></g>
+<g class="d3"><path class="lead" d="M584 307 H576"/><text class="lb" x="573" y="310.4" text-anchor="end">CSRd3</text></g>
+<path class="w" d="M584 373 H568"/>
+<path class="gs" d="M568 373 V378 M561.5 378 H574.5 M564 381.5 H572 M566.25 385 H569.75"/>
+<g class="dp"><path class="lead" d="M756 175 H766"/><path class="rb" d="M766 167 V183"/><text class="lb" x="771" y="178.4">+3V3</text></g>
+<path class="w" d="M756 197 H772"/>
+<path class="gs" d="M772 197 V202 M765.5 202 H778.5 M768 205.5 H776 M770.25 209 H773.75"/>
+<g class="d5"><path class="lead" d="M756 219 H764"/><text class="lb" x="767" y="222.4">MODE1</text></g>
+<g class="d5"><path class="lead" d="M756 241 H764"/><text class="lb" x="767" y="244.4">MODE</text></g>
+<g class="d5"><path class="lead" d="M756 263 H764"/><text class="lb" x="767" y="266.4">/CSW</text></g>
+<g class="d5"><path class="lead" d="M756 285 H764"/><text class="lb" x="767" y="288.4">/CSR</text></g>
+<g class="d3"><path class="lead" d="M756 307 H764"/><text class="lb" x="767" y="310.4">CSRd1</text></g>
+<g class="d3"><path class="lead" d="M756 329 H764"/><text class="lb" x="767" y="332.4">CSRd2</text></g>
+<g class="d3"><path class="lead" d="M756 351 H764"/><text class="lb" x="767" y="354.4">CSRd3</text></g>
+<g class="d5"><path class="lead" d="M756 373 H764"/><text class="lb" x="767" y="376.4">RST</text></g>
+<path class="w" d="M756 395 H772"/>
+<path class="gs" d="M772 395 V400 M765.5 400 H778.5 M768 403.5 H776 M770.25 407 H773.75"/>
+<path class="rule" d="M416 426 H884"/>
+<text class="ph" x="416" y="448">THE /CSR DELAY CHAIN</text>
+<g class="d5"><text class="lb" x="424" y="483.4">/CSR</text></g>
+<path class="w" d="M456 480 H478"/>
+<path class="cbody" d="M478 469 L504 480 L478 491 Z"/>
+<text class="nt" x="491" y="461" text-anchor="middle">ch3  B3 to A3</text>
+<path class="w" d="M504 480 H518"/>
+<g class="d3"><text class="lb" x="522" y="483.4">CSRd1</text></g>
+<path class="w" d="M564 480 H582"/>
+<path class="cbody" d="M582 469 L608 480 L582 491 Z"/>
+<text class="nt" x="595" y="461" text-anchor="middle">ch4  B4 to A4</text>
+<path class="w" d="M608 480 H622"/>
+<g class="d3"><text class="lb" x="626" y="483.4">CSRd2</text></g>
+<path class="w" d="M668 480 H686"/>
+<path class="cbody" d="M686 469 L712 480 L686 491 Z"/>
+<text class="nt" x="699" y="461" text-anchor="middle">ch5  B5 to A5</text>
+<path class="w" d="M712 480 H726"/>
+<g class="d3"><text class="lb" x="730" y="483.4">CSRd3</text></g>
+<path class="w" d="M772 480 H790"/>
+<path class="cbody" d="M790 469 L816 480 L790 491 Z"/>
+<text class="nt" x="803" y="461" text-anchor="middle">ch6  B6 to A6</text>
+<path class="w" d="M816 480 H830"/>
+<g class="d3"><text class="lb" x="834" y="483.4">/CSR_L</text></g>
+<text class="nd" x="416" y="512">Four passes, not one. /CSR_L reaches the MCU 11-20 ns after MODE_L does for the</text>
+<text class="nd" x="416" y="526">same host edge - margin the read cycle does not specify. Do not "optimise" it away.</text>
+<rect class="panel" x="400" y="556" width="500" height="336" rx="8"/><text class="ph" x="416" y="580">I/O · DATA · U5 · 74HC245BQ</text><text class="nt" x="416" y="598">Bidirectional data, VCC = +5 V. DIR = /CSR_L, so the transceiver only turns</text>
+<text class="nt" x="416" y="616">toward the host bus for a read. OE# = /BOE, which is static after reset.</text>
+<rect class="body" x="600" y="632" width="140" height="242" rx="4"/>
+<text class="rf" x="670" y="624" text-anchor="middle">U5</text>
+<path class="pw" d="M584 643 H600"/><text class="pn" x="592" y="639" text-anchor="middle">1</text><text class="nm" x="607" y="646.4">DIR</text>
+<path class="pw" d="M584 665 H600"/><text class="pn" x="592" y="661" text-anchor="middle">2</text><text class="nm" x="607" y="668.4">A0</text>
+<path class="pw" d="M584 687 H600"/><text class="pn" x="592" y="683" text-anchor="middle">3</text><text class="nm" x="607" y="690.4">A1</text>
+<path class="pw" d="M584 709 H600"/><text class="pn" x="592" y="705" text-anchor="middle">4</text><text class="nm" x="607" y="712.4">A2</text>
+<path class="pw" d="M584 731 H600"/><text class="pn" x="592" y="727" text-anchor="middle">5</text><text class="nm" x="607" y="734.4">A3</text>
+<path class="pw" d="M584 753 H600"/><text class="pn" x="592" y="749" text-anchor="middle">6</text><text class="nm" x="607" y="756.4">A4</text>
+<path class="pw" d="M584 775 H600"/><text class="pn" x="592" y="771" text-anchor="middle">7</text><text class="nm" x="607" y="778.4">A5</text>
+<path class="pw" d="M584 797 H600"/><text class="pn" x="592" y="793" text-anchor="middle">8</text><text class="nm" x="607" y="800.4">A6</text>
+<path class="pw" d="M584 819 H600"/><text class="pn" x="592" y="815" text-anchor="middle">9</text><text class="nm" x="607" y="822.4">A7</text>
+<path class="pw" d="M584 841 H600"/><text class="pn" x="592" y="837" text-anchor="middle">10</text><text class="nm" x="607" y="844.4">GND</text>
+<path class="pw" d="M740 643 H756"/><text class="pn" x="748" y="639" text-anchor="middle">21</text><text class="nm" x="733" y="646.4" text-anchor="end">GND</text>
+<path class="pw" d="M740 665 H756"/><text class="pn" x="748" y="661" text-anchor="middle">20</text><text class="nm" x="733" y="668.4" text-anchor="end">VCC</text>
+<path class="pw" d="M740 687 H756"/><text class="pn" x="748" y="683" text-anchor="middle">19</text><text class="nm" x="733" y="690.4" text-anchor="end">OE#</text>
+<path class="pw" d="M740 709 H756"/><text class="pn" x="748" y="705" text-anchor="middle">18</text><text class="nm" x="733" y="712.4" text-anchor="end">B0</text>
+<path class="pw" d="M740 731 H756"/><text class="pn" x="748" y="727" text-anchor="middle">17</text><text class="nm" x="733" y="734.4" text-anchor="end">B1</text>
+<path class="pw" d="M740 753 H756"/><text class="pn" x="748" y="749" text-anchor="middle">16</text><text class="nm" x="733" y="756.4" text-anchor="end">B2</text>
+<path class="pw" d="M740 775 H756"/><text class="pn" x="748" y="771" text-anchor="middle">15</text><text class="nm" x="733" y="778.4" text-anchor="end">B3</text>
+<path class="pw" d="M740 797 H756"/><text class="pn" x="748" y="793" text-anchor="middle">14</text><text class="nm" x="733" y="800.4" text-anchor="end">B4</text>
+<path class="pw" d="M740 819 H756"/><text class="pn" x="748" y="815" text-anchor="middle">13</text><text class="nm" x="733" y="822.4" text-anchor="end">B5</text>
+<path class="pw" d="M740 841 H756"/><text class="pn" x="748" y="837" text-anchor="middle">12</text><text class="nm" x="733" y="844.4" text-anchor="end">B6</text>
+<path class="pw" d="M740 863 H756"/><text class="pn" x="748" y="859" text-anchor="middle">11</text><text class="nm" x="733" y="866.4" text-anchor="end">B7</text>
+<g class="d3"><path class="lead" d="M584 643 H576"/><text class="lb" x="573" y="646.4" text-anchor="end">/CSR_L</text></g>
+<g class="d5"><path class="lead" d="M584 665 H576"/><text class="lb" x="573" y="668.4" text-anchor="end">CD7</text></g>
+<g class="d5"><path class="lead" d="M584 687 H576"/><text class="lb" x="573" y="690.4" text-anchor="end">CD6</text></g>
+<g class="d5"><path class="lead" d="M584 709 H576"/><text class="lb" x="573" y="712.4" text-anchor="end">CD5</text></g>
+<g class="d5"><path class="lead" d="M584 731 H576"/><text class="lb" x="573" y="734.4" text-anchor="end">CD4</text></g>
+<g class="d5"><path class="lead" d="M584 753 H576"/><text class="lb" x="573" y="756.4" text-anchor="end">CD3</text></g>
+<g class="d5"><path class="lead" d="M584 775 H576"/><text class="lb" x="573" y="778.4" text-anchor="end">CD2</text></g>
+<g class="d5"><path class="lead" d="M584 797 H576"/><text class="lb" x="573" y="800.4" text-anchor="end">CD1</text></g>
+<g class="d5"><path class="lead" d="M584 819 H576"/><text class="lb" x="573" y="822.4" text-anchor="end">CD0</text></g>
+<path class="w" d="M584 841 H568"/>
+<path class="gs" d="M568 841 V846 M561.5 846 H574.5 M564 849.5 H572 M566.25 853 H569.75"/>
+<path class="w" d="M756 643 H772"/>
+<path class="gs" d="M772 643 V648 M765.5 648 H778.5 M768 651.5 H776 M770.25 655 H773.75"/>
+<g class="dp"><path class="lead" d="M756 665 H766"/><path class="rb" d="M766 657 V673"/><text class="lb" x="771" y="668.4">+5V0</text></g>
+<g class="d5"><path class="lead" d="M756 687 H764"/><text class="lb" x="767" y="690.4">/BOE</text></g>
+<g class="d3"><path class="lead" d="M756 709 H764"/><text class="lb" x="767" y="712.4">CD7_L</text></g>
+<g class="d3"><path class="lead" d="M756 731 H764"/><text class="lb" x="767" y="734.4">CD6_L</text></g>
+<g class="d3"><path class="lead" d="M756 753 H764"/><text class="lb" x="767" y="756.4">CD5_L</text></g>
+<g class="d3"><path class="lead" d="M756 775 H764"/><text class="lb" x="767" y="778.4">CD4_L</text></g>
+<g class="d3"><path class="lead" d="M756 797 H764"/><text class="lb" x="767" y="800.4">CD3_L</text></g>
+<g class="d3"><path class="lead" d="M756 819 H764"/><text class="lb" x="767" y="822.4">CD2_L</text></g>
+<g class="d3"><path class="lead" d="M756 841 H764"/><text class="lb" x="767" y="844.4">CD1_L</text></g>
+<g class="d3"><path class="lead" d="M756 863 H764"/><text class="lb" x="767" y="866.4">CD0_L</text></g>
+<rect class="panel" x="400" y="908" width="500" height="264" rx="8"/><text class="ph" x="416" y="932">OUTPUTS · U9 · 74AHC126BQ</text><text class="nt" x="416" y="950">Clocks, /INT and RST out to the host on +5 V. Channel 3 makes /BOE: 3A = GND, 3OE = RST.</text>
+<rect class="body" x="560" y="978" width="120" height="176" rx="4"/>
+<text class="rf" x="620" y="970" text-anchor="middle">U9</text>
+<path class="pw" d="M544 989 H560"/><text class="pn" x="552" y="985" text-anchor="middle">1</text><text class="nm" x="567" y="992.4">1OE</text>
+<path class="pw" d="M544 1011 H560"/><text class="pn" x="552" y="1007" text-anchor="middle">2</text><text class="nm" x="567" y="1014.4">1A</text>
+<path class="pw" d="M544 1033 H560"/><text class="pn" x="552" y="1029" text-anchor="middle">3</text><text class="nm" x="567" y="1036.4">1Y</text>
+<path class="pw" d="M544 1055 H560"/><text class="pn" x="552" y="1051" text-anchor="middle">4</text><text class="nm" x="567" y="1058.4">2OE</text>
+<path class="pw" d="M544 1077 H560"/><text class="pn" x="552" y="1073" text-anchor="middle">5</text><text class="nm" x="567" y="1080.4">2A</text>
+<path class="pw" d="M544 1099 H560"/><text class="pn" x="552" y="1095" text-anchor="middle">6</text><text class="nm" x="567" y="1102.4">2Y</text>
+<path class="pw" d="M544 1121 H560"/><text class="pn" x="552" y="1117" text-anchor="middle">7</text><text class="nm" x="567" y="1124.4">GND</text>
+<path class="pw" d="M680 989 H696"/><text class="pn" x="688" y="985" text-anchor="middle">15</text><text class="nm" x="673" y="992.4" text-anchor="end">GND</text>
+<path class="pw" d="M680 1011 H696"/><text class="pn" x="688" y="1007" text-anchor="middle">14</text><text class="nm" x="673" y="1014.4" text-anchor="end">VCC</text>
+<path class="pw" d="M680 1033 H696"/><text class="pn" x="688" y="1029" text-anchor="middle">13</text><text class="nm" x="673" y="1036.4" text-anchor="end">4OE</text>
+<path class="pw" d="M680 1055 H696"/><text class="pn" x="688" y="1051" text-anchor="middle">12</text><text class="nm" x="673" y="1058.4" text-anchor="end">4A</text>
+<path class="pw" d="M680 1077 H696"/><text class="pn" x="688" y="1073" text-anchor="middle">11</text><text class="nm" x="673" y="1080.4" text-anchor="end">4Y</text>
+<path class="pw" d="M680 1099 H696"/><text class="pn" x="688" y="1095" text-anchor="middle">10</text><text class="nm" x="673" y="1102.4" text-anchor="end">3OE</text>
+<path class="pw" d="M680 1121 H696"/><text class="pn" x="688" y="1117" text-anchor="middle">9</text><text class="nm" x="673" y="1124.4" text-anchor="end">3A</text>
+<path class="pw" d="M680 1143 H696"/><text class="pn" x="688" y="1139" text-anchor="middle">8</text><text class="nm" x="673" y="1146.4" text-anchor="end">3Y</text>
+<g class="dp"><path class="lead" d="M544 989 H534"/><path class="rb" d="M534 981 V997"/><text class="lb" x="529" y="992.4" text-anchor="end">+5V0</text></g>
+<g class="d3"><path class="lead" d="M544 1011 H536"/><text class="lb" x="533" y="1014.4" text-anchor="end">GROMCLK_L</text></g>
+<g class="d5"><path class="lead" d="M544 1033 H536"/><text class="lb" x="533" y="1036.4" text-anchor="end">GROMCLK</text></g>
+<g class="dp"><path class="lead" d="M544 1055 H534"/><path class="rb" d="M534 1047 V1063"/><text class="lb" x="529" y="1058.4" text-anchor="end">+5V0</text></g>
+<g class="d3"><path class="lead" d="M544 1077 H536"/><text class="lb" x="533" y="1080.4" text-anchor="end">CPUCLK_L</text></g>
+<g class="d5"><path class="lead" d="M544 1099 H536"/><text class="lb" x="533" y="1102.4" text-anchor="end">CPUCLK</text></g>
+<path class="w" d="M544 1121 H530"/>
+<path class="gs" d="M530 1121 V1126 M523.5 1126 H536.5 M526 1129.5 H534 M528.25 1133 H531.75"/>
+<path class="w" d="M696 989 H712"/>
+<path class="gs" d="M712 989 V994 M705.5 994 H718.5 M708 997.5 H716 M710.25 1001 H713.75"/>
+<g class="dp"><path class="lead" d="M696 1011 H706"/><path class="rb" d="M706 1003 V1019"/><text class="lb" x="711" y="1014.4">+5V0</text></g>
+<g class="d5"><path class="lead" d="M696 1033 H704"/><text class="lb" x="707" y="1036.4">RST</text></g>
+<g class="d3"><path class="lead" d="M696 1055 H704"/><text class="lb" x="707" y="1058.4">/INT_L</text></g>
+<g class="d5"><path class="lead" d="M696 1077 H704"/><text class="lb" x="707" y="1080.4">/INT</text></g>
+<g class="d5"><path class="lead" d="M696 1099 H704"/><text class="lb" x="707" y="1102.4">RST</text></g>
+<path class="w" d="M696 1121 H712"/>
+<path class="gs" d="M712 1121 V1126 M705.5 1126 H718.5 M708 1129.5 H716 M710.25 1133 H713.75"/>
+<g class="d5"><path class="lead" d="M696 1143 H704"/><text class="lb" x="707" y="1146.4">/BOE</text></g>
+<g class="dp"><path class="lead" d="M780 1044 V1034"/><path class="rb" d="M772 1034 H788"/><text class="lb" x="780" y="1027" text-anchor="middle">+5V0</text></g>
+<path class="w" d="M780 1044 V1084"/>
+<circle class="j" cx="780" cy="1044" r="2.4"/>
+<path class="w" d="M780 1044 H795"/>
+<rect class="cbody" x="802" y="1038.5" width="28" height="11" rx="1.5"/><path class="w" d="M795 1044 H802 M830 1044 H837"/><text class="rd" x="816" y="1034" text-anchor="middle">R29</text><text class="rv" x="816" y="1047.2" text-anchor="middle">10k</text>
+<path class="w" d="M837 1044 H852"/>
+<g class="d5"><path class="lead" d="M852 1044 H860"/><text class="lb" x="863" y="1047.4">/BOE</text></g>
+<path class="w" d="M780 1084 H795"/>
+<rect class="cbody" x="802" y="1078.5" width="28" height="11" rx="1.5"/><path class="w" d="M795 1084 H802 M830 1084 H837"/><text class="rd" x="816" y="1102" text-anchor="middle">R30</text><text class="rv" x="816" y="1087.2" text-anchor="middle">10k</text>
+<path class="w" d="M837 1084 H852"/>
+<g class="d5"><path class="lead" d="M852 1084 H860"/><text class="lb" x="863" y="1087.4">/INT</text></g>
+<rect class="panel" x="920" y="88" width="480" height="420" rx="8"/><text class="ph" x="936" y="112">VIDEO OUT · FPC1 · AFC05-S12FIA-00</text><text class="nt" x="936" y="130">12-way 0.5 mm flat-flex to the VGA / SCART board. Odd pins 3-11 are the</text>
+<text class="nt" x="936" y="148">ground comb between signals; 13 and 14 are the shield tabs.</text>
+<rect class="body" x="1040" y="164" width="26" height="264" rx="3"/>
+<text class="rf" x="1053" y="156" text-anchor="middle">FPC1</text>
+<path class="pw" d="M1066 175 H1082"/>
+<text class="pn" x="1074" y="171" text-anchor="middle">12</text>
+<g class="dp"><path class="lead" d="M1082 175 H1092"/><path class="rb" d="M1092 167 V183"/><text class="lb" x="1097" y="178.4">+5V0</text></g>
+<path class="pw" d="M1066 197 H1082"/>
+<text class="pn" x="1074" y="193" text-anchor="middle">11</text>
+<path class="w" d="M1082 197 H1096"/>
+<path class="gs" d="M1096 197 V202 M1089.5 202 H1102.5 M1092 205.5 H1100 M1094.25 209 H1097.75"/>
+<path class="pw" d="M1066 219 H1082"/>
+<text class="pn" x="1074" y="215" text-anchor="middle">10</text>
+<g class="dv"><path class="lead" d="M1082 219 H1090"/><text class="lb" x="1093" y="222.4">RED</text></g>
+<path class="pw" d="M1066 241 H1082"/>
+<text class="pn" x="1074" y="237" text-anchor="middle">9</text>
+<path class="w" d="M1082 241 H1096"/>
+<path class="gs" d="M1096 241 V246 M1089.5 246 H1102.5 M1092 249.5 H1100 M1094.25 253 H1097.75"/>
+<path class="pw" d="M1066 263 H1082"/>
+<text class="pn" x="1074" y="259" text-anchor="middle">8</text>
+<g class="dv"><path class="lead" d="M1082 263 H1090"/><text class="lb" x="1093" y="266.4">GREEN</text></g>
+<path class="pw" d="M1066 285 H1082"/>
+<text class="pn" x="1074" y="281" text-anchor="middle">7</text>
+<path class="w" d="M1082 285 H1096"/>
+<path class="gs" d="M1096 285 V290 M1089.5 290 H1102.5 M1092 293.5 H1100 M1094.25 297 H1097.75"/>
+<path class="pw" d="M1066 307 H1082"/>
+<text class="pn" x="1074" y="303" text-anchor="middle">6</text>
+<g class="dv"><path class="lead" d="M1082 307 H1090"/><text class="lb" x="1093" y="310.4">BLUE</text></g>
+<path class="pw" d="M1066 329 H1082"/>
+<text class="pn" x="1074" y="325" text-anchor="middle">5</text>
+<path class="w" d="M1082 329 H1096"/>
+<path class="gs" d="M1096 329 V334 M1089.5 334 H1102.5 M1092 337.5 H1100 M1094.25 341 H1097.75"/>
+<path class="pw" d="M1066 351 H1082"/>
+<text class="pn" x="1074" y="347" text-anchor="middle">4</text>
+<g class="dv"><path class="lead" d="M1082 351 H1090"/><text class="lb" x="1093" y="354.4">HSYNC_O</text></g>
+<path class="pw" d="M1066 373 H1082"/>
+<text class="pn" x="1074" y="369" text-anchor="middle">3</text>
+<path class="w" d="M1082 373 H1096"/>
+<path class="gs" d="M1096 373 V378 M1089.5 378 H1102.5 M1092 381.5 H1100 M1094.25 385 H1097.75"/>
+<path class="pw" d="M1066 395 H1082"/>
+<text class="pn" x="1074" y="391" text-anchor="middle">2</text>
+<g class="dv"><path class="lead" d="M1082 395 H1090"/><text class="lb" x="1093" y="398.4">VSYNC_O</text></g>
+<path class="pw" d="M1066 417 H1082"/>
+<text class="pn" x="1074" y="413" text-anchor="middle">1</text>
+<path class="w" d="M1082 417 H1130"/>
+<path class="w" d="M1130 417 H1142 M1158 417 H1170"/><path class="pl" d="M1142 412 V422 M1158 412 V422"/><path class="brg" d="M1142 413 A9 9 0 0 1 1158 413"/><text class="rd" x="1150" y="435" text-anchor="middle">JP3</text>
+<path class="w" d="M1170 417 H1182"/>
+<g class="d3"><path class="lead" d="M1182 417 H1190"/><text class="lb" x="1193" y="420.4">BOOT</text></g>
+<path class="pw" d="M1040 175 H1024"/>
+<text class="pn" x="1032" y="171" text-anchor="middle">13</text>
+<path class="gs" d="M1024 175 V180 M1017.5 180 H1030.5 M1020 183.5 H1028 M1022.25 187 H1025.75"/>
+<path class="pw" d="M1040 417 H1024"/>
+<text class="pn" x="1032" y="413" text-anchor="middle">14</text>
+<path class="gs" d="M1024 417 V422 M1017.5 422 H1030.5 M1020 425.5 H1028 M1022.25 429 H1025.75"/>
+<g class="dp"><path class="lead" d="M1300 200 V190"/><path class="rb" d="M1292 190 H1308"/><text class="lb" x="1300" y="183" text-anchor="middle">+5V0</text></g>
+<path class="w" d="M1300 200 V204"/>
+<path class="w" d="M1300 204 V214 M1300 222 V232"/><path class="pl" d="M1292 214 H1308 M1292 222 H1308"/><text class="rd" x="1312" y="216">C20</text><text class="rv" x="1312" y="227">4.7u</text>
+<path class="w" d="M1300 232 V248"/>
+<path class="gs" d="M1300 248 V253 M1293.5 253 H1306.5 M1296 256.5 H1304 M1298.25 260 H1301.75"/>
+<g class="dv"><path class="lead" d="M1240 322 H1232"/><text class="lb" x="1229" y="325.4" text-anchor="end">VSYNC_O</text></g>
+<path class="w" d="M1240 322 H1261"/>
+<rect class="cbody" x="1268" y="316.5" width="28" height="11" rx="1.5"/><path class="w" d="M1261 322 H1268 M1296 322 H1303"/><text class="rd" x="1282" y="312" text-anchor="middle">R23</text><text class="rv" x="1282" y="325.2" text-anchor="middle">47</text>
+<path class="w" d="M1303 322 H1314"/>
+<g class="dv"><path class="lead" d="M1314 322 H1322"/><text class="lb" x="1325" y="325.4">VSYNC</text></g>
+<g class="dv"><path class="lead" d="M1240 382 H1232"/><text class="lb" x="1229" y="385.4" text-anchor="end">HSYNC_O</text></g>
+<path class="w" d="M1240 382 H1261"/>
+<rect class="cbody" x="1268" y="376.5" width="28" height="11" rx="1.5"/><path class="w" d="M1261 382 H1268 M1296 382 H1303"/><text class="rd" x="1282" y="372" text-anchor="middle">R28</text><text class="rv" x="1282" y="385.2" text-anchor="middle">47</text>
+<path class="w" d="M1303 382 H1314"/>
+<g class="dv"><path class="lead" d="M1314 382 H1322"/><text class="lb" x="1325" y="385.4">HSYNC</text></g>
+<rect class="panel" x="920" y="524" width="480" height="320" rx="8"/><text class="ph" x="936" y="548">VIDEO DAC · WEIGHTED RESISTOR LADDER</text><text class="nt" x="936" y="566">Four GPIO bits per channel summed through 3k9 / 1k8 / 910 / 470 - an 8:4:2:1</text>
+<text class="nt" x="936" y="584">ratio into the 75 ohm monitor load. Twelve resistors, three colours.</text>
+<g class="d3"><path class="lead" d="M989 636 H981"/><text class="lb" x="978" y="639.4" text-anchor="end">R0</text></g>
+<rect class="cbody" x="996" y="630.5" width="28" height="11" rx="1.5"/><path class="w" d="M989 636 H996 M1024 636 H1031"/><text class="rd" x="1010" y="626" text-anchor="middle">R11</text><text class="rv" x="1010" y="639.2" text-anchor="middle">3k9</text>
+<path class="w" d="M1031 636 H1050"/>
+<g class="d3"><path class="lead" d="M989 676 H981"/><text class="lb" x="978" y="679.4" text-anchor="end">R1</text></g>
+<rect class="cbody" x="996" y="670.5" width="28" height="11" rx="1.5"/><path class="w" d="M989 676 H996 M1024 676 H1031"/><text class="rd" x="1010" y="666" text-anchor="middle">R1</text><text class="rv" x="1010" y="679.2" text-anchor="middle">1k8</text>
+<path class="w" d="M1031 676 H1050"/>
+<circle class="j" cx="1050" cy="676" r="2.4"/>
+<g class="d3"><path class="lead" d="M989 716 H981"/><text class="lb" x="978" y="719.4" text-anchor="end">R2</text></g>
+<rect class="cbody" x="996" y="710.5" width="28" height="11" rx="1.5"/><path class="w" d="M989 716 H996 M1024 716 H1031"/><text class="rd" x="1010" y="706" text-anchor="middle">R7</text><text class="rv" x="1010" y="719.2" text-anchor="middle">910</text>
+<path class="w" d="M1031 716 H1050"/>
+<circle class="j" cx="1050" cy="716" r="2.4"/>
+<g class="d3"><path class="lead" d="M989 756 H981"/><text class="lb" x="978" y="759.4" text-anchor="end">R3</text></g>
+<rect class="cbody" x="996" y="750.5" width="28" height="11" rx="1.5"/><path class="w" d="M989 756 H996 M1024 756 H1031"/><text class="rd" x="1010" y="746" text-anchor="middle">R18</text><text class="rv" x="1010" y="759.2" text-anchor="middle">470</text>
+<path class="w" d="M1031 756 H1050"/>
+<path class="w" d="M1050 636 V792"/>
+<circle class="j" cx="1050" cy="756" r="2.4"/>
+<g class="dv"><path class="lead" d="M1050 792 V800"/><text class="lb" x="1050" y="813" text-anchor="middle">RED</text></g>
+<g class="d3"><path class="lead" d="M1139 636 H1131"/><text class="lb" x="1128" y="639.4" text-anchor="end">G0</text></g>
+<rect class="cbody" x="1146" y="630.5" width="28" height="11" rx="1.5"/><path class="w" d="M1139 636 H1146 M1174 636 H1181"/><text class="rd" x="1160" y="626" text-anchor="middle">R12</text><text class="rv" x="1160" y="639.2" text-anchor="middle">3k9</text>
+<path class="w" d="M1181 636 H1200"/>
+<g class="d3"><path class="lead" d="M1139 676 H1131"/><text class="lb" x="1128" y="679.4" text-anchor="end">G1</text></g>
+<rect class="cbody" x="1146" y="670.5" width="28" height="11" rx="1.5"/><path class="w" d="M1139 676 H1146 M1174 676 H1181"/><text class="rd" x="1160" y="666" text-anchor="middle">R15</text><text class="rv" x="1160" y="679.2" text-anchor="middle">1k8</text>
+<path class="w" d="M1181 676 H1200"/>
+<circle class="j" cx="1200" cy="676" r="2.4"/>
+<g class="d3"><path class="lead" d="M1139 716 H1131"/><text class="lb" x="1128" y="719.4" text-anchor="end">G2</text></g>
+<rect class="cbody" x="1146" y="710.5" width="28" height="11" rx="1.5"/><path class="w" d="M1139 716 H1146 M1174 716 H1181"/><text class="rd" x="1160" y="706" text-anchor="middle">R8</text><text class="rv" x="1160" y="719.2" text-anchor="middle">910</text>
+<path class="w" d="M1181 716 H1200"/>
+<circle class="j" cx="1200" cy="716" r="2.4"/>
+<g class="d3"><path class="lead" d="M1139 756 H1131"/><text class="lb" x="1128" y="759.4" text-anchor="end">G3</text></g>
+<rect class="cbody" x="1146" y="750.5" width="28" height="11" rx="1.5"/><path class="w" d="M1139 756 H1146 M1174 756 H1181"/><text class="rd" x="1160" y="746" text-anchor="middle">R19</text><text class="rv" x="1160" y="759.2" text-anchor="middle">470</text>
+<path class="w" d="M1181 756 H1200"/>
+<path class="w" d="M1200 636 V792"/>
+<circle class="j" cx="1200" cy="756" r="2.4"/>
+<g class="dv"><path class="lead" d="M1200 792 V800"/><text class="lb" x="1200" y="813" text-anchor="middle">GREEN</text></g>
+<g class="d3"><path class="lead" d="M1289 636 H1281"/><text class="lb" x="1278" y="639.4" text-anchor="end">B0</text></g>
+<rect class="cbody" x="1296" y="630.5" width="28" height="11" rx="1.5"/><path class="w" d="M1289 636 H1296 M1324 636 H1331"/><text class="rd" x="1310" y="626" text-anchor="middle">R13</text><text class="rv" x="1310" y="639.2" text-anchor="middle">3k9</text>
+<path class="w" d="M1331 636 H1350"/>
+<g class="d3"><path class="lead" d="M1289 676 H1281"/><text class="lb" x="1278" y="679.4" text-anchor="end">B1</text></g>
+<rect class="cbody" x="1296" y="670.5" width="28" height="11" rx="1.5"/><path class="w" d="M1289 676 H1296 M1324 676 H1331"/><text class="rd" x="1310" y="666" text-anchor="middle">R14</text><text class="rv" x="1310" y="679.2" text-anchor="middle">1k8</text>
+<path class="w" d="M1331 676 H1350"/>
+<circle class="j" cx="1350" cy="676" r="2.4"/>
+<g class="d3"><path class="lead" d="M1289 716 H1281"/><text class="lb" x="1278" y="719.4" text-anchor="end">B2</text></g>
+<rect class="cbody" x="1296" y="710.5" width="28" height="11" rx="1.5"/><path class="w" d="M1289 716 H1296 M1324 716 H1331"/><text class="rd" x="1310" y="706" text-anchor="middle">R9</text><text class="rv" x="1310" y="719.2" text-anchor="middle">910</text>
+<path class="w" d="M1331 716 H1350"/>
+<circle class="j" cx="1350" cy="716" r="2.4"/>
+<g class="d3"><path class="lead" d="M1289 756 H1281"/><text class="lb" x="1278" y="759.4" text-anchor="end">B3</text></g>
+<rect class="cbody" x="1296" y="750.5" width="28" height="11" rx="1.5"/><path class="w" d="M1289 756 H1296 M1324 756 H1331"/><text class="rd" x="1310" y="746" text-anchor="middle">R22</text><text class="rv" x="1310" y="759.2" text-anchor="middle">470</text>
+<path class="w" d="M1331 756 H1350"/>
+<path class="w" d="M1350 636 V792"/>
+<circle class="j" cx="1350" cy="756" r="2.4"/>
+<g class="dv"><path class="lead" d="M1350 792 V800"/><text class="lb" x="1350" y="813" text-anchor="middle">BLUE</text></g>
+<rect class="panel" x="920" y="860" width="480" height="312" rx="8"/><text class="ph" x="936" y="884">LOCAL DECOUPLING · BUFFER SIDE</text><text class="nt" x="936" y="902">One pair per rail, sitting beside U5, U6 and U9.</text>
+<g class="dp"><path class="lead" d="M1040 960 V950"/><path class="rb" d="M1032 950 H1048"/><text class="lb" x="1040" y="943" text-anchor="middle">+3V3</text></g>
+<path class="w" d="M1000 960 H1080"/>
+<circle class="j" cx="1040" cy="960" r="2.4"/>
+<path class="w" d="M1000 960 V976"/>
+<path class="w" d="M1000 976 V986 M1000 994 V1004"/><path class="pl" d="M992 986 H1008 M992 994 H1008"/><text class="rd" x="1012" y="988">C18</text><text class="rv" x="1012" y="999">100n</text>
+<path class="w" d="M1000 1004 V1030"/>
+<path class="w" d="M1080 960 V976"/>
+<path class="w" d="M1080 976 V986 M1080 994 V1004"/><path class="pl" d="M1072 986 H1088 M1072 994 H1088"/><text class="rd" x="1092" y="988">C15</text><text class="rv" x="1092" y="999">100n</text>
+<path class="w" d="M1080 1004 V1030"/>
+<path class="w" d="M1000 1030 H1080"/>
+<circle class="j" cx="1040" cy="1030" r="2.4"/>
+<path class="gs" d="M1040 1030 V1035 M1033.5 1035 H1046.5 M1036 1038.5 H1044 M1038.25 1042 H1041.75"/>
+<g class="dp"><path class="lead" d="M1260 960 V950"/><path class="rb" d="M1252 950 H1268"/><text class="lb" x="1260" y="943" text-anchor="middle">+5V0</text></g>
+<path class="w" d="M1220 960 H1300"/>
+<circle class="j" cx="1260" cy="960" r="2.4"/>
+<path class="w" d="M1220 960 V976"/>
+<path class="w" d="M1220 976 V986 M1220 994 V1004"/><path class="pl" d="M1212 986 H1228 M1212 994 H1228"/><text class="rd" x="1232" y="988">C17</text><text class="rv" x="1232" y="999">100n</text>
+<path class="w" d="M1220 1004 V1030"/>
+<path class="w" d="M1300 960 V976"/>
+<path class="w" d="M1300 976 V986 M1300 994 V1004"/><path class="pl" d="M1292 986 H1308 M1292 994 H1308"/><text class="rd" x="1312" y="988">C16</text><text class="rv" x="1312" y="999">100n</text>
+<path class="w" d="M1300 1004 V1030"/>
+<path class="w" d="M1220 1030 H1300"/>
+<circle class="j" cx="1260" cy="1030" r="2.4"/>
+<path class="gs" d="M1260 1030 V1035 M1253.5 1035 H1266.5 M1256 1038.5 H1264 M1258.25 1042 H1261.75"/>
+<rect class="panel" x="1420" y="88" width="312" height="286" rx="8"/><text class="ph" x="1436" y="112">LEGEND</text>
+<g class="d5"><path class="rb" d="M1444 140 H1466"/><text class="lb" x="1476" y="143.6">host side, 5 V</text></g>
+<text class="nt" x="1476" y="157">no suffix: /CSR, CD0, MODE</text>
+<g class="d3"><path class="rb" d="M1444 180 H1466"/><text class="lb" x="1476" y="183.6">MCU side, 3.3 V</text></g>
+<text class="nt" x="1476" y="197">_L suffix: /CSR_L, CD0_L</text>
+<g class="dv"><path class="rb" d="M1444 220 H1466"/><text class="lb" x="1476" y="223.6">analogue video</text></g>
+<text class="nt" x="1476" y="237">RGB and sync after the ladder</text>
+<g class="dp"><path class="rb" d="M1444 260 H1466"/><text class="lb" x="1476" y="263.6">supply rail</text></g>
+<text class="nt" x="1476" y="277">+5V0, +3V3, VDP+5V0</text>
+<path class="rule" d="M1444 292 H1708"/>
+<text class="nd" x="1444" y="312">The _L suffix is the MCU pin, not the</text>
+<text class="nd" x="1444" y="326">level-shifted host signal. This reads</text>
+<text class="nd" x="1444" y="340">backwards to almost everyone once.</text>
+<rect class="panel" x="1420" y="390" width="312" height="590" rx="8"/><text class="ph" x="1436" y="414">NOTES</text>
+<text class="nh" x="1444" y="434">Three buffers, three jobs</text>
+<text class="nd" x="1444" y="449">U6 (LVC245, 3V3) takes host control lines</text>
+<text class="nd" x="1444" y="462">in. U5 (HC245, 5 V) is the data</text>
+<text class="nd" x="1444" y="475">transceiver. U9 (AHC126, 5 V) drives the</text>
+<text class="nd" x="1444" y="488">clocks, /INT and RST back out to the host.</text>
+<text class="nh" x="1444" y="513">/BOE is static, DIR is not</text>
+<text class="nd" x="1444" y="528">U9 channel 3 ties 3A to GND and gates it</text>
+<text class="nd" x="1444" y="541">with RST, so /BOE sits low the whole time</text>
+<text class="nd" x="1444" y="554">the host is running; R29 only floats it</text>
+<text class="nd" x="1444" y="567">high during reset. DIR (= /CSR_L) is the</text>
+<text class="nd" x="1444" y="580">only per-cycle bus control on the board.</text>
+<text class="nh" x="1444" y="605">One data hop on v2.0</text>
+<text class="nd" x="1444" y="620">v1.3 ran host - U5 - U4 - MCU. v2.0 drops</text>
+<text class="nd" x="1444" y="633">U4: the U5 B side lands straight on the</text>
+<text class="nd" x="1444" y="646">RP2354A. About 4 ns less lag against a</text>
+<text class="nd" x="1444" y="659">100 ns tsu(D-WH) budget - not a difference</text>
+<text class="nd" x="1444" y="672">that shows up in host compatibility.</text>
+<text class="nh" x="1444" y="697">SB1 / SB2</text>
+<text class="nd" x="1444" y="712">Solder bridges. Cut one to stop driving</text>
+<text class="nd" x="1444" y="725">CPUCLK or GROMCLK into a host that</text>
+<text class="nd" x="1444" y="738">already generates its own.</text>
+<text class="nh" x="1444" y="763">The ground comb</text>
+<text class="nd" x="1444" y="778">FPC odd pins 3-11 alternate with the RGB</text>
+<text class="nd" x="1444" y="791">and sync lines so every signal has a</text>
+<text class="nd" x="1444" y="804">return next to it down the flat-flex.</text>
+<rect class="panel" x="1420" y="996" width="312" height="176" rx="8"/><text class="ph" x="1436" y="1020"></text>
+<text class="wm" x="1444" y="1042">PICO9918</text>
+<path class="rule" d="M1444 1058 H1708"/>
+<text class="tk" x="1444" y="1080">REVISION</text>
+<text class="tb" x="1708" y="1080" text-anchor="end">2.0</text>
+<text class="tk" x="1444" y="1096">SHEET</text>
+<text class="tb" x="1708" y="1096" text-anchor="end">1 of 2</text>
+<text class="tk" x="1444" y="1112">DATE</text>
+<text class="tb" x="1708" y="1112" text-anchor="end">2026-03-09</text>
+<text class="tk" x="1444" y="1128">COMPANY</text>
+<text class="tb" x="1708" y="1128" text-anchor="end">Troy Schrapel</text>
+<text class="tk" x="1444" y="1144">DRAWN BY</text>
+<text class="tb" x="1708" y="1144" text-anchor="end">visrealm</text>
+<text class="nt" x="1444" y="1164">redrawn from pico9918-v2-0-sheet1</text>
+</svg>

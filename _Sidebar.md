@@ -5,6 +5,7 @@
 **Hardware**
 * [[Hardware]]
 * [[Hardware Setup]]
+* [[Schematics]]
 * [Digital AV (HDMI) Dongle](Digital-AV-Dongle)
 * [[SCART AV Dongle]]
 * [[TI-99 4A No-Cut Mod]]

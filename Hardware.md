@@ -1,6 +1,6 @@
 # Hardware
 
-There are three main variants of the PICO9918 hardware. Schematics and Gerbers for all working revisions are available in the [pcb/](https://github.com/visrealm/pico9918/tree/main/pcb) directory of the repository.
+There are three main variants of the PICO9918 hardware. Schematics and Gerbers for all working revisions are available in the [pcb/](https://github.com/visrealm/pico9918/tree/main/pcb) directory of the repository. The PRO v2.0 schematic is also redrawn sheet by sheet in [[Schematics]].
 
 ## Hardware Variants
 
@@ -34,7 +34,7 @@ The [v0.3 board is also available as a PCBWay Project](https://www.pcbway.com/pr
 
 How the pieces fit together on the two current revisions. Signals are drawn as groups rather than individual lines, and the two diagrams share a layout so the differences line up.
 
-Both are SVG - click either one to open it full size (ctrl-click or middle-click for a new tab).
+Both are SVG - click either one to open it full size (ctrl-click or middle-click for a new tab). For the v2.0 circuit at component level rather than block level, see [[Schematics]].
 
 ### v1.3 (RP2040)
 
