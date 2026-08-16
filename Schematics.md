@@ -1,10 +1,10 @@
 # Schematics
 
-The PRO v2.0 schematic, redrawn as two SVG sheets. Same circuit, same reference designators, same pin numbers as the KiCad plot - the difference is that nets are coloured by which side of the level shifters they live on, and the parts that are easy to misread carry a note next to them.
+The PRO v2.0 schematic, redrawn as two sheets. Same circuit, same reference designators, same pin numbers as the EasyEDA sheets - the difference is that nets are coloured by which side of the level shifters they live on, and the parts that are easy to misread carry a note next to them.
 
-The authoritative source is still the KiCad output: [pico9918_v2_0_schematic.pdf](https://github.com/visrealm/pico9918/blob/main/pcb/v2.0/pico9918_v2_0_schematic.pdf), alongside the BOM, pick-and-place and Gerbers in [pcb/v2.0/](https://github.com/visrealm/pico9918/tree/main/pcb/v2.0). Earlier revisions have their own schematic PDFs in the same place.
+The authoritative source is still the EasyEDA export: [pico9918_v2_0_schematic.pdf](https://github.com/visrealm/pico9918/blob/main/pcb/v2.0/pico9918_v2_0_schematic.pdf), alongside the BOM, pick-and-place and Gerbers in [pcb/v2.0/](https://github.com/visrealm/pico9918/tree/main/pcb/v2.0). Earlier revisions have their own schematic PDFs in the same place.
 
-Both sheets are SVG - click either one to open it full size (ctrl-click or middle-click for a new tab). They are too dense to read at page width.
+Click either sheet to open it full size (ctrl-click or middle-click for a new tab). They are too dense to read at page width.
 
 ## Reading the sheets
 
@@ -23,7 +23,7 @@ The `_L` suffix means the signal **at the MCU pin**, not a level-shifted host si
 
 The host half. H1 to H4 are drawn on the DIP-40 grid they physically occupy, so each pin is labelled with the socket position it lands in. Then the three buffers that stand between a 5 V socket and a 3.3 V part - U6 for control in, U5 for data, U9 for clocks and interrupt out - and on the right the FFC connector with the twelve-resistor RGB ladder.
 
-The `/CSR` delay chain is called out as a separate inset, because the way it is drawn in the KiCad plot (three straps crossing the chip body) is almost impossible to follow. See [[Host Bus Timing]] for what those extra hops buy.
+The `/CSR` delay chain is called out as a separate inset, because the way it is drawn on the original sheet (three straps crossing the chip body) is almost impossible to follow. See [[Host Bus Timing]] for what those extra hops buy.
 
 ## Sheet 2 - MCU, power, clock, USB
 
