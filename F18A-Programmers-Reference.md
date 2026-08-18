@@ -13,7 +13,7 @@ When F18A mode is active, the GPU can access a 16-bit address space. The followi
 | Address Range | Size | Contents |
 |---------------|------|----------|
 | `0x0000`-`0x3FFF` | 16 KB | Base VRAM (standard TMS9918A compatible) |
-| `0x4000`-`0x4FFF` | 4 KB | GRAM - GPU RAM. The default GPU program is preloaded at both `0x4000` and `0x4800` |
+| `0x4000`-`0x4FFF` | 4 KB | GRAM - GPU RAM. All 4KB is real RAM here **(PICO9918)**; on an F18A only the low 2KB exists and `0x4800`-`0x4FFF` is a mirror of it. The default GPU program is preloaded at both `0x4000` and `0x4800` so that code written for either address finds it |
 | `0x5000`-`0x507F` | 128 B | PRAM - Palette RAM (64 entries x 2 bytes) |
 | `0x5080`-`0x5FFF` | ~4 KB | GRAM1b - free RAM **(PICO9918)** |
 | `0x6000`-`0x603F` | 64 B | VREG - VDP Registers (memory-mapped, read/write) |
@@ -27,10 +27,11 @@ When F18A mode is active, the GPU can access a 16-bit address space. The followi
 | `0xB010`-`0xFFFD` | ~20 KB | GRAM4 **(PICO9918)** |
 | `0xFFFE`-`0xFFFF` | 2 B | GPU workspace register R0 - **not free** |
 
-Every address in the 64KB space is backed by real RAM on the PICO9918, so the gaps between the defined regions are usable as additional GPU RAM **(PICO9918)**. Two cautions:
+Every address in the 64KB space is backed by real RAM on the PICO9918, so the gaps between the defined regions are usable as additional GPU RAM **(PICO9918)**. Three cautions:
 
 * The GPU's workspace pointer is `0xFFFE`, so the last two bytes of GRAM4 hold R0. Writing there corrupts the running program's R0.
 * Writes anywhere in `0x8000`-`0x801F` are trapped in order to detect a DMA trigger, so that page must not be used as general RAM.
+* Because every address is real RAM, the F18A's region mirrors are not reproduced. An F18A decodes GRAM, the palette and the VDP registers on the top nibble alone, so each one repeats through its 4KB region: the 128-byte palette, for instance, can be reached at 32 different addresses between `0x5000` and `0x5FFF`. Here only the canonical address works, and a mirror alias reads or writes unrelated RAM. Address the palette at `0x5000 + index * 2` and the registers at `0x6000 + register`.
 
 The base VRAM at `0x0000`-`0x3FFF` remains accessible via the standard VRAM address mask (`0x3FFF`) for normal TMS9918A operations. The extended address space is only accessible to the GPU. The display hardware also only ever fetches name, colour, pattern, sprite and bitmap data from the low 16KB, whatever the GPU can address.
 
@@ -69,60 +70,75 @@ Status register 1 returns `0xE8` when F18A mode is available (`0xE0` = F18A iden
 
 All 64 registers at a glance. Registers marked *unused* are decoded but ignored: writing them has no effect. Defaults are the values after power-on or after a register reset (R50 bit 7).
 
-| Reg | Name | Default | Purpose |
-|-----|------|---------|---------|
-| 0 | Mode Control 1 | `0x00` | M3/M4/M5 mode bits, horizontal interrupt enable, external VDP |
-| 1 | Mode Control 2 | `0x40` | Blanking, vertical interrupt enable, M1/M2, sprite size and magnification |
-| 2 | Name Table base | `0x00` | Tile layer 1 name table |
-| 3 | Colour Table base | `0x10` | Tile layer 1 colour table, or attribute table in ECM1-3 |
-| 4 | Pattern Table base | `0x01` | Shared by both tile layers |
-| 5 | Sprite Attribute Table base | `0x0A` | |
-| 6 | Sprite Pattern Table base | `0x02` | |
-| 7 | Foreground / Background colour | `0xF2` | Text foreground, backdrop and border |
-| 8-9 | *unused* | - | |
-| 10 | Name Table 2 base | `0x00` | Tile layer 2 |
-| 11 | Colour Table 2 base | `0x00` | Tile layer 2 colour or attribute table |
-| 12-14 | *unused* | - | |
-| 15 | Status Register Select | `0x00` | Also the timing counter controls |
-| 16-18 | *unused* | - | |
-| 19 | Horizontal Interrupt Line | `0x00` | 0 disables |
-| 20-23 | *unused* | - | |
-| 24 | Palette Select | `0x00` | Per-layer palette select |
-| 25 | Tile 2 Horizontal Scroll | `0x00` | |
-| 26 | Tile 2 Vertical Scroll | `0x00` | |
-| 27 | Tile 1 Horizontal Scroll | `0x00` | |
-| 28 | Tile 1 Vertical Scroll | `0x00` | |
-| 29 | Page Size and Pattern Offset | `0x00` | |
-| 30 | Max Sprites Per Scanline | 32 | Power-on value comes from the [[Configurator]] sprites-per-scanline option (4, 8, 16 or 32) |
-| 31 | Bitmap Layer Control | `0x00` | |
-| 32 | Bitmap Layer base address | `0x00` | |
-| 33 | Bitmap Layer X position | `0x00` | |
-| 34 | Bitmap Layer top row | `0x00` | |
-| 35 | Bitmap Layer width | `0x00` | |
-| 36 | Bitmap Layer height | `0x00` | |
-| 37-46 | *unused* | - | |
-| 47 | Palette Data Port Control | `0x00` | |
-| 48 | VRAM Address Increment | `0x01` | |
-| 49 | Enhanced Features 1 | `0x00` | Tile 2 enable, row 30, ECM levels, sprite Y mode |
-| 50 | Enhanced Features 2 | `0x00` | Reset, GPU triggers, tile 1 disable, sprite reporting, scanlines, attributes, tile 2 priority |
-| 51 | Max Sprites Per Frame | 32 | |
-| 52-53 | *unused* | - | |
-| 54 | GPU Program Counter MSB | `0x40` | |
-| 55 | GPU Program Counter LSB | `0x00` | Writing triggers the GPU |
-| 56 | GPU Control | `0x00` | |
-| 57 | F18A Unlock | `0x00` | |
-| 58 | Configuration Option Index | `0x00` | **(PICO9918)** |
-| 59 | Configuration Option Value | `0x00` | **(PICO9918)** |
-| 60-62 | *unused* | - | |
-| 63 | Firmware Update Control | `0x00` | **(PICO9918)** |
+| Reg | Hex | Name | Default | Purpose |
+|-----|-----|------|---------|---------|
+| 0 | `0x00` | Mode Control 1 | `0x00` | M3/M4/M5 mode bits, horizontal interrupt enable, external VDP |
+| 1 | `0x01` | Mode Control 2 | `0x40` | Blanking, vertical interrupt enable, M1/M2, sprite size and magnification |
+| 2 | `0x02` | Name Table base | `0x00` | Tile layer 1 name table |
+| 3 | `0x03` | Colour Table base | `0x10` | Tile layer 1 colour table, or attribute table in ECM1-3 |
+| 4 | `0x04` | Pattern Table base | `0x01` | Shared by both tile layers |
+| 5 | `0x05` | Sprite Attribute Table base | `0x0A` | |
+| 6 | `0x06` | Sprite Pattern Table base | `0x02` | |
+| 7 | `0x07` | Foreground / Background colour | `0xF2` | Text foreground, backdrop and border |
+| 8-9 | `0x08`-`0x09` | *unused* | - | |
+| 10 | `0x0A` | Name Table 2 base | `0x00` | Tile layer 2 |
+| 11 | `0x0B` | Colour Table 2 base | `0x00` | Tile layer 2 colour or attribute table |
+| 12-14 | `0x0C`-`0x0E` | *unused* | - | |
+| 15 | `0x0F` | Status Register Select | `0x00` | Also the timing counter controls |
+| 16-18 | `0x10`-`0x12` | *unused* | - | |
+| 19 | `0x13` | Horizontal Interrupt Line | `0x00` | 0 disables |
+| 20-23 | `0x14`-`0x17` | *unused* | - | |
+| 24 | `0x18` | Palette Select | `0x00` | Per-layer palette select |
+| 25 | `0x19` | Tile 2 Horizontal Scroll | `0x00` | |
+| 26 | `0x1A` | Tile 2 Vertical Scroll | `0x00` | |
+| 27 | `0x1B` | Tile 1 Horizontal Scroll | `0x00` | |
+| 28 | `0x1C` | Tile 1 Vertical Scroll | `0x00` | |
+| 29 | `0x1D` | Page Size and Pattern Offset | `0x00` | |
+| 30 | `0x1E` | Max Sprites Per Scanline | 32 | Power-on value comes from the [[Configurator]] sprites-per-scanline option (4, 8, 16 or 32) |
+| 31 | `0x1F` | Bitmap Layer Control | `0x00` | |
+| 32 | `0x20` | Bitmap Layer base address | `0x00` | |
+| 33 | `0x21` | Bitmap Layer X position | `0x00` | |
+| 34 | `0x22` | Bitmap Layer top row | `0x00` | |
+| 35 | `0x23` | Bitmap Layer width | `0x00` | |
+| 36 | `0x24` | Bitmap Layer height | `0x00` | |
+| 37-46 | `0x25`-`0x2E` | *unused* | - | |
+| 47 | `0x2F` | Palette Data Port Control | `0x00` | |
+| 48 | `0x30` | VRAM Address Increment | `0x01` | |
+| 49 | `0x31` | Enhanced Features 1 | `0x00` | Tile 2 enable, row 30, ECM levels, sprite Y mode |
+| 50 | `0x32` | Enhanced Features 2 | `0x00` | Reset, GPU triggers, tile 1 disable, sprite reporting, scanlines, attributes, tile 2 priority |
+| 51 | `0x33` | Max Sprites Per Frame | 32 | |
+| 52-53 | `0x34`-`0x35` | *unused* | - | |
+| 54 | `0x36` | GPU Program Counter MSB | `0x40` | |
+| 55 | `0x37` | GPU Program Counter LSB | `0x00` | Writing triggers the GPU |
+| 56 | `0x38` | GPU Control | `0x00` | |
+| 57 | `0x39` | F18A Unlock | `0x00` | |
+| 58 | `0x3A` | Configuration Option Index | `0x00` | **(PICO9918)** |
+| 59 | `0x3B` | Configuration Option Value | `0x00` | **(PICO9918)** |
+| 60-62 | `0x3C`-`0x3E` | *unused* | - | |
+| 63 | `0x3F` | Firmware Update Control | `0x00` | **(PICO9918)** |
 
 VDP registers cannot be read back through the host interface. The GPU can read and write all of them at `0x6000`-`0x603F`.
 
 ## Standard Registers (R00-R07)
 
-These registers are always accessible, whether locked or unlocked.
+These eight registers are the original TMS9918A set, and they are always accessible whether locked or unlocked.
+
+Two of them (R00 and R01) select the display mode and hold the global control bits. The other six describe where things live: the VDP has no fixed memory map, so the programmer places every table in VRAM and tells the VDP where it went. Each register holds only the **high** bits of its table's address, because the hardware supplies the low bits itself as it walks the table. That is why every table has a minimum alignment.
+
+| Register | Points at | What it holds | Size | Alignment |
+|---|---|---|---|---|
+| R02 | Name table | One tile name per screen cell | 768 bytes, 960 in row 30 | 1KB |
+| R03 | Colour table | Tile colours, or an attribute byte per tile in ECM1-3 | 32 bytes to 6KB, mode dependent | 64 bytes |
+| R04 | Pattern table | 8 bytes of bitmap per tile shape | 2KB per bitplane | 2KB |
+| R05 | Sprite attribute table | 4 bytes per sprite | 128 bytes | 128 bytes |
+| R06 | Sprite pattern table | 8 bytes of bitmap per sprite shape | 2KB per bitplane | 2KB |
+| R07 | Not an address | Two colour indices | | |
+
+The name table is the screen, the pattern table is the font, and the colour table says what colour to paint it in. Sprites repeat the same idea with their own two tables.
 
 ### Register 00 (0x00) - Mode Control 1
+
+The first of the two mode registers. Its mode bits are the high half of the mode selection (the rest are in R01); the remaining bits are the horizontal interrupt enable and the external video input.
 
 | Bit | Name | Description |
 |-----|------|-------------|
@@ -144,6 +160,8 @@ With IE1 clear, R19 still sets the HF flag but `/INT` is never asserted, so the 
 
 ### Register 01 (0x01) - Mode Control 2
 
+The second mode register. Besides the two low mode bits it carries the display enable, the frame interrupt enable, and the two sprite bits that apply to every sprite at once.
+
 | Bit | Name | Description |
 |-----|------|-------------|
 | 7 | RAM | RAM size (0 = 4KB, 1 = 16KB). Ignored - memory is always 16KB |
@@ -154,6 +172,10 @@ With IE1 clear, R19 still sets the HF flag but `/INT` is never asserted, so the 
 | 2 | - | Reserved (0) |
 | 1 | SI | Sprite size (0 = 8x8, 1 = 16x16) |
 | 0 | MAG | Sprite magnification (0 = 1x, 1 = 2x) |
+
+**BL** blanks the display to the backdrop colour. It does not stop the VDP or affect VRAM access, and the interrupts keep running: it simply hides the picture, which on original hardware is the polite way to load a screen without showing the process.
+
+**SI** and **MAG** are global, resizing every sprite at once. Magnification doubles each sprite pixel, so a magnified 16x16 sprite covers 32x32 screen pixels while still using 32 bytes of pattern data. When unlocked, individual sprites can override SI - see [Extended Sprite Attribute Byte 3](#extended-sprite-attribute-byte-3).
 
 **Display mode selection (M1-M4 bits):**
 
@@ -167,15 +189,31 @@ With IE1 clear, R19 still sets the HF flag but `/INT` is never asserted, so the 
 
 ### Register 02 (0x02) - Name Table Base Address
 
+The name table is the screen map: one byte per character cell, in reading order, left to right and then top to bottom. Each byte is a tile *name*, an index into the pattern table, so the name table is what you write to put a character on the screen.
+
 | Bits | Description |
 |------|-------------|
 | 3-0 | Name table address bits 13-10 |
 
 Address = `(R02 & 0x0F) << 10`
 
+A row is 32 bytes in the graphics modes, or 40 or 80 bytes in the text modes, so a 24-row screen occupies 768, 960 or 1920 bytes. The graphics-mode page is nevertheless a full 1KB (32 columns x 32 rows), which leaves eight rows below a 24-row display that are addressable but never displayed. [Scrolling](#scrolling) can reach them, and bits 1-0 double as the scroll page bits.
+
 In 80-column text mode, bits 1-0 are ignored while locked, limiting the name table to 4KB boundaries for 9938 compatibility. All four bits are used once unlocked, so the T80 name table can sit on any 1KB boundary.
 
 ### Register 03 (0x03) - Color Table Base Address
+
+The colour table gives the tiles their colours. How much of it is used, and what a single entry covers, changes completely with the mode:
+
+| Mode | One entry covers | Table size | Entry format |
+|---|---|---|---|
+| Graphics I | Eight consecutive patterns (`name >> 3`) | 32 bytes | Foreground in bits 7-4, background in bits 3-0 |
+| Graphics II | One row of one pattern, in parallel with the pattern table | Up to 6KB | Foreground in bits 7-4, background in bits 3-0 |
+| Multicolor | Nothing, the table is unused | - | Colours come from the pattern table instead |
+| Text 40/80 | Nothing, unless position attributes (R50 bit 1) are on | - | R07 supplies both colours |
+| ECM1-3 | One tile, or one screen position | 256 bytes up to name table size | An [attribute byte](#tile-attribute-byte-ecm1-3) |
+
+In Graphics I that is only 32 bytes for the whole screen, which is the mode's defining limitation: patterns 0-7 share one foreground and background pair, patterns 8-15 share the next, and so on. Graphics II removes the limit by giving every pattern row its own colour byte. A colour index of 0 in either nibble is transparent and lets the backdrop through.
 
 | Mode | Bits Used | Address Calculation |
 |------|-----------|-------------------|
@@ -184,22 +222,78 @@ In 80-column text mode, bits 1-0 are ignored while locked, limiting the name tab
 | Multicolor | 7-0 | `R03 << 6` |
 | ECM1-3 | 7-0 | `R03 << 6` - the table becomes an [attribute table](#attribute-table-addressing) |
 
-In Graphics II the remaining bits are not part of the base address, they are masks: bits 6-5 mask which of the three pattern/colour thirds come from page 0, and bits 4-0 mask the tile name before it indexes the table.
+In Graphics II the remaining bits are not part of the base address, they are masks: bits 6-5 mask which of the three colour thirds come from the first third, and bits 4-0 mask the tile name before it indexes **both** the colour table and the pattern table. See [Graphics II: three tables in one](#graphics-ii-three-tables-in-one).
 
 ### Register 04 (0x04) - Pattern Table Base Address
 
+The pattern table holds the tile shapes. Each pattern is 8 bytes, one byte per row, most significant bit leftmost, so 256 patterns fill 2KB. A name table byte of `n` selects the eight bytes at `base + n * 8`, and the display reads the one byte matching the scanline's position within the cell.
+
+Both tile layers share this one table. In ECM1-3 each extra bitplane is a further block above the base, spaced by R29's tile pattern offset - see [ECM Pattern Table Layout](#ecm-pattern-table-layout).
+
 | Mode | Bits Used | Address Calculation |
 |------|-----------|-------------------|
-| Graphics I | 2-0 | `(R04 & 0x07) << 11` |
-| Graphics II | 2 only | `(R04 & 0x04) << 11` (bits 1-0 mask the page third) |
+| Graphics I, Multicolor, Text 40/80 | 2-0 | `(R04 & 0x07) << 11` |
+| Graphics II | 2 only | `(R04 & 0x04) << 11` - bits 1-0 become masks, see below |
+
+#### Graphics II: three tables in one
+
+Graphics II exists to escape the 256-pattern limit. The screen is divided into three **thirds** of eight rows each, and each third gets its own 2KB pattern table and its own 2KB colour table. That is 3 x 256 = 768 patterns, exactly one per cell of a 32x24 screen, so every cell of the display can be unique - which is how the mode gets used to draw full-screen bitmaps.
+
+The address is assembled from four fields rather than added together:
+
+```
+                bit  13   12   11 10        3 2   0
+                    +----+-------+-----------+-----+
+pattern address =   | H  | third |   name    | row |
+                    +----+-------+-----------+-----+
+                       |      |        |        |
+   R04 bit 2 ----------+      |        |        +---- scanline & 7
+   (which 8KB half)           |        |
+                              |        +------------- name table byte, ANDed
+   display row 0-7   -> 0     |                       with R03 bits 4-0
+   display row 8-15  -> 1 ----+
+   display row 16-23 -> 2       third is ANDed with R04 bits 1-0
+```
+
+So **R04 bits 1-0 are not address bits, they are an AND mask applied to the third number**. With both set, the three thirds sit 2KB apart as usual. Clearing one forces the thirds it covers to fall back on the first third's table, and that is the VRAM saving: a screen that repeats the same 256 patterns in every third has no need of three copies of them.
+
+| R04 bits 1-0 | Rows 0-7 | Rows 8-15 | Rows 16-23 | Pattern data needed |
+|---|---|---|---|---|
+| `11` | base | base + `0x0800` | base + `0x1000` | 6KB, three independent thirds |
+| `01` | base | base + `0x0800` | base | 4KB, bottom third repeats the top |
+| `10` | base | base | base + `0x1000` | 4KB, top two thirds shared, 2KB hole at `+0x0800` |
+| `00` | base | base | base | 2KB, one table for the whole screen |
+
+The colour table works the same way, one bit at a time, using **R03 bits 6-5** in place of R04 bits 1-0 (bit 6 masks the `0x1000` step, bit 5 the `0x0800` step). The two are independent, so a screen can share pattern thirds while keeping three separate colour thirds, or the reverse.
+
+Common setups:
+
+| R04 | R03 | Result |
+|---|---|---|
+| `0x03` | `0xFF` | Standard Graphics II. Patterns at `0x0000`-`0x17FF`, colours at `0x2000`-`0x37FF`, 12KB in total |
+| `0x00` | `0x9F` | One shared 2KB pattern table at `0x0000` and one shared 2KB colour table at `0x2000`, 4KB in total |
+| `0x03` | `0x9F` | Three pattern thirds, one shared colour third |
+| `0x00` | `0xFF` | One shared pattern third, three colour thirds - the same 256 shapes recoloured per third |
+
+> **Keep R03 bits 4-0 set.** Those five bits mask the tile *name* for the pattern table as well as the colour table, so they are not part of the colour table's address at all. Clearing them silently truncates the pattern names too: `R03 = 0x80` leaves a name mask of `0x07`, and only patterns 0-7 can ever be drawn. Use `0x1F` in those bits unless you are deliberately folding the name space down.
+
+In row 30 mode the six extra rows behave as a fourth third at `+0x1800`, so a full 30-row Graphics II screen would want 8KB of patterns and 8KB of colours: the entire 16KB, with nothing left for the name table. Row 30 and Graphics II therefore have to share thirds.
 
 ### Register 05 (0x05) - Sprite Attribute Table Base Address
 
+The sprite attribute table is the sprite list: four bytes per sprite - Y, X, pattern name, and colour plus flags - for 32 sprites, so 128 bytes. Sprites are processed in table order, and that order is also their priority: sprite 0 is drawn in front of sprite 1.
+
 Address = `(R05 & 0x7F) << 7`
+
+The list can end early. A Y value of `0xD0` terminates it, so unused sprites cost nothing, and R51 caps how many entries are processed per frame regardless. In row 30 mode the `0xD0` terminator is disabled - see [Row 30 Mode Sprites](#row-30-mode-sprites). For the meaning of the fourth byte, see [Extended Sprite Attribute Byte 3](#extended-sprite-attribute-byte-3).
 
 ### Register 06 (0x06) - Sprite Pattern Table Base Address
 
+The sprite shapes, laid out exactly like the tile pattern table: 8 bytes per 8x8 pattern, 256 patterns in 2KB. It is a separate table from the tile patterns, though nothing stops both registers pointing at the same place.
+
 Address = `(R06 & 0x07) << 11`
+
+A 16x16 sprite (R01 bit 1, or the per-sprite size bit) is built from four consecutive patterns, 32 bytes, ordered as the left half top to bottom followed by the right half top to bottom. The low two bits of the sprite's name are ignored in that mode, so 16x16 sprite names effectively step by 4.
 
 ### Register 07 (0x07) - Foreground / Background Color
 
@@ -207,6 +301,10 @@ Address = `(R06 & 0x07) << 11`
 |------|-------------|
 | 7-4 | Foreground color (text mode) |
 | 3-0 | Background / border color |
+
+The low nibble is the **backdrop**: it fills the border around the display and shows through wherever every layer has left a transparent pixel, in every mode. It is what gives colour index 0 its appearance, and it is the last layer in the [compositing](#compositing-and-layer-priority) order.
+
+The high nibble is the text foreground colour and applies only to the two text modes, where it colours the set pixels of each character. It is unused in the graphics modes, which take their foreground from the colour table instead.
 
 ## F18A Enhanced Registers (R08-R63)
 
@@ -270,7 +368,7 @@ Selects which of the four 16-color palettes is used for each rendering layer. In
 | 7-3 | Horizontal tile offset (0-31 tiles) |
 | 2-0 | Horizontal pixel offset (0-7 pixels) |
 
-Controls the horizontal scroll position for tile layer 2.
+Horizontal scroll position for tile layer 2, as a single 0-255 pixel value split across the two fields. The value moves the *window* to the right over the name table, so the picture on screen moves **left** as the register increases. See [Scrolling](#scrolling).
 
 ### Register 26 (0x1A) - Tile 2 Vertical Scroll
 
@@ -278,7 +376,7 @@ Controls the horizontal scroll position for tile layer 2.
 |------|-------------|
 | 7-0 | Vertical scroll offset (0-255 pixels) |
 
-Vertical pixel scroll offset for tile layer 2. The value is added directly to the Y position. When the result exceeds the display height (192 or 240 in row-30 mode), it wraps and may trigger a page swap (see R29 bit 4).
+Vertical scroll position for tile layer 2, in pixels. The value is added to the display row, so the picture moves **up** as the register increases. Crossing the bottom of the display wraps back to the top and can swap to the second vertical page (R29 bit 4). See [Scrolling](#scrolling).
 
 ### Register 27 (0x1B) - Tile 1 Horizontal Scroll
 
@@ -287,7 +385,7 @@ Vertical pixel scroll offset for tile layer 2. The value is added directly to th
 | 7-3 | Horizontal tile offset (0-31 tiles) |
 | 2-0 | Horizontal pixel offset (0-7 pixels) |
 
-Controls the horizontal scroll position for tile layer 1. Same format as R25.
+Horizontal scroll position for tile layer 1. Same format and direction as R25.
 
 ### Register 28 (0x1C) - Tile 1 Vertical Scroll
 
@@ -295,7 +393,7 @@ Controls the horizontal scroll position for tile layer 1. Same format as R25.
 |------|-------------|
 | 7-0 | Vertical scroll offset (0-255 pixels) |
 
-Vertical pixel scroll offset for tile layer 1. Same behavior as R26.
+Vertical scroll position for tile layer 1. Same behaviour as R26, with the page swap controlled by R29 bit 0.
 
 ### Register 29 (0x1D) - Page Size and Pattern Offset Control
 
@@ -307,6 +405,8 @@ Vertical pixel scroll offset for tile layer 1. Same behavior as R26.
 | 3-2 | TPGS | Tile pattern generator offset size (11=256, 10=512, 01=1K, 00=2K bytes) |
 | 1 | HPSIZE1 | Tile 1 horizontal page size (0 = 1 page, 1 = 2 pages / 64 tiles wide) |
 | 0 | VPSIZE1 | Tile 1 vertical page size (0 = 1 page, 1 = 2 pages / Y page swap) |
+
+One register with two unrelated jobs. The four page size bits decide how big the scrollable area is for each tile layer, and are covered under [Scrolling](#scrolling).
 
 The pattern generator offset size controls the byte offset between ECM bitplanes: `ecmOffset = 0x800 >> SPGS` for sprites, `ecmOffset = 0x800 >> TPGS` for tiles. This determines how far apart each additional bitplane is stored in the pattern table.
 
@@ -740,10 +840,7 @@ The F18A supports two independent tile layers when unlocked.
 
 The standard tile layer, using the normal name table (R02) and pattern table (R04). Enhanced features:
 
-* **Horizontal scroll:** R27 (tile + pixel offset)
-* **Vertical scroll:** R28 (0-255 pixel offset)
-* **Horizontal page size:** R29 bit 1 (0 = 1 page / 32 tiles, 1 = 2 pages / 64 tiles wide)
-* **Vertical page size:** R29 bit 0 (enables Y page swap on vertical scroll overflow)
+* **Scrolling:** R27 horizontal, R28 vertical, page sizes in R29 bits 1-0 - see [Scrolling](#scrolling)
 * **ECM:** R49 bits 5-4, shared with tile layer 2
 * **Row 30 mode:** R49 bit 6 extends display to 30 rows (240 pixels)
 * **Doubled rows:** R00 bit 3, see [Double-Row Mode](#double-row-mode) **(PICO9918)**
@@ -755,35 +852,101 @@ An independent second tile layer, enabled by R49 bit 7:
 
 * **Name table:** R10 (same format as R02)
 * **Color table:** R11 (same format as R03)
-* **Horizontal scroll:** R25 (tile + pixel offset)
-* **Vertical scroll:** R26 (0-255 pixel offset)
-* **Horizontal page size:** R29 bit 5
-* **Vertical page size:** R29 bit 4 (enables Y page swap on vertical scroll overflow)
+* **Scrolling:** R25 horizontal, R26 vertical, page sizes in R29 bits 5-4 - see [Scrolling](#scrolling)
 * **Priority:** R50 bit 0 (0 = T2 always on top of sprites, 1 = T2 respects sprite priority)
 * **Position-based attributes:** R50 bit 1
 * **Shares the same pattern generator table as T1**
 * **Shares the T1 ECM level** (R49 bits 5-4), but has its own palette select in R24 bits 3-2
 
-### Scroll Page Addressing
+## Scrolling
 
-When scrolling is enabled, the tile layers can address more than one screenful of name table data. The page mechanism works by toggling address bits in the name table base address. The color table automatically derives its page offset from the name table address — you only need to set the name table register to select pages.
+Each tile layer has its own pair of scroll registers and its own pair of page size bits, so the two layers scroll independently at different rates - the usual way to get a parallax effect. Sprites and the bitmap layer are positioned by their own registers and are not affected by tile scrolling.
 
-**How it works:**
+| Layer | Horizontal | Vertical | Page sizes |
+|---|---|---|---|
+| Tile layer 1 | R27 | R28 | R29 bit 1 (H), R29 bit 0 (V) |
+| Tile layer 2 | R25 | R26 | R29 bit 5 (H), R29 bit 4 (V) |
 
-Each name table page is 1KB (32 columns x 32 rows, or 32 x 30 in row-30 mode). The name table base address set by R02 (for T1) or R10 (for T2) points to the first page. Additional pages are accessed by flipping address bits:
+### Direction
 
-| Page Type | Address Bit Toggled | Effect |
-|-----------|-------------------|--------|
-| Horizontal page (HPSIZE) | Bit 10 (XOR `0x400`) | Second 1KB page, 1KB above the first |
-| Vertical page (VPSIZE) | Bit 11 (XOR `0x800`) | Second 1KB page, 2KB above the first |
+The scroll registers move the **window** over the name table, not the picture over the screen, so the picture appears to move the opposite way:
 
-**Horizontal paging:** When the horizontal scroll tile offset reaches column 32 (the end of the first page), the name table address is XOR'd with `0x400` to switch to the second horizontal page. This gives a virtual screen 64 tiles (512 pixels) wide.
+| Register value | Window moves | Picture on screen moves |
+|---|---|---|
+| Horizontal, increasing | right | **left** |
+| Vertical, increasing | down | **up** |
 
-**Vertical paging:** When the vertical scroll offset causes the Y position to wrap past the bottom of the display (192 or 240 pixels), and VPSIZE is enabled, the name table address is XOR'd with `0x800`. This allows seamless vertical wraparound between two pages.
+To make a scene appear to travel right or down, count the register down rather than up. Both registers are 8-bit and unsigned; there is no sign bit and no negative scroll.
 
-**Memory cost:** a two-page horizontal setup needs 2KB of contiguous name table, and a full 2x2 arrangement needs 4KB at a 4KB-aligned base, since the page bits are XORed into the base address rather than added.
+### Horizontal scroll
 
-**Color and attribute tables:**
+The horizontal register is a single 0-255 pixel offset, but it is split into two fields because the hardware uses them separately:
+
+| Bits | Field | Effect |
+|------|-------|--------|
+| 7-3 | Tile offset (0-31) | The name table column that appears at the left edge |
+| 2-0 | Pixel offset (0-7) | How much of that first tile is cut off on the left |
+
+The pixel offset is what makes the scroll smooth: with a non-zero value the leftmost tile is drawn partially clipped and the layer needs a 33rd tile at the right-hand edge, which the hardware fetches automatically. Nothing else changes, so a full-speed smooth scroll is just an increment of the register once per frame.
+
+The register spans exactly one page (32 tiles), which is why the second horizontal page is reached by the page mechanism below rather than by a larger scroll value.
+
+### Vertical scroll
+
+The vertical register is a plain 0-255 pixel offset that is added to the display row before the name table row is worked out:
+
+```
+row = (display_row + Rvert) >> 3
+if row >= display_rows:
+    row = row - display_rows
+    flip the vertical page bit, if VPSIZE is set
+```
+
+`display_rows` is 24, or 30 in row 30 mode. The wrap therefore happens at the bottom of the *display*, not at the bottom of the 32-row page, and it subtracts once rather than taking a modulus. That has one useful consequence: a vertical scroll of 192 or more (240 in row 30 mode) behaves like the value minus 192, except that the window slides on into the page's eight normally hidden rows instead of wrapping back to the top - and, with VPSIZE set, it shows the whole of the second page.
+
+### Pages
+
+A page is one 1KB name table: 32 columns by 32 rows, of which 24 (or 30) rows are displayed. The page size bits in R29 decide whether the layer is one page or two in each direction, giving a virtual screen of:
+
+| HPSIZE | VPSIZE | Virtual screen | Name table used |
+|---|---|---|---|
+| 0 | 0 | 256 x 192, wrapping in both directions | 1KB |
+| 1 | 0 | 512 x 192 | 2KB |
+| 0 | 1 | 256 x 384 | 2KB |
+| 1 | 1 | 512 x 384 | 4KB |
+
+(384 becomes 480 in row 30 mode.) With a page size bit clear, the address simply wraps within the one page, which is what makes a single-page layer an endless cylinder in that direction.
+
+The pages are not appended to the name table address, they *are* two bits of it, and those two bits come from R02 (or R10) itself:
+
+```
+                 bit   13 12    11      10      9   5   4   0
+                     +-------+-------+-------+-------+-------+
+name table address = | base  | Vpage | Hpage |  row  |  col  |
+                     +-------+-------+-------+-------+-------+
+                         |       |       |       |       |
+  R02 bits 3-2 ----------+       |       |       |       +--- tile column 0-31
+  (which 4KB region)             |       |       +----------- tile row 0-31
+                                 |       |
+  R02 bit 1, toggled at the -----+       +--- R02 bit 0, toggled at column 32
+  bottom of the display if                   if HPSIZE = 1
+  VPSIZE = 1
+```
+
+So R02 bits 1-0 select which page the window **starts** in, and crossing an edge toggles the matching bit to reach the other page. The four pages of a 2 x 2 arrangement live in the 4KB region chosen by R02 bits 3-2:
+
+| Page | Address |
+|------|---------|
+| Top left | `base` |
+| Top right | `base ^ 0x400` |
+| Bottom left | `base ^ 0x800` |
+| Bottom right | `base ^ 0xC00` |
+
+Because the page bits are XORed in rather than added, a 2 x 2 arrangement needs its 4KB aligned on a 4KB boundary, and a 2-page arrangement needs 2KB aligned on 2KB.
+
+The scroll registers only cover one page, so on their own they can position the window anywhere in the starting page. Flipping R02 bit 0 or bit 1 moves the window's origin into the next page, and that is how a scroll continues all the way around a 512 or 384 pixel virtual screen: advance the scroll register through its range, then flip the page bit in R02 and carry on from zero.
+
+### Colour and attribute tables
 
 With the default name-based attributes there is nothing to do: the attribute (or colour) table is indexed by the tile's pattern index, so it has no page component at all and every page shares one table. Set R03 / R11 and forget it.
 
@@ -791,15 +954,21 @@ With position-based attributes (R50 bit 1) the attribute table mirrors the name 
 
 The pattern table (R04) is always shared across all pages and both layers.
 
-**Example — T1 two-page horizontal scroll:**
+### Example: T1 two-page horizontal scroll
 
 ```
-R02 = 0x06        ; Name table at 0x1800 (page 0)
-                   ; Page 1 is automatically at 0x1800 ^ 0x400 = 0x1C00
-R03 = 0x00        ; Color table at 0x0000 (base — page bits come from name table)
+R02 = 0x06        ; Bits 3-2 = 01: the 4KB region 0x1000-0x1FFF
+                   ; Bits 1-0 = 10: start in the page at 0x1800
+                   ; The other horizontal page is 0x1800 ^ 0x400 = 0x1C00
+R03 = 0x00        ; Color table at 0x0000 (page bits come from the name table)
 R29 bit 1 = 1      ; HPSIZE1: enable 2-page horizontal mode
-R27 = scroll value  ; Horizontal scroll (tile offset + pixel offset)
+R27 = 0x00 .. 0xFF  ; Scroll the first 256 pixels of the 512-pixel screen,
+                   ; then flip R02 bit 0 and repeat for the second 256
 ```
+
+### Mode coverage
+
+Scrolling belongs to the enhanced tile path, and on current PICO9918 firmware that path is used by Graphics I (including every ECM level) and, for vertical scroll only, by 80-column text mode. Graphics II, Multicolor and 40-column text ignore the scroll registers. The horizontal registers have no effect in either text mode.
 
 ## Text Modes
 
@@ -818,7 +987,7 @@ With ROW30 (R49 bit 6) set, both modes gain six more rows for 30 in total, and t
 
 **Per-position attributes in T80.** With R50 bit 1 set, each character cell takes its colours from an attribute table rather than from R07: one byte per cell, foreground in bits 7-4 and background in bits 3-0, based at `R03 << 6` and using the same 80-byte row stride as the name table. Tile layer 1 can be switched off in this mode with R50 bit 4, and tile layer 2 becomes available, reading its own name and attribute tables from R10 and R11.
 
-**Scrolling in T80.** Vertical scroll applies through R28 for tile layer 1 and R26 for tile layer 2, wrapping at the bottom of the display. The horizontal scroll registers have no effect in the text modes.
+**Scrolling in T80.** Vertical scroll applies through R28 for tile layer 1 and R26 for tile layer 2, wrapping at the bottom of the display, and the page bits play no part: the text name table is addressed as base + row * columns, so there is only ever one page. The horizontal scroll registers have no effect in the text modes. See [Scrolling](#scrolling).
 
 ## Double-Row Mode
 
@@ -861,7 +1030,7 @@ The bitmap data must live in the low 16KB, and each row starts at `(R32 << 6) + 
 
 One byte always covers four screen pixels. In 4bpp mode that is two 4-bit pixels drawn at double width, and only the top two bits of the palette select are used.
 
-**Priority:** When R31 bit 6 is set, the bitmap layer is rendered above tiles.
+**Priority:** When R31 bit 6 is set, the bitmap layer is rendered above the tile layers instead of below them. It is never drawn above sprites either way - see [Compositing and Layer Priority](#compositing-and-layer-priority).
 
 **Transparency:** When R31 bit 5 is set, palette index 0 pixels are transparent (lower layers show through).
 
@@ -906,9 +1075,40 @@ Only pixels inside the visible display area are considered.
 
 When R49 bit 6 is set (30-row mode), the `0xD0` Y-position terminator is **disabled** rather than moved. There is no alternative terminator value: use R51 to limit how many sprites are processed. Any 30-row code that relied on `0xD0` to end the sprite list must set R51 instead.
 
-## Layer Priorities
+## Compositing and Layer Priority
 
-When unlocked, the F18A composites up to five sources into each pixel: sprites, tile layer 2, tile layer 1, the bitmap layer, and the backdrop color. Priority is resolved per pixel rather than per layer, so the same tile layer can appear both above and below sprites on one scanline depending on the attributes of the tiles involved.
+When unlocked, up to five sources contribute to each pixel: sprites, tile layer 2, tile layer 1, the bitmap layer and the backdrop colour. They are resolved per pixel rather than per layer, so the same tile layer can appear both above and below sprites on one scanline depending on the attributes of the tiles involved.
+
+```
+front  +---------------------------------------------------------------+
+  ^    | Priority tiles   a T1 or T2 pixel whose attribute PRI bit is  |
+  |    |                  set, or any T2 pixel while R50 bit 0 = 0     |
+  |    +---------------------------------------------------------------+
+  |    | Sprites          lowest sprite number wins                    |
+  |    +---------------------------------------------------------------+
+  |    | Bitmap layer     when R31 bit 6 = 1                           |
+  |    +---------------------------------------------------------------+
+  |    | Tile layer 2     enabled by R49 bit 7                         |
+  |    +---------------------------------------------------------------+
+  |    | Tile layer 1     disabled by R50 bit 4                        |
+  |    +---------------------------------------------------------------+
+  |    | Bitmap layer     when R31 bit 6 = 0                           |
+  |    +---------------------------------------------------------------+
+ back  | Backdrop         R07 bits 3-0, never transparent              |
+       +---------------------------------------------------------------+
+```
+
+The top band is not a sixth layer: it is the same T1 and T2 pixels, promoted above the sprites by their priority flag. The bitmap layer appears twice because R31 bit 6 chooses which side of the tile layers it sits on; it is never promoted above sprites.
+
+A layer only shows through the one in front of it where that pixel is transparent, and what counts as transparent differs by source:
+
+| Source | Transparent when |
+|--------|------------------|
+| Tile, ECM0 | The colour index from the colour table nibble is 0 |
+| Tile, ECM1-3 | The pixel value is 0 **and** the attribute byte's TRANS bit is set |
+| Sprite | The pixel value is 0. **(PICO9918)** unless the sprite is marked opaque |
+| Bitmap layer | The pixel value is 0 and R31 bit 5 is set |
+| Backdrop | Never - it is the bottom of the stack |
 
 ### Tile Attribute Byte (ECM1-3)
 
@@ -952,6 +1152,7 @@ Each pixel is resolved in two stages.
 * **T2_PRI is active low.** Clearing R50 bit 0 places T2 above sprites unconditionally; setting it makes T2 obey the per-tile PRI bit in the same way as T1.
 * **A non-priority bitmap layer still shows through transparent tiles.** With BML_PRI clear the bitmap layer sits below the tile layers, but it remains visible wherever the tile pixel above it is transparent.
 * **Sprite to sprite priority** is unchanged from the TMS9918A: the lowest numbered sprite in the attribute table wins.
+* **The backdrop is not a layer you can hide.** R07's low nibble is the only thing behind everything else, and it also fills the border outside the active display.
 
 ## Palette RAM
 
