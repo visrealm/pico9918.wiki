@@ -10,7 +10,7 @@ The PICO9918 extends the F18A's row-30 mode with additional row counts, allowing
 
 ### Row 30 (F18A Standard)
 
-Set R49 bit 6 (ROW30) to enable 30-row mode (240 active lines). The sprite Y terminator changes from `0xD0` (208) to `0xF0` (240).
+Set R49 bit 6 (ROW30) to enable 30-row mode (240 active lines). The `0xD0` sprite Y terminator is disabled in this mode rather than moved to another value — use R51 to limit sprite processing. See [Row 30 Mode Sprites](F18A-Programmers-Reference#row-30-mode-sprites).
 
 ### Row 48 and Row 60 (PICO9918)
 
@@ -25,7 +25,7 @@ These extended modes use R0 bit 3 (M5) together with R49 bit 6 (ROW30) to select
 
 In 48-row and 60-row modes, vertical scaling is disabled — each scanline is rendered once, not doubled. This gives access to the full 480 lines of the VGA output.
 
-> **Note:** In 48 and 60-row modes, R0 bit 3 is repurposed for row selection and is not available as a horizontal interrupt enable.
+> **Note:** R0 bit 3 is unused on the F18A, so using it for row selection costs nothing. The horizontal interrupt enable is R0 bit 4 and is unaffected.
 
 ## Opaque Sprites (PICO9918)
 
@@ -248,8 +248,11 @@ On the original F18A, the GPU address space has defined regions with gaps betwee
 
 | Address Range | Size | Contents |
 |---------------|------|----------|
+| `0x5080`-`0x5FFF` | ~4 KB | GRAM1b |
 | `0x6040`-`0x6FFF` | ~4 KB | GRAM2 |
 | `0x7002`-`0xAFFF` | ~16 KB | GRAM3 |
-| `0xB010`-`0xFFFF` | ~20 KB | GRAM4 |
+| `0xB010`-`0xFFFD` | ~20 KB | GRAM4 |
+
+Two areas inside those ranges are **not** free: `0x8000`-`0x801F` is the DMA command block and is write-protected to detect the trigger, and `0xFFFE`-`0xFFFF` holds the GPU's workspace register R0.
 
 See [Memory Map (F18A Mode)](F18A-Programmers-Reference#memory-map-f18a-mode) for the full address space layout.

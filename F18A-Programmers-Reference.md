@@ -2,9 +2,9 @@
 
 This page is a programmer's reference for the F18A-compatible enhanced features available on the PICO9918 (firmware v1.0.0+). The F18A is an FPGA-based TMS9918A replacement created by Matthew Hagerty. The PICO9918 implements many of its enhanced features.
 
-The F18A extensions are fully backwards-compatible. When locked (the default state at power-on), the PICO9918 behaves as a standard TMS9918A. Enhanced features are only available after performing the [Unlock-sequence](#unlock-sequenece).
+The F18A extensions are fully backwards-compatible. When locked (the default state at power-on), the PICO9918 behaves as a standard TMS9918A. Enhanced features are only available after performing the [unlock sequence](#unlock-sequence).
 
-> Items marked **(PICO9918)** are specific to the PICO9918 and are not present on the original F18A hardware.
+> Items marked **(PICO9918)** are specific to the PICO9918 and are not present on the original F18A hardware. Where the PICO9918 deliberately behaves differently from an F18A rather than simply adding something, it is listed under [Differences from the F18A](#differences-from-the-f18a).
 
 ## Memory Map (F18A Mode)
 
@@ -13,24 +13,26 @@ When F18A mode is active, the GPU can access a 16-bit address space. The followi
 | Address Range | Size | Contents |
 |---------------|------|----------|
 | `0x0000`-`0x3FFF` | 16 KB | Base VRAM (standard TMS9918A compatible) |
-| `0x4000`-`0x47FF` | 2 KB | GRAM - GPU RAM (mirrored at `0x4800`-`0x4FFF`) |
-| `0x5000`-`0x507F` | 128 B | PRAM - Palette RAM (64 entries x 2 bytes, mirrored throughout `0x5000`-`0x5FFF`) |
+| `0x4000`-`0x4FFF` | 4 KB | GRAM - GPU RAM. The default GPU program is preloaded at both `0x4000` and `0x4800` |
+| `0x5000`-`0x507F` | 128 B | PRAM - Palette RAM (64 entries x 2 bytes) |
+| `0x5080`-`0x5FFF` | ~4 KB | GRAM1b - free RAM **(PICO9918)** |
 | `0x6000`-`0x603F` | 64 B | VREG - VDP Registers (memory-mapped, read/write) |
+| `0x6040`-`0x6FFF` | ~4 KB | GRAM2 **(PICO9918)** |
 | `0x7000` | 1 B | Current scanline (read-only) |
 | `0x7001` | 1 B | Blanking status (read-only) |
-| `0xB000`-`0xB00F` | 16 B | Status registers (read-only) |
+| `0x7002`-`0x7FFF` | ~4 KB | GRAM3 **(PICO9918)** |
+| `0x8000`-`0x801F` | 32 B | Reserved. `0x8000`-`0x8008` is the [GPU DMA](#gpu-dma) command block; the whole page is write-protected to detect the trigger |
+| `0x8020`-`0xAFFF` | ~12 KB | GRAM3 continued **(PICO9918)** |
+| `0xB000`-`0xB00F` | 16 B | Status registers S0-S15 (readable and writable by the GPU) |
+| `0xB010`-`0xFFFD` | ~20 KB | GRAM4 **(PICO9918)** |
+| `0xFFFE`-`0xFFFF` | 2 B | GPU workspace register R0 - **not free** |
 
-On the original F18A, only the regions listed above are implemented. The GRAM at `0x4000` is 2KB (mirrored once). Addresses outside these defined regions are unimplemented.
+Every address in the 64KB space is backed by real RAM on the PICO9918, so the gaps between the defined regions are usable as additional GPU RAM **(PICO9918)**. Two cautions:
 
-On the PICO9918, the full 64KB address space is backed by RAM **(PICO9918)**. The gaps between the defined regions are usable as additional GPU RAM:
+* The GPU's workspace pointer is `0xFFFE`, so the last two bytes of GRAM4 hold R0. Writing there corrupts the running program's R0.
+* Writes anywhere in `0x8000`-`0x801F` are trapped in order to detect a DMA trigger, so that page must not be used as general RAM.
 
-| Address Range | Size | Contents |
-|---------------|------|----------|
-| `0x6040`-`0x6FFF` | ~4 KB | GRAM2 **(PICO9918)** |
-| `0x7002`-`0xAFFF` | ~16 KB | GRAM3 **(PICO9918)** |
-| `0xB010`-`0xFFFF` | ~20 KB | GRAM4 **(PICO9918)** |
-
-The base VRAM at `0x0000`-`0x3FFF` remains accessible via the standard VRAM address mask (`0x3FFF`) for normal TMS9918A operations. The extended address space is only accessible to the GPU.
+The base VRAM at `0x0000`-`0x3FFF` remains accessible via the standard VRAM address mask (`0x3FFF`) for normal TMS9918A operations. The extended address space is only accessible to the GPU. The display hardware also only ever fetches name, colour, pattern, sprite and bitmap data from the low 16KB, whatever the GPU can address.
 
 ## Unlock Sequence
 
@@ -41,23 +43,80 @@ Write 0x1C to register 57    ; first unlock step
 Write 0x1C to register 57    ; second unlock step - F18A now unlocked
 ```
 
-The value `0x1C` was deliberately chosen because on a real TMS9918A, writing to register 57 maps to register 1 (only the low 3 bits are used). The value `0x1C` in register 1 sets 4K VRAM, blanks the screen, disables interrupts, selects an illegal mode (both M1 and M2 set), and sets the reserved bit 5 — a combination no working software would ever use, let alone write twice consecutively.
+Only the top 6 bits of the value are tested, so `0x1C`, `0x1D`, `0x1E` and `0x1F` are all accepted. `0x1C` is the conventional choice.
 
-> **Important:** After unlocking, you should immediately restore register 1 to a sane value (e.g. `0xE0`) since the unlock writes affected it on non-F18A hardware.
+The value was picked because on a real TMS9918A, writing to register 57 maps to register 1 (only the low 3 bits of the register number are used). The value `0x1C` in register 1 selects 4K VRAM, blanks the screen, disables interrupts, selects an illegal mode (both M1 and M2 set) and sets the unused bit 2 — a combination no working software would ever use, let alone write twice consecutively.
+
+> **Important:** After unlocking, you should immediately restore register 1 to a sane value (e.g. `0xE0`), since on non-F18A hardware the unlock writes landed in register 1. That aliasing is also what the [GPU detection](#vdp-detection-code) trick relies on: on a stock VDP the register number is masked to 3 bits, so writes to registers 8-63 land in registers 0-7. On the PICO9918, writes to registers above 7 are ignored while locked, with register 57 the one exception so that unlocking is always possible.
 
 **Effects of unlocking:**
 * Register write mask changes from `0x07` (registers 0-7 only) to `0x3F` (registers 0-63)
 * All F18A enhanced registers (8-63) become accessible
 * Enhanced display features (tile layers, bitmap layer, ECM, GPU) become available
 * Palette RAM access becomes available
+* Sprites become available in the text modes
+* R30 (max sprites per scanline) is reset to 31
 
 **Locking (reset to standard TMS9918A):**
 
-Writing any value with bit 7 set to register 50 performs a reset (re-locks F18A, restores register defaults, palette preserved). If bit 6 is also set (`0xC0`), the palette is also reset to defaults **(PICO9918)**.
+Writing any value with bit 7 set to register 50 performs a reset: it re-locks the F18A and restores every register to its power-on default, leaving VRAM and the palette untouched. If bit 6 is also set (`0xC0`), palette 0 is additionally restored from the configured startup palette **(PICO9918)**. Register 50 is the only way to re-lock — further writes to register 57 do not.
 
 **Detection:**
 
-Status register 1 returns `0xE8` when F18A mode is available (`0xE0` = F18A identifier, `0x08` = emulation marker indicating this is in fact a PICO9918).
+Status register 1 returns `0xE8` when F18A mode is available (`0xE0` = F18A identifier, `0x08` = emulation marker indicating this is in fact a PICO9918). Bits 1-0 of that register are live status flags, so always mask them off before comparing — see [Status Register 1](#status-register-1---f18a-identification).
+
+## Register Map
+
+All 64 registers at a glance. Registers marked *unused* are decoded but ignored: writing them has no effect. Defaults are the values after power-on or after a register reset (R50 bit 7).
+
+| Reg | Name | Default | Purpose |
+|-----|------|---------|---------|
+| 0 | Mode Control 1 | `0x00` | M3/M4/M5 mode bits, horizontal interrupt enable, external VDP |
+| 1 | Mode Control 2 | `0x40` | Blanking, vertical interrupt enable, M1/M2, sprite size and magnification |
+| 2 | Name Table base | `0x00` | Tile layer 1 name table |
+| 3 | Colour Table base | `0x10` | Tile layer 1 colour table, or attribute table in ECM1-3 |
+| 4 | Pattern Table base | `0x01` | Shared by both tile layers |
+| 5 | Sprite Attribute Table base | `0x0A` | |
+| 6 | Sprite Pattern Table base | `0x02` | |
+| 7 | Foreground / Background colour | `0xF2` | Text foreground, backdrop and border |
+| 8-9 | *unused* | - | |
+| 10 | Name Table 2 base | `0x00` | Tile layer 2 |
+| 11 | Colour Table 2 base | `0x00` | Tile layer 2 colour or attribute table |
+| 12-14 | *unused* | - | |
+| 15 | Status Register Select | `0x00` | Also the timing counter controls |
+| 16-18 | *unused* | - | |
+| 19 | Horizontal Interrupt Line | `0x00` | 0 disables |
+| 20-23 | *unused* | - | |
+| 24 | Palette Select | `0x00` | Per-layer palette select |
+| 25 | Tile 2 Horizontal Scroll | `0x00` | |
+| 26 | Tile 2 Vertical Scroll | `0x00` | |
+| 27 | Tile 1 Horizontal Scroll | `0x00` | |
+| 28 | Tile 1 Vertical Scroll | `0x00` | |
+| 29 | Page Size and Pattern Offset | `0x00` | |
+| 30 | Max Sprites Per Scanline | 32 | Power-on value comes from the [[Configurator]] sprites-per-scanline option (4, 8, 16 or 32) |
+| 31 | Bitmap Layer Control | `0x00` | |
+| 32 | Bitmap Layer base address | `0x00` | |
+| 33 | Bitmap Layer X position | `0x00` | |
+| 34 | Bitmap Layer top row | `0x00` | |
+| 35 | Bitmap Layer width | `0x00` | |
+| 36 | Bitmap Layer height | `0x00` | |
+| 37-46 | *unused* | - | |
+| 47 | Palette Data Port Control | `0x00` | |
+| 48 | VRAM Address Increment | `0x01` | |
+| 49 | Enhanced Features 1 | `0x00` | Tile 2 enable, row 30, ECM levels, sprite Y mode |
+| 50 | Enhanced Features 2 | `0x00` | Reset, GPU triggers, tile 1 disable, sprite reporting, scanlines, attributes, tile 2 priority |
+| 51 | Max Sprites Per Frame | 32 | |
+| 52-53 | *unused* | - | |
+| 54 | GPU Program Counter MSB | `0x40` | |
+| 55 | GPU Program Counter LSB | `0x00` | Writing triggers the GPU |
+| 56 | GPU Control | `0x00` | |
+| 57 | F18A Unlock | `0x00` | |
+| 58 | Configuration Option Index | `0x00` | **(PICO9918)** |
+| 59 | Configuration Option Value | `0x00` | **(PICO9918)** |
+| 60-62 | *unused* | - | |
+| 63 | Firmware Update Control | `0x00` | **(PICO9918)** |
+
+VDP registers cannot be read back through the host interface. The GPU can read and write all of them at `0x6000`-`0x603F`.
 
 ## Standard Registers (R00-R07)
 
@@ -67,17 +126,27 @@ These registers are always accessible, whether locked or unlocked.
 
 | Bit | Name | Description |
 |-----|------|-------------|
-| 7-4 | - | Reserved (0) |
-| 3 | M5 | Extended row mode select **(PICO9918)** |
+| 7-5 | - | Reserved (0) |
+| 4 | IE1 | Horizontal interrupt enable (0 = disabled, 1 = enabled) |
+| 3 | M5 | Double-row mode **(PICO9918)** - see [Double-Row Mode](#double-row-mode) |
 | 2 | M4 | 80-column text mode select |
 | 1 | M3 | Graphics II mode select |
-| 0 | EVD | External VDP enable (0 = disabled, 1 = enabled) |
+| 0 | EVD | External VDP enable. Not implemented, ignored |
+
+**IE1** enables the horizontal (scanline) interrupt. The two interrupt sources are independent and both must be enabled separately:
+
+| Source | Flag | Enable |
+|--------|------|--------|
+| End of frame | S0 bit 7 | R01 bit 5 (IE0) |
+| Scanline reached R19 | S1 bit 0 (HF) | R00 bit 4 (IE1) |
+
+With IE1 clear, R19 still sets the HF flag but `/INT` is never asserted, so the scanline interrupt can only be polled.
 
 ### Register 01 (0x01) - Mode Control 2
 
 | Bit | Name | Description |
 |-----|------|-------------|
-| 7 | RAM | RAM size (0 = 4KB, 1 = 16KB) |
+| 7 | RAM | RAM size (0 = 4KB, 1 = 16KB). Ignored - memory is always 16KB |
 | 6 | BL | Display active (0 = blank, 1 = active) |
 | 5 | IE0 | Vertical interrupt enable (0 = disabled, 1 = enabled) |
 | 4 | M1 | Text mode select |
@@ -104,20 +173,25 @@ These registers are always accessible, whether locked or unlocked.
 
 Address = `(R02 & 0x0F) << 10`
 
+In 80-column text mode, bits 1-0 are ignored while locked, limiting the name table to 4KB boundaries for 9938 compatibility. All four bits are used once unlocked, so the T80 name table can sit on any 1KB boundary.
+
 ### Register 03 (0x03) - Color Table Base Address
 
 | Mode | Bits Used | Address Calculation |
 |------|-----------|-------------------|
 | Graphics I | 7-0 | `R03 << 6` |
-| Graphics II | 7 only | `(R03 & 0x80) << 6` (bits 6-0 act as mask) |
+| Graphics II | 7 only | `(R03 & 0x80) << 6` (see below) |
 | Multicolor | 7-0 | `R03 << 6` |
+| ECM1-3 | 7-0 | `R03 << 6` - the table becomes an [attribute table](#attribute-table-addressing) |
+
+In Graphics II the remaining bits are not part of the base address, they are masks: bits 6-5 mask which of the three pattern/colour thirds come from page 0, and bits 4-0 mask the tile name before it indexes the table.
 
 ### Register 04 (0x04) - Pattern Table Base Address
 
 | Mode | Bits Used | Address Calculation |
 |------|-----------|-------------------|
 | Graphics I | 2-0 | `(R04 & 0x07) << 11` |
-| Graphics II | 2 only | `(R04 & 0x04) << 11` (bits 1-0 act as mask) |
+| Graphics II | 2 only | `(R04 & 0x04) << 11` (bits 1-0 mask the page third) |
 
 ### Register 05 (0x05) - Sprite Attribute Table Base Address
 
@@ -136,7 +210,7 @@ Address = `(R06 & 0x07) << 11`
 
 ## F18A Enhanced Registers (R08-R63)
 
-These registers are only accessible when F18A mode is [unlocked](#unlock-mechanism).
+These registers are only accessible when F18A mode is [unlocked](#unlock-sequence).
 
 ### Register 10 (0x0A) - Name Table 2 Base Address
 
@@ -172,24 +246,29 @@ When bits 3-0 are 0, reading the status port returns standard S0 (with the usual
 |------|-------------|
 | 7-0 | Scanline number for horizontal interrupt (0 = disabled) |
 
-When non-zero, a horizontal interrupt is generated when the VDP reaches the specified scanline. The HF flag in status register 1 (bit 0) is set when the interrupt triggers.
+When non-zero, the HF flag in status register 1 (bit 0) is set as the VDP reaches the specified scanline. `/INT` is only asserted if IE1 (R00 bit 4) is also set; otherwise HF must be polled. Reading status register 1 clears HF and releases the interrupt.
+
+The comparison is against the same counter reported in S3, which keeps counting through the bottom border, so a line number beyond the last displayed row still triggers.
 
 ### Register 24 (0x18) - Palette Select
 
 | Bits | Description |
 |------|-------------|
-| 1-0 | Tile layer 1 palette select (0-3) |
-| 3-2 | Tile layer 2 palette select (0-3) |
+| 7-6 | Reserved (0) |
 | 5-4 | Sprite palette select (0-3) |
+| 3-2 | Tile layer 2 palette select (0-3) |
+| 1-0 | Tile layer 1 palette select (0-3) |
 
-Selects which of the four 16-color palettes is used for each rendering layer. The selected palette value is shifted left by 4 and OR'd with the color index to form the final 6-bit palette address.
+Selects which of the four 16-color palettes is used for each rendering layer. In ECM0 the selected value is shifted left by 4 and OR'd with the 4-bit color index to form the final 6-bit palette address.
+
+> This register only has its full effect in ECM0. In ECM1 just the high bit of the layer's select survives, and in ECM2 and ECM3 it is ignored entirely, because the attribute byte supplies those address bits instead. See [Palette address composition](#palette-address-composition).
 
 ### Register 25 (0x19) - Tile 2 Horizontal Scroll
 
 | Bits | Description |
 |------|-------------|
-| 2-0 | Horizontal pixel offset (0-7 pixels) |
 | 7-3 | Horizontal tile offset (0-31 tiles) |
+| 2-0 | Horizontal pixel offset (0-7 pixels) |
 
 Controls the horizontal scroll position for tile layer 2.
 
@@ -205,8 +284,8 @@ Vertical pixel scroll offset for tile layer 2. The value is added directly to th
 
 | Bits | Description |
 |------|-------------|
-| 2-0 | Horizontal pixel offset (0-7 pixels) |
 | 7-3 | Horizontal tile offset (0-31 tiles) |
+| 2-0 | Horizontal pixel offset (0-7 pixels) |
 
 Controls the horizontal scroll position for tile layer 1. Same format as R25.
 
@@ -231,9 +310,13 @@ Vertical pixel scroll offset for tile layer 1. Same behavior as R26.
 
 The pattern generator offset size controls the byte offset between ECM bitplanes: `ecmOffset = 0x800 >> SPGS` for sprites, `ecmOffset = 0x800 >> TPGS` for tiles. This determines how far apart each additional bitplane is stored in the pattern table.
 
+The offset applies to the pattern table only, and every plane must still fall inside the low 16KB. At the default 2KB spacing, an ECM3 tile layer therefore claims 6KB of pattern data.
+
 ### Register 30 (0x1E) - Maximum Scanline Sprites
 
-Maximum number of sprites rendered per scanline. Default is 31 (all sprites). Writing 0 resets to the default (31).
+Maximum number of sprites rendered per scanline. The power-on value comes from the [[Configurator]]'s sprites-per-scanline option (4, 8, 16 or 32; 32 by default), and unlocking sets it to 31. Writing 0 sets it to 31.
+
+Values of 31 or more mean "no limit", since only 32 sprites exist. This register controls what is *displayed*; what gets *reported* in S0 is selected separately by R50 bit 3.
 
 ### Register 31 (0x1F) - Bitmap Layer Control
 
@@ -242,10 +325,17 @@ Maximum number of sprites rendered per scanline. Default is 31 (all sprites). Wr
 | 7 | BML_EN | Bitmap layer enable (0 = disabled, 1 = enabled) |
 | 6 | BML_PRI | Bitmap layer priority (0 = below sprites, 1 = above tiles) |
 | 5 | BML_TRANS | Transparency enable (0 = opaque, 1 = palette index 0 is transparent) |
-| 4 | BML_FAT | Fat pixels (0 = 1x1 pixels / 2bpp, 1 = 2x1 pixels / 4bpp) |
+| 4 | BML_FAT | Pixel format (0 = 2bpp 1x1 pixels, 1 = 4bpp 2x1 fat pixels) |
 | 3-0 | BML_PAL | Bitmap layer palette select |
 
-One byte of bitmap data always represents 4 pixels. In 2bpp mode (BML_FAT=0), each pixel is 1x1. In 4bpp mode (BML_FAT=1), each pixel is 2x1 (doubled width). The palette select is shifted left by 2 and combined with the pixel value to form the palette address.
+One byte of bitmap data always covers four *screen* pixels, but how many data pixels that is depends on the format:
+
+| BML_FAT | Format | Data pixels per byte | Pixel size | Palette address |
+|---------|--------|---------------------|-----------|-----------------|
+| 0 | 2bpp, 4 colours | 4 | 1x1 | `((R31 & 0x0F) << 2) \| pixel` |
+| 1 | 4bpp, 16 colours | 2 | 2x1 | `((R31 & 0x0C) << 2) \| pixel` |
+
+In 4bpp mode the 4-bit pixel supplies the low four bits of the palette address, so bits 1-0 of BML_PAL are ignored and only the four 16-colour palettes can be selected.
 
 ### Register 32 (0x20) - Bitmap Layer Base Address (MSB)
 
@@ -261,11 +351,13 @@ First scanline where the bitmap layer is rendered. Scanlines above this value sh
 
 ### Register 35 (0x23) - Bitmap Layer Width
 
-Width of the bitmap data in bytes. 0 = 64 bytes; otherwise `R35 >> 2` bytes. Since each byte always represents 4 pixels, the pixel width is `width * 4` (2bpp) or `width * 4` at 2x1 pixel size (4bpp).
+Width of the bitmap layer in **pixels**, where 0 means 256.
+
+Because a byte always covers four screen pixels, the VRAM stride from one row to the next is `(R35 + 3) >> 2` bytes, rounded up so that every row starts on a byte boundary. R35 = 4 gives a 1 byte stride, R35 = 100 gives 25 bytes, R35 = 0 gives 64 bytes.
 
 ### Register 36 (0x24) - Bitmap Layer Height
 
-Number of rows for bitmap layer rendering. The bitmap is rendered from R34 (top row) for R36 rows.
+Height of the bitmap layer in rows. It occupies scanlines R34 to `R34 + R36 - 1`; the row address is `(R32 << 6) + row * stride`.
 
 ### Register 47 (0x2F) - Palette Data Port Control
 
@@ -275,13 +367,13 @@ Number of rows for bitmap layer rendering. The bitmap is rendered from R34 (top 
 | 6 | AI | Auto-increment palette index after write |
 | 5-0 | PAL_IDX | Palette entry index (0-63) |
 
-When bit 7 is set, subsequent writes to the data port are directed to palette RAM instead of VRAM. Each palette entry requires two data port writes (low byte first, then high byte). See [Palette RAM](#palette-ram) for the color format.
+When bit 7 is set, subsequent writes to the data port are directed to palette RAM instead of VRAM. Each palette entry requires two data port writes, high byte first. See [Palette RAM](#palette-ram) for the color format.
 
-When auto-increment (bit 6) is set, the palette index in bits 5-0 advances after each complete 2-byte entry write, allowing sequential palette fills without re-writing R47.
+When auto-increment (bit 6) is set, the palette index in bits 5-0 advances after each complete 2-byte entry write, allowing sequential palette fills without re-writing R47. Writing past index 63 also clears DPM, so a runaway fill cannot get stuck writing the palette.
 
 When auto-increment is not set, DPM (bit 7) is automatically cleared after each complete 2-byte entry write, returning the data port to VRAM mode.
 
-Reading status register 0 also clears DPM (bit 7), returning the data port to VRAM mode.
+Reading the status port also clears DPM, whichever status register is selected, and discards a half-written palette entry. See [Side effects of a status read](#side-effects-of-a-status-read).
 
 ### Register 48 (0x30) - VRAM Address Increment
 
@@ -306,12 +398,16 @@ Signed 8-bit value added to the VRAM address pointer after each read or write. D
 | 6 | GPU_HTRIG | Trigger GPU execution on each horizontal sync (scanline) |
 | 5 | GPU_VTRIG | Trigger GPU execution on each vertical sync (frame) |
 | 4 | TL1_OFF | Tile layer 1 disable (0 = enabled, 1 = disabled) |
-| 3 | RPT_MAX | Scanline sprite report mode (0 = strict 4-sprite limit, 1 = use R30 value) |
+| 3 | RPT_MAX | S0 sprite reporting (0 = report the 5th sprite on the line, 1 = report only when R30 is exceeded) |
 | 2 | SCANLINES | CRT scanline effect (0 = off, 1 = simulated scanlines) |
 | 1 | POS_ATTR | Position-based tile attributes (0 = per name, 1 = per position) |
 | 0 | T2_PRI | Tile layer 2 priority (0 = always on top, 1 = vs sprite priority) |
 
-**Reset behavior:** Writing any value with bit 7 set re-locks the VDP and resets all registers to power-on defaults. The palette is preserved. If bit 6 is also set (writing `0xC0`), the palette is also reset to defaults **(PICO9918)**.
+**Sprite reporting (bit 3)** does not change how many sprites are displayed - that is always R30. It only selects what S0 reports once more than four sprites land on a scanline. With bit 3 clear (the default) the fifth sprite is reported, as a TMS9918A would, even though more than four are still drawn. With bit 3 set, S0 only flags a sprite once the R30 limit is passed.
+
+**Scanline effect (bit 2)** mirrors the [[Configurator]]'s CRT scanlines setting. The video output currently follows the configuration option rather than a host write to this bit.
+
+**Reset behavior:** Writing any value with bit 7 set re-locks the VDP and resets all registers to power-on defaults. VRAM and the palette are untouched. If bit 6 is also set (writing `0xC0`), palette 0 (entries 0-15) is additionally restored from the configured startup palette; palettes 1-3 are left as they are **(PICO9918)**.
 
 ### Register 51 (0x33) - Maximum Sprites Per Frame
 
@@ -327,14 +423,15 @@ Low byte of the GPU program start address. **Writing this register triggers GPU 
 
 ### Register 56 (0x38) - GPU Control / Status
 
-| Operation | Bit | Description |
-|-----------|-----|-------------|
-| Write | 0 | 0 = reset PC and load new address, 1 = trigger execution |
-| Read | 0 | GPU running status (1 = running) |
+| Bit | Description |
+|-----|-------------|
+| 0 | 0 = load the PC from R54/R55 without running, 1 = trigger execution |
+
+The register also carries the GPU's run state: it reads as 1 while the GPU is running and 0 when it stops. Only the GPU can see that, by reading its own memory-mapped copy at `0x6038`; a GPU program can also stop itself by clearing bit 0 there. The host has no register read path, so from the host side the run state comes from S2 bit 7.
 
 ### Register 57 (0x39) - F18A Unlock
 
-Write `0x1C` twice consecutively to unlock F18A enhanced features. Any other write to any register between the two writes cancels the unlock sequence. Once unlocked, any further write to register 57 re-locks the F18A. See [Unlock Sequence](#unlock-sequence).
+Write `0x1C` twice consecutively to unlock F18A enhanced features. Any other register write between the two writes cancels the sequence. Writing register 57 again once unlocked has no effect - use R50 bit 7 to re-lock. See [Unlock Sequence](#unlock-sequence).
 
 ### Register 58 (0x3A) - Configuration Option Index (PICO9918)
 
@@ -360,9 +457,18 @@ The TMS9918A has a single status port. On a standard TMS9918A, reading this port
 
 ### How It Works
 
-1. **S0 (default):** When R15 bits 3-0 are `0` (the power-on default), reading the status port returns S0 — the standard TMS9918A status with interrupt, 5th-sprite, and collision flags. **Reading S0 has side effects:** it clears the interrupt flag, resets the collision/5th-sprite bits, and clears the data port palette mode.
+1. **S0 (default):** When R15 bits 3-0 are `0` (the power-on default), reading the status port returns S0 — the standard TMS9918A status with interrupt, 5th-sprite, and collision flags. **Reading S0 clears the interrupt flag and the collision / 5th-sprite bits.**
 
-2. **S1-S15:** To read an extended status register, first write the desired register number (1-15) to R15 bits 3-0. Then read the status port — it will return the selected status register **without** the S0 side effects (no interrupt flag clearing).
+2. **S1-S15:** To read an extended status register, first write the desired register number (1-15) to R15 bits 3-0. Then read the status port — it returns the selected status register. Only S1 has a flag side effect: **reading S1 clears the HF flag** and releases the horizontal interrupt. S2-S15 clear nothing.
+
+### Side effects of a status read
+
+Two side effects apply to *every* status read, whichever register is selected:
+
+* **The data port palette mode is cleared** (R47 bit 7), returning the data port to VRAM.
+* **The address / register write flip-flop is reset**, so a half-completed two-byte write to the address port is discarded.
+
+The second one is worth designing around: if an interrupt handler reads the status port between the two bytes of a register or address write in your main code, the write is lost. Either disable interrupts around two-byte writes, or do them from one place only.
 
 ### Example: Reading Status Register 1 (F18A Detection)
 
@@ -375,8 +481,8 @@ write 0x01 to register 15     ; R15 bits 3-0 = 1 (select S1)
 ; Step 2: Read the status port
 value = read status port       ; returns S1, not S0
 
-; Step 3: Check the result
-if (value == 0xE8):
+; Step 3: Check the result - mask off the live status bits 1-0 first
+if ((value & 0xF8) == 0xE8):
     ; PICO9918 detected
 else if ((value & 0xE0) == 0xE0):
     ; Real F18A detected
@@ -403,6 +509,23 @@ write 0x00 to register 15     ; R15 bits 3-0 = 0 (back to S0)
 
 Status register 0 is always accessible. Registers 1-15 require [selecting the status register](#reading-status-registers) via R15.
 
+| Reg | Contents | Flags cleared on read |
+|-----|----------|----------------------|
+| S0 | Standard TMS9918A status | INT, 5S, C |
+| S1 | Identification, blanking, horizontal interrupt flag | HF |
+| S2 | GPU / firmware operation status | - |
+| S3 | Current scanline | - |
+| S4-S5 | *unused* - always read 0 | - |
+| S6-S7 | Microsecond counter | - |
+| S8-S9 | Millisecond counter | - |
+| S10-S11 | Second counter | - |
+| S12 | Configuration option value **(PICO9918)** | - |
+| S13 | Temperature **(PICO9918)** | - |
+| S14 | Version | - |
+| S15 | Status register select mirror **(PICO9918)** | - |
+
+Every status read also clears the data port palette mode and resets the write flip-flop, regardless of which register is selected. See [Side effects of a status read](#side-effects-of-a-status-read).
+
 ### Status Register 0 - Standard Status
 
 | Bit | Name | Description |
@@ -422,15 +545,17 @@ See [Reading Status Registers](#reading-status-registers) for how to select and 
 |-----|------|-------------|
 | 7-5 | ID | Device identification (111 = F18A/PICO9918) |
 | 4 | - | Reserved (0) |
-| 3 | ID3 | Emulation marker (1 = not real F18A hardware) |
+| 3 | ID3 | Emulation marker (1 = not real F18A hardware) **(PICO9918)** |
 | 2 | - | Reserved (0) |
 | 1 | BLANK | Horizontal or vertical blanking active |
-| 0 | HF | Horizontal interrupt flag (set when scanline matches R19) |
+| 0 | HF | Horizontal interrupt flag (set when scanline matches R19), cleared by this read |
 
 | Value | Meaning |
 |-------|---------|
 | `0xE0` | Real F18A hardware |
 | `0xE8` | F18A-compatible emulation (PICO9918) |
+
+> **Mask bits 1-0 before comparing.** BLANK and HF are live status, not part of the identifier. BLANK is set for the whole of vertical blanking, which is exactly when detection code usually runs, so an unmasked read very often returns `0xEA` rather than `0xE8`. Test `(S1 & 0xF8) == 0xE8` for a PICO9918, or `(S1 & 0xF0) == 0xE0` for any F18A-compatible device.
 
 ### Status Register 2 - GPU / Flash Status
 
@@ -438,6 +563,15 @@ See [Reading Status Registers](#reading-status-registers) for how to select and 
 |-----|-------------|
 | 7 | GPU or flash operation running |
 | 6-0 | GPU: 7 bits of user-programmable data |
+
+A GPU program reports progress to the host by writing bits 6-0. The status registers are memory-mapped for the GPU at `0xB000`-`0xB00F`, so S2 is the byte at `0xB002`. Preserve bit 7 when writing it, since that is the run flag the host polls:
+
+```
+       MOVB @>B002,R1        ; current S2
+       ANDI R1,>8000         ; keep the running flag
+       ORI  R1,>1200         ; add 7 bits of user status (>12)
+       MOVB R1,@>B002
+```
 
 **During firmware operations (PICO9918):**
 
@@ -450,21 +584,49 @@ See [Reading Status Registers](#reading-status-registers) for how to select and 
 
 ### Status Register 3 - Current Scanline
 
-Current scanline number (0 when not in active display area).
+Current scanline, counting from 0 at the first active display line. The counter keeps running through the bottom border and the vertical blanking interval, wrapping at 256; through the top border it holds the value it last reached. It does not return to 0 outside the active area.
+
+The same value is available to the GPU at `0x7000`, and it is what R19 compares against.
+
+### Status Registers 4-5 - Unused
+
+Always read 0. The timing counters below have microsecond resolution, so there is no sub-microsecond pair.
 
 ### Status Registers 6-7 - Microsecond Counter
 
-16-bit little-endian microsecond remainder of elapsed time. Range 0-999.
+Microsecond remainder of the elapsed time, 0-999. S6 is the low byte, S7 the high byte.
 
 ### Status Registers 8-9 - Millisecond Counter
 
-16-bit little-endian millisecond remainder of elapsed time. Range 0-999.
+Millisecond remainder of the elapsed time, 0-999. S8 is the low byte, S9 the high byte.
 
 ### Status Registers 10-11 - Second Counter
 
-16-bit little-endian second count (quotient of milliseconds / 1000). Range 0-65535.
+Elapsed whole seconds, 0-65535. S10 is the low byte, S11 the high byte.
 
-Timing counters are controlled via R15 bits 4-6. Write R15 with CNT_RST (bit 6) to reset the timer, CNT_SNAP (bit 5) to capture the current time, and CNT_START (bit 4) to start/stop.
+**Using the counters:** the counter registers are recalculated at the moment R15 is written with one of them selected, so reading one is always select-then-read. R15 bits 6-4 control the timer at the same time:
+
+| Bit | Name | Effect when set |
+|-----|------|-----------------|
+| 6 | CNT_RST | Restart the elapsed time from zero |
+| 5 | CNT_SNAP | Capture the current time without stopping the timer |
+| 4 | CNT_START | Leave the timer running |
+
+```
+; Reset the elapsed time
+write 0x40 to register 15      ; CNT_RST
+
+; ... work to be measured ...
+
+; Snapshot and read the elapsed milliseconds
+write 0x28 to register 15      ; CNT_SNAP + select S8
+ms_lo = read status port
+write 0x29 to register 15      ; CNT_SNAP + select S9
+ms_hi = read status port
+write 0x00 to register 15      ; restore S0 selection
+```
+
+Each R15 write takes its own sample of the elapsed time, so the two halves of a 16-bit pair come from moments a few microseconds apart and can straddle a carry. For millisecond timing that is harmless; if you need an exact pair, read it twice and retry when the low byte has wrapped.
 
 ### Status Register 12 - Configuration Mirror (PICO9918)
 
@@ -476,52 +638,99 @@ Contains the RP2040/RP2350 core temperature encoded as `(tempC * 4 + 0.5)` as a 
 
 ### Status Register 14 - Version
 
-Returns `0x1A` — the F18A version identifier (version 1.A in hex).
+Returns `0x1A` — the F18A feature level the PICO9918 implements, expressed as major/minor nibbles (version 1.A). A real F18A returns its own firmware version here instead, so treat this as a version number to compare against, not a constant to match: the final F18A release, v1.9, returns `0x19`.
 
-### Status Register 15 - Register Select Mirror
+### Status Register 15 - Register Select Mirror (PICO9918)
 
 Mirrors the status register select value (bits 3-0) written to R15.
 
 ## Enhanced Color Modes (ECM)
 
-ECM allows tiles and sprites to use more than 2 colors by combining multiple bitplanes from the pattern table.
+**The ECM level is the number of bits per pixel.** Each of those bits comes from a separate bitplane in the pattern table, and together they select a colour from a group of palette entries. Everything else in this section follows from that one sentence:
+
+* colours per tile or sprite = 2 to the power of the ECM level
+* pattern planes needed = the ECM level
+* the plane bits become the *low* bits of the palette address; the tile's attribute byte (or a sprite's colour nibble) supplies the bits above them
+
+ECM levels are set independently for tiles (R49 bits 5-4) and sprites (R49 bits 1-0). Both tile layers share the tile ECM setting.
 
 ### ECM Levels
 
-| ECM Value | Colors Per Tile/Sprite | Bitplanes | Description |
-|-----------|----------------------|-----------|-------------|
-| 0 | 2 (standard) | 1 | Traditional TMS9918A foreground/background |
-| 1 | 4 | 2 | 1-bit ECM - 2 pattern planes, 4-color palette selection |
-| 2 | 8 | 3 | 2-bit ECM - 3 pattern planes |
-| 3 | 16 | 4 | 3-bit ECM - 4 pattern planes, full palette |
+| R49 ECM | Bits per pixel | Pattern planes | Colours | Colour comes from |
+|---------|---------------|----------------|---------|-------------------|
+| 0 | - | 1 | 2 | Colour table byte: a foreground / background pair |
+| 1 | 1 | 1 | 2 | Attribute palette select + 1 pattern bit |
+| 2 | 2 | 2 | 4 | Attribute palette select + 2 pattern bits |
+| 3 | 3 | 3 | 8 | Attribute palette select + 3 pattern bits |
+
+ECM1 is worth a second look: it is still a two-colour tile, but unlike ECM0 those two colours can be any even-aligned pair in the palette (entries 2n and 2n+1), chosen per tile, and the tile gains the flip, priority and transparency attributes. There is no fourth plane and no 16-colour tile mode.
 
 ### ECM Pattern Table Layout
 
-ECM bitplanes are stored at offsets in the pattern table. The offset between planes is controlled by R29:
+Every plane holds a full copy of the pattern table layout, so pattern *N* sits at the same offset in each one and the planes are a fixed distance apart:
 
 ```
-Plane 0: Pattern table base
-Plane 1: Pattern table base + ecmOffset
-Plane 2: Pattern table base + ecmOffset * 2
-Plane 3: Pattern table base + ecmOffset * 3
+   ECM3 pattern N, one row of 8 pixels, R29 TPGS = 00 (2048 byte spacing)
+
+   base + N*8 + row  ->  plane 0  . X X X X . . .      bit 0 of each pixel
+   + 0x800           ->  plane 1  . . X X . . . .      bit 1
+   + 0x1000          ->  plane 2  . . . X . . . .      bit 2
+                                  | | | | | | | |
+              pixel value (0-7)   0 1 3 7 1 0 0 0
 ```
 
-Where `ecmOffset = 0x800 >> (R29 control bits)`. For tiles, the TPGS bits (R29 bits 3-2) are used. For sprites, the SPGS bits (R29 bits 7-6) are used.
+`ecmOffset = 0x800 >> control bits`, taken from R29 bits 3-2 (TPGS) for tiles and R29 bits 7-6 (SPGS) for sprites:
 
-| TPGS/SPGS Value | Offset Between Planes |
-|-----------------|----------------------|
-| 00 | 2048 bytes (0x800) |
-| 01 | 1024 bytes (0x400) |
-| 10 | 512 bytes (0x200) |
-| 11 | 256 bytes (0x100) |
+| TPGS/SPGS Value | Offset Between Planes | Plane addresses |
+|-----------------|----------------------|-----------------|
+| 00 | 2048 bytes (`0x800`) | base, +`0x800`, +`0x1000` |
+| 01 | 1024 bytes (`0x400`) | base, +`0x400`, +`0x800` |
+| 10 | 512 bytes (`0x200`) | base, +`0x200`, +`0x400` |
+| 11 | 256 bytes (`0x100`) | base, +`0x100`, +`0x200` |
 
-### ECM for Sprites
+**Pixel value 0 in ECM1-3.** For sprites it is always transparent, whatever colour is stored at that palette entry. For tiles it is transparent only when the attribute byte's TRANS bit is set; otherwise the first colour of the group is drawn normally, and the tile is fully opaque.
 
-Sprite ECM is controlled by R49 bits 1-0. The pattern offset for sprite ECM planes is controlled by R29 bits 7-6.
+### Palette address composition
 
-### ECM for Tiles
+The final 6-bit palette address is assembled differently at each ECM level. This is the part that catches people out: R24's palette select is progressively squeezed out as the ECM level rises, because the pattern bits take the low end and the attribute byte takes the middle.
 
-Tile 1 ECM is controlled by R49 bits 5-4. The pattern offset for tile ECM planes is controlled by R29 bits 3-2.
+```
+                bit 5    bit 4    bit 3    bit 2    bit 1    bit 0
+              +--------+--------+--------+--------+--------+--------+
+    ECM 0     |    R24 select   |  col 3   col 2    col 1    col 0  |
+              +--------+--------+--------+--------+--------+--------+
+    ECM 1     | R24 hi |  PS 3    PS 2     PS 1     PS 0   | pixel  |
+              +--------+--------+--------+--------+--------+--------+
+    ECM 2     |  PS 3    PS 2     PS 1     PS 0   | pixel 1  pixel 0|
+              +--------+--------+--------+--------+--------+--------+
+    ECM 3     |  PS 3    PS 2     PS 1   | pixel 2  pixel 1  pixel 0|
+              +--------+--------+--------+--------+--------+--------+
+```
+
+| Field | Tiles | Sprites |
+|-------|-------|---------|
+| R24 select | bits 1-0 (T1) or 3-2 (T2) | bits 5-4 |
+| col | colour table byte, low nibble for background / high nibble for foreground | sprite attribute byte 3, bits 3-0 |
+| PS | attribute byte bits 3-0 | sprite attribute byte 3, bits 3-0 |
+| pixel | pattern plane bits | pattern plane bits |
+
+What this means in practice:
+
+* **ECM0** - R24 chooses one of four 16-colour palettes for the whole layer.
+* **ECM1** - only the high bit of R24's select survives, so it chooses a 32-entry half of palette RAM. The attribute byte then picks any of the 16 pairs inside that half.
+* **ECM2** - R24 is ignored. The attribute byte picks one of 16 four-colour groups spanning all 64 entries.
+* **ECM3** - R24 is ignored and PS bit 0 is ignored too. The attribute byte picks one of 8 eight-colour groups.
+
+### Attribute table addressing
+
+In ECM1-3 the tile colour table becomes an attribute table, one byte per tile, holding the flags and palette select described under [Tile Attribute Byte](#tile-attribute-byte-ecm1-3). It is based at `R03 << 6` for tile layer 1 and `R11 << 6` for tile layer 2, using all eight bits of the register, and it is indexed one of two ways:
+
+| R50 bit 1 | Indexed by | Size |
+|-----------|-----------|------|
+| 0 (default) | The tile's **pattern index**, exactly like the ECM0 colour table | 256 bytes |
+| 1 (POS_ATTR) | The tile's **screen position**, laid out like the name table: `row * 32 + column`, plus the same page bits | As large as the name table |
+
+Name-based attributes mean every instance of a tile shares one attribute byte, so a tile is a fixed little sprite. Position-based attributes let the same pattern appear in different colours across the screen, at the cost of a second name-table-sized table.
 
 ## Tile Layers
 
@@ -535,9 +744,9 @@ The standard tile layer, using the normal name table (R02) and pattern table (R0
 * **Vertical scroll:** R28 (0-255 pixel offset)
 * **Horizontal page size:** R29 bit 1 (0 = 1 page / 32 tiles, 1 = 2 pages / 64 tiles wide)
 * **Vertical page size:** R29 bit 0 (enables Y page swap on vertical scroll overflow)
-* **ECM:** R49 bits 5-4
+* **ECM:** R49 bits 5-4, shared with tile layer 2
 * **Row 30 mode:** R49 bit 6 extends display to 30 rows (240 pixels)
-* **Doubled rows:** R00 bit 3 + R49 **(PICO9918)**
+* **Doubled rows:** R00 bit 3, see [Double-Row Mode](#double-row-mode) **(PICO9918)**
 * **Disable:** R50 bit 4
 
 ### Tile Layer 2 (T2)
@@ -553,6 +762,7 @@ An independent second tile layer, enabled by R49 bit 7:
 * **Priority:** R50 bit 0 (0 = T2 always on top of sprites, 1 = T2 respects sprite priority)
 * **Position-based attributes:** R50 bit 1
 * **Shares the same pattern generator table as T1**
+* **Shares the T1 ECM level** (R49 bits 5-4), but has its own palette select in R24 bits 3-2
 
 ### Scroll Page Addressing
 
@@ -571,11 +781,15 @@ Each name table page is 1KB (32 columns x 32 rows, or 32 x 30 in row-30 mode). T
 
 **Vertical paging:** When the vertical scroll offset causes the Y position to wrap past the bottom of the display (192 or 240 pixels), and VPSIZE is enabled, the name table address is XOR'd with `0x800`. This allows seamless vertical wraparound between two pages.
 
-**Color table page tracking:**
+**Memory cost:** a two-page horizontal setup needs 2KB of contiguous name table, and a full 2x2 arrangement needs 4KB at a 4KB-aligned base, since the page bits are XORed into the base address rather than added.
 
-The color table uses the same page address bits as the name table, but you do not need to change the color table register (R03 / R11) when switching pages. The page offset bits come from the name table address automatically. Set R03 to the base color table address and it will track the correct page. When position-based attributes are enabled (R50 bit 1), the color/attribute table additionally follows the per-row offset from the name table.
+**Color and attribute tables:**
 
-The pattern table (R04) is always shared across all pages.
+With the default name-based attributes there is nothing to do: the attribute (or colour) table is indexed by the tile's pattern index, so it has no page component at all and every page shares one table. Set R03 / R11 and forget it.
+
+With position-based attributes (R50 bit 1) the attribute table mirrors the name table's layout, so it picks up the same row offset and page bits automatically - again without changing R03 / R11, but it does mean the table has to be as large as the name table.
+
+The pattern table (R04) is always shared across all pages and both layers.
 
 **Example — T1 two-page horizontal scroll:**
 
@@ -587,6 +801,40 @@ R29 bit 1 = 1      ; HPSIZE1: enable 2-page horizontal mode
 R27 = scroll value  ; Horizontal scroll (tile offset + pixel offset)
 ```
 
+## Text Modes
+
+Two text modes are available. Both draw 6-pixel-wide characters from the pattern table and take their colours from R07 unless per-position attributes are enabled.
+
+| | 40-column (T40) | 80-column (T80) |
+|---|---|---|
+| Selected by | R01 bit 4 (M1) | R01 bit 4 (M1) + R00 bit 2 (M4) |
+| Characters | 40 x 24 | 80 x 24 |
+| Name table row stride | 40 bytes | 80 bytes |
+| Name table base | R02, all four bits | R02, bits 1-0 ignored while locked |
+| Sprites | When unlocked | When unlocked |
+| Enhanced features | Sprites | Sprites, tile layer 2, vertical scroll, per-position attributes |
+
+With ROW30 (R49 bit 6) set, both modes gain six more rows for 30 in total, and the name table grows to match.
+
+**Per-position attributes in T80.** With R50 bit 1 set, each character cell takes its colours from an attribute table rather than from R07: one byte per cell, foreground in bits 7-4 and background in bits 3-0, based at `R03 << 6` and using the same 80-byte row stride as the name table. Tile layer 1 can be switched off in this mode with R50 bit 4, and tile layer 2 becomes available, reading its own name and attribute tables from R10 and R11.
+
+**Scrolling in T80.** Vertical scroll applies through R28 for tile layer 1 and R26 for tile layer 2, wrapping at the bottom of the display. The horizontal scroll registers have no effect in the text modes.
+
+## Double-Row Mode
+
+**(PICO9918)** R00 bit 3 doubles the number of tile rows on the display. Character cells stay 8 pixels tall, so the screen gains rows rather than stretching what is already there:
+
+| ROW30 (R49 bit 6) | R00 bit 3 clear | R00 bit 3 set |
+|-------------------|-----------------|---------------|
+| 0 | 24 rows, 192 lines | 48 rows, 384 lines |
+| 1 | 30 rows, 240 lines | 60 rows, 480 lines |
+
+The name table grows with the row count: 48 rows needs 1536 bytes and 60 rows needs 1920. Pattern and colour tables are unaffected.
+
+Sprites are not doubled. They keep the original 192 or 240 line coordinate space, and each sprite line is drawn twice, so sprites appear at double height and a sprite's Y position still refers to the undoubled grid.
+
+Double-row mode needs vertical scale to spend, so it depends on the active output mode: the doubled modes render each line once instead of twice, and in interlaced output modes the extra rows come from the two interlaced fields. See [Extended Row Modes](PICO9918-Programmers-Reference#extended-row-modes-pico9918) for the row count and scaling table.
+
 ## Bitmap Layer
 
 An independent pixel-mapped layer for bitmap graphics.
@@ -595,21 +843,23 @@ An independent pixel-mapped layer for bitmap graphics.
 
 | Register | Parameter | Notes |
 |----------|-----------|-------|
-| R31 | Control | Enable, priority, transparency, fat pixels, palette |
+| R31 | Control | Enable, priority, transparency, pixel format, palette |
 | R32 | Base address MSB | `address = R32 << 6` |
 | R33 | X position | Horizontal offset |
 | R34 | Top row | First visible scanline |
-| R35 | Width | 0 = 64 bytes, else `R35 >> 2` bytes |
+| R35 | Width | In pixels, 0 = 256. Row stride is `(R35 + 3) >> 2` bytes |
 | R36 | Height | Number of rows |
+
+The bitmap data must live in the low 16KB, and each row starts at `(R32 << 6) + row * stride`.
 
 ### Pixel Formats
 
-| R31 bit 4 | Format | Pixel Size | Pixels/Byte |
-|-----------|--------|-----------|-------------|
-| 0 | 2bpp | 1x1 | 4 |
-| 1 | 4bpp | 2x1 (fat) | 4 |
+| R31 bit 4 | Format | Colours | Data pixels/byte | Pixel size | Palette address |
+|-----------|--------|---------|-----------------|-----------|-----------------|
+| 0 | 2bpp | 4 | 4 | 1x1 | `((R31 & 0x0F) << 2) \| pixel` |
+| 1 | 4bpp | 16 | 2 | 2x1 | `((R31 & 0x0C) << 2) \| pixel` |
 
-One byte of bitmap data always represents 4 pixels. The palette select (R31 bits 3-0) is shifted left by 2 and combined with the pixel value.
+One byte always covers four screen pixels. In 4bpp mode that is two 4-bit pixels drawn at double width, and only the top two bits of the palette select are used.
 
 **Priority:** When R31 bit 6 is set, the bitmap layer is rendered above tiles.
 
@@ -626,20 +876,35 @@ In F18A mode, sprite attribute byte 3 (color) gains additional functionality:
 | 7 | Early clock (EC) | Early clock (EC) - shift 32px left |
 | 6 | - | Flip X (horizontal flip) |
 | 5 | - | Flip Y (vertical flip) |
-| 4 | - | Opaque sprite flag (16x16 mode) **(PICO9918)** |
+| 4 | - | Size, or opaque - see below |
 | 3-0 | Color | Color / ECM palette select |
+
+**Bit 4** is a per-sprite size override: set, it makes this one sprite 16x16 whatever R01's SI bit says. When R01 already selects 16x16 sprites globally the bit has no size work left to do, and the PICO9918 reuses it to mark the sprite **opaque**, so that colour index 0 is drawn rather than treated as transparent **(PICO9918)**.
+
+While locked, only bits 7 and 3-0 are used, as on a TMS9918A.
 
 ### Sprite Limits
 
 | Register | Default | Description |
 |----------|---------|-------------|
-| R30 | 31 | Max sprites per scanline |
-| R51 | 32 | Max sprites per frame |
-| R50 bit 3 | 0 | Report mode: 0 = strict 4-sprite limit, 1 = use R30 value |
+| R30 | 32 | Max sprites displayed per scanline (31 or more means no limit) |
+| R51 | 32 | Max sprites processed per frame |
+| R50 bit 3 | 0 | S0 reporting: 0 = report the 5th sprite on the line, 1 = report when R30 is exceeded |
+
+R30 governs what is drawn and R50 bit 3 only governs what S0 reports, so the legacy default still reports a 5th sprite on lines where all 32 are being displayed. That is deliberate: software that uses the 5th sprite flag for raster timing keeps working.
+
+### Sprite Collisions
+
+The collision flag (S0 bit 5) is set when two sprites have a pixel at the same position, and the rule for what counts as a pixel depends on the ECM level:
+
+* **ECM0** - collisions come from the *pattern* bits alone. A sprite whose colour is 0 is invisible but still collides.
+* **ECM1-3** - the pattern bits *are* the colour, so only pixels with a non-zero value collide.
+
+Only pixels inside the visible display area are considered.
 
 ### Row 30 Mode Sprites
 
-When R49 bit 6 is set (30-row mode), the sprite Y terminator changes from `0xD0` (208) to `0xF0` (240) to accommodate the extended display area.
+When R49 bit 6 is set (30-row mode), the `0xD0` Y-position terminator is **disabled** rather than moved. There is no alternative terminator value: use R51 to limit how many sprites are processed. Any 30-row code that relied on `0xD0` to end the sprite list must set R51 instead.
 
 ## Layer Priorities
 
@@ -694,16 +959,21 @@ The F18A provides 64 palette entries organized as 4 palettes of 16 colors each.
 
 ### Color Format
 
-Each palette entry is 16 bits (2 bytes) in `0xARGB` format:
+Each palette entry is a 12-bit RGB value held as two bytes, four bits per channel:
 
-| Bits | Component | Range |
-|------|-----------|-------|
-| 15-12 | Alpha | 0x0 - 0xF (0xF = fully opaque) |
-| 11-8 | Red | 0x0 - 0xF (16 levels) |
-| 7-4 | Green | 0x0 - 0xF (16 levels) |
-| 3-0 | Blue | 0x0 - 0xF (16 levels) |
+| Byte | Bits 7-4 | Bits 3-0 |
+|------|----------|----------|
+| First (high) | unused | Red |
+| Second (low) | Green | Blue |
 
-Color 0 in palette 0 is always treated as transparent (shows the background/border color from R07).
+There is **no alpha channel**. The high nibble is unused and has no effect on the displayed colour: it is discarded on a host write, and the reset defaults happen to leave `0xF` there, which is why the default table below reads `0xF2C3` rather than `0x02C3` for the same green.
+
+Transparency is by index, not by channel:
+
+* In ECM0, colour index 0 is transparent in whichever palette is selected, and shows the backdrop colour from R07.
+* In ECM1-3, a pixel value of 0 is transparent for sprites always, and for tiles when the attribute byte's TRANS bit is set. See [Pixel value 0 in ECM1-3](#ecm-pattern-table-layout).
+
+The GPU sees each entry as a big-endian word at `0x5000 + index * 2`, so a word read returns `0x0RGB` directly.
 
 ### Writing Palette Entries
 
@@ -711,18 +981,37 @@ Color 0 in palette 0 is always treated as transparent (shows the background/bord
    ```
    R47 = 0x80 | (auto_increment ? 0x40 : 0x00) | palette_index
    ```
-2. Write low byte (GB: Green in bits 7-4, Blue in bits 3-0) to data port
-3. Write high byte (AR: Alpha in bits 7-4, Red in bits 3-0) to data port
+2. Write the **high** byte to the data port: red in bits 3-0 (bits 7-4 are discarded)
+3. Write the **low** byte to the data port: green in bits 7-4, blue in bits 3-0
 
-If auto-increment (bit 6) is enabled, the palette index advances after each complete entry, allowing sequential palette fills without re-setting R47. If auto-increment is not set, DPM (bit 7) is cleared after each complete entry, returning the data port to VRAM mode.
+Red comes first. Getting the two bytes the wrong way round swaps red for green and blue, which is the most common palette bug.
 
-> **Endianness note:** The palette bytes are stored in little-endian order internally (ARM native). The low byte is written first (containing Green and Blue nibbles), then the high byte (containing Alpha and Red nibbles).
+**Example** — set entry 5 to a mid orange, R=`F` G=`8` B=`2`:
+
+```
+write 0x85 to register 47      ; palette mode, index 5, no auto-increment
+write 0x0F to data port        ; high byte: red
+write 0x82 to data port        ; low byte: green, blue
+                               ; DPM self-clears, data port is back to VRAM
+```
+
+**Example** — fill palette 1 (entries 16-31) from a table of 32 bytes, high byte first:
+
+```
+write 0xD0 to register 47      ; palette mode + auto-increment, index 16
+for each of the 32 bytes:
+    write byte to data port
+                               ; index advanced to 32, still in palette mode
+write 0x00 to register 47      ; leave palette mode
+```
+
+If auto-increment (bit 6) is enabled, the palette index advances after each complete entry. If it is not set, DPM (bit 7) is cleared after each complete entry, returning the data port to VRAM mode.
 
 ### Default Palettes
 
 **Palette 0 - TMS9918A Standard Colors:**
 
-| Index | Color | Value (0xARGB) |
+| Index | Color | Value (high nibble unused) |
 |-------|-------|---------------|
 | 0 | Transparent | `0x0000` |
 | 1 | Black | `0xF000` |
@@ -762,7 +1051,19 @@ Write 0x40 to R54     ; address MSB
 Write 0x00 to R55     ; address LSB - triggers execution
 ```
 
-The default GPU program addresses are `>4000` and `>4800` (preload areas in GRAM1).
+The default GPU program addresses are `>4000` and `>4800` (preload areas in GRAM1). The program counter is always forced even, so an odd start address is rounded down.
+
+### Programming Model
+
+The GPU is a TMS9900 core, with these differences from a full 9900:
+
+* **Workspace:** the workspace pointer is `>FFFE`, so R0 lives at `>FFFE`-`>FFFF` and R1-R15 sit in memory above the visible 64KB. Treat the top two bytes of GRAM4 as reserved.
+* **No interrupts and no vectors.** Nothing preempts a GPU program; it runs until it stops itself.
+* **Stopping:** `IDLE` halts the GPU. Clearing bit 0 of the memory-mapped R56 at `>6038` also stops it. Either way S2 bit 7 clears and the GPU waits for the next trigger.
+* **Extra instructions:** `PIX` (in the `XOP` encoding) for bitmap and Graphics II pixel addressing, plus `CALL`, `RET`, `PUSH` and `POP`, which use R15 as a stack pointer.
+* **CRU instructions do nothing.** `LDCR`, `STCR`, `CKON` and `CKOF` are accepted and ignored.
+
+The GPU runs concurrently with the host interface rather than pausing it, so a host access and a GPU access can interleave between one byte and the next. Where the host and a GPU program share a multi-byte structure, use a flag byte to hand ownership over rather than assuming a whole structure can be read or written atomically.
 
 ### GPU Auto-Trigger
 
@@ -772,16 +1073,18 @@ The GPU can be set to automatically trigger on each scanline or frame:
 
 ### GPU Status
 
-* **S2 bit 7:** Set while GPU is executing
-* **R56 read bit 0:** GPU running flag
+* **From the host:** S2 bit 7 is set while the GPU is executing. This is the only way the host can see the run state, since VDP registers cannot be read back.
+* **From a GPU program:** bit 0 of the memory-mapped R56 at `>6038`, which is also how a program stops itself.
+
+The GPU reports arbitrary progress to the host through the low 7 bits of S2 — see [Status Register 2](#status-register-2---gpu--flash-status).
 
 ### GPU Memory Access
 
-The GPU has full access to the 64KB F18A VRAM address space, including the memory-mapped registers at `0x6000` and status registers at `0xB000`. The MPU guards a region at `0x8000` — accessing this address triggers DMA operations.
+The GPU has full access to the 64KB address space described in the [Memory Map](#memory-map-f18a-mode), including the memory-mapped VDP registers at `0x6000` and the status registers at `0xB000`. Registers written there take effect on the display, but they do not trigger the side effects a host register write would: writing R55 from a GPU program does not restart the GPU, and writing R50 bit 7 does not reset the VDP.
 
 ### GPU DMA
 
-The GPU provides a block DMA engine controlled via a command structure at VRAM address `0x8000`:
+The GPU provides a block DMA engine controlled via a command structure at address `0x8000`:
 
 | Offset | Size | Field | Description |
 |--------|------|-------|-------------|
@@ -789,11 +1092,18 @@ The GPU provides a block DMA engine controlled via a command structure at VRAM a
 | `+0x02` | 2 bytes | Dest | Destination VRAM address (big-endian) |
 | `+0x04` | 1 byte | Width | Bytes to copy per row |
 | `+0x05` | 1 byte | Height | Number of rows |
-| `+0x06` | 1 byte | Stride | Row width in VRAM |
-| `+0x07` | 1 byte | Params | Bit 0: source fixed (no increment), Bit 1: dest reverse |
-| `+0x08` | 1 byte | Status | 0 = ready, non-zero = busy |
+| `+0x06` | 1 byte | Stride | Row pitch in VRAM, applied to source and destination |
+| `+0x07` | 1 byte | Params | Bit 0: FILL, Bit 1: DEC (see below) |
+| `+0x08` | 1 byte | Trigger | Write non-zero to start; cleared to 0 when the transfer completes |
 
-DMA is triggered by accessing the protected memory page at `0x8000`. The MPU fault handler intercepts the access and performs the DMA operation.
+| Params bit | Name | Effect |
+|-----------|------|--------|
+| 0 | FILL | One byte is read from the source and written across the whole destination. The source address does not advance |
+| 1 | DEC | Addresses step backwards instead of forwards. Applies to **both** source and destination |
+
+Width is the number of bytes copied per row and stride is the distance from the start of one row to the start of the next, so a rectangular blit inside a larger bitmap sets width to the rectangle and stride to the bitmap's row pitch. The same stride applies at both ends, so source and destination need matching pitches.
+
+Writing the trigger byte at `+0x08` starts the transfer; it is complete by the time the next instruction that reads the trigger sees zero. The whole `0x8000`-`0x801F` page is write-protected in order to detect that write, which is why it cannot be used as general RAM.
 
 ## VRAM Access Protocol
 
@@ -835,6 +1145,8 @@ After each data port read or write, the address pointer is incremented by the si
 | 6 | Must be 0 |
 | 5-0 | Register number (0-7 when locked, 0-63 when unlocked) |
 
+Both two-stage sequences share one flip-flop, and **reading the status port resets it**, so a status read between the two bytes discards the first one. See [Side effects of a status read](#side-effects-of-a-status-read).
+
 ## VDP Detection Code
 
 The widely accepted method for detecting an F18A or PICO9918 is to use a self-modifying GPU program. A tiny 6-byte TMS9900 program is written to VRAM and triggered via the GPU. If the F18A/PICO9918 is present, the GPU executes the program which clears its own first instruction — proving the GPU exists. On a stock TMS9918A, the GPU registers (54 and 55) map to registers 6 and 7, so no GPU executes and the program bytes remain unchanged.
@@ -872,8 +1184,45 @@ int detect_f18a(void)
     vdp_wreg(15, 0x01);                       // select S1
     uint8_t sr1 = vdp_status_read();
     vdp_wreg(15, 0x00);                        // restore S0 selection
-    return (sr1 == 0xE8) ? 2 : 1;             // PICO9918 or real F18A
+
+    // Mask off S1 bits 1-0: BLANK and HF are live status, not identity
+    return ((sr1 & 0xF8) == 0xE8) ? 2 : 1;    // PICO9918 or real F18A
 }
 ```
 
 > **Note:** Writing to registers 54 and 55 on a stock TMS9918A maps to registers 6 and 7 (only the low 3 bits of the register number are used). After a failed detection, restore these to appropriate values for your application.
+
+## Differences from the F18A
+
+Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. The items below are the places where the PICO9918 deliberately does something *differently* rather than simply adding to it, collected here for anyone porting F18A software.
+
+**Identification**
+
+* S1 bit 3 is set, so S1 reads `0xE8` instead of `0xE0`. Software that insists on exactly `0xE0` will not recognise the device.
+* S14 reports `0x1A`, one feature level above the final F18A release (`0x19` for v1.9).
+
+**Memory**
+
+* The GPU's whole 64KB address space is backed by RAM, so nothing is mirrored. On the F18A, GRAM repeats every 2KB through `0x4FFF` and the palette repeats every 128 bytes through `0x5FFF`; here those addresses are ordinary RAM you can use for anything. Code that relies on reading a mirror will read whatever it last wrote there instead.
+* The status registers are memory-mapped for the GPU as a readable file at `0xB000`-`0xB00F`, rather than a single write-only user-status port at `0xB000`. Writing `0xB000` on a PICO9918 therefore writes S0, not S2's user bits. Write S2 at `0xB002` instead, preserving bit 7.
+* The GPU workspace pointer is `0xFFFE` rather than 0, so the workspace registers are not aliased into low VRAM.
+
+**Sprites and display**
+
+* Sprite attribute bit 4 keeps its F18A meaning (force 16x16) unless R01 already selects 16x16 sprites, in which case it marks the sprite opaque.
+* R00 bit 3 selects [double-row mode](#double-row-mode), which has no F18A equivalent.
+* R30's power-on value comes from a [[Configurator]] option rather than a hardware jumper. The other jumper-selected F18A options are likewise configuration options.
+
+**Registers and control**
+
+* Writes to registers above R7 are ignored while locked, rather than being masked down onto R0-R7. Register 57 is still always writable so that unlocking works. See the note under [Unlock Sequence](#unlock-sequence).
+* Writing register 57 again while unlocked does not re-lock the VDP. Use R50 bit 7.
+* R50 bit 6 combined with the reset bit (`0xC0`) also restores palette 0 from the configured startup palette.
+* R58, R59 and R63 expose configuration and firmware update, which do not exist on an F18A.
+
+**GPU**
+
+* The GPU runs alongside the host interface instead of being paused for each host access, so host accesses do not stall it and GPU accesses are not serialised against host accesses.
+* Register writes from a GPU program store the value but do not trigger the side effects that a host write to the same register would.
+* The 9900 core implements some instructions an F18A leaves out, including `LWPI`, `STWP`, `LIMI`, `BLWP` and `RTWP`. Code written for the PICO9918 GPU using those will not run on an F18A.
+* CRU instructions (`LDCR`, `STCR`, `CKON`, `CKOF`) are accepted and ignored; there is no SPI port for a GPU program to drive.
