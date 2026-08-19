@@ -792,7 +792,7 @@ The same value is available to the GPU at `0x7000`, and it is what R19 compares 
 
 ### Status Registers 4-5 - Unused
 
-Always read 0. The timing counters below have microsecond resolution, so there is no sub-microsecond pair.
+Always read 0. An F18A carries the nanosecond end of its counter chain here, in 10ns steps from 0 to 990. The PICO9918's counters have microsecond resolution, so there is no sub-microsecond pair to report. Code timing short intervals should work from the microsecond pair below and treat sub-microsecond resolution as unavailable, rather than reading these two as a real elapsed time of zero.
 
 ### Status Registers 6-7 - Microsecond Counter
 
@@ -1476,6 +1476,7 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 * Sprite attribute bit 4 keeps its F18A meaning (force 16x16) unless R01 already selects 16x16 sprites, in which case it marks the sprite opaque.
 * R00 bit 3 selects [double-row mode](#double-row-mode), which has no F18A equivalent.
 * R30's power-on value comes from a [[Configurator]] option rather than a hardware jumper. The other jumper-selected F18A options are likewise configuration options.
+* While unlocked, a sprite whose four attribute bytes are all zero is skipped. An F18A processes it normally: at ECM0 it is invisible because its colour is 0, but it still occupies a slot against R30 and still takes part in fifth-sprite reporting, and at ECM1-3 its pattern bits carry colour, so it can be visible. A sprite deliberately parked at 0,0 with pattern 0 and colour 0 therefore behaves differently here.
 
 **Registers and control**
 
@@ -1489,3 +1490,6 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 * The GPU runs alongside the host interface instead of being paused for each host access, so host accesses do not stall it and GPU accesses are not serialised against host accesses.
 * The 9900 core implements some instructions an F18A leaves out, including `LWPI`, `STWP`, `LIMI`, `BLWP` and `RTWP`. Code written for the PICO9918 GPU using those will not run on an F18A.
 * CRU instructions (`LDCR`, `STCR`, `CKON`, `CKOF`) are accepted and ignored; there is no SPI port for a GPU program to drive.
+* `0xA000` is ordinary RAM. An F18A decodes the whole `0xA000`-`0xAFFF` page as its version number, major in bits 7-4 and minor in bits 3-0, so a GPU program that identifies its host by reading `0xA000` gets back whatever it last wrote there. Read [S14](#status-register-14---version) from the host side instead, or [S1](#status-register-1---f18a-identification) to detect the device at all.
+* The DMA command block is not mirrored. An F18A decodes the DMA registers as `8xx0` to `8xx8` throughout `0x8000`-`0x8FFF`, so `0x8F00` and `0x8010` serve as well as `0x8000`. Here only `0x8000`-`0x8008` is the command block; the rest of the write-protected `0x8000`-`0x801F` page traps but does nothing, and `0x8020` upward is ordinary RAM where a DMA write never starts a transfer.
+* A DMA transfer runs when the GPU core is re-entered after the trigger write, not as part of that instruction. The normal write-then-poll sequence behaves identically, but the trigger is cleared with a 16-bit store, so `0x8009` is zeroed along with `0x8008`. Do not keep anything at `0x8009`.
