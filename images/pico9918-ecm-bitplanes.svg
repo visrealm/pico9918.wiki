@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-label="ECM3 bitplane composition: three pattern planes held 2048 bytes apart supply bit 0, bit 1 and bit 2 of every pixel in a row, and the three bits stack to give each pixel a value from 0 to 7">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}
+.w{fill:none;stroke:var(--ink)}.g{stroke:var(--grid)}
+.bx{fill:none;stroke:var(--rule)}.bs{fill:none;stroke:var(--signal)}.hs{fill:var(--signal)}.fi{fill:var(--ink)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<rect class="bg" width="820" height="330" fill="#ffffff"/>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<polygon class="fi" points="0,1 10,5 0,9" fill="#191d21"/></marker>
+</defs>
+
+<!-- headers -->
+<text class="tf" x="20" y="32" font-size="11" fill="#8a929a">ECM3 PATTERN N, ONE ROW OF 8 PIXELS</text>
+<text class="tf" x="800" y="32" font-size="11" text-anchor="end" fill="#8a929a">R29 TPGS = 00, 2048 BYTE SPACING</text>
+
+<!-- plane 0 -->
+<text class="t" x="130" y="85" font-size="12" text-anchor="end" fill="#191d21">plane 0</text>
+<text class="tm" x="144" y="85" font-size="11" fill="#5f686f">base + N*8 + row</text>
+<line class="w" x1="262" y1="80" x2="278" y2="80" stroke="#191d21" stroke-width="1.4" marker-end="url(#a)"/>
+<rect class="hs" x="332" y="62" width="42" height="36" fill="#b26a12" fill-opacity="0.16"/>
+<rect class="hs" x="374" y="62" width="42" height="36" fill="#b26a12" fill-opacity="0.16"/>
+<rect class="hs" x="416" y="62" width="42" height="36" fill="#b26a12" fill-opacity="0.16"/>
+<rect class="hs" x="458" y="62" width="42" height="36" fill="#b26a12" fill-opacity="0.16"/>
+<rect class="bx" x="290" y="62" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="500" y="62" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="542" y="62" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="584" y="62" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bs" x="332" y="62" width="42" height="36" fill="none" stroke="#b26a12"/>
+<rect class="bs" x="374" y="62" width="42" height="36" fill="none" stroke="#b26a12"/>
+<rect class="bs" x="416" y="62" width="42" height="36" fill="none" stroke="#b26a12"/>
+<rect class="bs" x="458" y="62" width="42" height="36" fill="none" stroke="#b26a12"/>
+<text class="tf" x="311" y="85" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="ts" x="353" y="85" font-size="13" text-anchor="middle" fill="#b26a12">1</text>
+<text class="ts" x="395" y="85" font-size="13" text-anchor="middle" fill="#b26a12">1</text>
+<text class="ts" x="437" y="85" font-size="13" text-anchor="middle" fill="#b26a12">1</text>
+<text class="ts" x="479" y="85" font-size="13" text-anchor="middle" fill="#b26a12">1</text>
+<text class="tf" x="521" y="85" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="563" y="85" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="605" y="85" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tm" x="642" y="85" font-size="11" fill="#5f686f">bit 0, weight 1</text>
+
+<!-- plane 1 -->
+<text class="t" x="130" y="129" font-size="12" text-anchor="end" fill="#191d21">plane 1</text>
+<text class="tm" x="144" y="129" font-size="11" fill="#5f686f">+ 0x800</text>
+<line class="w" x1="262" y1="124" x2="278" y2="124" stroke="#191d21" stroke-width="1.4" marker-end="url(#a)"/>
+<rect class="hs" x="374" y="106" width="42" height="36" fill="#b26a12" fill-opacity="0.16"/>
+<rect class="hs" x="416" y="106" width="42" height="36" fill="#b26a12" fill-opacity="0.16"/>
+<rect class="bx" x="290" y="106" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="332" y="106" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="458" y="106" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="500" y="106" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="542" y="106" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="584" y="106" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bs" x="374" y="106" width="42" height="36" fill="none" stroke="#b26a12"/>
+<rect class="bs" x="416" y="106" width="42" height="36" fill="none" stroke="#b26a12"/>
+<text class="tf" x="311" y="129" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="353" y="129" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="ts" x="395" y="129" font-size="13" text-anchor="middle" fill="#b26a12">1</text>
+<text class="ts" x="437" y="129" font-size="13" text-anchor="middle" fill="#b26a12">1</text>
+<text class="tf" x="479" y="129" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="521" y="129" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="563" y="129" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="605" y="129" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tm" x="642" y="129" font-size="11" fill="#5f686f">bit 1, weight 2</text>
+
+<!-- plane 2 -->
+<text class="t" x="130" y="173" font-size="12" text-anchor="end" fill="#191d21">plane 2</text>
+<text class="tm" x="144" y="173" font-size="11" fill="#5f686f">+ 0x1000</text>
+<line class="w" x1="262" y1="168" x2="278" y2="168" stroke="#191d21" stroke-width="1.4" marker-end="url(#a)"/>
+<rect class="hs" x="416" y="150" width="42" height="36" fill="#b26a12" fill-opacity="0.16"/>
+<rect class="bx" x="290" y="150" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="332" y="150" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="374" y="150" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="458" y="150" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="500" y="150" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="542" y="150" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="584" y="150" width="42" height="36" fill="none" stroke="#dedcd6"/>
+<rect class="bs" x="416" y="150" width="42" height="36" fill="none" stroke="#b26a12"/>
+<text class="tf" x="311" y="173" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="353" y="173" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="395" y="173" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="ts" x="437" y="173" font-size="13" text-anchor="middle" fill="#b26a12">1</text>
+<text class="tf" x="479" y="173" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="521" y="173" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="563" y="173" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="605" y="173" font-size="13" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tm" x="642" y="173" font-size="11" fill="#5f686f">bit 2, weight 4</text>
+
+<!-- stack down into the pixel value -->
+<line class="g" x1="311" y1="190" x2="311" y2="204" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="353" y1="190" x2="353" y2="204" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="395" y1="190" x2="395" y2="204" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="437" y1="190" x2="437" y2="204" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="479" y1="190" x2="479" y2="204" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="521" y1="190" x2="521" y2="204" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="563" y1="190" x2="563" y2="204" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="605" y1="190" x2="605" y2="204" stroke="#c9c6be" stroke-width="1"/>
+<text class="t" x="130" y="231" font-size="12" text-anchor="end" fill="#191d21">pixel value</text>
+<text class="tm" x="144" y="231" font-size="11" fill="#5f686f">0 to 7</text>
+<rect class="bx" x="290" y="206" width="42" height="38" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="332" y="206" width="42" height="38" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="374" y="206" width="42" height="38" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="416" y="206" width="42" height="38" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="458" y="206" width="42" height="38" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="500" y="206" width="42" height="38" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="542" y="206" width="42" height="38" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="584" y="206" width="42" height="38" fill="none" stroke="#dedcd6"/>
+<text class="tf" x="311" y="231" font-size="15" text-anchor="middle" fill="#8a929a">0</text>
+<text class="t" x="353" y="231" font-size="15" font-weight="700" text-anchor="middle" fill="#191d21">1</text>
+<text class="t" x="395" y="231" font-size="15" font-weight="700" text-anchor="middle" fill="#191d21">3</text>
+<text class="t" x="437" y="231" font-size="15" font-weight="700" text-anchor="middle" fill="#191d21">7</text>
+<text class="t" x="479" y="231" font-size="15" font-weight="700" text-anchor="middle" fill="#191d21">1</text>
+<text class="tf" x="521" y="231" font-size="15" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="563" y="231" font-size="15" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="605" y="231" font-size="15" text-anchor="middle" fill="#8a929a">0</text>
+<text class="t" x="642" y="231" font-size="11.5" fill="#191d21">one of 8 colours</text>
+
+<!-- footnotes -->
+<line class="bx" x1="20" y1="268" x2="800" y2="268" stroke="#dedcd6" stroke-width="1"/>
+<text class="tm" x="20" y="290" font-size="11" fill="#5f686f">value = plane 0 + 2 x plane 1 + 4 x plane 2, so the three planes together select one of eight colours.</text>
+<text class="tm" x="20" y="308" font-size="11" fill="#5f686f">ECM1 uses plane 0 only, ECM2 planes 0-1, ECM3 all three. Plane spacing comes from R29 TPGS (tiles) or SPGS (sprites).</text>
+</svg>
