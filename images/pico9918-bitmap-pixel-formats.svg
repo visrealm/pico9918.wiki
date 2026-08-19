@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 316" width="820" height="316" role="img" aria-label="How one bitmap layer byte becomes four screen pixels in each format. With BML_FAT clear the byte is four 2-bit pixels drawn 1 by 1, and the palette address is BML_PAL bits 3-0 above the 2-bit pixel value. With BML_FAT set the byte is two 4-bit pixels drawn 2 by 1, and the palette address is BML_PAL bits 3-2 above the 4-bit pixel value, so BML_PAL bits 1-0 are ignored. Either way one byte covers four screen pixels">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.g{stroke:var(--grid)}
+.bx{fill:none;stroke:var(--rule)}.ba{fill:none;stroke:var(--alt)}.bs{fill:none;stroke:var(--signal)}
+.ha{fill:var(--alt)}.hs{fill:var(--signal)}.hf{fill:var(--faint)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+
+<rect class="bg" width="820" height="316" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><polygon class="hf" points="0,1 10,5 0,9" fill="#8a929a"/></marker></defs>
+<text class="tf" x="20" y="22" font-size="11" fill="#8a929a">BITMAP LAYER PIXEL FORMATS</text>
+<text class="tf" x="800" y="22" font-size="11" text-anchor="end" fill="#8a929a">ONE BYTE = FOUR SCREEN PIXELS</text>
+<text class="tf" x="144" y="44" font-size="10" text-anchor="middle" fill="#8a929a">VRAM BYTE</text>
+<text class="tf" x="370" y="44" font-size="10" text-anchor="middle" fill="#8a929a">ON SCREEN</text>
+<text class="tf" x="590" y="44" font-size="10" text-anchor="middle" fill="#8a929a">PALETTE ADDRESS</text>
+<text class="ta" x="24" y="68" font-size="12" fill="#2f6d7d">BML_FAT = 0</text>
+<text class="tm" x="130" y="68" font-size="10.5" fill="#5f686f">2 bits per pixel, four 1x1 pixels, 4 colours</text>
+<rect class="bx" x="24" y="80" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="39" y="102" font-size="11" text-anchor="middle" fill="#5f686f">7</text>
+<rect class="bx" x="54" y="80" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="69" y="102" font-size="11" text-anchor="middle" fill="#5f686f">6</text>
+<rect class="bx" x="84" y="80" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="99" y="102" font-size="11" text-anchor="middle" fill="#5f686f">5</text>
+<rect class="bx" x="114" y="80" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="129" y="102" font-size="11" text-anchor="middle" fill="#5f686f">4</text>
+<rect class="bx" x="144" y="80" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="159" y="102" font-size="11" text-anchor="middle" fill="#5f686f">3</text>
+<rect class="bx" x="174" y="80" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="189" y="102" font-size="11" text-anchor="middle" fill="#5f686f">2</text>
+<rect class="bx" x="204" y="80" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="219" y="102" font-size="11" text-anchor="middle" fill="#5f686f">1</text>
+<rect class="bx" x="234" y="80" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="249" y="102" font-size="11" text-anchor="middle" fill="#5f686f">0</text>
+<rect class="ha" x="24" y="80" width="60" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="24" y="80" width="60" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="tf" x="54.0" y="128" font-size="9.5" text-anchor="middle" fill="#8a929a">pixel 0</text>
+<rect class="ha" x="84" y="80" width="60" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="84" y="80" width="60" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="tf" x="114.0" y="128" font-size="9.5" text-anchor="middle" fill="#8a929a">pixel 1</text>
+<rect class="ha" x="144" y="80" width="60" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="144" y="80" width="60" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="tf" x="174.0" y="128" font-size="9.5" text-anchor="middle" fill="#8a929a">pixel 2</text>
+<rect class="ha" x="204" y="80" width="60" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="204" y="80" width="60" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="tf" x="234.0" y="128" font-size="9.5" text-anchor="middle" fill="#8a929a">pixel 3</text>
+<line class="g" x1="272" y1="97" x2="302" y2="97" stroke="#8a929a" stroke-width="1.2" marker-end="url(#a)"/>
+<rect class="ha" x="310" y="80" width="30" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="310" y="80" width="30" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="325.0" y="102" font-size="11" text-anchor="middle" fill="#2f6d7d">p0</text>
+<rect class="ha" x="340" y="80" width="30" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="340" y="80" width="30" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="355.0" y="102" font-size="11" text-anchor="middle" fill="#2f6d7d">p1</text>
+<rect class="ha" x="370" y="80" width="30" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="370" y="80" width="30" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="385.0" y="102" font-size="11" text-anchor="middle" fill="#2f6d7d">p2</text>
+<rect class="ha" x="400" y="80" width="30" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="400" y="80" width="30" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="415.0" y="102" font-size="11" text-anchor="middle" fill="#2f6d7d">p3</text>
+<text class="tf" x="370" y="128" font-size="9.5" text-anchor="middle" fill="#8a929a">each 1 screen pixel wide</text>
+<line class="g" x1="438" y1="97" x2="468" y2="97" stroke="#8a929a" stroke-width="1.2" marker-end="url(#a)"/>
+<text class="tf" x="495" y="74" font-size="9.5" text-anchor="middle" fill="#8a929a">5</text>
+<text class="tf" x="533" y="74" font-size="9.5" text-anchor="middle" fill="#8a929a">4</text>
+<text class="tf" x="571" y="74" font-size="9.5" text-anchor="middle" fill="#8a929a">3</text>
+<text class="tf" x="609" y="74" font-size="9.5" text-anchor="middle" fill="#8a929a">2</text>
+<text class="tf" x="647" y="74" font-size="9.5" text-anchor="middle" fill="#8a929a">1</text>
+<text class="tf" x="685" y="74" font-size="9.5" text-anchor="middle" fill="#8a929a">0</text>
+<rect class="hs" x="476" y="80" width="152" height="34" fill="#b26a12" fill-opacity="0.18"/>
+<rect class="bs" x="476" y="80" width="152" height="34" fill="none" stroke="#b26a12" stroke-width="1.3"/>
+<text class="ts" x="552.0" y="102" font-size="10" text-anchor="middle" fill="#b26a12">BML_PAL 3-0</text>
+<rect class="ha" x="628" y="80" width="76" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="628" y="80" width="76" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="666.0" y="102" font-size="11" text-anchor="middle" fill="#2f6d7d">pixel</text>
+<text class="tm" x="590" y="128" font-size="10" text-anchor="middle" fill="#5f686f">((R31 &amp; 0x0F) &lt;&lt; 2) | pixel</text>
+<text class="ta" x="24" y="174" font-size="12" fill="#2f6d7d">BML_FAT = 1</text>
+<text class="tm" x="130" y="174" font-size="10.5" fill="#5f686f">4 bits per pixel, two 2x1 fat pixels, 16 colours</text>
+<rect class="bx" x="24" y="186" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="39" y="208" font-size="11" text-anchor="middle" fill="#5f686f">7</text>
+<rect class="bx" x="54" y="186" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="69" y="208" font-size="11" text-anchor="middle" fill="#5f686f">6</text>
+<rect class="bx" x="84" y="186" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="99" y="208" font-size="11" text-anchor="middle" fill="#5f686f">5</text>
+<rect class="bx" x="114" y="186" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="129" y="208" font-size="11" text-anchor="middle" fill="#5f686f">4</text>
+<rect class="bx" x="144" y="186" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="159" y="208" font-size="11" text-anchor="middle" fill="#5f686f">3</text>
+<rect class="bx" x="174" y="186" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="189" y="208" font-size="11" text-anchor="middle" fill="#5f686f">2</text>
+<rect class="bx" x="204" y="186" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="219" y="208" font-size="11" text-anchor="middle" fill="#5f686f">1</text>
+<rect class="bx" x="234" y="186" width="30" height="34" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="249" y="208" font-size="11" text-anchor="middle" fill="#5f686f">0</text>
+<rect class="ha" x="24" y="186" width="120" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="24" y="186" width="120" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="tf" x="84.0" y="234" font-size="9.5" text-anchor="middle" fill="#8a929a">pixel 0</text>
+<rect class="ha" x="144" y="186" width="120" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="144" y="186" width="120" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="tf" x="204.0" y="234" font-size="9.5" text-anchor="middle" fill="#8a929a">pixel 1</text>
+<line class="g" x1="272" y1="203" x2="302" y2="203" stroke="#8a929a" stroke-width="1.2" marker-end="url(#a)"/>
+<rect class="ha" x="310" y="186" width="60" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="310" y="186" width="60" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="340.0" y="208" font-size="11" text-anchor="middle" fill="#2f6d7d">p0</text>
+<rect class="ha" x="370" y="186" width="60" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="370" y="186" width="60" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="400.0" y="208" font-size="11" text-anchor="middle" fill="#2f6d7d">p1</text>
+<text class="tf" x="370" y="234" font-size="9.5" text-anchor="middle" fill="#8a929a">each 2 screen pixels wide</text>
+<line class="g" x1="438" y1="203" x2="468" y2="203" stroke="#8a929a" stroke-width="1.2" marker-end="url(#a)"/>
+<text class="tf" x="495" y="180" font-size="9.5" text-anchor="middle" fill="#8a929a">5</text>
+<text class="tf" x="533" y="180" font-size="9.5" text-anchor="middle" fill="#8a929a">4</text>
+<text class="tf" x="571" y="180" font-size="9.5" text-anchor="middle" fill="#8a929a">3</text>
+<text class="tf" x="609" y="180" font-size="9.5" text-anchor="middle" fill="#8a929a">2</text>
+<text class="tf" x="647" y="180" font-size="9.5" text-anchor="middle" fill="#8a929a">1</text>
+<text class="tf" x="685" y="180" font-size="9.5" text-anchor="middle" fill="#8a929a">0</text>
+<rect class="hs" x="476" y="186" width="76" height="34" fill="#b26a12" fill-opacity="0.18"/>
+<rect class="bs" x="476" y="186" width="76" height="34" fill="none" stroke="#b26a12" stroke-width="1.3"/>
+<text class="ts" x="514.0" y="208" font-size="10" text-anchor="middle" fill="#b26a12">BML_PAL 3-2</text>
+<rect class="ha" x="552" y="186" width="152" height="34" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="552" y="186" width="152" height="34" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="628.0" y="208" font-size="11" text-anchor="middle" fill="#2f6d7d">pixel</text>
+<text class="tm" x="590" y="234" font-size="10" text-anchor="middle" fill="#5f686f">((R31 &amp; 0x0C) &lt;&lt; 2) | pixel</text>
+<text class="tm" x="24" y="268" font-size="10.5" fill="#5f686f">Orange comes from R31, teal from the bitmap data. The high bits of the byte are the leftmost pixel.</text>
+<text class="tm" x="24" y="284" font-size="10.5" fill="#5f686f">In 4bpp the pixel value fills the low four bits, so BML_PAL bits 1-0 are ignored and only four 16-colour palettes are reachable.</text>
+<text class="tm" x="24" y="300" font-size="10.5" fill="#5f686f">One byte covers four screen pixels in both formats, so the row stride does not change.</text>
+</svg>

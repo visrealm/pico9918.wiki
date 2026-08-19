@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 316" width="820" height="316" role="img" aria-label="How the TPGS and SPGS bits space the ECM bitplanes in the pattern table, drawn to scale with three planes for ECM3. TPGS 00 puts the planes 2048 bytes apart, 256 patterns per plane and 6KB for three planes; 01 is 1024 bytes apart and 128 patterns; 10 is 512 bytes and 64 patterns; 11 is 256 bytes and 32 patterns, using only 768 bytes in total. The offset is both the distance between planes and the ceiling on how many patterns each plane can hold">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.g{stroke:var(--grid)}
+.bx{fill:none;stroke:var(--rule)}.ba{fill:none;stroke:var(--alt)}.bs{fill:none;stroke:var(--signal)}
+.ha{fill:var(--alt)}.hs{fill:var(--signal)}.hf{fill:var(--faint)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+
+<rect class="bg" width="820" height="316" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><polygon class="hf" points="0,1 10,5 0,9" fill="#8a929a"/></marker></defs>
+<text class="tf" x="20" y="22" font-size="11" fill="#8a929a">ECM BITPLANE SPACING - TPGS FOR TILES, SPGS FOR SPRITES</text>
+<text class="tf" x="800" y="22" font-size="11" text-anchor="end" fill="#8a929a">THREE PLANES SHOWN - ECM3</text>
+<text class="tf" x="150.0" y="62" font-size="10" text-anchor="middle" fill="#8a929a">0</text>
+<line class="g" x1="150.0" y1="70" x2="150.0" y2="252" stroke="#c9c6be" stroke-width="1" stroke-dasharray="3 4"/>
+<text class="tf" x="310.0" y="62" font-size="10" text-anchor="middle" fill="#8a929a">2 KB</text>
+<line class="g" x1="310.0" y1="70" x2="310.0" y2="252" stroke="#c9c6be" stroke-width="1" stroke-dasharray="3 4"/>
+<text class="tf" x="470.0" y="62" font-size="10" text-anchor="middle" fill="#8a929a">4 KB</text>
+<line class="g" x1="470.0" y1="70" x2="470.0" y2="252" stroke="#c9c6be" stroke-width="1" stroke-dasharray="3 4"/>
+<text class="tf" x="630.0" y="62" font-size="10" text-anchor="middle" fill="#8a929a">6 KB</text>
+<line class="g" x1="630.0" y1="70" x2="630.0" y2="252" stroke="#c9c6be" stroke-width="1" stroke-dasharray="3 4"/>
+<text class="t" x="24" y="98" font-size="12" fill="#191d21">00</text>
+<text class="tm" x="54" y="98" font-size="10.5" fill="#5f686f">2048 B apart</text>
+<rect class="ha" x="150.0" y="80" width="160.0" height="26" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="150.0" y="80" width="160.0" height="26" fill="none" stroke="#2f6d7d"/>
+<text class="ta" x="230.0" y="97" font-size="11" text-anchor="middle" fill="#2f6d7d">plane 0</text>
+<rect class="ha" x="310.0" y="80" width="160.0" height="26" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="310.0" y="80" width="160.0" height="26" fill="none" stroke="#2f6d7d"/>
+<text class="ta" x="390.0" y="97" font-size="11" text-anchor="middle" fill="#2f6d7d">plane 1</text>
+<rect class="ha" x="470.0" y="80" width="160.0" height="26" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="470.0" y="80" width="160.0" height="26" fill="none" stroke="#2f6d7d"/>
+<text class="ta" x="550.0" y="97" font-size="11" text-anchor="middle" fill="#2f6d7d">plane 2</text>
+<text class="tm" x="646" y="98" font-size="10.5" fill="#5f686f">256 patterns per plane</text>
+<text class="t" x="24" y="144" font-size="12" fill="#191d21">01</text>
+<text class="tm" x="54" y="144" font-size="10.5" fill="#5f686f">1024 B apart</text>
+<rect class="ha" x="150.0" y="126" width="80.0" height="26" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="150.0" y="126" width="80.0" height="26" fill="none" stroke="#2f6d7d"/>
+<rect class="ha" x="230.0" y="126" width="80.0" height="26" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="230.0" y="126" width="80.0" height="26" fill="none" stroke="#2f6d7d"/>
+<rect class="ha" x="310.0" y="126" width="80.0" height="26" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="310.0" y="126" width="80.0" height="26" fill="none" stroke="#2f6d7d"/>
+<text class="tm" x="646" y="144" font-size="10.5" fill="#5f686f">128 patterns per plane</text>
+<text class="t" x="24" y="190" font-size="12" fill="#191d21">10</text>
+<text class="tm" x="54" y="190" font-size="10.5" fill="#5f686f">512 B apart</text>
+<rect class="ha" x="150.0" y="172" width="40.0" height="26" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="150.0" y="172" width="40.0" height="26" fill="none" stroke="#2f6d7d"/>
+<rect class="ha" x="190.0" y="172" width="40.0" height="26" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="190.0" y="172" width="40.0" height="26" fill="none" stroke="#2f6d7d"/>
+<rect class="ha" x="230.0" y="172" width="40.0" height="26" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="230.0" y="172" width="40.0" height="26" fill="none" stroke="#2f6d7d"/>
+<text class="tm" x="646" y="190" font-size="10.5" fill="#5f686f">64 patterns per plane</text>
+<text class="t" x="24" y="236" font-size="12" fill="#191d21">11</text>
+<text class="tm" x="54" y="236" font-size="10.5" fill="#5f686f">256 B apart</text>
+<rect class="ha" x="150.0" y="218" width="20.0" height="26" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="150.0" y="218" width="20.0" height="26" fill="none" stroke="#2f6d7d"/>
+<rect class="ha" x="170.0" y="218" width="20.0" height="26" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="170.0" y="218" width="20.0" height="26" fill="none" stroke="#2f6d7d"/>
+<rect class="ha" x="190.0" y="218" width="20.0" height="26" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ba" x="190.0" y="218" width="20.0" height="26" fill="none" stroke="#2f6d7d"/>
+<text class="tm" x="646" y="236" font-size="10.5" fill="#5f686f">32 patterns per plane</text>
+<text class="tm" x="24" y="272" font-size="10.5" fill="#5f686f">The offset is also the ceiling on patterns per plane: 256 bytes apart, pattern 32 of one plane would land on pattern 0 of the next.</text>
+<text class="tm" x="24" y="288" font-size="10.5" fill="#5f686f">ECM0 and ECM1 use a single plane, so the spacing only bites at ECM2 (two planes) and ECM3 (three).</text>
+<text class="tm" x="24" y="304" font-size="10.5" fill="#5f686f">ecmOffset = 0x800 >> the two control bits, and every plane must still fall inside the low 16 KB.</text>
+</svg>

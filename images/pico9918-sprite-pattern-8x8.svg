@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 316" width="820" height="316" role="img" aria-label="An 8x8 sprite pattern is eight bytes, one per row. The grid shows a space invader shape, with bit 7 as the leftmost pixel of each row, and the eight bytes 0x18, 0x3C, 0x7E, 0xDB, 0xFF, 0x24, 0x5A and 0xA5 listed beside their rows at offsets +0 to +7. The pattern address is the table base plus the sprite name times 8">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.g{stroke:var(--grid)}
+.bx{fill:none;stroke:var(--rule)}.ba{fill:none;stroke:var(--alt)}
+.ha{fill:var(--alt)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+
+<rect class="bg" width="820" height="316" fill="#ffffff"/>
+<text class="tf" x="20" y="22" font-size="11" fill="#8a929a">SPRITE PATTERN - 8x8</text>
+<text class="tf" x="800" y="22" font-size="11" text-anchor="end" fill="#8a929a">8 BYTES, ONE PER ROW</text>
+<text class="tf" x="38.0" y="44" font-size="10" text-anchor="middle" fill="#8a929a">7</text>
+<text class="tf" x="66.0" y="44" font-size="10" text-anchor="middle" fill="#8a929a">6</text>
+<text class="tf" x="94.0" y="44" font-size="10" text-anchor="middle" fill="#8a929a">5</text>
+<text class="tf" x="122.0" y="44" font-size="10" text-anchor="middle" fill="#8a929a">4</text>
+<text class="tf" x="150.0" y="44" font-size="10" text-anchor="middle" fill="#8a929a">3</text>
+<text class="tf" x="178.0" y="44" font-size="10" text-anchor="middle" fill="#8a929a">2</text>
+<text class="tf" x="206.0" y="44" font-size="10" text-anchor="middle" fill="#8a929a">1</text>
+<text class="tf" x="234.0" y="44" font-size="10" text-anchor="middle" fill="#8a929a">0</text>
+<rect class="ha" x="108" y="50" width="56" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="80" y="78" width="112" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="52" y="106" width="168" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="24" y="134" width="56" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="108" y="134" width="56" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="192" y="134" width="56" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="24" y="162" width="224" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="80" y="190" width="28" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="164" y="190" width="28" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="52" y="218" width="28" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="108" y="218" width="56" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="192" y="218" width="28" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="24" y="246" width="28" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="80" y="246" width="28" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="164" y="246" width="28" height="28" fill="#2f6d7d"/>
+<rect class="ha" x="220" y="246" width="28" height="28" fill="#2f6d7d"/>
+<line class="g" x1="24" y1="50" x2="24" y2="274" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="52" y1="50" x2="52" y2="274" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="80" y1="50" x2="80" y2="274" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="108" y1="50" x2="108" y2="274" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="136" y1="50" x2="136" y2="274" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="164" y1="50" x2="164" y2="274" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="192" y1="50" x2="192" y2="274" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="220" y1="50" x2="220" y2="274" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="248" y1="50" x2="248" y2="274" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="24" y1="50" x2="248" y2="50" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="24" y1="78" x2="248" y2="78" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="24" y1="106" x2="248" y2="106" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="24" y1="134" x2="248" y2="134" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="24" y1="162" x2="248" y2="162" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="24" y1="190" x2="248" y2="190" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="24" y1="218" x2="248" y2="218" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="24" y1="246" x2="248" y2="246" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="24" y1="274" x2="248" y2="274" stroke="#c9c6be" stroke-width="1"/>
+<rect class="ba" x="24" y="50" width="224" height="224" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="tf" x="300" y="69" font-size="11" text-anchor="end" fill="#8a929a">+0</text>
+<text class="t" x="320" y="69" font-size="12" fill="#191d21">00011000</text>
+<text class="tm" x="410" y="69" font-size="11" fill="#5f686f">0x18</text>
+<text class="tf" x="300" y="97" font-size="11" text-anchor="end" fill="#8a929a">+1</text>
+<text class="t" x="320" y="97" font-size="12" fill="#191d21">00111100</text>
+<text class="tm" x="410" y="97" font-size="11" fill="#5f686f">0x3C</text>
+<text class="tf" x="300" y="125" font-size="11" text-anchor="end" fill="#8a929a">+2</text>
+<text class="t" x="320" y="125" font-size="12" fill="#191d21">01111110</text>
+<text class="tm" x="410" y="125" font-size="11" fill="#5f686f">0x7E</text>
+<text class="tf" x="300" y="153" font-size="11" text-anchor="end" fill="#8a929a">+3</text>
+<text class="t" x="320" y="153" font-size="12" fill="#191d21">11011011</text>
+<text class="tm" x="410" y="153" font-size="11" fill="#5f686f">0xDB</text>
+<text class="tf" x="300" y="181" font-size="11" text-anchor="end" fill="#8a929a">+4</text>
+<text class="t" x="320" y="181" font-size="12" fill="#191d21">11111111</text>
+<text class="tm" x="410" y="181" font-size="11" fill="#5f686f">0xFF</text>
+<text class="tf" x="300" y="209" font-size="11" text-anchor="end" fill="#8a929a">+5</text>
+<text class="t" x="320" y="209" font-size="12" fill="#191d21">00100100</text>
+<text class="tm" x="410" y="209" font-size="11" fill="#5f686f">0x24</text>
+<text class="tf" x="300" y="237" font-size="11" text-anchor="end" fill="#8a929a">+6</text>
+<text class="t" x="320" y="237" font-size="12" fill="#191d21">01011010</text>
+<text class="tm" x="410" y="237" font-size="11" fill="#5f686f">0x5A</text>
+<text class="tf" x="300" y="265" font-size="11" text-anchor="end" fill="#8a929a">+7</text>
+<text class="t" x="320" y="265" font-size="12" fill="#191d21">10100101</text>
+<text class="tm" x="410" y="265" font-size="11" fill="#5f686f">0xA5</text>
+<text class="tm" x="500" y="110" font-size="10.5" fill="#5f686f">Bit 7 is the leftmost pixel.</text>
+<text class="tm" x="500" y="140" font-size="10.5" fill="#5f686f">A set bit is drawn in the</text>
+<text class="tm" x="500" y="156" font-size="10.5" fill="#5f686f">sprite colour; a clear bit</text>
+<text class="tm" x="500" y="172" font-size="10.5" fill="#5f686f">is transparent.</text>
+<text class="tm" x="500" y="202" font-size="10.5" fill="#5f686f">256 patterns fill the 2 KB table.</text>
+<text class="tm" x="24" y="300" font-size="10.5" fill="#5f686f">Laid out exactly like the tile pattern table, and nothing stops both registers pointing at the same place.</text>
+</svg>

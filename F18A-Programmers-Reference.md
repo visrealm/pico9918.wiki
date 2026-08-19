@@ -33,6 +33,8 @@ The F18A extensions are fully backwards-compatible. When locked (the default sta
 
 When F18A mode is active, the GPU can access a 16-bit address space. The following regions have defined purposes:
 
+![The 64KB F18A mode address space on the PICO9918 and on an F18A side by side, to scale at 4KB per page. Both chips define the same structures at the same addresses - base VRAM in the low 16KB, palette RAM at 0x5000, the VDP registers at 0x6000, the raster status bytes at 0x7000, the write-trapped GPU DMA page at 0x8000, the status registers at 0xB000 and the GPU workspace register at 0xFFFE - and differ only in what fills the gaps between them: usable GPU RAM on the PICO9918, and mirrors of the structure above or no free RAM on an F18A, which also has 2KB of GRAM rather than 4KB](images/pico9918-f18a-memory-map.svg)
+
 | Address Range | Size | Contents |
 |---------------|------|----------|
 | `0x0000`-`0x3FFF` | 16 KB | Base VRAM (standard TMS9918A compatible) |
@@ -300,6 +302,8 @@ In row 30 mode the six extra rows behave as a fourth third at `+0x1800`, so a fu
 
 The sprite attribute table is the sprite list: four bytes per sprite - Y, X, pattern name, and colour plus flags - for 32 sprites, so 128 bytes. Sprites are processed in table order, and that order is also their priority: sprite 0 is drawn in front of sprite 1.
 
+![A sprite attribute table entry: four bytes per sprite, with sprite 1 expanded. Byte +0 is the Y position less one, where 0xD0 ends the list; byte +1 is the X position, which the early clock bit shifts left; byte +2 is the sprite pattern index, whose low two bits are ignored for 16x16 sprites; and byte +3 is expanded bit by bit into EC early clock at bit 7, flip X at bit 6, flip Y at bit 5, per-sprite size or opaque at bit 4, and the colour at bits 3 to 0, which becomes the palette select in ECM1-3. Bits 6 to 4 exist only in F18A mode](images/pico9918-sat-entry.svg)
+
 Address = `(R05 & 0x7F) << 7`
 
 The list can end early. A Y value of `0xD0` terminates it, so unused sprites cost nothing, and R51 caps how many entries are processed per frame regardless. In row 30 mode the `0xD0` terminator is disabled - see [Row 30 Mode Sprites](#row-30-mode-sprites). For the meaning of the fourth byte, see [Extended Sprite Attribute Byte 3](#extended-sprite-attribute-byte-3).
@@ -310,7 +314,13 @@ The sprite shapes, laid out exactly like the tile pattern table: 8 bytes per 8x8
 
 Address = `(R06 & 0x07) << 11`
 
+Each pattern is eight bytes at `base + name * 8`, one byte per row, and bit 7 is the leftmost pixel of each row:
+
+![An 8x8 sprite pattern is eight bytes, one per row, shown as a pixel grid holding a space invader shape. Bit 7 is the leftmost pixel of each row, and each row is listed beside the grid with its offset, binary value and hex value: +0 0x18, +1 0x3C, +2 0x7E, +3 0xDB, +4 0xFF, +5 0x24, +6 0x5A, +7 0xA5](images/pico9918-sprite-pattern-8x8.svg)
+
 A 16x16 sprite (R01 bit 1, or the per-sprite size bit) is built from four consecutive patterns, 32 bytes, ordered as the left half top to bottom followed by the right half top to bottom. The low two bits of the sprite's name are ignored in that mode, so 16x16 sprite names effectively step by 4.
+
+![A 16x16 sprite drawn as four separate 8x8 pattern blocks that assemble into a space invader, filled a column at a time: pattern n is the top-left block at bytes +0 to +7, pattern n+1 the bottom-left at +8 to +15, pattern n+2 the top-right at +16 to +23, and pattern n+3 the bottom-right at +24 to +31. The low two bits of the name are ignored, so names step by 4 and the address is base + (name & 0xFC) * 8](images/pico9918-sprite-pattern-16x16.svg)
 
 ### Register 07 (0x07) - Foreground / Background Color
 
@@ -437,11 +447,48 @@ Vertical scroll position for tile layer 1. Same behaviour as R26, with the page 
 | 1 | HPSIZE1 | Tile 1 horizontal page size (0 = 1 page, 1 = 2 pages / 64 tiles wide) |
 | 0 | VPSIZE1 | Tile 1 vertical page size (0 = 1 page, 1 = 2 pages / Y page swap) |
 
-One register with two unrelated jobs. The four page size bits decide how big the scrollable area is for each tile layer, and are covered under [Scrolling](#scrolling).
+One register with two unrelated jobs. Bits 5-4 and 1-0 size the scrollable area of each tile layer; bits 7-6 and 3-2 set how far apart the ECM bitplanes sit in the sprite and tile pattern tables. Neither pair has anything to do with the other.
 
-The pattern generator offset size controls the byte offset between ECM bitplanes: `ecmOffset = 0x800 >> SPGS` for sprites, `ecmOffset = 0x800 >> TPGS` for tiles. This determines how far apart each additional bitplane is stored in the pattern table.
+#### Page size - HPSIZE and VPSIZE
 
-The offset applies to the pattern table only, and every plane must still fall inside the low 16KB. At the default 2KB spacing, an ECM3 tile layer therefore claims 6KB of pattern data.
+A page is one 1KB name table: 32 columns by 32 rows, of which 24 - or 30 in row 30 mode - are displayed. Each layer has its own pair of bits, so the two tile layers can be different sizes.
+
+![The four page size combinations. HPSIZE 0 with VPSIZE 0 is a single 1KB page giving a 256 by 192 virtual screen that wraps in both directions; HPSIZE 1 adds a second page to the right for 512 by 192 in 2KB; VPSIZE 1 adds a second page below for 256 by 384 in 2KB; both set gives a 2 by 2 arrangement of 512 by 384 in 4KB, with the pages at base, base XOR 0x400, base XOR 0x800 and base XOR 0xC00. In each case the display window covers 32 by 24 tiles of the starting page](images/pico9918-page-size.svg)
+
+| HPSIZE | VPSIZE | Virtual screen | Name table |
+|---|---|---|---|
+| 0 | 0 | 256 x 192, wrapping both ways | 1 KB |
+| 1 | 0 | 512 x 192 | 2 KB |
+| 0 | 1 | 256 x 384 | 2 KB |
+| 1 | 1 | 512 x 384 | 4 KB |
+
+A bit left clear does not shrink anything: it makes that axis wrap inside the one page, which is what turns a single-page layer into an endless cylinder. Setting the bit spends a second page instead of wrapping.
+
+The extra pages are not appended to the name table - the page bits are two bits *of* the name table address, and they come from R02 (or R10) itself. R02 bits 1-0 pick the page the window starts in, and crossing an edge toggles the matching bit, so the four pages sit at `base`, `base ^ 0x400`, `base ^ 0x800` and `base ^ 0xC00`. Because the bits are XORed in rather than added, a 2 x 2 arrangement must be 4KB aligned and a two-page one 2KB aligned.
+
+The scroll registers only reach across one page, so a full trip around a 512 or 384 pixel virtual screen means running a scroll register through its range and then flipping the page bit in R02 - see [Scrolling](#scrolling) for the mechanics and [Pages](#pages) for the address fields.
+
+#### Pattern generator offset - TPGS and SPGS
+
+In ECM1-3 a pattern is built from several bitplanes, and every plane holds a full copy of the pattern table layout. These bits set the distance between those copies:
+
+```
+ecmOffset = 0x800 >> TPGS    ; tiles
+ecmOffset = 0x800 >> SPGS    ; sprites
+```
+
+![ECM bitplane spacing to scale, three planes for ECM3. TPGS 00 spaces the planes 2048 bytes apart for 256 patterns per plane and 6KB in total; 01 is 1024 bytes apart for 128 patterns and 3KB; 10 is 512 bytes for 64 patterns and 1.5KB; 11 is 256 bytes for 32 patterns and 768 bytes. The offset is both the distance between planes and the ceiling on how many patterns each plane can hold](images/pico9918-ecm-plane-spacing.svg)
+
+| Value | Offset | Patterns per plane | ECM2, 2 planes | ECM3, 3 planes |
+|---|---|---|---|---|
+| 00 | 2048 B (`0x800`) | 256 | 4 KB | 6 KB |
+| 01 | 1024 B (`0x400`) | 128 | 2 KB | 3 KB |
+| 10 | 512 B (`0x200`) | 64 | 1 KB | 1.5 KB |
+| 11 | 256 B (`0x100`) | 32 | 512 B | 768 B |
+
+The offset does two things at once. It is the gap between planes, so it is also the ceiling on how many patterns a plane can hold: at 256 bytes apart, pattern 32 of plane 0 would land on pattern 0 of plane 1, leaving only 32 patterns addressable. The default 2KB keeps all 256 patterns but costs 6KB of the low 16KB at ECM3, and tightening the spacing trades patterns for space.
+
+It only bites at ECM2 and ECM3, since ECM0 and ECM1 use a single plane. Tiles and sprites are set separately, the offset applies to the pattern table only, and every plane must still fall inside the low 16KB. The plane layout itself is shown under [ECM Pattern Table Layout](#ecm-pattern-table-layout).
 
 ### Register 30 (0x1E) - Maximum Scanline Sprites
 
@@ -463,12 +510,16 @@ Values of 31 or more mean "no limit", since only 32 sprites exist. This register
 
 One byte of bitmap data always covers four *screen* pixels, but how many data pixels that is depends on the format:
 
+![How one bitmap byte becomes four screen pixels in each format. With BML_FAT clear the byte is four 2-bit pixels drawn one screen pixel wide, and the 6-bit palette address is BML_PAL bits 3-0 above the 2-bit pixel value. With BML_FAT set the byte is two 4-bit pixels drawn two screen pixels wide, and the palette address is BML_PAL bits 3-2 above the 4-bit pixel value, so BML_PAL bits 1-0 are ignored](images/pico9918-bitmap-pixel-formats.svg)
+
 | BML_FAT | Format | Data pixels per byte | Pixel size | Palette address |
 |---------|--------|---------------------|-----------|-----------------|
 | 0 | 2bpp, 4 colours | 4 | 1x1 | `((R31 & 0x0F) << 2) \| pixel` |
 | 1 | 4bpp, 16 colours | 2 | 2x1 | `((R31 & 0x0C) << 2) \| pixel` |
 
-In 4bpp mode the 4-bit pixel supplies the low four bits of the palette address, so bits 1-0 of BML_PAL are ignored and only the four 16-colour palettes can be selected.
+A pixel value never picks a colour on its own. It is the low end of a six-bit [Palette RAM](#palette-ram) address and BML_PAL supplies the bits above it, so the layer draws from one 4-colour group of a palette in 2bpp, or from a whole 16-colour palette in 4bpp. In 4bpp the 4-bit pixel fills the low four bits, so bits 1-0 of BML_PAL are ignored and only the four 16-colour palettes can be selected.
+
+Where the finished pixels land in the frame is BML_PRI's job, and the bitmap layer is never drawn above sprites either way - see [Compositing and Layer Priority](#compositing-and-layer-priority).
 
 ### Register 32 (0x20) - Bitmap Layer Base Address (MSB)
 
@@ -522,10 +573,10 @@ Signed 8-bit value added to the VRAM address pointer after each read or write. D
 |-----|------|-------------|
 | 7 | T2_EN | Tile layer 2 enable |
 | 6 | ROW30 | Row 30 mode (0 = 24 rows, 1 = 30 rows) |
-| 5-4 | ECMT | Tile 1 ECM level (0 = none, 1 = 1-bit, 2 = 2-bit, 3 = 3-bit) |
+| 5-4 | ECMT | Tile ECM level, shared by both tile layers (0 = none, 1 = 1-bit, 2 = 2-bit, 3 = 3-bit) - see [Enhanced Color Modes](#enhanced-color-modes-ecm) |
 | 3 | Y_REAL | Sprite Y coordinate mode (0 = normal with -1 offset, 1 = real coordinates) |
 | 2 | - | Reserved (0) |
-| 1-0 | ECMS | Sprite ECM level (0 = none, 1 = 1-bit, 2 = 2-bit, 3 = 3-bit) |
+| 1-0 | ECMS | Sprite ECM level (0 = none, 1 = 1-bit, 2 = 2-bit, 3 = 3-bit) - see [Enhanced Color Modes](#enhanced-color-modes-ecm) |
 
 ### Register 50 (0x32) - Enhanced Features 2
 
