@@ -1041,7 +1041,19 @@ R27 = 0x00 .. 0xFF  ; Scroll the first 256 pixels of the 512-pixel screen,
 
 ### Mode coverage
 
-Scrolling belongs to the enhanced tile path, so it applies wherever that path draws the screen: Graphics I at every ECM level, on both tile layers and along both axes. 80-column text scrolls vertically only, through R28 for tile layer 1 and R26 for tile layer 2. Graphics II, Multicolor and 40-column text keep their original TMS9918A behaviour and ignore the scroll registers, and the horizontal registers have no effect in either text mode.
+Scrolling belongs to the enhanced tile path, so it applies wherever that path draws the screen: Graphics I, Graphics II, Multicolor and both text modes, at every ECM level, on both tile layers and along both axes. While the VDP is locked none of it applies, the scroll registers being among the enhanced registers that cannot be written.
+
+The two families differ only in cell width:
+
+| | Graphics I, Graphics II, Multicolor | 40-column text | 80-column text |
+|---|---|---|---|
+| Horizontal | R27 / R25, in 8-pixel tiles | R27 / R25, in 6-pixel cells | R27 / R25, in 6-pixel cells, doubled |
+| Vertical | R28 / R26 | R28 / R26 | R28 / R26 |
+| Page swap (R29) | one or two pages each way | not applicable | not applicable |
+
+In the graphics modes the horizontal register splits into the tile offset and pixel offset described above. In the text modes the cells are six pixels wide, so the register is divided by six to give the character shown at the left edge and the remainder becomes a 0-5 pixel offset inside it. 80-column mode doubles the register before that division, so one step of the register moves the picture the same distance across the screen as it does in 40-column mode, its pixels being half as wide.
+
+Text rows carry no page bit, a text name table being addressed as base + row * columns, so the R29 page size bits do nothing in either text mode and a vertical scroll simply wraps at the bottom of the display.
 
 ## Text Modes
 
@@ -1054,13 +1066,28 @@ Two text modes are available. Both draw 6-pixel-wide characters from the pattern
 | Name table row stride | 40 bytes | 80 bytes |
 | Name table base | R02, all four bits | R02, bits 1-0 ignored while locked |
 | Sprites | When unlocked | When unlocked |
-| Enhanced features | Sprites | Sprites, tile layer 2, vertical scroll, per-position attributes |
+| Enhanced features | Everything the tile path offers | Depends on the board - see below |
 
 With ROW30 (R49 bit 6) set, both modes gain six more rows for 30 in total, and the name table grows to match.
 
-**Per-position attributes in T80.** With R50 bit 1 set, each character cell takes its colours from an attribute table rather than from R07: one byte per cell, foreground in bits 7-4 and background in bits 3-0, based at `R03 << 6` and using the same 80-byte row stride as the name table. Tile layer 1 can be switched off in this mode with R50 bit 4, and tile layer 2 becomes available, reading its own name and attribute tables from R10 and R11.
+**40-column text** is drawn by the shared enhanced tile path, so it has everything that path offers: sprites, tile layer 2, ECM 1-3, the bitmap layer, both scroll axes, per-position attributes and tile layer 1 disable.
 
-**Scrolling in T80.** Vertical scroll applies through R28 for tile layer 1 and R26 for tile layer 2, wrapping at the bottom of the display, and the page bits play no part: the text name table is addressed as base + row * columns, so there is only ever one page. The horizontal scroll registers have no effect in the text modes. See [Scrolling](#scrolling).
+**80-column text depends on the board.** An 80-column line is twice as wide, and carrying the tile palette select, ECM and the bitmap layer through it needs eight bits a pixel, which only the PICO9918 PRO has the budget for. On a PRO, T80 joins the shared tile path and behaves like the other modes. On an RP2040 board it is drawn by a narrower 4-bit path:
+
+| | PICO9918 PRO (RP2350) | RP2040 boards |
+|---|---|---|
+| Sprites | yes | yes |
+| Horizontal and vertical scroll | yes | yes |
+| Per-position attributes | yes | yes |
+| Tile layer 2 | yes, with R49 bit 7 | yes, but only with R50 bit 1 also set |
+| Tile layer 1 disable | yes, with R50 bit 4 | yes, but only with R50 bit 1 also set |
+| ECM 1-3 | yes | no |
+| Bitmap layer | yes | no |
+| Palette select (R24) | yes | no, palette 0 only |
+
+**Per-position attributes in T80.** With R50 bit 1 set, each character cell takes its colours from an attribute table rather than from R07: one byte per cell, foreground in bits 7-4 and background in bits 3-0, based at `R03 << 6` and using the same 80-byte row stride as the name table. Tile layer 1 can be switched off with R50 bit 4, and tile layer 2 reads its own name and attribute tables from R10 and R11. On an RP2040 board those last two work only while R50 bit 1 is set; on a PRO they are independent of it, as on an F18A.
+
+**Scrolling in T80.** Both axes apply: R27 and R25 horizontally, R28 and R26 vertically, wrapping at the bottom of the display. The page bits play no part, since a text name table is addressed as base + row * columns and there is only ever one page. The horizontal register is doubled before being divided into a character and a pixel offset, so a step moves the picture as far as it would in 40-column mode. See [Scrolling](#scrolling).
 
 ## Double-Row Mode
 
@@ -1154,9 +1181,9 @@ When R49 bit 6 is set (30-row mode), the `0xD0` Y-position terminator is **disab
 
 When unlocked, up to five sources contribute to each pixel: sprites, tile layer 2, tile layer 1, the bitmap layer and the backdrop colour. They are resolved per pixel rather than per layer, so the same tile layer can appear both above and below sprites on one scanline depending on the attributes of the tiles involved.
 
-![Per-pixel compositing order from front to back: priority tiles, sprites, the bitmap layer above the tiles, tile layer 2, tile layer 1, the bitmap layer below the tiles, and the backdrop. The bitmap layer takes one slot or the other according to R31 bit 6](images/pico9918-compositing-order.svg)
+![Per-pixel compositing order from front to back, drawn twice to show the one thing R31 bit 6 changes. Both stacks run priority tiles, sprites, tile layer 2, then tile layer 1 and the backdrop. The bitmap layer and tile layer 1 trade places between the two: with bit 6 set the bitmap layer sits just above tile layer 1, with it clear it sits just below. Tile layer 2 covers the bitmap layer either way, and the bitmap layer is never drawn above the sprites](images/pico9918-compositing-order.svg)
 
-The top band is not a sixth layer: it is the same T1 and T2 pixels, promoted above the sprites by their priority flag. The bitmap layer appears twice because R31 bit 6 chooses which side of the tile layers it sits on; it is never promoted above sprites.
+The top band is not a separate layer: it is the surviving T1 or T2 pixel, promoted above the sprites by its priority flag. R31 bit 6 moves the bitmap layer against **tile layer 1 only** - an opaque tile 2 pixel covers the bitmap layer whichever slot it is in, and so does a sprite.
 
 A layer only shows through the one in front of it where that pixel is transparent, and what counts as transparent differs by source:
 
@@ -1190,11 +1217,13 @@ Each pixel is resolved in two stages.
 
 **Stage 1 - tiles and the bitmap layer:**
 
-1. T1 supplies the initial pixel.
-2. T2 replaces it wherever T2 has a non-transparent pixel.
-3. The surviving tile pixel carries a priority flag, set when either the tile's PRI attribute bit is set, or the pixel came from T2 and T2_PRI (R50 bit 0) is clear.
-4. The bitmap layer replaces the tile pixel when the bitmap layer is enabled, the pixel lies inside its area, the bitmap pixel is not transparent, and either BML_PRI (R31 bit 6) is set or the tile pixel is transparent.
-5. If the bitmap layer supplied the pixel, the priority flag is cleared.
+Stage 1 produces a single pixel - which may be transparent - carrying a priority flag. It is built in layer order, and each step overwrites what the previous one left:
+
+1. **T1** supplies the initial pixel, with its priority flag set if the tile's PRI attribute bit is set.
+2. **The bitmap layer** replaces that pixel where the layer is enabled, the pixel lies inside its area and is not transparent, and either BML_PRI (R31 bit 6) is set or the T1 pixel is transparent. A bitmap pixel carries no priority flag, so it discards the flag of any priority tile it covers.
+3. **T2** replaces whatever is there, wherever T2 has a non-transparent pixel. This step is unconditional: it covers T1 pixels and bitmap pixels alike, whatever their attributes and whatever BML_PRI says. The flag is then T2's - set if the tile's PRI bit is set, or if T2_PRI (R50 bit 0) is clear.
+
+Only the surviving pixel's flag reaches stage 2; the flag of a pixel that was replaced is gone with it. See [The two tile layers never compete](#the-two-tile-layers-never-compete) below.
 
 **Stage 2 - sprites:**
 
@@ -1205,12 +1234,29 @@ Each pixel is resolved in two stages.
 | Stage 1 pixel exists | Stage 1 pixel |
 | Otherwise | Backdrop color (R07) |
 
+#### The two tile layers never compete
+
+**T2 always wins.** Where T2 has a non-transparent pixel it replaces the T1 pixel outright, whatever either tile's attributes say. Neither PRI nor T2_PRI enters into it:
+
+| T1 pixel | T2 pixel | Result |
+|----------|----------|--------|
+| Any, PRI set or clear | Non-transparent | The T2 pixel, carrying T2's priority flag |
+| Non-transparent | Transparent | The T1 pixel, carrying T1's priority flag |
+| Transparent | Transparent | No tile pixel - the bitmap layer, a sprite or the backdrop shows |
+
+The confusion is worth naming: **PRI and T2_PRI both describe a tile's standing against *sprites*, never against the other tile layer.** A T1 tile with PRI set is not promoted above T2 - it is promoted above the sprites, and only if it survives the T2 step to become the pixel that reaches stage 2 at all.
+
+That has a consequence that is easy to miss. Because the priority flag travels with the surviving pixel, an opaque T2 pixel drawn over a T1 priority tile discards that tile's priority along with its colour. If the covering T2 pixel is not itself a priority pixel, a sprite will then draw over the spot where the T1 priority tile was.
+
+The only way to show T1 in front is to leave a hole: T1 is visible exactly where T2's pixel is transparent. To put a foreground on top of a background, put the foreground in T2.
+
 ### Notes
 
-* **The bitmap layer is never drawn above sprites.** BML_PRI positions the bitmap layer against tiles only. Because a bitmap pixel clears the priority flag, a sprite wins over the bitmap layer even where BML_PRI is set and the tile beneath it had priority.
+* **The bitmap layer is never drawn above sprites.** BML_PRI positions the bitmap layer against tile layer 1 only. Because a bitmap pixel carries no priority flag, a sprite wins over the bitmap layer even where BML_PRI is set and the tile beneath it had priority.
+* **Tile layer 2 covers the bitmap layer, priority or not.** The bitmap layer is resolved against T1, and T2 is applied afterwards, so an opaque T2 pixel hides a bitmap pixel even with BML_PRI set. BML_PRI is not a way to put the bitmap layer on top of everything - it only chooses which side of T1 it sits on.
 * **Transparent pixels forfeit priority.** A transparent tile pixel has nothing to prioritize, so sprites, the bitmap layer and the backdrop show through it regardless of the PRI bit.
 * **T2_PRI is active low.** Clearing R50 bit 0 places T2 above sprites unconditionally; setting it makes T2 obey the per-tile PRI bit in the same way as T1.
-* **A non-priority bitmap layer still shows through transparent tiles.** With BML_PRI clear the bitmap layer sits below the tile layers, but it remains visible wherever the tile pixel above it is transparent.
+* **A non-priority bitmap layer still shows through transparent tiles.** With BML_PRI clear the bitmap layer sits below tile layer 1, but it remains visible wherever the tile pixels above it are transparent.
 * **Sprite to sprite priority** is unchanged from the TMS9918A: the lowest numbered sprite in the attribute table wins.
 * **The backdrop is not a layer you can hide.** R07's low nibble is the only thing behind everything else, and it also fills the border outside the active display.
 
