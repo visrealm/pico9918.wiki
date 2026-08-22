@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 388" width="820" height="388" role="img" aria-label="R31 bit 6, the bitmap layer priority flag, drawn as two aligned plane stacks side by side that are identical except for one thing. In the left stack, with the bit set, the planes run tile layer 2, then the bitmap layer, then tile layer 1. In the right stack, with the bit clear, they run tile layer 2, then tile layer 1, then the bitmap layer: the bitmap has dropped one slot, behind tile layer 1. Both stacks show the same four pixels, and above each stack is its rendered output, with an arrow from the winning pixel of each column up to the output pixel it supplied. Three of the four outputs are identical in both stacks. Pixel one comes from tile layer 2 on both sides, even though the bitmap layer also has a pixel there, because the bitmap is composited during the tile layer 1 pass only and the tile layer 2 pass overwrites it - so tile layer 2 covers the bitmap whichever slot the bitmap is in, and the flag does not change that. Pixel two comes from the bitmap layer on both sides, since no other plane has a pixel there. Pixel four comes from tile layer 1 on both sides, since no other plane has a pixel there. Pixel three is the only one the flag changes, and it is marked in both stacks: the bitmap layer and tile layer 1 both have a pixel there, so with the bit set the bitmap supplies it and with the bit clear tile layer 1 supplies it. The whole rule is one line of the F18A VHDL: the bitmap pixel is selected if it has a pixel and either its priority bit is set or the tile pixel is transparent.">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--rule:#dedcd6;--grid:#c9c6be;--signal:#b26a12;--alt:#2f6d7d;--t2:#3f7a4a;--bml:#6b4f9e;--t1:#2c5f96;}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--rule:#272c32;--grid:#333940;--signal:#dfa152;--alt:#6ba9b8;--t2:#7fb98c;--bml:#a78bd8;--t1:#7aa9d9;}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}
+.f-t2{fill:var(--t2);stroke:var(--t2)}.s-t2{fill:none;stroke:var(--t2)}.x-t2{fill:var(--t2)}.a-t2{fill:none;stroke:var(--t2)}
+.f-bml{fill:var(--bml);stroke:var(--bml)}.s-bml{fill:none;stroke:var(--bml)}.x-bml{fill:var(--bml)}.a-bml{fill:none;stroke:var(--bml)}
+.f-t1{fill:var(--t1);stroke:var(--t1)}.s-t1{fill:none;stroke:var(--t1)}.x-t1{fill:var(--t1)}.a-t1{fill:none;stroke:var(--t1)}
+.co{fill:none;stroke:var(--faint)}.gh{fill:none;stroke:var(--signal)}
+.ls{fill:none;stroke:var(--signal)}.br{fill:none;stroke:var(--rule)}
+.ob{fill:none;stroke:var(--ink)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<defs>
+<marker id="b-t2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3f7a4a"/></marker>
+<marker id="b-bml" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b4f9e"/></marker>
+<marker id="b-t1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2c5f96"/></marker>
+<marker id="bs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b26a12"/></marker>
+</defs>
+<rect class="bg" width="820" height="388" fill="#ffffff"/>
+<text class="t" x="44" y="30" font-size="12.5" fill="#191d21">One flag, one difference: the two stacks differ only in where the bitmap sits, and only pixel 3 changes.</text>
+<text class="t" x="92" y="54" font-size="11.5" font-weight="600" fill="#191d21">R31 bit 6 = 1</text>
+<text class="tf" x="92" y="66" font-size="9" fill="#8a929a">bitmap in front of tile layer 1</text>
+<polygon class="ob" points="92.0,125.0 288.0,125.0 324.0,95.0 128.0,95.0" fill="none" stroke="#191d21" stroke-width="1.5"/>
+<polygon class="f-t2" points="98.5,122.0 141.7,122.0 170.5,98.0 127.3,98.0" fill="var(--t2)" fill-opacity="0.50" stroke="var(--t2)" stroke-width="1.1"/>
+<text class="tf" x="152.5" y="89.0" font-size="9" text-anchor="middle" fill="#8a929a">1</text>
+<polygon class="f-bml" points="147.5,122.0 190.7,122.0 219.5,98.0 176.3,98.0" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<text class="tf" x="201.5" y="89.0" font-size="9" text-anchor="middle" fill="#8a929a">2</text>
+<polygon class="f-bml" points="196.5,122.0 239.7,122.0 268.5,98.0 225.3,98.0" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<polygon class="gh" points="196.5,122.0 239.7,122.0 268.5,98.0 225.3,98.0" fill="none" stroke="#b26a12" stroke-width="1.7"/>
+<text class="ts" x="250.5" y="89.0" font-size="9" text-anchor="middle" fill="#b26a12">3</text>
+<polygon class="f-t1" points="245.5,122.0 288.7,122.0 317.5,98.0 274.3,98.0" fill="var(--t1)" fill-opacity="0.50" stroke="var(--t1)" stroke-width="1.1"/>
+<text class="tf" x="299.5" y="89.0" font-size="9" text-anchor="middle" fill="#8a929a">4</text>
+<text class="t" x="82" y="114.5" font-size="9.5" text-anchor="end" font-weight="600" fill="#191d21">Rendered</text>
+<polygon class="s-t1" points="92.0,290.0 288.0,290.0 324.0,260.0 128.0,260.0" fill="none" stroke="var(--t1)" stroke-width="1.2"/>
+<polygon class="co" points="98.5,287.0 141.7,287.0 170.5,263.0 127.3,263.0" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="147.5,287.0 190.7,287.0 219.5,263.0 176.3,263.0" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="f-t1" points="196.5,287.0 239.7,287.0 268.5,263.0 225.3,263.0" fill="var(--t1)" fill-opacity="0.50" stroke="var(--t1)" stroke-width="1.1"/>
+<polygon class="f-t1" points="245.5,287.0 288.7,287.0 317.5,263.0 274.3,263.0" fill="var(--t1)" fill-opacity="0.50" stroke="var(--t1)" stroke-width="1.1"/>
+<text class="x-t1" x="82" y="279.5" font-size="9.5" text-anchor="end" fill="#2c5f96">Tile layer 1</text>
+<polygon class="s-bml" points="92.0,240.0 288.0,240.0 324.0,210.0 128.0,210.0" fill="none" stroke="var(--bml)" stroke-width="1.2"/>
+<polygon class="f-bml" points="98.5,237.0 141.7,237.0 170.5,213.0 127.3,213.0" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<polygon class="f-bml" points="147.5,237.0 190.7,237.0 219.5,213.0 176.3,213.0" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<polygon class="f-bml" points="196.5,237.0 239.7,237.0 268.5,213.0 225.3,213.0" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<polygon class="co" points="245.5,237.0 288.7,237.0 317.5,213.0 274.3,213.0" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="x-bml" x="82" y="229.5" font-size="9.5" text-anchor="end" fill="#6b4f9e">Bitmap layer</text>
+<polygon class="s-t2" points="92.0,190.0 288.0,190.0 324.0,160.0 128.0,160.0" fill="none" stroke="var(--t2)" stroke-width="1.2"/>
+<polygon class="f-t2" points="98.5,187.0 141.7,187.0 170.5,163.0 127.3,163.0" fill="var(--t2)" fill-opacity="0.50" stroke="var(--t2)" stroke-width="1.1"/>
+<polygon class="co" points="147.5,187.0 190.7,187.0 219.5,163.0 176.3,163.0" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="196.5,187.0 239.7,187.0 268.5,163.0 225.3,163.0" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="245.5,187.0 288.7,187.0 317.5,163.0 274.3,163.0" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="x-t2" x="82" y="179.5" font-size="9.5" text-anchor="end" fill="#3f7a4a">Tile layer 2</text>
+<line class="a-t2" x1="134.5" y1="175.0" x2="134.5" y2="116.5" stroke="var(--t2)" stroke-width="1.5" marker-end="url(#b-t2)"/>
+<line class="a-bml" x1="183.5" y1="225.0" x2="183.5" y2="116.5" stroke="var(--bml)" stroke-width="1.5" marker-end="url(#b-bml)"/>
+<line class="a-bml" x1="232.5" y1="225.0" x2="232.5" y2="116.5" stroke="var(--bml)" stroke-width="1.5" marker-end="url(#b-bml)"/>
+<line class="a-t1" x1="281.5" y1="275.0" x2="281.5" y2="116.5" stroke="var(--t1)" stroke-width="1.5" marker-end="url(#b-t1)"/>
+<text class="t" x="520" y="54" font-size="11.5" font-weight="600" fill="#191d21">R31 bit 6 = 0</text>
+<text class="tf" x="520" y="66" font-size="9" fill="#8a929a">bitmap behind tile layer 1</text>
+<polygon class="ob" points="520.0,125.0 716.0,125.0 752.0,95.0 556.0,95.0" fill="none" stroke="#191d21" stroke-width="1.5"/>
+<polygon class="f-t2" points="526.5,122.0 569.7,122.0 598.5,98.0 555.3,98.0" fill="var(--t2)" fill-opacity="0.50" stroke="var(--t2)" stroke-width="1.1"/>
+<text class="tf" x="580.5" y="89.0" font-size="9" text-anchor="middle" fill="#8a929a">1</text>
+<polygon class="f-bml" points="575.5,122.0 618.7,122.0 647.5,98.0 604.3,98.0" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<text class="tf" x="629.5" y="89.0" font-size="9" text-anchor="middle" fill="#8a929a">2</text>
+<polygon class="f-t1" points="624.5,122.0 667.7,122.0 696.5,98.0 653.3,98.0" fill="var(--t1)" fill-opacity="0.50" stroke="var(--t1)" stroke-width="1.1"/>
+<polygon class="gh" points="624.5,122.0 667.7,122.0 696.5,98.0 653.3,98.0" fill="none" stroke="#b26a12" stroke-width="1.7"/>
+<text class="ts" x="678.5" y="89.0" font-size="9" text-anchor="middle" fill="#b26a12">3</text>
+<polygon class="f-t1" points="673.5,122.0 716.7,122.0 745.5,98.0 702.3,98.0" fill="var(--t1)" fill-opacity="0.50" stroke="var(--t1)" stroke-width="1.1"/>
+<text class="tf" x="727.5" y="89.0" font-size="9" text-anchor="middle" fill="#8a929a">4</text>
+<text class="t" x="510" y="114.5" font-size="9.5" text-anchor="end" font-weight="600" fill="#191d21">Rendered</text>
+<polygon class="s-bml" points="520.0,290.0 716.0,290.0 752.0,260.0 556.0,260.0" fill="none" stroke="var(--bml)" stroke-width="1.2"/>
+<polygon class="f-bml" points="526.5,287.0 569.7,287.0 598.5,263.0 555.3,263.0" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<polygon class="f-bml" points="575.5,287.0 618.7,287.0 647.5,263.0 604.3,263.0" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<polygon class="f-bml" points="624.5,287.0 667.7,287.0 696.5,263.0 653.3,263.0" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<polygon class="co" points="673.5,287.0 716.7,287.0 745.5,263.0 702.3,263.0" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="x-bml" x="510" y="279.5" font-size="9.5" text-anchor="end" fill="#6b4f9e">Bitmap layer</text>
+<polygon class="s-t1" points="520.0,240.0 716.0,240.0 752.0,210.0 556.0,210.0" fill="none" stroke="var(--t1)" stroke-width="1.2"/>
+<polygon class="co" points="526.5,237.0 569.7,237.0 598.5,213.0 555.3,213.0" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="575.5,237.0 618.7,237.0 647.5,213.0 604.3,213.0" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="f-t1" points="624.5,237.0 667.7,237.0 696.5,213.0 653.3,213.0" fill="var(--t1)" fill-opacity="0.50" stroke="var(--t1)" stroke-width="1.1"/>
+<polygon class="f-t1" points="673.5,237.0 716.7,237.0 745.5,213.0 702.3,213.0" fill="var(--t1)" fill-opacity="0.50" stroke="var(--t1)" stroke-width="1.1"/>
+<text class="x-t1" x="510" y="229.5" font-size="9.5" text-anchor="end" fill="#2c5f96">Tile layer 1</text>
+<polygon class="s-t2" points="520.0,190.0 716.0,190.0 752.0,160.0 556.0,160.0" fill="none" stroke="var(--t2)" stroke-width="1.2"/>
+<polygon class="f-t2" points="526.5,187.0 569.7,187.0 598.5,163.0 555.3,163.0" fill="var(--t2)" fill-opacity="0.50" stroke="var(--t2)" stroke-width="1.1"/>
+<polygon class="co" points="575.5,187.0 618.7,187.0 647.5,163.0 604.3,163.0" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="624.5,187.0 667.7,187.0 696.5,163.0 653.3,163.0" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="673.5,187.0 716.7,187.0 745.5,163.0 702.3,163.0" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="x-t2" x="510" y="179.5" font-size="9.5" text-anchor="end" fill="#3f7a4a">Tile layer 2</text>
+<line class="a-t2" x1="562.5" y1="175.0" x2="562.5" y2="116.5" stroke="var(--t2)" stroke-width="1.5" marker-end="url(#b-t2)"/>
+<line class="a-bml" x1="611.5" y1="275.0" x2="611.5" y2="116.5" stroke="var(--bml)" stroke-width="1.5" marker-end="url(#b-bml)"/>
+<line class="a-t1" x1="660.5" y1="225.0" x2="660.5" y2="116.5" stroke="var(--t1)" stroke-width="1.5" marker-end="url(#b-t1)"/>
+<line class="a-t1" x1="709.5" y1="225.0" x2="709.5" y2="116.5" stroke="var(--t1)" stroke-width="1.5" marker-end="url(#b-t1)"/>
+<path class="ls" d="M 293.0 245.0 Q 404.0 302.0 513.0 296.0" fill="none" stroke="#b26a12" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#bs)"/>
+<text class="ts" x="332.0" y="228.0" font-size="9.5" fill="#b26a12">bit 6 = 0 drops the</text>
+<text class="ts" x="332.0" y="240.0" font-size="9.5" fill="#b26a12">bitmap one slot</text>
+<line class="br" x1="44" y1="302.0" x2="776" y2="302.0" stroke="#dedcd6" stroke-width="1"/>
+<text class="ts" x="44" y="316.0" font-size="10.5" fill="#b26a12">bml_sel &lt;= bml_pix and (bml_pri or not tile_pix)</text>
+<text class="tf" x="336" y="316.0" font-size="9.5" fill="#8a929a">f18a_tiles.vhd:401 - the whole rule, in one line</text>
+<text class="tm" x="44" y="336.0" font-size="10.5" fill="#5f686f">Pixel 1 is the one people get backwards: tile layer 2 covers the bitmap layer in <tspan font-weight="600">both</tspan> stacks, because the bitmap is</text>
+<text class="tm" x="44" y="352.0" font-size="10.5" fill="#5f686f">composited during the tile-layer-1 pass alone and the tile-layer-2 pass then draws over it. This flag cannot change that.</text>
+</svg>
