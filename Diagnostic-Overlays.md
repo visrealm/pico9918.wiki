@@ -2,6 +2,8 @@
 
 The PICO9918 firmware includes multiple on-screen diagnostic overlays that display real-time information about VDP state, performance, and configuration. These are rendered directly onto the video output using a 6x6 pixel bitmap font.
 
+![All four diagnostic overlays on at once, with each panel marked](images/pico9918-diagnostic-overlays-annotated.svg)
+
 Diagnostic overlays can be enabled via the [[Configurator]] (both native and web-based) or by setting the appropriate configuration bytes.
 
 > [!NOTE]
@@ -22,10 +24,13 @@ Shows real-time system performance and hardware information.
 | **CLOCK** | System clock frequency | 252 MHz |
 | **OUTPUT** | Active display driver | VGA, NTSC, PAL |
 | **FRAME** | Total per-scanline work in one frame, in milliseconds | 2.184 mS |
-| **RENDER** | Per-scanline render time in microseconds | 38 us |
+| **RENDER** | Per-scanline render time in microseconds. **Development branch only** - no release displays this row | 38 us |
 | **FPS** | Frames per second | 60.0 |
 | **GPU** | GPU utilization percentage | 12% |
 | **TEMP** | Core temperature (Celsius, 2 decimal places) | 42.37 C |
+
+> [!NOTE]
+> **The performance panel's row set has changed between versions.** `RENDER` exists only on the development branch, `GPU FR` appears only in a `PICO9918_GPU_FRAME_COUNTER` build, and `OUTPUT` arrived during the v1.2.0 cycle - the capture above predates it. Read the panel on your own board rather than the row count in this table.
 
 The **FRAME** row is easy to misread. It is not the frame period, and it is not in microseconds: the firmware sums how long each rendered scanline took, averages that over four frames and divides by 1000 (`diag.c:255`), so what you see is the total render work in one frame. Expect single-digit milliseconds - a 60 Hz frame is 16.667 ms long, and the gap between the two numbers is the headroom. See [[Performance and Timing]] for what eats it.
 
