@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 524" width="820" height="524" role="img" aria-label="PICO9918 and F18A compositing drawn as five planes in depth with the composed output in front of them, showing six pixels of one scanline. The output plane is at the top; behind it come the sprites, then tile layer 2, then the bitmap layer, then tile layer 1, then the backdrop, which is never transparent. Each plane has its own colour, and every pixel of the output is filled with the colour of the plane it came from. A transparent pixel is an empty cell, so the plane behind shows through it. The six pixels give every outcome in turn. Pixel one comes from the sprites: the sprite is opaque and wins. Pixel two comes from tile layer 2, which covers the bitmap layer underneath it, as it does whichever side of tile layer 1 the bitmap sits on. Pixel three comes from the bitmap layer, the only plane with a pixel there. Pixel four is the one R31 bit 6 decides: the bitmap layer and tile layer 1 both have a pixel, so with the bit set the bitmap is in front and supplies the output, and with it clear the bitmap moves to the marked empty slot behind tile layer 1 and the tile supplies it instead - that output pixel is drawn split between the two colours. Pixel five comes from the backdrop, because every plane in front of it is transparent there. Pixel six comes from tile layer 1, four planes back, past an opaque sprite: that tile pixel has its PRI attribute bit set, which promotes it in front of the sprites. The bitmap layer can never win that way, because its priority bit is hardwired to zero in the hardware.">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--rule:#dedcd6;--grid:#c9c6be;--signal:#b26a12;--alt:#2f6d7d;--spr:#2f6d7d;--t2:#3f7a4a;--bml:#6b4f9e;--t1:#2c5f96;--bd:#8a7f6e;}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--rule:#272c32;--grid:#333940;--signal:#dfa152;--alt:#6ba9b8;--spr:#6ba9b8;--t2:#7fb98c;--bml:#a78bd8;--t1:#7aa9d9;--bd:#a99c88;}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}
+.f-spr{fill:var(--spr);stroke:var(--spr)}.s-spr{fill:none;stroke:var(--spr)}.x-spr{fill:var(--spr)}
+.f-t2{fill:var(--t2);stroke:var(--t2)}.s-t2{fill:none;stroke:var(--t2)}.x-t2{fill:var(--t2)}
+.f-bml{fill:var(--bml);stroke:var(--bml)}.s-bml{fill:none;stroke:var(--bml)}.x-bml{fill:var(--bml)}
+.f-t1{fill:var(--t1);stroke:var(--t1)}.s-t1{fill:none;stroke:var(--t1)}.x-t1{fill:var(--t1)}
+.f-bd{fill:var(--bd);stroke:var(--bd)}.s-bd{fill:none;stroke:var(--bd)}.x-bd{fill:var(--bd)}
+.co{fill:none;stroke:var(--faint)}.gh{fill:none;stroke:var(--signal)}
+.ls{fill:none;stroke:var(--signal)}.lf{fill:none;stroke:var(--faint)}.br{fill:none;stroke:var(--rule)}
+.ob{fill:none;stroke:var(--ink)}.pb{fill:var(--signal)}.pt{fill:var(--panel)}
+.l-t1{fill:none;stroke:var(--t1)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<defs>
+<marker id="ms" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b26a12"/></marker>
+<marker id="mf" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8a929a"/></marker>
+<marker id="mt1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2c5f96"/></marker>
+</defs>
+<rect class="bg" width="820" height="524" fill="#ffffff"/>
+<text class="t" x="46" y="30" font-size="12.5" fill="#191d21">Six pixels of one scanline. Every output pixel is filled with the colour of the plane it came from.</text>
+<polygon class="ob" points="155.5,101.7 461.5,101.7 553.5,59.7 247.5,59.7" fill="none" stroke="#191d21" stroke-width="1.6"/>
+<polygon class="f-spr" points="167.5,97.5 212.9,97.5 286.5,63.9 241.1,63.9" fill="var(--spr)" fill-opacity="0.50" stroke="var(--spr)" stroke-width="1.1"/>
+<text class="t" x="227.0" y="83.7" font-size="8.5" text-anchor="middle" fill="#191d21">SPR</text>
+<text class="tf" x="273.0" y="54.7" font-size="8.5" text-anchor="middle" fill="#8a929a">1</text>
+<polygon class="f-t2" points="218.5,97.5 263.9,97.5 337.5,63.9 292.1,63.9" fill="var(--t2)" fill-opacity="0.50" stroke="var(--t2)" stroke-width="1.1"/>
+<text class="t" x="278.0" y="83.7" font-size="8.5" text-anchor="middle" fill="#191d21">T2</text>
+<text class="tf" x="324.0" y="54.7" font-size="8.5" text-anchor="middle" fill="#8a929a">2</text>
+<polygon class="f-bml" points="269.5,97.5 314.9,97.5 388.5,63.9 343.1,63.9" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<text class="t" x="329.0" y="83.7" font-size="8.5" text-anchor="middle" fill="#191d21">BML</text>
+<text class="tf" x="375.0" y="54.7" font-size="8.5" text-anchor="middle" fill="#8a929a">3</text>
+<polygon class="f-bml" points="320.5,97.5 365.9,97.5 394.1,63.9" fill="var(--bml)" fill-opacity="0.50" stroke="none"/>
+<text class="t" x="360.2" y="88.8" font-size="7.5" text-anchor="middle" fill="#191d21">BML</text>
+<polygon class="f-t1" points="365.9,97.5 439.5,63.9 394.1,63.9" fill="var(--t1)" fill-opacity="0.50" stroke="none"/>
+<text class="t" x="399.8" y="77.6" font-size="7.5" text-anchor="middle" fill="#191d21">T1</text>
+<line class="gh" x1="365.9" y1="97.5" x2="394.1" y2="63.9" stroke="#b26a12" stroke-width="1.2"/>
+<polygon class="gh" points="320.5,97.5 365.9,97.5 439.5,63.9 394.1,63.9" fill="none" stroke="#b26a12" stroke-width="1.6"/>
+<text class="tf" x="426.0" y="54.7" font-size="8.5" text-anchor="middle" fill="#8a929a">4</text>
+<polygon class="f-bd" points="371.5,97.5 416.9,97.5 490.5,63.9 445.1,63.9" fill="var(--bd)" fill-opacity="0.50" stroke="var(--bd)" stroke-width="1.1"/>
+<text class="t" x="431.0" y="83.7" font-size="8.5" text-anchor="middle" fill="#191d21">R07</text>
+<text class="tf" x="477.0" y="54.7" font-size="8.5" text-anchor="middle" fill="#8a929a">5</text>
+<polygon class="f-t1" points="422.5,97.5 467.9,97.5 541.5,63.9 496.1,63.9" fill="var(--t1)" fill-opacity="0.50" stroke="var(--t1)" stroke-width="1.1"/>
+<text class="t" x="482.0" y="83.7" font-size="8.5" text-anchor="middle" fill="#191d21">T1</text>
+<text class="tf" x="528.0" y="54.7" font-size="8.5" text-anchor="middle" fill="#8a929a">6</text>
+<text class="t" x="46" y="84.1" font-size="11" font-weight="600" fill="#191d21">Final output</text>
+<text class="tf" x="46" y="95.1" font-size="8.5" fill="#8a929a">one pixel from one plane</text>
+<line class="br" x1="46" y1="119.8" x2="780" y2="119.8" stroke="#dedcd6" stroke-width="1" stroke-dasharray="3 4"/>
+<text class="tf" x="46" y="114.8" font-size="9" fill="#8a929a">composed from</text>
+<line class="lf" x1="30" y1="142.0" x2="30" y2="442.8" stroke="#8a929a" stroke-width="1.2" marker-end="url(#mf)"/>
+<text class="tf" x="30" y="134.0" font-size="10" text-anchor="middle" fill="#8a929a">front</text>
+<text class="tf" x="30" y="458.8" font-size="10" text-anchor="middle" fill="#8a929a">back</text>
+<polygon class="gh" points="310.0,400.4 616.0,400.4 708.0,358.4 402.0,358.4" fill="none" stroke="#b26a12" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text class="ts" x="366.7" y="382.4" font-size="9.5" fill="#b26a12">R31 bit 6 = 0: the bitmap layer sits here instead</text>
+<polygon class="s-bd" points="334.0,446.8 640.0,446.8 732.0,404.8 426.0,404.8" fill="none" stroke="var(--bd)" stroke-width="1.3"/>
+<polygon class="f-bd" points="346.0,442.6 391.4,442.6 465.0,409.0 419.6,409.0" fill="var(--bd)" fill-opacity="0.50" stroke="var(--bd)" stroke-width="1.1"/>
+<polygon class="f-bd" points="397.0,442.6 442.4,442.6 516.0,409.0 470.6,409.0" fill="var(--bd)" fill-opacity="0.50" stroke="var(--bd)" stroke-width="1.1"/>
+<polygon class="f-bd" points="448.0,442.6 493.4,442.6 567.0,409.0 521.6,409.0" fill="var(--bd)" fill-opacity="0.50" stroke="var(--bd)" stroke-width="1.1"/>
+<polygon class="f-bd" points="499.0,442.6 544.4,442.6 618.0,409.0 572.6,409.0" fill="var(--bd)" fill-opacity="0.50" stroke="var(--bd)" stroke-width="1.1"/>
+<polygon class="f-bd" points="550.0,442.6 595.4,442.6 669.0,409.0 623.6,409.0" fill="var(--bd)" fill-opacity="0.50" stroke="var(--bd)" stroke-width="1.1"/>
+<polygon class="f-bd" points="601.0,442.6 646.4,442.6 720.0,409.0 674.6,409.0" fill="var(--bd)" fill-opacity="0.50" stroke="var(--bd)" stroke-width="1.1"/>
+<text class="x-bd" x="46" y="429.2" font-size="11" fill="#8a7f6e">Backdrop</text>
+<text class="tf" x="46" y="440.2" font-size="8.5" fill="#8a929a">never transparent</text>
+<line class="lf" x1="174" y1="426.2" x2="330.0" y2="426.2" stroke="#8a929a" stroke-width="1"/>
+<polygon class="s-t1" points="286.0,354.0 592.0,354.0 684.0,312.0 378.0,312.0" fill="none" stroke="var(--t1)" stroke-width="1.3"/>
+<polygon class="co" points="298.0,349.8 343.4,349.8 417.0,316.2 371.6,316.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="349.0,349.8 394.4,349.8 468.0,316.2 422.6,316.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="400.0,349.8 445.4,349.8 519.0,316.2 473.6,316.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="f-t1" points="451.0,349.8 496.4,349.8 570.0,316.2 524.6,316.2" fill="var(--t1)" fill-opacity="0.50" stroke="var(--t1)" stroke-width="1.1"/>
+<polygon class="co" points="502.0,349.8 547.4,349.8 621.0,316.2 575.6,316.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="f-t1" points="553.0,349.8 598.4,349.8 672.0,316.2 626.6,316.2" fill="var(--t1)" fill-opacity="0.50" stroke="var(--t1)" stroke-width="1.1"/>
+<circle class="pb" cx="612.5" cy="333.0" r="8.5" fill="#b26a12"/>
+<text class="pt" x="612.5" y="335.8" font-size="8" font-weight="600" text-anchor="middle" fill="#ffffff">PRI</text>
+<text class="x-t1" x="46" y="336.4" font-size="11" fill="#2c5f96">Tile layer 1</text>
+<text class="tf" x="46" y="347.4" font-size="8.5" fill="#8a929a">PRI set on pixel 6</text>
+<line class="lf" x1="174" y1="333.4" x2="282.0" y2="333.4" stroke="#8a929a" stroke-width="1"/>
+<polygon class="s-bml" points="256.0,296.0 562.0,296.0 654.0,254.0 348.0,254.0" fill="none" stroke="var(--bml)" stroke-width="1.3"/>
+<polygon class="co" points="268.0,291.8 313.4,291.8 387.0,258.2 341.6,258.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="f-bml" points="319.0,291.8 364.4,291.8 438.0,258.2 392.6,258.2" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<polygon class="f-bml" points="370.0,291.8 415.4,291.8 489.0,258.2 443.6,258.2" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<polygon class="f-bml" points="421.0,291.8 466.4,291.8 540.0,258.2 494.6,258.2" fill="var(--bml)" fill-opacity="0.50" stroke="var(--bml)" stroke-width="1.1"/>
+<polygon class="gh" points="421.0,291.8 466.4,291.8 540.0,258.2 494.6,258.2" fill="none" stroke="#b26a12" stroke-width="1.6"/>
+<polygon class="co" points="472.0,291.8 517.4,291.8 591.0,258.2 545.6,258.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="523.0,291.8 568.4,291.8 642.0,258.2 596.6,258.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="x-bml" x="46" y="278.4" font-size="11" fill="#6b4f9e">Bitmap layer</text>
+<text class="tf" x="46" y="289.4" font-size="8.5" fill="#8a929a">R31 bit 6 = 1: above tile 1</text>
+<line class="lf" x1="174" y1="275.4" x2="252.0" y2="275.4" stroke="#8a929a" stroke-width="1"/>
+<polygon class="s-t2" points="226.0,238.0 532.0,238.0 624.0,196.0 318.0,196.0" fill="none" stroke="var(--t2)" stroke-width="1.3"/>
+<polygon class="co" points="238.0,233.8 283.4,233.8 357.0,200.2 311.6,200.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="f-t2" points="289.0,233.8 334.4,233.8 408.0,200.2 362.6,200.2" fill="var(--t2)" fill-opacity="0.50" stroke="var(--t2)" stroke-width="1.1"/>
+<polygon class="co" points="340.0,233.8 385.4,233.8 459.0,200.2 413.6,200.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="391.0,233.8 436.4,233.8 510.0,200.2 464.6,200.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="442.0,233.8 487.4,233.8 561.0,200.2 515.6,200.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="493.0,233.8 538.4,233.8 612.0,200.2 566.6,200.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="x-t2" x="46" y="220.4" font-size="11" fill="#3f7a4a">Tile layer 2</text>
+<text class="tf" x="46" y="231.4" font-size="8.5" fill="#8a929a">covers the bitmap either way</text>
+<line class="lf" x1="174" y1="217.4" x2="222.0" y2="217.4" stroke="#8a929a" stroke-width="1"/>
+<polygon class="s-spr" points="196.0,180.0 502.0,180.0 594.0,138.0 288.0,138.0" fill="none" stroke="var(--spr)" stroke-width="1.3"/>
+<polygon class="f-spr" points="208.0,175.8 253.4,175.8 327.0,142.2 281.6,142.2" fill="var(--spr)" fill-opacity="0.50" stroke="var(--spr)" stroke-width="1.1"/>
+<polygon class="co" points="259.0,175.8 304.4,175.8 378.0,142.2 332.6,142.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="310.0,175.8 355.4,175.8 429.0,142.2 383.6,142.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="361.0,175.8 406.4,175.8 480.0,142.2 434.6,142.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="co" points="412.0,175.8 457.4,175.8 531.0,142.2 485.6,142.2" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<polygon class="f-spr" points="463.0,175.8 508.4,175.8 582.0,142.2 536.6,142.2" fill="var(--spr)" fill-opacity="0.50" stroke="var(--spr)" stroke-width="1.1"/>
+<text class="x-spr" x="46" y="162.4" font-size="11" fill="#2f6d7d">Sprites</text>
+<text class="tf" x="46" y="173.4" font-size="8.5" fill="#8a929a">front-most source</text>
+<line class="lf" x1="174" y1="159.4" x2="192.0" y2="159.4" stroke="#8a929a" stroke-width="1"/>
+<path class="ls" d="M 657.0 257.0 Q 728.0 302.0 713.0 355.4" fill="none" stroke="#b26a12" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ms)"/>
+<line class="l-t1" x1="651.1" y1="313.4" x2="461.8" y2="89.9" stroke="#2c5f96" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#mt1)"/>
+<text class="x-t1" x="640.0" y="200.0" font-size="9" fill="#2c5f96">PRI carries pixel 6</text>
+<text class="x-t1" x="640.0" y="212.0" font-size="9" fill="#2c5f96">forward past the</text>
+<text class="x-t1" x="640.0" y="224.0" font-size="9" fill="#2c5f96">opaque sprite</text>
+<line class="br" x1="46" y1="470.8" x2="780" y2="470.8" stroke="#dedcd6" stroke-width="1"/>
+<text class="tm" x="46" y="490.8" font-size="10.5" fill="#5f686f">Pixel 4 is the only one R31 bit 6 moves: clear the bit and the bitmap drops to the marked slot, so tile layer 1 supplies it.</text>
+<text class="tf" x="46" y="506.8" font-size="10.5" fill="#8a929a">The bitmap layer can never take pixel 6 that way - its PRI bit is hardwired to 0, so a sprite beats it in either slot.</text>
+</svg>
