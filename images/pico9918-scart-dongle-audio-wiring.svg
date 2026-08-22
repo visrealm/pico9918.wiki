@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 264" width="820" height="264" role="img" aria-label="SCART dongle wiring. The 12-way FFC from the PICO9918 carries R, G, B, composite sync, a ground comb and +5V, and has no audio conductor. Audio therefore reaches the dongle on a separate 2-wire lead soldered to pads on the host mainboard, running straight to the dongle's 2-pin AUDIO header and bypassing the PICO9918 entirely. The dongle is passive: video lands on Mini-DIN pins 5 to 8 and the audio on pins 2 and 3, which the Saturn SCART cable takes to SCART pins 2 and 6.">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.w{fill:none;stroke:var(--ink)}.wa{fill:none;stroke:var(--alt)}.ws{fill:none;stroke:var(--signal)}
+.bx{fill:none;stroke:var(--rule)}.bxa{fill:var(--panel);stroke:var(--alt)}.bxs{fill:var(--panel);stroke:var(--signal)}
+.bxo{fill:none;stroke:var(--signal)}
+.fs{fill:var(--signal)}.fa{fill:var(--alt)}.fi{fill:var(--ink)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<rect class="bg" width="820" height="264" fill="#ffffff"/>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<polygon class="fi" points="0,1 10,5 0,9" fill="#191d21"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<polygon class="fs" points="0,1 10,5 0,9" fill="#b26a12"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<polygon class="fa" points="0,1 10,5 0,9" fill="#2f6d7d"/></marker>
+</defs>
+
+<text class="tf" x="106" y="26" font-size="11" text-anchor="middle" fill="#8a929a">HOST MAINBOARD</text>
+<text class="tf" x="289" y="26" font-size="11" text-anchor="middle" fill="#8a929a">PICO9918</text>
+
+<rect class="bx" x="22" y="44" width="168" height="200" rx="4" fill="none" stroke="#dedcd6"/>
+<rect class="bx" x="38" y="76" width="136" height="46" rx="3" fill="none" stroke="#dedcd6"/>
+<text class="t" x="106" y="98" font-size="12" text-anchor="middle" fill="#191d21">VDP socket</text>
+<text class="tf" x="106" y="113" font-size="9" text-anchor="middle" fill="#8a929a">DIP-40</text>
+<text class="tf" x="106" y="140" font-size="9" text-anchor="middle" fill="#8a929a">different spots</text>
+<text class="tf" x="106" y="153" font-size="9" text-anchor="middle" fill="#8a929a">on the board</text>
+<rect class="bxo" x="38" y="168" width="136" height="48" rx="3" fill="none" stroke="#b26a12"/>
+<text class="ts" x="106" y="188" font-size="10" text-anchor="middle" fill="#b26a12">audio + gnd</text>
+<text class="tf" x="106" y="204" font-size="9" text-anchor="middle" fill="#8a929a">pads on the board</text>
+
+<line class="wa" x1="174" y1="100" x2="230" y2="100" stroke="#2f6d7d" stroke-width="3.5"/>
+<line class="wa" x1="184" y1="93" x2="184" y2="107" stroke="#2f6d7d" stroke-width="1"/>
+<line class="wa" x1="196" y1="93" x2="196" y2="107" stroke="#2f6d7d" stroke-width="1"/>
+<line class="wa" x1="208" y1="93" x2="208" y2="107" stroke="#2f6d7d" stroke-width="1"/>
+<line class="wa" x1="220" y1="93" x2="220" y2="107" stroke="#2f6d7d" stroke-width="1"/>
+<text class="tf" x="202" y="86" font-size="9" text-anchor="middle" fill="#8a929a">40-pin</text>
+<rect class="bx" x="230" y="68" width="118" height="64" rx="3" fill="none" stroke="#dedcd6"/>
+<text class="t" x="289" y="96" font-size="12" text-anchor="middle" fill="#191d21">PICO9918</text>
+<text class="tf" x="289" y="112" font-size="9" text-anchor="middle" fill="#8a929a">in the socket</text>
+
+<line class="wa" x1="348" y1="100" x2="490" y2="100" stroke="#2f6d7d" stroke-width="3" marker-end="url(#aa)"/>
+<text class="tm" x="419" y="86" font-size="11" text-anchor="middle" fill="#5f686f">FFC 12-way</text>
+<text class="tf" x="419" y="118" font-size="9" text-anchor="middle" fill="#8a929a">R G B  CSYNC</text>
+<text class="tf" x="419" y="131" font-size="9" text-anchor="middle" fill="#8a929a">GND comb   +5V</text>
+<text class="ts" x="419" y="151" font-size="10" text-anchor="middle" fill="#b26a12">no audio conductor</text>
+
+<line class="ws" x1="174" y1="192" x2="490" y2="192" stroke="#b26a12" stroke-width="2.4" marker-end="url(#as)"/>
+<text class="ts" x="332" y="178" font-size="11" text-anchor="middle" fill="#b26a12">2-wire audio lead</text>
+<text class="tf" x="332" y="210" font-size="9" text-anchor="middle" fill="#8a929a">bypasses the PICO9918 entirely</text>
+
+<rect class="bx" x="498" y="44" width="298" height="200" rx="4" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="510" y="64" font-size="11" fill="#5f686f">SCART DONGLE</text>
+<rect class="bxa" x="490" y="86" width="64" height="28" rx="3" fill="#ffffff" stroke="#2f6d7d"/>
+<text class="ta" x="522" y="104" font-size="9" text-anchor="middle" fill="#2f6d7d">FFC12</text>
+<rect class="bxs" x="490" y="178" width="64" height="28" rx="3" fill="#ffffff" stroke="#b26a12"/>
+<text class="ts" x="522" y="196" font-size="9" text-anchor="middle" fill="#b26a12">AUDIO</text>
+<line class="wa" x1="554" y1="100" x2="608" y2="100" stroke="#2f6d7d" stroke-width="2" marker-end="url(#aa)"/>
+<line class="ws" x1="554" y1="192" x2="608" y2="192" stroke="#b26a12" stroke-width="2" marker-end="url(#as)"/>
+<rect class="bx" x="608" y="86" width="100" height="120" rx="3" fill="none" stroke="#dedcd6"/>
+<text class="tf" x="614" y="104" font-size="8" fill="#8a929a">pins 5 6 7 8</text>
+<text class="tm" x="658" y="140" font-size="11" text-anchor="middle" fill="#5f686f">Mini-DIN</text>
+<text class="tf" x="658" y="156" font-size="9" text-anchor="middle" fill="#8a929a">10-pin</text>
+<text class="tf" x="614" y="196" font-size="8" fill="#8a929a">pins 2 and 3</text>
+<line class="w" x1="708" y1="146" x2="742" y2="146" stroke="#191d21" stroke-width="2" marker-end="url(#a)"/>
+<rect class="bx" x="742" y="132" width="48" height="28" rx="3" fill="none" stroke="#dedcd6"/>
+<text class="t" x="766" y="150" font-size="9" text-anchor="middle" fill="#191d21">SCART</text>
+<text class="tf" x="510" y="222" font-size="9" fill="#8a929a">passive: the audio goes straight to DIN pins 2</text>
+<text class="tf" x="510" y="236" font-size="9" fill="#8a929a">and 3, which the cable takes to SCART 2 and 6</text>
+</svg>

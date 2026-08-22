@@ -38,6 +38,10 @@ See [Hardware Setup](Hardware-Setup#ffc-connector) for detailed cable connection
 
 The dongle includes a 2-pin JST lead which carries mono audio from the host system's mainboard through to the SCART output. The matching 2-pin header is included for soldering to the host board.
 
+Audio does not travel over the FFC cable. The 12-way FFC carries video only, so the audio lead is a second, separate connection from the host mainboard to the dongle's 2-pin `AUDIO` header, bypassing the PICO9918 altogether. The SCART dongle is passive, so the lead goes straight to Mini-DIN pins 2 and 3, which the cable takes to SCART pins 2 and 6.
+
+![The 12-way FFC carries video only, so audio reaches the dongle on a separate 2-wire lead soldered to the host mainboard, bypassing the PICO9918; the passive dongle drops it on Mini-DIN pins 2 and 3](images/pico9918-scart-dongle-audio-wiring.svg)
+
 | System | Wiring Guide |
 |--------|-------------|
 | **TI-99/4A** | [HDMI Dongle Audio Wiring](Texas-Instruments-TI-99#hdmi-dongle-audio-wiring) (same audio tap point as the HDMI dongle) |

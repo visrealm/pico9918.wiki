@@ -43,11 +43,27 @@ Two additional headers are broken out on the board:
 | HDMI power | `+5V` / `GND` | Connect the supplied 5V power lead here to power the HDMI dongle. Not required for the VGA dongle or no-cut kit. |
 | F18A audio | `AOUT` / `AGND` | F18A audio output pass-through, for wiring to the HDMI dongle's audio input. |
 
+Whether you need either of them depends on the accessory.
+
+### With a VGA dongle or no-cut kit
+
+Both accessories are passive: they draw no 5V rail and have no audio pins, so the two FFC cables are the whole install and both extra headers are left alone.
+
+![F18A adapter wired to a VGA dongle or no-cut kit: the 22-way FFC in and the 12-way FFC out are the whole install, with the HDMI PWR and AOUT/AGND headers unused](images/pico9918-f18a-adapter-vga.svg)
+
+### With an HDMI dongle
+
+The HDMI dongle adds the 5V lead, because its MS9288C encoder runs off the +5V on FFC pin 12 and nothing else here supplies it. The audio jumper is optional.
+
+![F18A adapter wired to an HDMI dongle: the same two FFC cables plus a required 5V lead into the HDMI PWR header, which feeds FFC pin 12, and an optional audio jumper from AOUT and AGND to the dongle's AUDIO header](images/pico9918-f18a-adapter-hdmi.svg)
+
+The `AOUT`/`AGND` audio pass-through is a provision rather than a requirement. The F18A's own FFC output carries an audio pin (the standard F18A VGA dongle has the same provision), so the adapter breaks it out, but in practice it is rarely wired.
+
 ## Installation
 
 1. Connect the F18A MkI's 22-pin FFC output cable to the adapter's F18A-side FFC connector.
 2. Connect the included (or an optional longer) PICO9918 FFC cable between the adapter's PICO9918-side FFC connector and your chosen accessory: VGA dongle, [HDMI dongle](Digital-AV-Dongle), or [no-cut kit](TI-99-4A-No-Cut-Mod).
-3. If using the HDMI dongle, connect the supplied 5V power lead to the adapter's `+5V`/`GND` header and wire the F18A's audio output to the `AOUT`/`AGND` header for audio pass-through.
+3. If using the HDMI dongle, connect the supplied 5V power lead to the adapter's `+5V`/`GND` header. Optionally, run a lead from the adapter's `AOUT`/`AGND` pads to the dongle's `AUDIO IN`/`GND` header for audio pass-through.
 4. Power on your F18A-equipped system as usual.
 
 ## Related

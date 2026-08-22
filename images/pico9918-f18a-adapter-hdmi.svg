@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 316" width="820" height="316" role="img" aria-label="F18A adapter wired to an HDMI dongle. As well as the two FFC cables, two leads are added. The 5V lead is required: it runs from a 5V source on the host board into the adapter's HDMI PWR header, which feeds +5V onto FFC pin 12, because the dongle's MS9288C encoder runs off that rail. The audio jumper is optional: the F18A's audio pin arrives on the 22-way FFC and is broken out at the adapter's AOUT and AGND pads for wiring to the dongle's AUDIO header, but it is rarely used.">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.wa{fill:none;stroke:var(--alt)}.ws{fill:none;stroke:var(--signal)}
+.bx{fill:none;stroke:var(--rule)}.bxa{fill:var(--panel);stroke:var(--alt)}.bxs{fill:var(--panel);stroke:var(--signal)}
+.bxo{fill:none;stroke:var(--signal)}
+.fs{fill:var(--signal)}.fa{fill:var(--alt)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<rect class="bg" width="820" height="316" fill="#ffffff"/>
+<defs>
+<marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<polygon class="fs" points="0,1 10,5 0,9" fill="#b26a12"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<polygon class="fa" points="0,1 10,5 0,9" fill="#2f6d7d"/></marker>
+</defs>
+
+<rect class="bxo" x="22" y="30" width="150" height="46" rx="3" fill="none" stroke="#b26a12"/>
+<text class="ts" x="97" y="50" font-size="10" text-anchor="middle" fill="#b26a12">+5V / GND</text>
+<text class="tf" x="97" y="65" font-size="9" text-anchor="middle" fill="#8a929a">on the host board</text>
+
+<polyline class="ws" points="172,53 420,53 420,82" fill="none" stroke="#b26a12" stroke-width="2.4" marker-end="url(#as)"/>
+<text class="ts" x="296" y="44" font-size="10" text-anchor="middle" fill="#b26a12">5V lead</text>
+<text class="tf" x="296" y="68" font-size="9" text-anchor="middle" fill="#8a929a">required</text>
+
+<rect class="bx" x="22" y="130" width="150" height="76" rx="4" fill="none" stroke="#dedcd6"/>
+<text class="t" x="97" y="160" font-size="12" text-anchor="middle" fill="#191d21">F18A MkI</text>
+<text class="tf" x="97" y="177" font-size="9" text-anchor="middle" fill="#8a929a">22-pin FFC out</text>
+
+<line class="wa" x1="172" y1="168" x2="278" y2="168" stroke="#2f6d7d" stroke-width="3" marker-end="url(#aa)"/>
+<text class="tm" x="225" y="156" font-size="10" text-anchor="middle" fill="#5f686f">22-way FFC</text>
+<text class="tf" x="225" y="184" font-size="9" text-anchor="middle" fill="#8a929a">R G B  H  V  GND</text>
+<text class="tf" x="225" y="196" font-size="9" text-anchor="middle" fill="#8a929a">and the audio pin</text>
+
+<rect class="bx" x="286" y="96" width="200" height="200" rx="4" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="296" y="116" font-size="11" fill="#5f686f">F18A ADAPTER</text>
+
+<line class="wa" x1="342" y1="168" x2="428" y2="168" stroke="#2f6d7d" stroke-width="3" marker-end="url(#aa)"/>
+<text class="tf" x="385" y="200" font-size="9" text-anchor="middle" fill="#8a929a">re-pinned 22-way to 12-way</text>
+
+<polyline class="ws" points="420,110 420,136 460,136 460,154" fill="none" stroke="#b26a12" stroke-width="2.4" marker-end="url(#as)"/>
+<text class="ts" x="410" y="148" font-size="9" text-anchor="middle" fill="#b26a12">to pin 12</text>
+
+<polyline class="ws" points="302,182 302,256 428,256" fill="none" stroke="#b26a12" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#as)"/>
+<text class="ts" x="369" y="248" font-size="9" text-anchor="middle" fill="#b26a12">F18A audio</text>
+<text class="tf" x="360" y="274" font-size="9" text-anchor="middle" fill="#8a929a">provided but rarely used</text>
+
+<rect class="bxa" x="278" y="154" width="64" height="28" rx="3" fill="#ffffff" stroke="#2f6d7d"/>
+<text class="ta" x="310" y="172" font-size="9" text-anchor="middle" fill="#2f6d7d">FFC 22</text>
+<rect class="bxs" x="382" y="82" width="76" height="28" rx="3" fill="#ffffff" stroke="#b26a12"/>
+<text class="ts" x="420" y="100" font-size="9" text-anchor="middle" fill="#b26a12">HDMI PWR</text>
+<rect class="bxa" x="428" y="154" width="64" height="28" rx="3" fill="#ffffff" stroke="#2f6d7d"/>
+<text class="ta" x="460" y="172" font-size="9" text-anchor="middle" fill="#2f6d7d">FFC 12</text>
+<rect class="bxs" x="428" y="240" width="64" height="32" rx="3" fill="#ffffff" stroke="#b26a12"/>
+<text class="ts" x="460" y="253" font-size="9" text-anchor="middle" fill="#b26a12">AOUT</text>
+<text class="ts" x="460" y="265" font-size="9" text-anchor="middle" fill="#b26a12">AGND</text>
+
+<line class="wa" x1="492" y1="168" x2="592" y2="168" stroke="#2f6d7d" stroke-width="3" marker-end="url(#aa)"/>
+<text class="tm" x="542" y="156" font-size="10" text-anchor="middle" fill="#5f686f">12-way FFC</text>
+<text class="ts" x="542" y="184" font-size="9" text-anchor="middle" fill="#b26a12">+5V on pin 12</text>
+
+<line class="ws" x1="492" y1="256" x2="592" y2="256" stroke="#b26a12" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#as)"/>
+<text class="ts" x="542" y="248" font-size="9" text-anchor="middle" fill="#b26a12">audio jumper</text>
+<text class="tf" x="542" y="272" font-size="9" text-anchor="middle" fill="#8a929a">optional</text>
+
+<rect class="bx" x="600" y="96" width="196" height="200" rx="4" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="612" y="118" font-size="11" fill="#5f686f">HDMI DONGLE</text>
+<rect class="bxa" x="592" y="154" width="60" height="28" rx="3" fill="#ffffff" stroke="#2f6d7d"/>
+<text class="ta" x="622" y="172" font-size="9" text-anchor="middle" fill="#2f6d7d">FFC12</text>
+<rect class="bxs" x="592" y="242" width="60" height="28" rx="3" fill="#ffffff" stroke="#b26a12"/>
+<text class="ts" x="622" y="260" font-size="9" text-anchor="middle" fill="#b26a12">AUDIO</text>
+<text class="ts" x="612" y="200" font-size="9" fill="#b26a12">the 5V lead is required:</text>
+<text class="tf" x="612" y="214" font-size="9" fill="#8a929a">the MS9288C encoder runs</text>
+<text class="tf" x="612" y="228" font-size="9" fill="#8a929a">off the +5V on FFC pin 12</text>
+</svg>

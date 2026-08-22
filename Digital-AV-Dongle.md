@@ -22,6 +22,12 @@ The dongle connects via a 12-pin 0.5mm pitch FFC cable. See [Hardware Setup](Har
 
 The dongle has two audio wires that need to be connected to the host system's mainboard to pass audio through to the HDMI output.
 
+Audio never travels over the FFC cable. The 12-way FFC carries video only (R, G, B, HSYNC, VSYNC, a ground comb and +5V), so the audio lead is a second, separate connection: it runs from a point on the host mainboard straight to the dongle's 2-pin `AUDIO` header, bypassing the PICO9918 altogether. On the dongle, the MS9288C encoder embeds it into the HDMI stream.
+
+![The 12-way FFC carries video only, so audio reaches the dongle on a separate 2-wire lead soldered to the host mainboard, bypassing the PICO9918; the MS9288C encoder then embeds it into the HDMI stream](images/pico9918-hdmi-dongle-audio-wiring.svg)
+
+Without it, video still works normally and the HDMI output is simply silent.
+
 | System | Wiring Guide |
 |--------|-------------|
 | **TI-99/4A** | [HDMI Dongle Audio Wiring](Texas-Instruments-TI-99#hdmi-dongle-audio-wiring) |
