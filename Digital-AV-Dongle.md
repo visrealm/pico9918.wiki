@@ -37,3 +37,12 @@ Without it, video still works normally and the HDMI output is simply silent.
 The HDMI dongle PCB design files are available in the [`pcb/hdmi/`](https://github.com/visrealm/pico9918/tree/main/pcb/hdmi) directory of the repository.
 
 A VGA dongle PCB is also available in [`pcb/vga/`](https://github.com/visrealm/pico9918/tree/main/pcb/vga) for users who prefer analog VGA output via the FFC connector.
+
+## Related
+
+* [[Dongles]]: all three dongles compared, and the FFC pinout they share
+* [[VGA Dongle]]: the passive alternative on the same FFC interface
+* [[SCART AV Dongle]]: RGBs alternative on the same FFC interface
+* [Hardware Setup](Hardware-Setup#ffc-connector): fitting the FFC cable, and which way up
+* [[Display Output]]: how the output driver is chosen at boot
+* [[F18A to PICO9918 Dongle Adapter]]: driving this dongle from an F18A MkI

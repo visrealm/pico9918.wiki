@@ -105,6 +105,7 @@ Both modes are interlaced RGBs at a 13.5 MHz pixel clock. For full timing, volta
 
 ## Related
 
+* [[Dongles]]: all three dongles compared, and the FFC pinout they share
 * [[SCART Output Reference]]: PAL/NTSC timing and voltage specifications
 * [[Digital AV Dongle]]: HDMI alternative
 * [[Hardware Setup]]: FFC cable routing

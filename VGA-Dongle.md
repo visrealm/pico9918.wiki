@@ -43,6 +43,7 @@ There are no active parts on the dongle. Its entire bill of materials is the FFC
 
 ## Related
 
+* [[Dongles]]: all three dongles compared, and the FFC pinout they share
 * [[Display Output]]: how the output driver is chosen at boot, and how to change it without losing your picture
 * [[Hardware Setup]]: FFC connector and cable routing
 * [[Digital AV Dongle]]: HDMI alternative on the same FFC interface

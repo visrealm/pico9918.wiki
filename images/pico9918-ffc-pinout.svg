@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 168" width="820" height="168" role="img" aria-label="The PICO9918 12-pin 0.5 millimetre FFC video interface, drawn as a strip of twelve contacts numbered 1 to 12 from left to right. Pin 3 is red, pin 5 is green, pin 7 is blue, pin 9 is horizontal sync and pin 11 is vertical sync. Pins 1, 2, 4, 6, 8 and 10 are ground, so every video signal has a ground contact beside it, which is why five signals occupy eleven pins on a flat cable. Pin 12 is plus 5 volts, the only pin carrying power, and it is what a powered dongle such as the HDMI dongle runs from. A passive dongle leaves it unconnected. Audio does not appear on this interface at all: the HDMI and SCART dongles take audio from a separate two-pin lead soldered to the host mainboard.">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--rule:#dedcd6;--grid:#c9c6be;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--rule:#272c32;--grid:#333940;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.ba{fill:var(--alt);stroke:var(--alt)}.bs{fill:var(--signal);stroke:var(--signal)}.bn{fill:none;stroke:var(--faint)}
+.bx{fill:none;stroke:var(--rule)}.lf{fill:none;stroke:var(--faint)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<rect class="bg" width="820" height="168" fill="#ffffff"/>
+<text class="t" x="44" y="26" font-size="12.5" fill="#191d21">Every video signal has a ground beside it, which is why five signals fill eleven pins. Pin 12 is the</text>
+<text class="t" x="44" y="43" font-size="12.5" fill="#191d21">only pin carrying power.</text>
+<rect class="bn" x="44.0" y="62" width="61.0" height="40" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="tf" x="74.5" y="54" font-size="10" text-anchor="middle" fill="#8a929a">1</text>
+<text class="tf" x="74.5" y="85.5" font-size="9.5" text-anchor="middle" fill="#8a929a">GND</text>
+<rect class="bn" x="105.0" y="62" width="61.0" height="40" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="tf" x="135.5" y="54" font-size="10" text-anchor="middle" fill="#8a929a">2</text>
+<text class="tf" x="135.5" y="85.5" font-size="9.5" text-anchor="middle" fill="#8a929a">GND</text>
+<rect class="ba" x="166.0" y="62" width="61.0" height="40" fill="#2f6d7d" fill-opacity="0.50" stroke="#2f6d7d" stroke-width="1.2"/>
+<text class="ta" x="196.5" y="54" font-size="10" text-anchor="middle" fill="#2f6d7d">3</text>
+<text class="t" x="196.5" y="85.5" font-size="9.5" text-anchor="middle" fill="#191d21">RED</text>
+<rect class="bn" x="227.0" y="62" width="61.0" height="40" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="tf" x="257.5" y="54" font-size="10" text-anchor="middle" fill="#8a929a">4</text>
+<text class="tf" x="257.5" y="85.5" font-size="9.5" text-anchor="middle" fill="#8a929a">GND</text>
+<rect class="ba" x="288.0" y="62" width="61.0" height="40" fill="#2f6d7d" fill-opacity="0.50" stroke="#2f6d7d" stroke-width="1.2"/>
+<text class="ta" x="318.5" y="54" font-size="10" text-anchor="middle" fill="#2f6d7d">5</text>
+<text class="t" x="318.5" y="85.5" font-size="9.5" text-anchor="middle" fill="#191d21">GREEN</text>
+<rect class="bn" x="349.0" y="62" width="61.0" height="40" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="tf" x="379.5" y="54" font-size="10" text-anchor="middle" fill="#8a929a">6</text>
+<text class="tf" x="379.5" y="85.5" font-size="9.5" text-anchor="middle" fill="#8a929a">GND</text>
+<rect class="ba" x="410.0" y="62" width="61.0" height="40" fill="#2f6d7d" fill-opacity="0.50" stroke="#2f6d7d" stroke-width="1.2"/>
+<text class="ta" x="440.5" y="54" font-size="10" text-anchor="middle" fill="#2f6d7d">7</text>
+<text class="t" x="440.5" y="85.5" font-size="9.5" text-anchor="middle" fill="#191d21">BLUE</text>
+<rect class="bn" x="471.0" y="62" width="61.0" height="40" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="tf" x="501.5" y="54" font-size="10" text-anchor="middle" fill="#8a929a">8</text>
+<text class="tf" x="501.5" y="85.5" font-size="9.5" text-anchor="middle" fill="#8a929a">GND</text>
+<rect class="ba" x="532.0" y="62" width="61.0" height="40" fill="#2f6d7d" fill-opacity="0.50" stroke="#2f6d7d" stroke-width="1.2"/>
+<text class="ta" x="562.5" y="54" font-size="10" text-anchor="middle" fill="#2f6d7d">9</text>
+<text class="t" x="562.5" y="85.5" font-size="9.5" text-anchor="middle" fill="#191d21">HSYNC</text>
+<rect class="bn" x="593.0" y="62" width="61.0" height="40" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="tf" x="623.5" y="54" font-size="10" text-anchor="middle" fill="#8a929a">10</text>
+<text class="tf" x="623.5" y="85.5" font-size="9.5" text-anchor="middle" fill="#8a929a">GND</text>
+<rect class="ba" x="654.0" y="62" width="61.0" height="40" fill="#2f6d7d" fill-opacity="0.50" stroke="#2f6d7d" stroke-width="1.2"/>
+<text class="ta" x="684.5" y="54" font-size="10" text-anchor="middle" fill="#2f6d7d">11</text>
+<text class="t" x="684.5" y="85.5" font-size="9.5" text-anchor="middle" fill="#191d21">VSYNC</text>
+<rect class="bs" x="715.0" y="62" width="61.0" height="40" fill="#b26a12" fill-opacity="0.50" stroke="#b26a12" stroke-width="1.2"/>
+<text class="ts" x="745.5" y="54" font-size="10" text-anchor="middle" fill="#b26a12">12</text>
+<text class="ts" x="745.5" y="85.5" font-size="9.5" text-anchor="middle" fill="#b26a12">+5V</text>
+<rect class="bx" x="44" y="62" width="732" height="40" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<text class="ta" x="44" y="124" font-size="10.5" fill="#2f6d7d">RED, GREEN, BLUE, HSYNC, VSYNC on the odd pins from 3 to 11</text>
+<text class="ts" x="44" y="139" font-size="10.5" fill="#b26a12">+5V on pin 12, for a powered dongle. A passive one leaves it unconnected.</text>
+<text class="tf" x="44" y="154" font-size="10.5" fill="#8a929a">Audio is not on this interface. The HDMI and SCART dongles take it from a separate lead.</text>
+</svg>

@@ -37,9 +37,10 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 * **[[Hardware]]** - Hardware variants and PCB revision history
 * **[[Hardware Setup]]** - FFC connector, jumpers and pin configuration
 * **[[Schematics]]** - Component-level schematics for the PRO v2.0 board
-* **[[VGA Dongle]]** - The default output: DE-15 VGA on the FFC interface
-* **[[Digital AV Dongle]]** - HDMI dongle for video and audio output
-* **[[SCART AV Dongle]]** - SCART RGB dongle with Sega 10-pin Mini-DIN output
+* **[[Dongles]]** - Choosing an output dongle, the 12-pin FFC pinout, and the JST header that came before it
+  * **[[VGA Dongle]]** - The default output: DE-15 VGA on the FFC interface
+  * **[[Digital AV Dongle]]** - HDMI dongle for video and audio output
+  * **[[SCART AV Dongle]]** - SCART RGB dongle with Sega 10-pin Mini-DIN output
 * **[[F18A to PICO9918 Dongle Adapter]]** - Adapter to use F18A MkI with PICO9918 dongles and the no-cut kit
 * **[[TI-99 4A No-Cut Mod]]** - No-cut installation mod for the TI-99/4A
 

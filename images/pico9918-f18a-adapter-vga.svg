@@ -1,54 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 244" width="820" height="244" role="img" aria-label="F18A adapter wired to a VGA dongle or TI-99 no-cut kit. The F18A MkI's 22-pin FFC goes into the adapter, which re-pins it onto a 12-way PICO9918 FFC out to the accessory. Those two FFC cables are the whole install: the accessory is passive, drawing no 5V rail and having no audio pins, so the adapter's HDMI PWR and AOUT/AGND headers are left unused.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250" role="img" aria-label="F18A adapter wired to a VGA dongle or TI-99 no-cut kit. The F18A MkI sits in the host mainboard's DIP-40 VDP socket and its 22-pin FFC runs into the adapter, which re-pins it onto a 12-way PICO9918 FFC out to the accessory. Those two FFC cables are the whole install: the accessory is passive, drawing no 5V rail and having no audio pins, so both of the adapter's extra headers, HDMI PWR and AOUT with AGND, are left unused.">
 <style>
 :root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
 @media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
-.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ta{fill:var(--alt)}
 .wa{fill:none;stroke:var(--alt)}
 .bx{fill:none;stroke:var(--rule)}.bxa{fill:var(--panel);stroke:var(--alt)}.bxf{fill:var(--panel);stroke:var(--rule)}
 .fa{fill:var(--alt)}
 text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </style>
-<rect class="bg" width="820" height="244" fill="#ffffff"/>
+<rect class="bg" width="820" height="250" fill="#ffffff"/>
 <defs>
 <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
 <polygon class="fa" points="0,1 10,5 0,9" fill="#2f6d7d"/></marker>
 </defs>
 
-<rect class="bx" x="22" y="76" width="150" height="76" rx="4" fill="none" stroke="#dedcd6"/>
-<text class="t" x="97" y="106" font-size="12" text-anchor="middle" fill="#191d21">F18A MkI</text>
-<text class="tf" x="97" y="123" font-size="9" text-anchor="middle" fill="#8a929a">22-pin FFC out</text>
+<rect class="bx" x="22" y="40" width="210" height="170" rx="4" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="32" y="60" font-size="11" fill="#5f686f">HOST MAINBOARD</text>
+<rect class="bxa" x="36" y="80" width="182" height="48" rx="3" fill="#ffffff" stroke="#2f6d7d"/>
+<text class="t" x="127" y="102" font-size="12" text-anchor="middle" fill="#191d21">F18A MkI</text>
+<text class="tf" x="127" y="118" font-size="9" text-anchor="middle" fill="#8a929a">22-pin FFC out</text>
+<rect class="bx" x="36" y="128" width="182" height="13" rx="1" fill="none" stroke="#dedcd6"/>
+<line class="bx" x1="56" y1="128" x2="56" y2="141" stroke="#dedcd6"/>
+<line class="bx" x1="76" y1="128" x2="76" y2="141" stroke="#dedcd6"/>
+<line class="bx" x1="96" y1="128" x2="96" y2="141" stroke="#dedcd6"/>
+<line class="bx" x1="116" y1="128" x2="116" y2="141" stroke="#dedcd6"/>
+<line class="bx" x1="136" y1="128" x2="136" y2="141" stroke="#dedcd6"/>
+<line class="bx" x1="156" y1="128" x2="156" y2="141" stroke="#dedcd6"/>
+<line class="bx" x1="176" y1="128" x2="176" y2="141" stroke="#dedcd6"/>
+<line class="bx" x1="196" y1="128" x2="196" y2="141" stroke="#dedcd6"/>
+<text class="tf" x="127" y="157" font-size="9" text-anchor="middle" fill="#8a929a">DIP-40 VDP socket</text>
 
-<line class="wa" x1="172" y1="114" x2="278" y2="114" stroke="#2f6d7d" stroke-width="3" marker-end="url(#aa)"/>
-<text class="tm" x="225" y="102" font-size="10" text-anchor="middle" fill="#5f686f">22-way FFC</text>
-<text class="tf" x="225" y="130" font-size="9" text-anchor="middle" fill="#8a929a">R G B  H  V  GND</text>
+<line class="wa" x1="218" y1="104" x2="314" y2="104" stroke="#2f6d7d" stroke-width="3" marker-end="url(#aa)"/>
+<text class="tm" x="273" y="94" font-size="10" text-anchor="middle" fill="#5f686f">22-way FFC</text>
+<text class="tf" x="273" y="120" font-size="9" text-anchor="middle" fill="#8a929a">video + sync</text>
 
-<rect class="bx" x="286" y="54" width="200" height="170" rx="4" fill="none" stroke="#dedcd6"/>
-<text class="tm" x="296" y="90" font-size="11" fill="#5f686f">F18A ADAPTER</text>
+<rect class="bx" x="322" y="40" width="170" height="170" rx="4" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="332" y="78" font-size="11" fill="#5f686f">F18A ADAPTER</text>
 
-<line class="wa" x1="342" y1="114" x2="428" y2="114" stroke="#2f6d7d" stroke-width="3" marker-end="url(#aa)"/>
-<text class="tf" x="385" y="146" font-size="9" text-anchor="middle" fill="#8a929a">re-pinned 22-way to 12-way</text>
+<line class="wa" x1="378" y1="104" x2="460" y2="104" stroke="#2f6d7d" stroke-width="3" marker-end="url(#aa)"/>
+<text class="tf" x="419" y="128" font-size="9" text-anchor="middle" fill="#8a929a">re-pinned 22-way to 12-way</text>
 
-<rect class="bxa" x="278" y="100" width="64" height="28" rx="3" fill="#ffffff" stroke="#2f6d7d"/>
-<text class="ta" x="310" y="118" font-size="9" text-anchor="middle" fill="#2f6d7d">FFC 22</text>
-<rect class="bxa" x="428" y="100" width="64" height="28" rx="3" fill="#ffffff" stroke="#2f6d7d"/>
-<text class="ta" x="460" y="118" font-size="9" text-anchor="middle" fill="#2f6d7d">FFC 12</text>
+<rect class="bxa" x="314" y="90" width="64" height="28" rx="3" fill="#ffffff" stroke="#2f6d7d"/>
+<text class="ta" x="346" y="108" font-size="9" text-anchor="middle" fill="#2f6d7d">FFC 22</text>
+<rect class="bxa" x="460" y="90" width="64" height="28" rx="3" fill="#ffffff" stroke="#2f6d7d"/>
+<text class="ta" x="492" y="108" font-size="9" text-anchor="middle" fill="#2f6d7d">FFC 12</text>
 
-<rect class="bxf" x="382" y="40" width="76" height="28" rx="3" fill="#ffffff" stroke="#dedcd6"/>
-<text class="tf" x="420" y="58" font-size="9" text-anchor="middle" fill="#8a929a">HDMI PWR</text>
-<text class="tf" x="374" y="58" font-size="9" text-anchor="end" fill="#8a929a">not used</text>
-<rect class="bxf" x="428" y="176" width="64" height="32" rx="3" fill="#ffffff" stroke="#dedcd6"/>
-<text class="tf" x="460" y="189" font-size="9" text-anchor="middle" fill="#8a929a">AOUT</text>
-<text class="tf" x="460" y="201" font-size="9" text-anchor="middle" fill="#8a929a">AGND</text>
-<text class="tf" x="420" y="196" font-size="9" text-anchor="end" fill="#8a929a">not used</text>
+<rect class="bxf" x="330" y="152" width="76" height="28" rx="3" fill="#ffffff" stroke="#dedcd6"/>
+<text class="tf" x="368" y="170" font-size="9" text-anchor="middle" fill="#8a929a">HDMI PWR</text>
+<rect class="bxf" x="424" y="150" width="60" height="32" rx="3" fill="#ffffff" stroke="#dedcd6"/>
+<text class="tf" x="454" y="163" font-size="9" text-anchor="middle" fill="#8a929a">AOUT</text>
+<text class="tf" x="454" y="175" font-size="9" text-anchor="middle" fill="#8a929a">AGND</text>
+<text class="tf" x="406" y="196" font-size="9" text-anchor="middle" fill="#8a929a">neither header is used</text>
 
-<line class="wa" x1="492" y1="114" x2="600" y2="114" stroke="#2f6d7d" stroke-width="3" marker-end="url(#aa)"/>
-<text class="tm" x="546" y="102" font-size="10" text-anchor="middle" fill="#5f686f">12-way FFC</text>
+<line class="wa" x1="524" y1="104" x2="582" y2="104" stroke="#2f6d7d" stroke-width="3" marker-end="url(#aa)"/>
+<text class="tm" x="553" y="86" font-size="10" text-anchor="middle" fill="#5f686f">12-way FFC</text>
 
-<rect class="bx" x="600" y="54" width="196" height="170" rx="4" fill="none" stroke="#dedcd6"/>
-<text class="tm" x="612" y="76" font-size="11" fill="#5f686f">VGA DONGLE</text>
-<text class="tm" x="612" y="92" font-size="11" fill="#5f686f">or NO-CUT KIT</text>
-<text class="tf" x="612" y="120" font-size="9" fill="#8a929a">passive: two connectors,</text>
-<text class="tf" x="612" y="134" font-size="9" fill="#8a929a">no 5V rail and no audio pins</text>
-<text class="ta" x="612" y="162" font-size="10" fill="#2f6d7d">the two FFC cables are</text>
-<text class="ta" x="612" y="178" font-size="10" fill="#2f6d7d">the whole install</text>
+<rect class="bx" x="590" y="40" width="206" height="170" rx="4" fill="none" stroke="#dedcd6"/>
+<text class="tm" x="602" y="62" font-size="11" fill="#5f686f">VGA DONGLE</text>
+<text class="tm" x="602" y="78" font-size="11" fill="#5f686f">or NO-CUT KIT</text>
+<text class="tf" x="602" y="106" font-size="9" fill="#8a929a">passive: two connectors,</text>
+<text class="tf" x="602" y="120" font-size="9" fill="#8a929a">no 5V rail and no audio pins</text>
+<text class="ta" x="602" y="150" font-size="10" fill="#2f6d7d">the two FFC cables are</text>
+<text class="ta" x="602" y="166" font-size="10" fill="#2f6d7d">the whole install</text>
 </svg>

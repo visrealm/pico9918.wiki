@@ -6,7 +6,7 @@ This page covers the physical configuration of PICO9918 boards, including the FF
 
 The FFC (Flat Flexible Cable) connector on the PICO9918 v1.2+ is used to attach accessories such as the VGA dongle or [[Digital AV Dongle]].
 
-If ordering replacement cables from a third party, look for **12-pin 0.5mm pitch FFC cables**.
+If ordering replacement cables from a third party, look for **12-pin 0.5mm pitch FFC cables**. For what each pin carries, and the JST header that earlier boards used instead, see [[Dongles]].
 
 ### Connecting the FFC Cable
 
