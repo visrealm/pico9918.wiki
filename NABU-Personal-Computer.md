@@ -1,6 +1,6 @@
 # NABU Personal Computer
 
-The [NABU Personal Computer](https://en.wikipedia.org/wiki/NABU_Network) uses a [TMS9918A](TMS9918-Family#TMS9918A) VDP and is fully compatible with the PICO9918.
+The [NABU Personal Computer](https://en.wikipedia.org/wiki/NABU_Network) uses a [TMS9918A](TMS9918-Family#tms9918a) VDP and is fully compatible with the PICO9918.
 
 ## About the NABU
 
@@ -43,7 +43,7 @@ The NABU has a **lite configurator** (`.nabu`, settings only, no firmware update
 
 ## Related
 
-* [TMS9918A](TMS9918-Family#TMS9918A) — the variant this machine uses
+* [TMS9918A](TMS9918-Family#tms9918a) — the variant this machine uses
 * [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
 * [[Configurator]] — the NABU lite ROM and the web configurator
 * [[Firmware]] — installing and updating firmware

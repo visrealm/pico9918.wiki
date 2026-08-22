@@ -11,8 +11,8 @@ The following devices have been tested and confirmed to work. Each device family
 | ColecoVision (+ ADAM, CV-NUC+, Dina) | TMS9928A | Full (with firmware update) | [[ColecoVision]] |
 | Sega SG-1000 / SC-3000 | TMS9918A | Lite (settings only) | [[Sega SG-1000]] |
 | Sega SG-1000 II | TMS9918A | Lite (settings only) | [[Sega SG-1000]] |
-| VTech CreatiVision / Dick Smith Wizzard | TMS9918 | Lite (settings only) | [[CreatiVision]] |
-| Tomy Pyuuta / Tomy Tutor / Pyuuta Jr | TMS9918 | - | [[Tomy Tutor]] |
+| VTech CreatiVision / Dick Smith Wizzard | [TMS9929A](TMS9918-Family#tms9929a) | Planned (v1.2.1) | [[CreatiVision]] |
+| Tomy Pyuuta / Tomy Tutor / Pyuuta Jr | [TMS9918A](TMS9918-Family#tms9918a) | - | [[Tomy Tutor]] |
 
 ## Personal Computers
 
@@ -23,7 +23,7 @@ The following devices have been tested and confirmed to work. Each device family
 | NABU Personal Computer | TMS9918A | Lite (settings only) | [[NABU Personal Computer]] |
 | Memotech MTX500 | TMS9929A | - | [[Memotech MTX]] |
 | Sord M5 | TMS9918A | - | [[Sord M5]] |
-| Powertran Cortex | TMS9918A | - | [[Powertran Cortex]] |
+| Powertran Cortex | [TMS9929A](TMS9918-Family#tms9929a) | - | [[Powertran Cortex]] |
 
 ## Homebrew Projects
 
@@ -41,8 +41,11 @@ The PICO9918 [[Configurator]] is available in different tiers depending on the p
 | Tier | Features | Platforms |
 |------|----------|-----------|
 | **Full** | Configuration + firmware updates via ROM | TI-99/4A, ColecoVision, MSX |
-| **Lite** | Configuration only (no firmware update) | SG-1000, NABU, CreatiVision |
+| **Lite** | Configuration only (no firmware update) | SG-1000, NABU |
 | **Web only** | Via [web configurator](https://visrealm.github.io/pico9918/config/index.html) | All other devices |
+
+> [!NOTE]
+> A lite configurator for the [[CreatiVision]] is planned for firmware **v1.2.1**; it does not ship yet. Until then, use the web configurator over USB.
 
 ## Unsupported Devices
 
@@ -54,6 +57,9 @@ The PICO9918 replaces every part in the family — TMS9918, TMS9918A, TMS9928A, 
 
 > [!IMPORTANT]
 > The TMS9118, TMS9128 and TMS9129 put their clock outputs on different pins from the TMS9918A. Replacing one of those needs a matching [device mode](TMS9918-Family#device-mode-configuration) set over USB before installation, or the [CPU and GRM jumpers](Hardware-Setup#cpu-and-grm-jumpers) reconfigured.
+
+> [!IMPORTANT]
+> On every machine in this list, the host's own video output stops working once the PICO9918 is fitted - the PICO9918 produces neither composite nor Y/R-Y/B-Y on the socket. Video comes out of the PICO9918's own VGA, HDMI or SCART output instead. See [Video Output](TMS9918-Family#video-output).
 
 ---
 

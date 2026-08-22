@@ -46,27 +46,34 @@ If the audio lead is left disconnected the video signal still works normally; on
 
 ## Sega 10-Pin Mini-DIN Pinout
 
-The dongle's Mini-DIN output follows the standard Sega Saturn RGB SCART pinout. The diagram below shows the wiring used by a typical Saturn → SCART cable (view looking at the rear of the console into the connector):
+The dongle's Mini-DIN output follows the standard Sega Saturn RGB SCART pinout, so an off-the-shelf Saturn SCART cable works unmodified. The signals below come from the dongle's own schematic (`pcb/scart/pico9918_scart_v1_3.pdf`).
 
-> [!CAUTION]
-> This table is transcribed from a third-party Saturn cable diagram, not from the PICO9918 SCART dongle's own schematic, and the two disagree on which pins carry +5 V and ground. **Verify against `pcb/scart/pico9918_scart_v1_3.pdf` and your own cable with a multimeter before wiring anything** - getting these two pins the wrong way round shorts 5 V to ground.
+![The SCART dongle's 10-pin Mini-DIN socket viewed looking into it, with the signal carried by each pin and its SCART destination](images/pico9918-scart-din-pinout.svg)
 
-![Sega 10-pin Mini-DIN to SCART pinout](images/scart_pinout.jpg)
-
-| Mini-DIN Pin | Signal | SCART Pin |
-|--------------|--------|-----------|
-| 1 | Audio Right | 2 |
-| 2 | *(unused)* | — |
-| 3 | Audio Left / Mono | 6 |
-| 4 | Ground | 4 / 5 / 9 / 13 / 17 / 18 |
-| 5 | +5V (RGB enable via 180 Ω to pin 16) | 16 |
-| 6 | Red | 15 |
+| Mini-DIN Pin | Dongle Signal | SCART Pin |
+|--------------|---------------|-----------|
+| 1 | *(unused)* | — |
+| 2 | Audio | 2 |
+| 3 | Audio | 6 |
+| 4 | +5 V | 8, and 16 via 180 Ω |
+| 5 | Red | 15 |
+| 6 | Green | 11 |
 | 7 | Blue | 7 |
-| 8 | Composite video (sync) | 20 |
+| 8 | Composite sync | 20 |
 | 9 | *(unused)* | — |
-| 10 | Green | 11 |
+| 10 | *(unused)* | — |
+| Shell | Ground | 4 / 5 / 9 / 13 / 17 / 18 / 21 |
 
-Composite sync is driven on pin 8 (typically fed to SCART pin 20 via the cable). RGB blanking during sync and back porch is handled on-board by the dongle.
+> [!NOTE]
+> Mini-DIN pins 2 and 3 are the **same net** on the dongle. The 2-pin audio lead carries a single mono channel, fanned out to both pins so it reaches both channels of a stereo SCART display.
+
+Composite sync is driven on pin 8 and fed to SCART pin 20 by the cable. The dongle itself is passive - the only component on it besides the connectors is the 1 k detect resistor - so RGB blanking through sync and the back porch is done by the firmware. See [Line Timing](SCART-Output-Reference#line-timing).
+
+The **180 Ω resistor to SCART pin 16** (RGB select) lives in the *cable*, not the dongle — there is no such part on the dongle's bill of materials. A ready-made Saturn SCART cable already has it; a hand-made cable needs it, or the display will show the composite signal on pin 20 instead of RGB.
+
+### Making your own cable
+
+If you are building a cable rather than buying one, [this Saturn → SCART wiring diagram](images/scart_pinout.jpg) shows the whole run end to end, grounds and the 180 Ω to pin 16 included. It agrees with the table above.
 
 ### SCART Cable
 

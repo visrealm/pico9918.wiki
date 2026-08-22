@@ -1,6 +1,6 @@
 # F18A Programmer's Reference
 
-This page is a programmer's reference for the F18A-compatible enhanced features available on the PICO9918 (firmware v1.0.0+). The F18A is an FPGA-based TMS9918A replacement created by Matthew Hagerty. The PICO9918 implements many of its enhanced features.
+This page is a programmer's reference for the F18A-compatible enhanced features available on the PICO9918 (firmware v1.0.1 and newer). The F18A is an FPGA-based TMS9918A replacement created by Matthew Hagerty. The PICO9918 implements many of its enhanced features.
 
 The F18A extensions are fully backwards-compatible. When locked (the default state at power-on), the PICO9918 behaves as a standard TMS9918A. Enhanced features are only available after performing the [unlock sequence](#unlock-sequence).
 
@@ -1170,11 +1170,14 @@ While locked, only bits 7 and 3-0 are used, as on a TMS9918A.
 
 | Register | Default | Description |
 |----------|---------|-------------|
-| R30 | 32 | Max sprites displayed per scanline (31 or more means no limit) |
+| R30 | 4 | Max sprites displayed per scanline (31 or more means no limit) |
 | R51 | 32 | Max sprites processed per frame |
 | R50 bit 3 | 0 | S0 reporting: 0 = report the 5th sprite on the line, 1 = report when R30 is exceeded |
 
-R30 governs what is drawn and R50 bit 3 only governs what S0 reports, so the legacy default still reports a 5th sprite on lines where all 32 are being displayed. That is deliberate: software that uses the 5th sprite flag for raster timing keeps working.
+R30 governs what is drawn and R50 bit 3 only governs what S0 reports, so with the legacy default a 5th sprite is still reported on lines where the limit is set high enough to display all of them. That is deliberate: software that uses the 5th sprite flag for raster timing keeps working.
+
+> [!NOTE]
+> **R30's power-on value is not fixed.** On real F18A hardware a board jumper selects between 31 (no limit) and 4. On the PICO9918 it comes from the [[Configurator]] sprites-per-scanline setting - 4, 8, 16 or 32, and **4 by default**, matching a stock TMS9918A. Software that needs more than four sprites on a line must write R30 itself rather than assume the power-on value.
 
 ### Sprite Collisions
 

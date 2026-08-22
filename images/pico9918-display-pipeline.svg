@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 304" width="820" height="304" role="img" aria-label="The display pipeline as a timeline over four scanline periods, showing why it is double buffered. DMA channel 1 outputs one whole line from one scanline buffer while core 1 renders the next line into the other buffer. When the DMA finishes a line it raises DMA_IRQ_0; the handler on core 0 re-arms the channel with the other buffer and pushes the next line request to core 1 through the SIO FIFO. Core 1 finishes rendering before the DMA needs that buffer, and the gap between the two is the slack. If a render overruns, the line is not sent late: the overrun accumulates as lag, and once the lag passes a whole line period the renderer drains its queue and skips a line, re-sending whatever that buffer last held.">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.g{stroke:var(--grid)}
+.bx{fill:none;stroke:var(--rule)}.bs{fill:none;stroke:var(--signal)}.ba{fill:none;stroke:var(--alt)}.bn{fill:none;stroke:var(--faint)}
+.hs{fill:var(--signal)}.ha{fill:var(--alt)}.hn{fill:var(--faint)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<defs><marker id="hd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5f686f"/></marker></defs>
+<rect class="bg" width="820" height="304" fill="#ffffff"/>
+
+<text class="tf" x="24" y="30" font-size="11" fill="#8a929a">FOUR SCANLINE PERIODS. THE TWO BUFFERS ALTERNATE.</text>
+<text class="ta" x="24" y="48" font-size="10" fill="#2f6d7d">buffer A</text>
+<text class="ts" x="96" y="48" font-size="10" fill="#b26a12">buffer B</text>
+<line class="g" x1="148.0" y1="60" x2="148.0" y2="228" stroke="#c9c6be" stroke-width="1" stroke-dasharray="2 4"/>
+<line class="g" x1="308.5" y1="60" x2="308.5" y2="228" stroke="#c9c6be" stroke-width="1" stroke-dasharray="2 4"/>
+<line class="g" x1="469.0" y1="60" x2="469.0" y2="228" stroke="#c9c6be" stroke-width="1" stroke-dasharray="2 4"/>
+<line class="g" x1="629.5" y1="60" x2="629.5" y2="228" stroke="#c9c6be" stroke-width="1" stroke-dasharray="2 4"/>
+<line class="g" x1="790.0" y1="60" x2="790.0" y2="228" stroke="#c9c6be" stroke-width="1" stroke-dasharray="2 4"/>
+<text class="t" x="136" y="92" font-size="11" text-anchor="end" fill="#191d21">DMA ch1</text>
+<text class="tf" x="136" y="105" font-size="9" text-anchor="end" fill="#8a929a">to PIO0 SM1</text>
+<text class="t" x="136" y="184" font-size="11" text-anchor="end" fill="#191d21">CORE 1</text>
+<text class="tf" x="136" y="197" font-size="9" text-anchor="end" fill="#8a929a">tmsScanline()</text>
+<rect class="ha" x="150.0" y="76" width="156.5" height="36" fill="#2f6d7d" fill-opacity="0.13"/>
+<rect class="ba" x="150.0" y="76" width="156.5" height="36" rx="2" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="228.2" y="98" font-size="11" text-anchor="middle" fill="#2f6d7d">out line N</text>
+<rect class="hs" x="156.0" y="168" width="109.1" height="36" fill="#b26a12" fill-opacity="0.13"/>
+<rect class="bs" x="156.0" y="168" width="109.1" height="36" rx="2" fill="none" stroke="#b26a12" stroke-width="1.3"/>
+<text class="ts" x="210.6" y="190" font-size="11" text-anchor="middle" fill="#b26a12">render N+1</text>
+<line class="bn" x1="152.0" y1="114" x2="152.0" y2="164" stroke="#5f686f" stroke-width="1.3" marker-end="url(#hd)"/>
+<polyline class="bn" points="265.1,186 312.5,186 312.5,118" fill="none" stroke="#5f686f" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#hd)"/>
+<rect class="hs" x="310.5" y="76" width="156.5" height="36" fill="#b26a12" fill-opacity="0.13"/>
+<rect class="bs" x="310.5" y="76" width="156.5" height="36" rx="2" fill="none" stroke="#b26a12" stroke-width="1.3"/>
+<text class="ts" x="388.8" y="98" font-size="11" text-anchor="middle" fill="#b26a12">out line N+1</text>
+<rect class="ha" x="316.5" y="168" width="109.1" height="36" fill="#2f6d7d" fill-opacity="0.13"/>
+<rect class="ba" x="316.5" y="168" width="109.1" height="36" rx="2" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="371.1" y="190" font-size="11" text-anchor="middle" fill="#2f6d7d">render N+2</text>
+<line class="bn" x1="312.5" y1="114" x2="312.5" y2="164" stroke="#5f686f" stroke-width="1.3" marker-end="url(#hd)"/>
+<polyline class="bn" points="425.6,186 473.0,186 473.0,118" fill="none" stroke="#5f686f" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#hd)"/>
+<rect class="ha" x="471.0" y="76" width="156.5" height="36" fill="#2f6d7d" fill-opacity="0.13"/>
+<rect class="ba" x="471.0" y="76" width="156.5" height="36" rx="2" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="549.2" y="98" font-size="11" text-anchor="middle" fill="#2f6d7d">out line N+2</text>
+<rect class="hs" x="477.0" y="168" width="109.1" height="36" fill="#b26a12" fill-opacity="0.13"/>
+<rect class="bs" x="477.0" y="168" width="109.1" height="36" rx="2" fill="none" stroke="#b26a12" stroke-width="1.3"/>
+<text class="ts" x="531.6" y="190" font-size="11" text-anchor="middle" fill="#b26a12">render N+3</text>
+<line class="bn" x1="473.0" y1="114" x2="473.0" y2="164" stroke="#5f686f" stroke-width="1.3" marker-end="url(#hd)"/>
+<polyline class="bn" points="586.1,186 633.5,186 633.5,118" fill="none" stroke="#5f686f" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#hd)"/>
+<rect class="hs" x="631.5" y="76" width="156.5" height="36" fill="#b26a12" fill-opacity="0.13"/>
+<rect class="bs" x="631.5" y="76" width="156.5" height="36" rx="2" fill="none" stroke="#b26a12" stroke-width="1.3"/>
+<text class="ts" x="709.8" y="98" font-size="11" text-anchor="middle" fill="#b26a12">out line N+3</text>
+<rect class="ha" x="637.5" y="168" width="109.1" height="36" fill="#2f6d7d" fill-opacity="0.13"/>
+<rect class="ba" x="637.5" y="168" width="109.1" height="36" rx="2" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="692.1" y="190" font-size="11" text-anchor="middle" fill="#2f6d7d">render N+4</text>
+<line class="bn" x1="633.5" y1="114" x2="633.5" y2="164" stroke="#5f686f" stroke-width="1.3" marker-end="url(#hd)"/>
+<polyline class="bn" points="746.6,186 794.0,186 794.0,118" fill="none" stroke="#5f686f" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#hd)"/>
+<text class="tm" x="158.0" y="154" font-size="9" fill="#5f686f">DMA_IRQ_0 -&gt; SIO</text>
+<text class="tf" x="263.6" y="224" font-size="9" fill="#8a929a">the rendered buffer is ready before DMA reaches it - that gap is all the slack there is</text>
+<text class="tm" x="24" y="262" font-size="11" fill="#5f686f">Every line boundary raises DMA_IRQ_0. Core 0 re-arms ch1 with the other buffer and asks core 1, through SIO, for the next line.</text>
+<text class="tm" x="24" y="278" font-size="11" fill="#5f686f">Core 1 is therefore always one line ahead, writing the buffer DMA is not reading. That is the whole reason there are two.</text>
+<text class="tf" x="24" y="294" font-size="11" fill="#8a929a">An overrun is not sent late. It accumulates as lag; once the lag passes a whole line, a line is skipped.</text>
+</svg>

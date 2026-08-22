@@ -21,7 +21,9 @@ The model number encodes key characteristics:
 
 ### Pinouts
 
-![TMS VDP family pinouts](images/tms_vdp_pinouts.jpg)
+Every part in the family shares one 40-pin DIP footprint. Pins 1-34, 39 and 40 are identical throughout; **only pins 35 to 38 change**, and those four are exactly what the PICO9918's [device mode](#device-mode-configuration) selects between.
+
+![The 40-pin DIP shared by the whole TMS9918 family, with pins 35 to 38 marked as the only pins that differ between variants](images/tms-vdp-family-pinout.svg)
 
 ### Chip Variants
 
@@ -38,7 +40,10 @@ The model number encodes key characteristics:
 ### Video Output
 
 - **Composite** (`x1x8` variants): Standard composite NTSC video. These chips also have a composite video **input** pin, allowing an external video signal to be overlaid.
-- **Y/R-Y/B-Y** (`x2x8` and `x2x9` variants): Component output providing separate luminance (Y) and colour difference (R-Y, B-Y) signals. These require an external encoder (e.g. MC1377) to generate composite or S-Video output. No video input pin.
+- **Y/R-Y/B-Y** (`x2x8` and `x2x9` variants): Component output providing separate luminance (Y) and colour difference (R-Y, B-Y) signals. These require an external encoder (e.g. MC1377, TBA520) to generate composite or S-Video output. No video input pin.
+
+> [!IMPORTANT]
+> **The PICO9918 does not reproduce either of these.** It drives no composite on pin 36 and no Y/R-Y/B-Y on pins 35/36/38, so once it is fitted the host's own video output - RF modulator, composite jack or SCART socket - goes dead. Video comes out of the PICO9918 instead, over VGA, the [[Digital AV Dongle]] or the [[SCART AV Dongle]]. Plan a route for that cable before closing the case; several machines have a [no-cut kit](Supported-Devices) for exactly this.
 
 ### DRAM Interface
 

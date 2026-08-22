@@ -1,6 +1,6 @@
 # Memotech MTX
 
-The [Memotech MTX500](https://en.wikipedia.org/wiki/Memotech_MTX) uses a [TMS9929A](TMS9918-Family#TMS9929A) VDP (the PAL variant of the TMS9918A) and is compatible with the PICO9918.
+The [Memotech MTX500](https://en.wikipedia.org/wiki/Memotech_MTX) uses a [TMS9929A](TMS9918-Family#tms9929a) VDP (the PAL variant of the TMS9918A) and is compatible with the PICO9918.
 
 ## About the MTX
 
@@ -30,7 +30,7 @@ There is no native configurator ROM for the Memotech MTX. Use the [web-based con
 
 ## Related
 
-* [TMS9929A](TMS9918-Family#TMS9929A) — the PAL variant this machine uses
+* [TMS9929A](TMS9918-Family#tms9929a) — the PAL variant this machine uses
 * [[SCART AV Dongle]] — RGB output for a PAL television
 * [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
 * [[Configurator]] — configuring over USB with the web configurator

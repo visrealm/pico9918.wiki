@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 496" width="820" height="496" role="img" aria-label="How the PICO9918 applies a display output change, and why leaving it alone undoes it. Saving in the configurator writes a 16-byte record with state PENDING to a separate flash sector at 0x1FE000; the main config sector at 0x1FF000 keeps the last confirmed values, so nothing untested is stored there. The screen reads POWER CYCLE TO TEST NEW CONFIGURATION. On the next boot applyPendingDisplay copies the four tracked values over the config it just read, rewrites the record as ARMED, and video comes up on the new settings, with the screen reading OPEN CONFIGURATOR TO CONFIRM NEW SETTINGS. From there are three exits, and only one keeps the change: confirming in the configurator writes the new values into the main config and erases the pending sector; cancelling erases the pending sector and leaves the main config alone; and simply power cycling again erases the pending sector during boot, so the machine comes up on the last confirmed settings. A setting that leaves you with no picture therefore costs one more power cycle, and needs no working display and no USB to undo.">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.bx{fill:none;stroke:var(--rule)}.ba{fill:none;stroke:var(--alt)}.bs{fill:none;stroke:var(--signal)}
+.la{fill:none;stroke:var(--alt)}.ls{fill:none;stroke:var(--signal)}.lf{fill:none;stroke:var(--faint)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<defs>
+<marker id="ma" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6d7d"/></marker>
+<marker id="ms" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b26a12"/></marker>
+<marker id="mf" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8a929a"/></marker>
+</defs>
+<rect class="bg" width="820" height="496" fill="#ffffff"/>
+<text class="tf" x="40" y="46" font-size="11" fill="#8a929a">WHAT HAPPENS</text>
+<text class="tf" x="456" y="46" font-size="11" fill="#8a929a">PENDING SECTOR</text>
+<text class="tf" x="640" y="46" font-size="11" fill="#8a929a">CONFIG SECTOR</text>
+<text class="tf" x="456" y="58" font-size="8" fill="#8a929a">0x1FE000</text>
+<text class="tf" x="640" y="58" font-size="8" fill="#8a929a">0x1FF000</text>
+<rect class="bs" x="40" y="66" width="396" height="84" rx="3" fill="none" stroke="#b26a12" stroke-width="1.4"/>
+<text class="t" x="53" y="85" font-size="12" fill="#191d21">You save the change</text>
+<text class="tm" x="53" y="100" font-size="9" fill="#5f686f">The four tracked fields - clock preset, SCART mode,</text>
+<text class="tm" x="53" y="111" font-size="9" fill="#5f686f">display driver and VGA mode - go to their own sector.</text>
+<rect class="bs" x="53" y="123" width="370" height="14" fill="none" stroke="#b26a12" stroke-width="1" stroke-dasharray="3 2"/>
+<text class="ts" x="238" y="133" font-size="8.5" text-anchor="middle" fill="#b26a12">POWER CYCLE TO TEST NEW CONFIGURATION</text>
+<rect class="bs" x="456" y="66" width="160" height="84" rx="3" fill="none" stroke="#b26a12" stroke-width="1.3"/>
+<text class="ts" x="467" y="84.0" font-size="10" fill="#b26a12">PENDING  0x9E</text>
+<text class="tm" x="467" y="95.5" font-size="8.5" fill="#5f686f">the new values</text>
+<rect class="bx" x="640" y="66" width="160" height="84" rx="3" fill="none" stroke="#dedcd6" stroke-width="1.3"/>
+<text class="tf" x="651" y="84.0" font-size="10" fill="#dedcd6">untouched</text>
+<text class="tm" x="651" y="95.5" font-size="8.5" fill="#5f686f">still the last</text>
+<text class="tm" x="651" y="107.0" font-size="8.5" fill="#5f686f">confirmed values</text>
+<line class="lf" x1="238" y1="152" x2="238" y2="176" stroke="#8a929a" stroke-width="1.5" marker-end="url(#mf)"/>
+<text class="tf" x="250" y="172" font-size="10" fill="#8a929a">power cycle</text>
+<rect class="bs" x="40" y="180" width="396" height="94" rx="3" fill="none" stroke="#b26a12" stroke-width="1.4"/>
+<text class="t" x="53" y="199" font-size="12" fill="#191d21">The boot that tests it</text>
+<text class="tm" x="53" y="214" font-size="9" fill="#5f686f">applyPendingDisplay() copies the four values over the</text>
+<text class="tm" x="53" y="225" font-size="9" fill="#5f686f">config it just read, then rewrites the record as ARMED.</text>
+<text class="tm" x="53" y="236" font-size="9" fill="#5f686f">Video comes up on the new settings.</text>
+<rect class="bs" x="53" y="247" width="370" height="14" fill="none" stroke="#b26a12" stroke-width="1" stroke-dasharray="3 2"/>
+<text class="ts" x="238" y="257" font-size="8.5" text-anchor="middle" fill="#b26a12">OPEN CONFIGURATOR TO CONFIRM NEW SETTINGS</text>
+<rect class="bs" x="456" y="180" width="160" height="94" rx="3" fill="none" stroke="#b26a12" stroke-width="1.3"/>
+<text class="ts" x="467" y="198.0" font-size="10" fill="#b26a12">ARMED  0xA0</text>
+<text class="tm" x="467" y="209.5" font-size="8.5" fill="#5f686f">the new values</text>
+<text class="tm" x="467" y="221.0" font-size="8.5" fill="#5f686f">(rewritten in place)</text>
+<rect class="bx" x="640" y="180" width="160" height="94" rx="3" fill="none" stroke="#dedcd6" stroke-width="1.3"/>
+<text class="tf" x="651" y="198.0" font-size="10" fill="#dedcd6">still untouched</text>
+<text class="tm" x="651" y="209.5" font-size="8.5" fill="#5f686f">the machine is running</text>
+<text class="tm" x="651" y="221.0" font-size="8.5" fill="#5f686f">on the pending values,</text>
+<text class="tm" x="651" y="232.5" font-size="8.5" fill="#5f686f">not on this</text>
+<line class="lf" x1="238" y1="276" x2="238" y2="298" stroke="#8a929a" stroke-width="1.5"/>
+<text class="tf" x="40" y="291" font-size="10" fill="#8a929a">from ARMED, three ways out:</text>
+<polyline class="la" points="238.0,298 238.0,298 158.0,298 158.0,322" fill="none" stroke="#2f6d7d" stroke-width="1.5" marker-end="url(#ma)"/>
+<rect class="ba" x="40" y="326" width="236" height="108" rx="3" fill="none" stroke="#2f6d7d" stroke-width="1.4"/>
+<text class="ta" x="52" y="345" font-size="12" fill="#2f6d7d">Confirm</text>
+<text class="ta" x="264" y="345" font-size="10" text-anchor="end" fill="#2f6d7d">KEPT</text>
+<text class="tm" x="52" y="362" font-size="9" fill="#5f686f">Configurator asks</text>
+<text class="tm" x="52" y="373" font-size="9" fill="#5f686f">"Display change OK?"</text>
+<text class="tm" x="52" y="384" font-size="9" fill="#5f686f">You answer Yes.</text>
+<text class="tm" x="52" y="395" font-size="9" fill="#5f686f"></text>
+<text class="tm" x="52" y="406" font-size="9" fill="#5f686f">writeConfig() writes the new</text>
+<text class="tm" x="52" y="417" font-size="9" fill="#5f686f">values into the config sector,</text>
+<text class="tm" x="52" y="428" font-size="9" fill="#5f686f">then erases pending.</text>
+<polyline class="ls" points="238.0,298 238.0,298 410.0,298 410.0,322" fill="none" stroke="#b26a12" stroke-width="1.5" marker-end="url(#ms)"/>
+<rect class="bs" x="292" y="326" width="236" height="108" rx="3" fill="none" stroke="#b26a12" stroke-width="1.4"/>
+<text class="ts" x="304" y="345" font-size="12" fill="#b26a12">Cancel</text>
+<text class="ts" x="516" y="345" font-size="10" text-anchor="end" fill="#b26a12">REVERTS</text>
+<text class="tm" x="304" y="362" font-size="9" fill="#5f686f">Same prompt. You answer No.</text>
+<text class="tm" x="304" y="373" font-size="9" fill="#5f686f"></text>
+<text class="tm" x="304" y="384" font-size="9" fill="#5f686f">Pending is erased, the config</text>
+<text class="tm" x="304" y="395" font-size="9" fill="#5f686f">sector is left alone.</text>
+<text class="tm" x="304" y="406" font-size="9" fill="#5f686f">This session keeps the new</text>
+<text class="tm" x="304" y="417" font-size="9" fill="#5f686f">settings; the next boot does not.</text>
+<polyline class="ls" points="238.0,298 238.0,298 662.0,298 662.0,322" fill="none" stroke="#b26a12" stroke-width="1.5" marker-end="url(#ms)"/>
+<rect class="bs" x="544" y="326" width="236" height="108" rx="3" fill="none" stroke="#b26a12" stroke-width="1.4"/>
+<text class="ts" x="556" y="345" font-size="12" fill="#b26a12">Do nothing</text>
+<text class="ts" x="768" y="345" font-size="10" text-anchor="end" fill="#b26a12">REVERTS</text>
+<text class="tm" x="556" y="362" font-size="9" fill="#5f686f">Power cycle again. The boot</text>
+<text class="tm" x="556" y="373" font-size="9" fill="#5f686f">finds ARMED, erases pending</text>
+<text class="tm" x="556" y="384" font-size="9" fill="#5f686f">and uses the config sector.</text>
+<text class="tm" x="556" y="395" font-size="9" fill="#5f686f"></text>
+<text class="tm" x="556" y="406" font-size="9" fill="#5f686f">No picture needed. No USB.</text>
+<text class="tm" x="556" y="417" font-size="9" fill="#5f686f">No reflash.</text>
+<text class="tm" x="40" y="458" font-size="11" fill="#5f686f">Only the left exit keeps the change. The other two both go back to the last confirmed settings.</text>
+<text class="tf" x="40" y="475" font-size="11" fill="#8a929a">That is the point: a setting that leaves you with no picture costs one more power cycle, and undoing it needs no picture at all.</text>
+</svg>

@@ -4,6 +4,17 @@ The PICO9918 firmware is the core component - a real-time TMS9918A VDP emulator 
 
 For deep technical details about the firmware internals, see [[Firmware Architecture]].
 
+## Contents
+
+* [Downloading Firmware](#downloading-firmware)
+* [Installing Firmware](#installing-firmware)
+* [Video Output Modes](#video-output-modes)
+* [TMS9918A Emulation](#tms9918a-emulation)
+* [F18A Compatibility](#f18a-compatibility)
+* [Configuration](#configuration)
+* [Clock Presets](#clock-presets)
+* [Build Status](#build-status)
+
 ## Downloading Firmware
 
 Pre-built firmware is available from the [Releases](https://github.com/visrealm/pico9918/releases) page.
@@ -13,9 +24,9 @@ Firmware filenames follow the pattern:
 pico9918[pro][-vgaonly]-v<major>-<minor>-<patch>.uf2
 ```
 
-Version numbers are hyphenated, not dotted — v1.3.0 appears as `v1-3-0`.
+Version numbers are hyphenated, not dotted — v1.2.0 appears as `v1-2-0`.
 
-The **combined** UF2 (`pico9918-v1-3-0.uf2`) works on both RP2040 (PICO9918) and RP2350 (PICO9918 PRO) hardware, and is the recommended download for most users. A `pico9918pro-` prefix marks an RP2350-only build.
+The **combined** UF2 (`pico9918-v1-2-0.uf2`) works on both RP2040 (PICO9918) and RP2350 (PICO9918 PRO) hardware, and is the recommended download for most users. A `pico9918pro-` prefix marks an RP2350-only build.
 
 > [!NOTE]
 > One firmware image covers every output. VGA, HDMI and SCART all come from the same file — the dongle is detected at boot and the SCART field rate comes from your saved configuration, so there is no separate SCART download. The `-vgaonly` suffix marks a build compiled without SCART detection, which is a build option rather than a release download.
@@ -108,7 +119,7 @@ The PICO9918 generates the /INT signal (active low) on the original TMS9918A int
 
 ## F18A Compatibility
 
-The PICO9918 includes F18A-compatible features in firmware v1.0.0+. The F18A is an FPGA-based TMS9918A replacement created by Matthew Hagerty, and the PICO9918 supports many of its enhanced features.
+The PICO9918 has included F18A-compatible features since firmware v1.0.1 (they first appeared publicly in the `v0.4.1-f18a-preview1` prerelease). The F18A is an FPGA-based TMS9918A replacement created by Matthew Hagerty, and the PICO9918 supports many of its enhanced features.
 
 ### Supported F18A Features
 

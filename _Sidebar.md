@@ -2,10 +2,15 @@
 
 **[[Home]]**
 
+**[[Getting Started]]**
+
+**[[Troubleshooting]]**
+
 **Hardware**
 * [[Hardware]]
 * [[Hardware Setup]]
 * [[Schematics]]
+* [[VGA Dongle]]
 * [Digital AV (HDMI) Dongle](Digital-AV-Dongle)
 * [[SCART AV Dongle]]
 * [[TI-99 4A No-Cut Mod]]
@@ -29,8 +34,11 @@
 
 **Firmware**
 * [[Firmware]]
+* [[Firmware Version History]]
+* [[Display Output]]
 * [[Building from Source]]
 * [[Firmware Architecture]]
+* [[Firmware Testing]]
 
 **Configurator**
 * [[Configurator]]
@@ -45,3 +53,4 @@
 * [[TMS9918 Family]]
 * [[SCART Output Reference]]
 * [[Host Bus Timing]]
+* [[Performance and Timing]]

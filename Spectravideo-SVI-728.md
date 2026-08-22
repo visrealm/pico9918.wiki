@@ -1,6 +1,6 @@
 # Spectravideo SVI-728
 
-The [Spectravideo SVI-728](https://en.wikipedia.org/wiki/SVI-728) is an MSX1 computer that uses a [TMS9129](TMS9918-Family#TMS9129) VDP and is compatible with the PICO9918. For general MSX information, see the [[MSX]] page.
+The [Spectravideo SVI-728](https://en.wikipedia.org/wiki/SVI-728) is an MSX1 computer that uses a [TMS9129](TMS9918-Family#tms9129) VDP and is compatible with the PICO9918. For general MSX information, see the [[MSX]] page.
 
 ## About the Spectravideo SVI-728
 
@@ -32,6 +32,6 @@ As an MSX computer, the SVI-728 has **full configurator** support using the MSX 
 ## Related
 
 * [[MSX]] — shared MSX installation and configurator notes
-* [TMS9129](TMS9918-Family#TMS9129) — the variant this machine uses
+* [TMS9129](TMS9918-Family#tms9129) — the variant this machine uses
 * [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
 * [[Configurator]] — the MSX ROMs and the web configurator

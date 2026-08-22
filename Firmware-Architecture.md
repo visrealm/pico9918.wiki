@@ -11,7 +11,23 @@ The PICO9918 is a demanding real-time application. It must simultaneously:
 
 All of this runs on a dual-core microcontroller with no operating system, using the RP2040's PIO (Programmable I/O) state machines and DMA to offload the time-critical I/O from the CPU cores.
 
+## Contents
+
+* [Dual-Core Architecture](#dual-core-architecture)
+* [Initialization Sequence](#initialization-sequence)
+* [PIO State Machines](#pio-state-machines)
+* [DMA Channels](#dma-channels)
+* [Interrupts](#interrupts)
+* [Display Pipeline](#display-pipeline)
+* [GPU Implementation](#gpu-implementation)
+* [Configuration Storage](#configuration-storage)
+* [GPIO Pin Mapping](#gpio-pin-mapping)
+* [RP2040 vs RP2350 Differences](#rp2040-vs-rp2350-differences)
+* [Resource Summary](#resource-summary)
+
 ## Dual-Core Architecture
+
+![How one host bus cycle becomes one pixel, and which core owns each step](images/pico9918-mcu-architecture.svg)
 
 The two CPU cores have clearly separated responsibilities:
 
@@ -28,7 +44,7 @@ Core 0 is the "main" core. After initialization, it enters `gpuLoop()` which run
 
 Core 1 handles all real-time I/O:
 
-- **TMS9918A bus interface** — Sets up the PIO state machines that capture host CPU reads and writes. The PIO interrupt handler (`pio_irq_handler`) runs on Core 1, processing each bus transaction in real time.
+- **TMS9918A bus interface** — Sets up the PIO state machines that capture host CPU reads and writes. The two PIO interrupt handlers (`tmsWriteIrqHandler()` on `PIO1_IRQ_0` and `tmsReadIrqHandler()` on `PIO1_IRQ_1`) run on Core 1, processing each bus transaction in real time. Both are `__not_in_flash_func`, so a flash write on Core 0 cannot stall a host cycle.
 - **VGA scanline rendering** — Runs `vgaLoop()`, which receives scanline requests from the DMA interrupt handler via the multicore FIFO. For each scanline, it calls the TMS9918A display emulator to generate a row of pixels, then converts palette indices to 12-bit BGR for VGA output.
 - **Interrupt management** — Drives the /INT output pin based on VDP status (frame interrupts, horizontal interrupts, sprite collisions).
 - **Reset handling** — On hardware v0.4+, monitors the /RST pin and reinitializes the VDP state on hardware reset.
@@ -105,12 +121,11 @@ Provides data to the host CPU on reads, using a read-ahead buffer:
 
 The key innovation is the **read-ahead mechanism**: the TX FIFO always contains a pre-computed 32-bit word with pin direction, data value, and status value. After every bus transaction (read or write), the interrupt handler immediately updates the read-ahead value. This means the PIO can respond to reads with virtually zero latency — the data is already waiting.
 
-**Read-ahead format (32 bits):**
-```
-Bits 23-16: Status register value
-Bits 15-8:  Data read-ahead value
-Bits 7-0:   Pin direction mask (0xFF = all inputs when idle)
-```
+**Read-ahead format (32 bits)** — built by `updateTmsReadAhead()` in `src/tms_bus.c:49-64`:
+
+![The 32-bit read-ahead word: bits 27-24 the selected status register number, 23-16 its value, 15-8 the data read-ahead byte, 7-0 the CD0-7 pin direction mask](images/pico9918-bits-read-ahead-word.svg)
+
+Bits 27-24 are only populated once the F18A registers are unlocked; while locked, bits 23-16 always carry status register 0 and the register-number field stays zero.
 
 **Clock divider:** 1.0 — both bus state machines run at the full system clock, so every `[n]` delay in these programs scales with the selected clock preset.
 
@@ -131,12 +146,10 @@ Generates horizontal and vertical sync signals:
 Each scanline is described by 4 DMA words: active display, front porch, sync pulse, and back porch. The DMA handler switches between three data buffers (active, porch, sync) depending on the vertical position.
 
 **Sync data word format:**
-```
-Bits 31-16: Instruction (e.g., irq set 4 to signal RGB SM)
-Bit 15:     VSYNC level
-Bit 14:     HSYNC level
-Bits 13-0:  Delay in PIO cycles
-```
+
+![The 32-bit sync data word: bits 31-16 a PIO instruction executed verbatim, bit 15 VSYNC level, bit 14 HSYNC level, bits 13-0 the delay in PIO cycles](images/pico9918-bits-sync-data-word.svg)
+
+The top half is a real PIO instruction that the state machine executes as it goes, which is how `irq set 4` gets raised at exactly the start of active display without costing an instruction slot in the program.
 
 #### SM1: vga_rgb (5 instructions)
 
@@ -216,34 +229,15 @@ On v0.4+, a falling edge on GPIO 23 (/RST) triggers a full VDP reset: clears emu
 
 ## Display Pipeline
 
-```
-DMA ISR (sync)          DMA ISR (rgb)           Core 1 (vgaLoop)
-     │                       │                        │
-     │  vertical timing      │                        │
-     ├──────────────────────►│                        │
-     │                       │  push line request     │
-     │                       ├──────────────────────►│
-     │                       │                        │ vrEmuTms9918ScanLine()
-     │                       │                        │   ├─ bitmap layer
-     │                       │                        │   ├─ sprite rendering
-     │                       │                        │   ├─ tile layer 2
-     │                       │                        │   ├─ tile layer 1
-     │                       │                        │   └─ palette → BGR12
-     │                       │                        │
-     │                       │  DMA reads buffer      │ writes to rgbDataBuffer[]
-     │                       │◄─────────────────────┤
-     │                       │                        │
-     │                       │  outputs to PIO RGB SM │
-     │                       ├──────────────────────►VGA pins
-```
+![The display pipeline over four scanline periods: DMA channel 1 outputs one line from one scanline buffer while core 1 renders the next line into the other](images/pico9918-display-pipeline.svg)
 
-1. The **sync DMA** drives horizontal/vertical timing continuously
-2. When the **RGB DMA** finishes outputting a scanline, it requests the next one
-3. **Core 1** renders the requested scanline using the TMS9918A emulator
-4. The rendered pixels are written to a double-buffered array
-5. The **RGB DMA** picks up the new buffer and feeds it to the PIO for output
+The sync DMA (channel 0) is not in this loop — it drives horizontal and vertical timing continuously, on its own, whatever the renderer is doing. Only channel 1 asks for lines.
 
-The double-buffer scheme allows Core 1 to render line N+1 while DMA is still outputting line N. If Core 1 falls behind (rendering takes too long), frames are dropped and tracked.
+Within one line, `vrEmuTms9918ScanLine()` composites the bitmap layer, then sprites, then tile layer 2, then tile layer 1 and the backdrop, and finally converts palette indices to 12-bit BGR through `pram[]`. The exact front-to-back order, including the one thing R31 bit 6 changes, is in [Compositing Order](F18A-Programmers-Reference#compositing-and-layer-priority).
+
+If core 1 overruns its line period, the line is not drawn late - it is dropped, and the buffer it would have filled is sent again. Lag accumulates first, so the drop happens only once the cumulative overrun passes a whole line period, not on the first line that runs long. See [[Performance and Timing]].
+
+That is a separate thing from the dropped-frame term behind the **FPS** row of the [[Diagnostic Overlays]], which counts frames the *host* never acknowledged and never sees a core 1 overrun at all.
 
 ### VGA Mode (640x480 @ 60Hz)
 

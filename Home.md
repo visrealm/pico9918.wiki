@@ -24,7 +24,11 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 ## Wiki Contents
 
 ### Getting Started
+* **[[Getting Started]]** - The order to do things in, and the one step that has to happen before the board goes in the socket
+* **[[Troubleshooting]]** - Symptom-first index: no video, host won't boot, wrong colour, flicker, failed updates
 * **[[Firmware]]** - Installation, updates, output modes and F18A compatibility
+* **[[Firmware Version History]]** - Every firmware release, and which version each setting arrived in
+* **[[Display Output]]** - How VGA vs SCART is chosen, and changing it without losing your picture
 * **[[Configurator]]** - Native and web-based configuration tools
 * **[[Configurator Technical Reference]]** - configuration byte layout and ROM internals
 * **[[Diagnostic Overlays]]** - On-screen debugging and performance information
@@ -33,6 +37,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 * **[[Hardware]]** - Hardware variants and PCB revision history
 * **[[Hardware Setup]]** - FFC connector, jumpers and pin configuration
 * **[[Schematics]]** - Component-level schematics for the PRO v2.0 board
+* **[[VGA Dongle]]** - The default output: DE-15 VGA on the FFC interface
 * **[[Digital AV Dongle]]** - HDMI dongle for video and audio output
 * **[[SCART AV Dongle]]** - SCART RGB dongle with Sega 10-pin Mini-DIN output
 * **[[F18A to PICO9918 Dongle Adapter]]** - Adapter to use F18A MkI with PICO9918 dongles and the no-cut kit
@@ -57,6 +62,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 ### Development
 * **[[Building from Source]]** - Build instructions for firmware and configurator
 * **[[Firmware Architecture]]** - Technical internals, PIO, DMA, memory layout
+* **[[Firmware Testing]]** - The `test/` tree: SWD harness, benchmark ROM, bus test-bed, board QC
 * **[[F18A Programmers Reference]]** - F18A enhanced registers, ECM, GPU, palette RAM
 * **[[PICO9918 Programmers Reference]]** - PICO9918-only registers and extensions
 
@@ -64,6 +70,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 * **[[TMS9918 Family]]** - TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible VDPs
 * **[[SCART Output Reference]]** - PAL/NTSC timing and voltage specifications
 * **[[Host Bus Timing]]** - read and write cycle timing against the TMS9918A datasheet
+* **[[Performance and Timing]]** - the per-scanline budget, clock presets, sprite limits and board tiers
 
 ## Purchasing
 

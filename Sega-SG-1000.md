@@ -1,6 +1,6 @@
 # Sega SG-1000
 
-The PICO9918 is compatible with Sega's first generation of home consoles and computers, which use the [TMS9918A](TMS9918-Family#TMS9918A) VDP.
+The PICO9918 is compatible with Sega's first generation of home consoles and computers, which use the [TMS9918A](TMS9918-Family#tms9918a) VDP.
 
 ## Compatible Models
 
@@ -41,6 +41,6 @@ However, the SG-1000 compatibility mode present in the Mark III/Master System VD
 ## Related
 
 * [[Supported Devices]] — every tested system and its configurator tier
-* [TMS9918A](TMS9918-Family#TMS9918A) — the variant these consoles use
+* [TMS9918A](TMS9918-Family#tms9918a) — the variant these consoles use
 * [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
 * [[Configurator]] — the SG-1000 lite ROM and the web configurator

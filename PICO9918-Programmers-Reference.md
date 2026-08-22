@@ -4,6 +4,18 @@ This page documents programming features that are specific to the PICO9918 and a
 
 For the full F18A-compatible register set, see [[F18A Programmers Reference]].
 
+## Contents
+
+* [Extended Row Modes (PICO9918)](#extended-row-modes-pico9918)
+* [Opaque Sprites (PICO9918)](#opaque-sprites-pico9918)
+* [Reset (PICO9918)](#reset-pico9918)
+* [Configuration Registers (PICO9918)](#configuration-registers-pico9918)
+* [Register 63 (0x3F) - Flash Control (PICO9918)](#register-63-0x3f---flash-control-pico9918)
+* [Program Data Storage (PICO9918)](#program-data-storage-pico9918)
+* [Firmware Update via VDP (PICO9918)](#firmware-update-via-vdp-pico9918)
+* [Status Register 13 - Temperature (PICO9918)](#status-register-13---temperature-pico9918)
+* [Extended GPU RAM (PICO9918)](#extended-gpu-ram-pico9918)
+
 ## Extended Row Modes (PICO9918)
 
 The PICO9918 extends the F18A's row-30 mode with additional row counts, allowing 48-row and 60-row displays.

@@ -4,6 +4,18 @@ This page describes how to build the PICO9918 firmware and configurator ROMs fro
 
 If you're not interested in building yourself, pre-built firmware and configurator ROMs are available from the [Releases](https://github.com/visrealm/pico9918/releases) page.
 
+## Contents
+
+* [Prerequisites](#prerequisites)
+* [Platform-Specific Setup](#platform-specific-setup)
+* [Building Firmware](#building-firmware)
+* [Building Configurator ROMs](#building-configurator-roms)
+* [VSCode Integration](#vscode-integration)
+* [Faster Builds with Ninja](#faster-builds-with-ninja)
+* [Output Structure](#output-structure)
+* [SDK Performance Patch](#sdk-performance-patch)
+* [Troubleshooting](#troubleshooting)
+
 ## Prerequisites
 
 ### Required Tools
@@ -135,8 +147,9 @@ Configure output mode and features with `-D` flags:
 | Option | Default | Description |
 |--------|---------|-------------|
 | `PICO9918_ENABLE_SCART` | ON | Runtime SCART dongle autodetect. VGA is always supported; with a dongle present the output switches to RGBs and the PAL/NTSC timing comes from the saved configuration. `OFF` produces a VGA-only image with no detection code, suffixed `-vgaonly` |
-| `PICO9918_TEXT80_8BPP` | ON (RP2350) / OFF (RP2040) | 8bpp 80-column text, which buys tile palette select, ECM and the bitmap layer in T80 |
-| `PICO9918_COLD_IN_FLASH` | ON | Keep boot-only code resident in flash rather than copying it to RAM |
+| `PICO9918_TEXT80_8BPP` | ON (RP2350) / OFF (RP2040) | **Development branch only.** 8bpp 80-column text, which buys tile palette select, ECM and the bitmap layer in T80 |
+| `PICO9918_COLD_IN_FLASH` | ON | **Development branch only.** Keep boot-only code resident in flash rather than copying it to RAM |
+| `PICO9918_LIVE_TEST` | OFF | **Development branch only.** Adds the per-scanline capture the [live SWD harness](Firmware-Testing#the-live-swd-harness) reads. Costs 288 bytes of `.text` and about a microsecond a line while armed, so never take timings from such a build |
 | `PICO9918_NO_SPLASH` | OFF | Disable splash screen on startup |
 | `PICO9918_DIAG` | OFF | Enable diagnostic overlays by default |
 

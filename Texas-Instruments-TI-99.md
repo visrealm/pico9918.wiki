@@ -1,6 +1,6 @@
 # Texas Instruments TI-99
 
-The PICO9918 is fully compatible with the Texas Instruments TI-99 family. The TI-99 was the original home of the [TMS9918A](TMS9918-Family#TMS9918A) VDP, and the PICO9918 provides the most complete compatibility with this platform, including F18A enhanced features and the TMS9900 GPU.
+The PICO9918 is fully compatible with the Texas Instruments TI-99 family. The TI-99 was the original home of the [TMS9918A](TMS9918-Family#tms9918a) VDP, and the PICO9918 provides the most complete compatibility with this platform, including F18A enhanced features and the TMS9900 GPU.
 
 ## Compatible Models
 
@@ -51,11 +51,9 @@ The image below highlights several possible connection points on the TI-99/4A ma
 
 ![TI-99/4A mainboard audio connection points](images/ti99_audio.jpg)
 
-## F18A Compatibility
+## F18A Software on the TI-99
 
-The TI-99 is the primary platform for F18A compatibility. The PICO9918 includes F18A-compatible features in firmware v1.0.0+, including extended registers, TMS9900 GPU emulation, 80-column text mode, extended palette, and more.
-
-See [[F18A Programmers Reference]] for full details on F18A enhanced features.
+The F18A was built for the TI-99, so this is the platform with real software behind the PICO9918's [F18A compatibility](Firmware#f18a-compatibility) — and the only one where the on-board TMS9900 GPU is running code written for the machine's own instruction set rather than as a curiosity.
 
 [![PICO9918 F18A mode demo](https://img.visualrealmsoftware.com/youtube/thumb/TabTIPL1xQY)](https://youtu.be/TabTIPL1xQY)
 

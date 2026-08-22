@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 86" width="820" height="86" role="img" aria-label="The 32-bit sync data word DMA channel 0 feeds to the vga_sync state machine. Bits 31 to 16 are a PIO instruction the state machine executes verbatim, which is how IRQ 4 gets raised at the start of active display. Bit 15 is the VSYNC pin level and bit 14 the HSYNC pin level. Bits 13 to 0 are the delay, in PIO cycles, to hold those levels for. Four of these words describe one scanline: active display, front porch, sync pulse and back porch.">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.g{stroke:var(--grid)}
+.bx{fill:none;stroke:var(--rule)}.bs{fill:none;stroke:var(--signal)}.ba{fill:none;stroke:var(--alt)}.bn{fill:none;stroke:var(--faint)}
+.hs{fill:var(--signal)}.ha{fill:var(--alt)}.hn{fill:var(--faint)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<rect class="bg" width="820" height="86" fill="#ffffff"/>
+
+<!-- bit ruler -->
+<text class="tf" x="781.97" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">0</text>
+<text class="tf" x="757.91" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">1</text>
+<text class="tf" x="733.84" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">2</text>
+<text class="tf" x="709.78" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">3</text>
+<text class="tf" x="685.72" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">4</text>
+<text class="tf" x="661.66" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">5</text>
+<text class="tf" x="637.59" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">6</text>
+<text class="tf" x="613.53" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">7</text>
+<text class="tf" x="589.47" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">8</text>
+<text class="tf" x="565.41" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">9</text>
+<text class="tf" x="541.34" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">10</text>
+<text class="tf" x="517.28" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">11</text>
+<text class="tf" x="493.22" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">12</text>
+<text class="tf" x="469.16" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">13</text>
+<text class="tf" x="445.09" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">14</text>
+<text class="tf" x="421.03" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">15</text>
+<text class="tf" x="396.97" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">16</text>
+<text class="tf" x="372.91" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">17</text>
+<text class="tf" x="348.84" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">18</text>
+<text class="tf" x="324.78" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">19</text>
+<text class="tf" x="300.72" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">20</text>
+<text class="tf" x="276.66" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">21</text>
+<text class="tf" x="252.59" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">22</text>
+<text class="tf" x="228.53" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">23</text>
+<text class="tf" x="204.47" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">24</text>
+<text class="tf" x="180.41" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">25</text>
+<text class="tf" x="156.34" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">26</text>
+<text class="tf" x="132.28" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">27</text>
+<text class="tf" x="108.22" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">28</text>
+<text class="tf" x="84.16" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">29</text>
+<text class="tf" x="60.09" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">30</text>
+<text class="tf" x="36.03" y="20" font-size="7.5" text-anchor="middle" fill="#8a929a">31</text>
+<!-- field tints -->
+<rect class="hs" x="24.00" y="30" width="385.00" height="44" fill="#b26a12" fill-opacity="0.15"/>
+<rect class="ha" x="409.00" y="30" width="24.06" height="44" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ha" x="433.06" y="30" width="24.06" height="44" fill="#2f6d7d" fill-opacity="0.15"/>
+<rect class="ha" x="457.12" y="30" width="336.88" height="44" fill="#2f6d7d" fill-opacity="0.15"/>
+<!-- faint per-bit divisions -->
+<line class="g" x1="769.94" y1="30" x2="769.94" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="769.94" y1="65" x2="769.94" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="745.88" y1="30" x2="745.88" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="745.88" y1="65" x2="745.88" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="721.81" y1="30" x2="721.81" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="721.81" y1="65" x2="721.81" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="697.75" y1="30" x2="697.75" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="697.75" y1="65" x2="697.75" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="673.69" y1="30" x2="673.69" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="673.69" y1="65" x2="673.69" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="649.62" y1="30" x2="649.62" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="649.62" y1="65" x2="649.62" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="625.56" y1="30" x2="625.56" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="625.56" y1="65" x2="625.56" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="601.50" y1="30" x2="601.50" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="601.50" y1="65" x2="601.50" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="577.44" y1="30" x2="577.44" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="577.44" y1="65" x2="577.44" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="553.38" y1="30" x2="553.38" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="553.38" y1="65" x2="553.38" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="529.31" y1="30" x2="529.31" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="529.31" y1="65" x2="529.31" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="505.25" y1="30" x2="505.25" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="505.25" y1="65" x2="505.25" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="481.19" y1="30" x2="481.19" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="481.19" y1="65" x2="481.19" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="384.94" y1="30" x2="384.94" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="384.94" y1="65" x2="384.94" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="360.88" y1="30" x2="360.88" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="360.88" y1="65" x2="360.88" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="336.81" y1="30" x2="336.81" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="336.81" y1="65" x2="336.81" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="312.75" y1="30" x2="312.75" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="312.75" y1="65" x2="312.75" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="288.69" y1="30" x2="288.69" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="288.69" y1="65" x2="288.69" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="264.62" y1="30" x2="264.62" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="264.62" y1="65" x2="264.62" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="240.56" y1="30" x2="240.56" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="240.56" y1="65" x2="240.56" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="216.50" y1="30" x2="216.50" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="216.50" y1="65" x2="216.50" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="192.44" y1="30" x2="192.44" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="192.44" y1="65" x2="192.44" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="168.38" y1="30" x2="168.38" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="168.38" y1="65" x2="168.38" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="144.31" y1="30" x2="144.31" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="144.31" y1="65" x2="144.31" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="120.25" y1="30" x2="120.25" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="120.25" y1="65" x2="120.25" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="96.19" y1="30" x2="96.19" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="96.19" y1="65" x2="96.19" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="72.12" y1="30" x2="72.12" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="72.12" y1="65" x2="72.12" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="48.06" y1="30" x2="48.06" y2="39" stroke="#c9c6be" stroke-width="1"/>
+<line class="g" x1="48.06" y1="65" x2="48.06" y2="74" stroke="#c9c6be" stroke-width="1"/>
+<!-- field outlines and labels -->
+<rect class="bs" x="24.00" y="30" width="385.00" height="44" fill="none" stroke="#b26a12" stroke-width="1.3"/>
+<text class="ts" x="216.50" y="56.5" font-size="13" text-anchor="middle" fill="#b26a12">PIO instruction</text>
+<rect class="ba" x="409.00" y="30" width="24.06" height="44" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="421.03" y="56.5" font-size="9" text-anchor="middle" fill="#2f6d7d">VS</text>
+<rect class="ba" x="433.06" y="30" width="24.06" height="44" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="445.09" y="56.5" font-size="9" text-anchor="middle" fill="#2f6d7d">HS</text>
+<rect class="ba" x="457.12" y="30" width="336.88" height="44" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="625.56" y="56.5" font-size="13" text-anchor="middle" fill="#2f6d7d">delay in PIO cycles</text>
+</svg>

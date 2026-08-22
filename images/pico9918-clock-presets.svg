@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 364" width="820" height="364" role="img" aria-label="What a PICO9918 clock preset actually buys, drawn as two panels side by side. On the left, the time a scanline has: identical for every preset, because the deadline does not move. On the right, the system clock cycles that fit inside that same span, drawn to scale, with the extra over the default preset shaded. The three VGA presets over a 63.6 microsecond line are 252 MHz at 1.15 volts giving 16,027 cycles, 302.4 MHz at 1.20 volts giving 19,233 - 3,206 more, or 20 percent - and 352 MHz at 1.30 volts giving 22,387 - 6,360 more, or 40 percent. The core voltage climbing from 1.15 to 1.30 volts is the price. SCART runs from its own preset table over a 64 microsecond PAL line: preset 0 is 270 MHz at 1.15 volts for 17,280 cycles, and presets 1 and 2 are both 324 MHz at 1.20 volts for 20,736 - the same PLL, the same divider and the same voltage, so selecting preset 2 on SCART changes nothing at all.">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--rule:#dedcd6;--grid:#c9c6be;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--rule:#272c32;--grid:#333940;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.oa{fill:none;stroke:var(--alt)}.of{fill:none;stroke:var(--faint)}.gl{fill:none;stroke:var(--grid)}
+.fa{fill:var(--alt);stroke:var(--alt)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<rect class="bg" width="820" height="364" fill="#ffffff"/>
+<text class="t" x="40" y="34" font-size="12.5" fill="#191d21">The deadline does not move. Only the cycles that fit inside it do.</text>
+<text class="tf" x="152" y="72" font-size="10" fill="#8a929a">TIME A LINE HAS - the same every preset</text>
+<text class="ta" x="432" y="72" font-size="10" fill="#2f6d7d">CYCLES THAT FIT IN IT - to scale</text>
+<text class="tf" x="40" y="98" font-size="10" fill="#8a929a">VGA</text>
+<text class="t" x="142" y="96.0" font-size="11" text-anchor="end" fill="#191d21">252 MHz</text>
+<text class="ts" x="142" y="108.0" font-size="9" text-anchor="end" fill="#b26a12">1.15 V</text>
+<rect class="of" x="152" y="84" width="240.0" height="26" rx="2" fill="none" stroke="#8a929a" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text class="tf" x="272.0" y="101.0" font-size="10" text-anchor="middle" fill="#8a929a">63.6 us</text>
+<rect class="oa" x="432" y="84" width="187.6" height="26" rx="2" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<text class="ta" x="440" y="101.0" font-size="10" fill="#2f6d7d">16,027</text>
+<text class="ta" x="708" y="96.0" font-size="9.5" fill="#2f6d7d">preset 0</text>
+<text class="ta" x="708" y="108.0" font-size="9.5" fill="#2f6d7d">default</text>
+<text class="t" x="142" y="138.0" font-size="11" text-anchor="end" fill="#191d21">302.4 MHz</text>
+<text class="ts" x="142" y="150.0" font-size="9" text-anchor="end" fill="#b26a12">1.20 V</text>
+<rect class="of" x="152" y="126" width="240.0" height="26" rx="2" fill="none" stroke="#8a929a" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text class="tf" x="272.0" y="143.0" font-size="10" text-anchor="middle" fill="#8a929a">63.6 us</text>
+<rect class="oa" x="432" y="126" width="225.1" height="26" rx="2" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<rect class="fa" x="619.6" y="127" width="37.5" height="24" fill="#2f6d7d" fill-opacity="0.3" stroke="none"/>
+<text class="ta" x="440" y="143.0" font-size="10" fill="#2f6d7d">19,233</text>
+<text class="ta" x="638.3" y="143.0" font-size="9.5" text-anchor="middle" fill="#2f6d7d">+20%</text>
+<text class="ta" x="708" y="138.0" font-size="9.5" fill="#2f6d7d">preset 1</text>
+<text class="ta" x="708" y="150.0" font-size="9.5" fill="#2f6d7d">+3,206</text>
+<text class="t" x="142" y="180.0" font-size="11" text-anchor="end" fill="#191d21">352 MHz</text>
+<text class="ts" x="142" y="192.0" font-size="9" text-anchor="end" fill="#b26a12">1.30 V</text>
+<rect class="of" x="152" y="168" width="240.0" height="26" rx="2" fill="none" stroke="#8a929a" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text class="tf" x="272.0" y="185.0" font-size="10" text-anchor="middle" fill="#8a929a">63.6 us</text>
+<rect class="oa" x="432" y="168" width="262.0" height="26" rx="2" fill="none" stroke="#2f6d7d" stroke-width="1.3"/>
+<rect class="fa" x="619.6" y="169" width="74.4" height="24" fill="#2f6d7d" fill-opacity="0.3" stroke="none"/>
+<text class="ta" x="440" y="185.0" font-size="10" fill="#2f6d7d">22,387</text>
+<text class="ta" x="656.8" y="185.0" font-size="9.5" text-anchor="middle" fill="#2f6d7d">+40%</text>
+<text class="ta" x="708" y="180.0" font-size="9.5" fill="#2f6d7d">preset 2</text>
+<text class="ta" x="708" y="192.0" font-size="9.5" fill="#2f6d7d">+6,360</text>
+<line class="gl" x1="619.6" y1="84" x2="619.6" y2="194" stroke="#c9c6be" stroke-width="1.1" stroke-dasharray="3 3"/>
+<text class="tf" x="40" y="246" font-size="10" fill="#8a929a">SCART</text>
+<text class="tf" x="142" y="244.0" font-size="11" text-anchor="end" fill="#8a929a">270 MHz</text>
+<text class="ts" x="142" y="256.0" font-size="9" text-anchor="end" fill="#b26a12">1.15 V</text>
+<rect class="of" x="152" y="232" width="241.5" height="26" rx="2" fill="none" stroke="#8a929a" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text class="tf" x="272.8" y="249.0" font-size="10" text-anchor="middle" fill="#8a929a">64.0 us</text>
+<rect class="of" x="432" y="232" width="202.2" height="26" rx="2" fill="none" stroke="#8a929a" stroke-width="1.3"/>
+<text class="tf" x="440" y="249.0" font-size="10" fill="#8a929a">17,280</text>
+<text class="tf" x="708" y="244.0" font-size="9.5" fill="#8a929a">preset 0</text>
+<text class="tf" x="708" y="256.0" font-size="9.5" fill="#8a929a">default</text>
+<text class="tf" x="142" y="286.0" font-size="11" text-anchor="end" fill="#8a929a">324 MHz</text>
+<text class="ts" x="142" y="298.0" font-size="9" text-anchor="end" fill="#b26a12">1.20 V</text>
+<rect class="of" x="152" y="274" width="241.5" height="26" rx="2" fill="none" stroke="#8a929a" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text class="tf" x="272.8" y="291.0" font-size="10" text-anchor="middle" fill="#8a929a">64.0 us</text>
+<rect class="of" x="432" y="274" width="242.7" height="26" rx="2" fill="none" stroke="#8a929a" stroke-width="1.3"/>
+<text class="tf" x="440" y="291.0" font-size="10" fill="#8a929a">20,736</text>
+<text class="ts" x="708" y="286.0" font-size="9.5" fill="#b26a12">presets</text>
+<text class="ts" x="708" y="298.0" font-size="9.5" fill="#b26a12">1 and 2</text>
+<text class="ts" x="40" y="322" font-size="10.5" fill="#b26a12">On SCART, presets 1 and 2 are the same CLOCK_PRESET - same PLL, same divider, same voltage. Choosing preset 2 changes nothing.</text>
+<text class="tm" x="40" y="340" font-size="10.5" fill="#5f686f">Raising the preset does not buy a longer line. It buys more work inside the same line, and the core voltage is the bill.</text>
+</svg>

@@ -16,7 +16,9 @@ This is the version currently available pre-assembled from [Lectronz](https://le
 
 From v0.4 onward, the RP2040 is integrated directly onto the PICO9918 PCB, making for a much smaller form factor. These revisions have many small (0402) components and can be challenging to build by hand.
 
-![PICO9918 v1.2](images/pico9918_v1_2_sm.jpg)
+![PICO9918 v1.2, component side](images/pico9918_v1_2_sm.jpg)
+
+![PICO9918 v1.2, showing the 40-pin header side and the 12-pin FFC connector](images/pico9918_v1_2_top_sm.jpg)
 
 ### v0.3 (DIY Piggybacked Pi Pico)
 

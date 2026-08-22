@@ -18,14 +18,16 @@ Shows real-time system performance and hardware information.
 | Field | Description | Example |
 |-------|-------------|---------|
 | **HWVER** | Hardware version | V0.3, V1.0+, V2.0+ |
-| **FWVER** | Firmware version string | v1.3.0 |
+| **FWVER** | Firmware version string | v1.2.0 |
 | **CLOCK** | System clock frequency | 252 MHz |
 | **OUTPUT** | Active display driver | VGA, NTSC, PAL |
-| **FRAME** | Frame time in microseconds | 16667 us |
+| **FRAME** | Total per-scanline work in one frame, in milliseconds | 2.184 mS |
 | **RENDER** | Per-scanline render time in microseconds | 38 us |
 | **FPS** | Frames per second | 60.0 |
 | **GPU** | GPU utilization percentage | 12% |
 | **TEMP** | Core temperature (Celsius, 2 decimal places) | 42.37 C |
+
+The **FRAME** row is easy to misread. It is not the frame period, and it is not in microseconds: the firmware sums how long each rendered scanline took, averages that over four frames and divides by 1000 (`diag.c:255`), so what you see is the total render work in one frame. Expect single-digit milliseconds - a 60 Hz frame is 16.667 ms long, and the gap between the two numbers is the headroom. See [[Performance and Timing]] for what eats it.
 
 **FPS calculation:** Based on a 16-frame sliding window, scaled by the live mode's frame rate: `(16.0 - droppedFrames) * (frameRateHz / 16.0)`. At 60 Hz that is the familiar `* 3.75`; a PAL SCART mode gives `* 3.125`.
 
@@ -114,4 +116,11 @@ This enables the master diagnostic flag by default in the built firmware. Overla
 
 ## Automatic Diagnostic Display
 
-On first boot or after a firmware update, the performance diagnostic overlay is automatically shown for approximately 15 seconds (900 frames at 60 fps, controlled by `SHOW_DIAGNOSTICS_FRAMES`). This helps verify the hardware is functioning correctly.
+If the host has not enabled the display within about 15 seconds of power-on, the PICO9918 turns **all** the overlays on by itself and leaves them on.
+
+The trigger is not a timer on its own. `src/renderer.c:196-208` waits for `frameCount` to pass `SHOW_DIAGNOSTICS_FRAMES` (900 frames, ~15 s at 60 Hz) *while* the host still has not written R1 bit 6 to un-blank the display. When that happens it sets every diagnostic flag - master, registers, performance, palette and address. As soon as the host does un-blank the display, `readConfig()` reloads the saved settings (`src/renderer.c:112-117`) and the overlays go away.
+
+> [!TIP]
+> That makes it a useful signal in its own right. **Overlays you did not ask for mean the host never enabled the display** - it is not talking to the VDP, or not getting far enough into its boot to try. See [[Troubleshooting]].
+
+There is no firmware-update condition; a normal boot on a working host never reaches the 900-frame mark with the display still blanked.

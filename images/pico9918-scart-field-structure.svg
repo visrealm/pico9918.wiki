@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 312" width="820" height="312" role="img" aria-label="The PAL field boundary drawn half-line by half-line. Each cell is one half-line of 32 microseconds. Field 1 begins its vertical sync on a whole-line boundary: two ordinary porch lines, then five long-sync half-lines, then five equalizing half-lines. Field 2 does not. The line before it is the interlace transition, an equalizing pulse in its first half and a long sync in its second, so field 2 begins half a line earlier and its long-sync run is six half-lines rather than five. That single half-line of offset is the whole of the interlacing: it makes field 1 313 lines and field 2 312, 625 to a frame.">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.la{fill:none;stroke:var(--alt)}.ls{fill:none;stroke:var(--signal)}.lf{fill:none;stroke:var(--faint)}.lr{fill:none;stroke:var(--rule)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<rect class="bg" width="820" height="312" fill="#ffffff"/>
+<text class="tf" x="24" y="26" font-size="11" fill="#8a929a">PAL FIELD BOUNDARY, ONE HALF-LINE AT A TIME</text>
+<text class="tf" x="24" y="42" font-size="9" fill="#8a929a">Ls = long sync, 30.0 us low   Eq = equalizing, 2.0 us low   porch = ordinary line sync, 4.74 us low   one cell = one half-line = 32 us</text>
+<line class="lr" x1="118.0" y1="56" x2="118.0" y2="214" stroke="#dedcd6" stroke-width="1"/>
+<line class="lf" x1="160.4" y1="56" x2="160.4" y2="214" stroke="#8a929a" stroke-width="1" stroke-dasharray="1 5"/>
+<line class="lr" x1="202.8" y1="56" x2="202.8" y2="214" stroke="#dedcd6" stroke-width="1"/>
+<line class="lf" x1="245.1" y1="56" x2="245.1" y2="214" stroke="#8a929a" stroke-width="1" stroke-dasharray="1 5"/>
+<line class="lr" x1="287.5" y1="56" x2="287.5" y2="214" stroke="#dedcd6" stroke-width="1"/>
+<line class="lf" x1="329.9" y1="56" x2="329.9" y2="214" stroke="#8a929a" stroke-width="1" stroke-dasharray="1 5"/>
+<line class="lr" x1="372.2" y1="56" x2="372.2" y2="214" stroke="#dedcd6" stroke-width="1"/>
+<line class="lf" x1="414.6" y1="56" x2="414.6" y2="214" stroke="#8a929a" stroke-width="1" stroke-dasharray="1 5"/>
+<line class="lr" x1="457.0" y1="56" x2="457.0" y2="214" stroke="#dedcd6" stroke-width="1"/>
+<line class="lf" x1="499.4" y1="56" x2="499.4" y2="214" stroke="#8a929a" stroke-width="1" stroke-dasharray="1 5"/>
+<line class="lr" x1="541.8" y1="56" x2="541.8" y2="214" stroke="#dedcd6" stroke-width="1"/>
+<line class="lf" x1="584.1" y1="56" x2="584.1" y2="214" stroke="#8a929a" stroke-width="1" stroke-dasharray="1 5"/>
+<line class="lr" x1="626.5" y1="56" x2="626.5" y2="214" stroke="#dedcd6" stroke-width="1"/>
+<line class="lf" x1="668.9" y1="56" x2="668.9" y2="214" stroke="#8a929a" stroke-width="1" stroke-dasharray="1 5"/>
+<line class="lr" x1="711.2" y1="56" x2="711.2" y2="214" stroke="#dedcd6" stroke-width="1"/>
+<line class="lf" x1="753.6" y1="56" x2="753.6" y2="214" stroke="#8a929a" stroke-width="1" stroke-dasharray="1 5"/>
+<line class="lr" x1="796.0" y1="56" x2="796.0" y2="214" stroke="#dedcd6" stroke-width="1"/>
+<rect class="ls" x="287.5" y="150" width="84.8" height="62" rx="3" fill="none" stroke="#b26a12" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text class="t" x="108" y="98" font-size="11" text-anchor="end" fill="#191d21">FIELD 1</text>
+<text class="tf" x="108" y="110" font-size="9" text-anchor="end" fill="#8a929a">313 lines</text>
+<text class="tf" x="160.4" y="74" font-size="8" text-anchor="middle" fill="#8a929a">porch</text>
+<text class="tf" x="245.1" y="74" font-size="8" text-anchor="middle" fill="#8a929a">porch</text>
+<text class="tf" x="329.9" y="74" font-size="8" text-anchor="middle" fill="#8a929a">LsLs</text>
+<text class="tf" x="414.6" y="74" font-size="8" text-anchor="middle" fill="#8a929a">LsLs</text>
+<text class="tf" x="499.4" y="74" font-size="8" text-anchor="middle" fill="#8a929a">LsEq</text>
+<text class="tf" x="584.1" y="74" font-size="8" text-anchor="middle" fill="#8a929a">EqEq</text>
+<text class="tf" x="668.9" y="74" font-size="8" text-anchor="middle" fill="#8a929a">EqEq</text>
+<text class="tf" x="753.6" y="74" font-size="8" text-anchor="middle" fill="#8a929a">porch</text>
+<polyline class="la" points="118.0,90.0 118.0,90.0 118.0,112.0 124.3,112.0 124.3,90.0 160.4,90.0 202.8,90.0 202.8,90.0 202.8,112.0 209.0,112.0 209.0,90.0 245.1,90.0 287.5,90.0 287.5,90.0 287.5,112.0 327.2,112.0 327.2,90.0 329.9,90.0 329.9,90.0 329.9,112.0 369.6,112.0 369.6,90.0 372.2,90.0 372.2,90.0 372.2,112.0 412.0,112.0 412.0,90.0 414.6,90.0 414.6,90.0 414.6,112.0 454.4,112.0 454.4,90.0 457.0,90.0 457.0,90.0 457.0,112.0 496.7,112.0 496.7,90.0 499.4,90.0 499.4,90.0 499.4,112.0 502.0,112.0 502.0,90.0 541.8,90.0 541.8,90.0 541.8,112.0 544.4,112.0 544.4,90.0 584.1,90.0 584.1,90.0 584.1,112.0 586.8,112.0 586.8,90.0 626.5,90.0 626.5,90.0 626.5,112.0 629.1,112.0 629.1,90.0 668.9,90.0 668.9,90.0 668.9,112.0 671.5,112.0 671.5,90.0 711.2,90.0 711.2,90.0 711.2,112.0 717.5,112.0 717.5,90.0 753.6,90.0 796.0,90.0" fill="none" stroke="#2f6d7d" stroke-width="1.7"/>
+<text class="t" x="108" y="182" font-size="11" text-anchor="end" fill="#191d21">FIELD 2</text>
+<text class="tf" x="108" y="194" font-size="9" text-anchor="end" fill="#8a929a">312 lines</text>
+<text class="tf" x="160.4" y="146" font-size="8" text-anchor="middle" fill="#8a929a">porch</text>
+<text class="tf" x="245.1" y="146" font-size="8" text-anchor="middle" fill="#8a929a">porch</text>
+<text class="ts" x="329.9" y="146" font-size="8" text-anchor="middle" fill="#b26a12">EqLs</text>
+<text class="tf" x="414.6" y="146" font-size="8" text-anchor="middle" fill="#8a929a">LsLs</text>
+<text class="tf" x="499.4" y="146" font-size="8" text-anchor="middle" fill="#8a929a">LsLs</text>
+<text class="tf" x="584.1" y="146" font-size="8" text-anchor="middle" fill="#8a929a">LsEq</text>
+<text class="tf" x="668.9" y="146" font-size="8" text-anchor="middle" fill="#8a929a">EqEq</text>
+<text class="tf" x="753.6" y="146" font-size="8" text-anchor="middle" fill="#8a929a">porch</text>
+<polyline class="la" points="118.0,174.0 118.0,174.0 118.0,196.0 124.3,196.0 124.3,174.0 160.4,174.0 202.8,174.0 202.8,174.0 202.8,196.0 209.0,196.0 209.0,174.0 245.1,174.0 287.5,174.0 287.5,174.0 287.5,196.0 290.1,196.0 290.1,174.0 329.9,174.0 329.9,174.0 329.9,196.0 369.6,196.0 369.6,174.0 372.2,174.0 372.2,174.0 372.2,196.0 412.0,196.0 412.0,174.0 414.6,174.0 414.6,174.0 414.6,196.0 454.4,196.0 454.4,174.0 457.0,174.0 457.0,174.0 457.0,196.0 496.7,196.0 496.7,174.0 499.4,174.0 499.4,174.0 499.4,196.0 539.1,196.0 539.1,174.0 541.8,174.0 541.8,174.0 541.8,196.0 581.5,196.0 581.5,174.0 584.1,174.0 584.1,174.0 584.1,196.0 586.8,196.0 586.8,174.0 626.5,174.0 626.5,174.0 626.5,196.0 629.1,196.0 629.1,174.0 668.9,174.0 668.9,174.0 668.9,196.0 671.5,196.0 671.5,174.0 711.2,174.0 711.2,174.0 711.2,196.0 717.5,196.0 717.5,174.0 753.6,174.0 796.0,174.0" fill="none" stroke="#2f6d7d" stroke-width="1.7"/>
+<line class="ls" x1="329.9" y1="212" x2="329.9" y2="232" stroke="#b26a12" stroke-width="1.2"/>
+<text class="ts" x="337.9" y="236" font-size="9" fill="#b26a12">interlace transition: Eq then Ls, so field 2 starts half a line early</text>
+<text class="tm" x="24" y="264" font-size="11" fill="#5f686f">Field 1 opens its long-sync run on a whole-line boundary. Field 2 opens half a line later.</text>
+<text class="tm" x="24" y="280" font-size="11" fill="#5f686f">That half-line of phase is the whole of the interlacing: 313 lines in field 1, 312 in field 2, 625 to a frame.</text>
+<text class="tf" x="24" y="298" font-size="11" fill="#8a929a">Field 2 also picks up a sixth long-sync half-line from the transition line, where field 1 has five.</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 412" width="820" height="412" role="img" aria-label="One PICO9918 SCART line drawn to scale at the 13.5 MHz pixel clock. A PAL line is 864 pixels, 64 microseconds: a 64 pixel sync pulse at 0 volts, 110 pixels of back porch, 636 active pixels, then 54 pixels of front porch. The RGB outputs must sit at 0 volts through the sync and the whole back porch, 174 pixels or 12.89 microseconds. The 636 active pixels are 62 pixels of backdrop, 512 pixels carrying the 256 VDP pixels at double width, and 62 more pixels of backdrop. 42 pixels at each end are overscan folded into the porches, which is why the active window is 636 and not 720. An NTSC line is the same shape but 858 pixels, 63.56 microseconds, with a 100 pixel back porch and a 58 pixel front porch.">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.la{fill:none;stroke:var(--alt)}.ls{fill:none;stroke:var(--signal)}.lf{fill:none;stroke:var(--faint)}.lr{fill:none;stroke:var(--rule)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<rect class="bg" width="820" height="412" fill="#ffffff"/>
+<text class="tf" x="84" y="30" font-size="11" fill="#8a929a">ONE PAL LINE, 864 PX AT 13.5 MHZ = 64.00 US, FROM THE SYNC EDGE</text>
+<rect class="lr" x="84.0" y="40" width="50.1" height="22" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<text class="tm" x="109.0" y="54" font-size="9" text-anchor="middle" fill="#5f686f">sync</text>
+<text class="tf" x="109.0" y="73" font-size="8" text-anchor="middle" fill="#8a929a">64 px</text>
+<rect class="lr" x="134.1" y="40" width="53.2" height="22" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<text class="tm" x="160.7" y="54" font-size="9" text-anchor="middle" fill="#5f686f">porch</text>
+<text class="tf" x="160.7" y="84" font-size="8" text-anchor="middle" fill="#8a929a">68 px</text>
+<rect class="ls" x="187.3" y="40" width="32.9" height="22" fill="none" stroke="#b26a12" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="ts" x="203.7" y="73" font-size="8" text-anchor="middle" fill="#b26a12">42</text>
+<rect class="lr" x="220.1" y="40" width="497.6" height="22" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<text class="tm" x="468.9" y="54" font-size="9" text-anchor="middle" fill="#5f686f">active 636 px</text>
+<text class="tf" x="468.9" y="84" font-size="8" text-anchor="middle" fill="#8a929a">636 px / 47.11 us</text>
+<rect class="ls" x="717.8" y="40" width="32.9" height="22" fill="none" stroke="#b26a12" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="ts" x="734.2" y="73" font-size="8" text-anchor="middle" fill="#b26a12">42</text>
+<rect class="lr" x="750.6" y="40" width="9.4" height="22" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<text class="tf" x="755.3" y="84" font-size="8" text-anchor="middle" fill="#8a929a">12</text>
+<line class="lr" x1="84" y1="122" x2="760" y2="122" stroke="#dedcd6" stroke-width="1" stroke-dasharray="2 4"/>
+<text class="tf" x="768" y="125" font-size="9" fill="#8a929a">0 V</text>
+<line class="lr" x1="84" y1="106" x2="760" y2="106" stroke="#dedcd6" stroke-width="1" stroke-dasharray="2 4"/>
+<text class="tf" x="768" y="109" font-size="9" fill="#8a929a">0.3 V</text>
+<line class="lr" x1="84" y1="254" x2="760" y2="254" stroke="#dedcd6" stroke-width="1" stroke-dasharray="2 4"/>
+<text class="tf" x="768" y="257" font-size="9" fill="#8a929a">0 V</text>
+<line class="lr" x1="84" y1="208" x2="760" y2="208" stroke="#dedcd6" stroke-width="1" stroke-dasharray="2 4"/>
+<text class="tf" x="768" y="211" font-size="9" fill="#8a929a">0.7 V</text>
+<text class="t" x="74" y="114" font-size="11" text-anchor="end" fill="#191d21">SYNC</text>
+<text class="tf" x="74" y="127" font-size="9" text-anchor="end" fill="#8a929a">pin 20</text>
+<polyline class="la" points="84.0,106.0 84.0,122.0 134.1,122.0 134.1,106.0 760.0,106.0" fill="none" stroke="#2f6d7d" stroke-width="1.8"/>
+<text class="tf" x="144.1" y="98" font-size="9" fill="#8a929a">4.74 us low, then the 0.3 V black level for the rest of the line</text>
+<text class="t" x="74" y="240" font-size="11" text-anchor="end" fill="#191d21">RGB</text>
+<text class="tf" x="74" y="253" font-size="9" text-anchor="end" fill="#8a929a">pins 15/11/7</text>
+<polyline class="la" points="84.0,254.0 220.1,254.0 220.1,239.0 268.6,239.0 268.6,225.5 308.7,225.5 308.7,245.7 348.8,245.7 348.8,214.4 388.8,214.4 388.8,238.4 428.9,238.4 428.9,221.8 468.9,221.8 468.9,243.0 509.0,243.0 509.0,210.8 549.1,210.8 549.1,232.8 589.1,232.8 589.1,227.3 629.2,227.3 629.2,240.2 669.2,240.2 669.2,239.0 717.8,239.0 717.8,254.0 760.0,254.0" fill="none" stroke="#2f6d7d" stroke-width="1.6"/>
+<line class="lf" x1="268.6" y1="202" x2="268.6" y2="258" stroke="#8a929a" stroke-width="1" stroke-dasharray="2 3"/>
+<line class="lf" x1="669.2" y1="202" x2="669.2" y2="258" stroke="#8a929a" stroke-width="1" stroke-dasharray="2 3"/>
+<text class="tf" x="468.9" y="196" font-size="9" text-anchor="middle" fill="#8a929a">512 px of picture: the 256 VDP pixels at 2x</text>
+<text class="tf" x="244.4" y="196" font-size="8" text-anchor="middle" fill="#8a929a">62 px</text>
+<text class="tf" x="693.5" y="196" font-size="8" text-anchor="middle" fill="#8a929a">62 px</text>
+<line class="ls" x1="84" y1="270" x2="220.1" y2="270" stroke="#b26a12" stroke-width="1.4"/>
+<line class="ls" x1="84.0" y1="266" x2="84.0" y2="274" stroke="#b26a12" stroke-width="1.4"/>
+<line class="ls" x1="220.1" y1="266" x2="220.1" y2="274" stroke="#b26a12" stroke-width="1.4"/>
+<text class="ts" x="228.1" y="274" font-size="9" fill="#b26a12">RGB must sit at 0 V through the sync and the whole back porch: 174 px = 12.89 us</text>
+<text class="tf" x="84" y="316" font-size="11" fill="#8a929a">ONE NTSC LINE, SAME SCALE: 858 PX = 63.56 US</text>
+<rect class="lr" x="84.0" y="326" width="50.1" height="22" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<text class="tm" x="109.0" y="340" font-size="9" text-anchor="middle" fill="#5f686f">sync</text>
+<text class="tf" x="109.0" y="359" font-size="8" text-anchor="middle" fill="#8a929a">64 px</text>
+<rect class="lr" x="134.1" y="326" width="45.4" height="22" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<text class="tm" x="156.8" y="340" font-size="9" text-anchor="middle" fill="#5f686f">porch</text>
+<text class="tf" x="156.8" y="370" font-size="8" text-anchor="middle" fill="#8a929a">58 px</text>
+<rect class="ls" x="179.5" y="326" width="32.9" height="22" fill="none" stroke="#b26a12" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="ts" x="195.9" y="359" font-size="8" text-anchor="middle" fill="#b26a12">42</text>
+<rect class="lr" x="212.3" y="326" width="497.6" height="22" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<text class="tm" x="461.1" y="340" font-size="9" text-anchor="middle" fill="#5f686f">active 636 px</text>
+<text class="tf" x="461.1" y="370" font-size="8" text-anchor="middle" fill="#8a929a">636 px / 47.11 us</text>
+<rect class="ls" x="709.9" y="326" width="32.9" height="22" fill="none" stroke="#b26a12" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="ts" x="726.4" y="359" font-size="8" text-anchor="middle" fill="#b26a12">42</text>
+<rect class="lr" x="742.8" y="326" width="12.5" height="22" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<text class="tf" x="749.0" y="370" font-size="8" text-anchor="middle" fill="#8a929a">16</text>
+<line class="lf" x1="760.0" y1="322" x2="760.0" y2="366" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="tf" x="812" y="384" font-size="9" text-anchor="end" fill="#8a929a">an NTSC line ends 0.44 us early</text>
+<text class="tm" x="24" y="402" font-size="11" fill="#5f686f">The dashed 42 px blocks are overscan folded into the porches - that is why the active window is 636 px, not 720.</text>
+</svg>

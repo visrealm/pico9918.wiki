@@ -1,27 +1,45 @@
 # Host Bus Timing
 
-This page documents what the PICO9918 actually does on the TMS9918A host bus, cycle by cycle. Every figure here is derived from the PIO programs in `src/tms9918.pio` as they ship, measured against the CPU-VDP interface timing in the TMS9918A datasheet (Figures 5-3 and 5-4).
+This page documents what the PICO9918 actually does on the TMS9918A host bus, cycle by cycle. Every figure here is derived from the PIO programs in `src/tms9918.pio`, measured against the CPU-VDP interface timing in the TMS9918A datasheet (Figures 5-3 and 5-4). Read the note below before relying on a number.
 
 > [!IMPORTANT]
-> **The figures on this page were derived from firmware v1.2.1 and have not yet been re-derived for v1.3.0.**
-> Three things changed in v1.3.0 that invalidate the numbers below, so treat them as historical until this
-> page is revised:
+> **The cycle-by-cycle figures on this page do not match any released firmware.** They were derived from a
+> development state that predates the v1.2.0 release. Every public release from **v1.2.0** (the newest one)
+> onward differs in three ways:
 >
-> * The PIO clock is no longer pinned to 252 MHz. v1.2.1 set the divider from `clk_sys / TMS_PIO_HZ`
->   (`releases-v1.2.1/src/main.c:53,698`); v1.3.0 sets `clkdiv = 1.0` (`src/tms_bus.c:223,237`), so the PIO runs
->   at the system clock and every nanosecond figure here scales with the selected clock preset.
-> * The read program now performs its settling check and samples MODE **before** driving the data bus, not
->   after (`src/tms9918.pio:47-59`). The read cycle section below describes the old order.
-> * The write program delays its MODE sample by 8 PIO cycles (`wait 0 gpio CSW_PIN [7]`,
->   `src/tms9918.pio:87`), where v1.2.1 sampled immediately.
+> * **The PIO clock is not pinned.** This page assumes a fixed 252 MHz PIO rate on every clock preset.
+>   v1.2.0 sets `clkdiv = 1.0` on both bus state machines (`src/main.c:741,760`; the same call is at
+>   `src/tms_bus.c:223,237` on the development branch), so the PIO runs at the **full system clock** and
+>   every nanosecond figure below scales with the selected preset.
+> * **The read program samples MODE before driving the bus**, not after. In `src/tms9918.pio` the
+>   `nop [7]` settling delay and `in pins, 1` both come *ahead* of `out pindirs, 8`, so the real order is
+>   settling check -> MODE -> `pindirs` -> data byte. The [Read cycle](#read-cycle) table below has the
+>   opposite order, and the paragraph above it explains at length why the opposite order was necessary.
+> * **The write program delays its MODE sample by 8 PIO cycles** (`wait 0 gpio CSW_PIN [7]`), where this
+>   page assumes MODE is captured immediately on the strobe edge.
+>
+> Nothing structural is wrong. The signal path, the settle-then-commit glitch rejection, the read-ahead FIFO
+> word and the reason MODE and write data are sampled at opposite ends of a write all still hold. But **the
+> numbers want re-deriving**, and `pico9918-read-cycle.svg` encodes the superseded instruction order.
 
 It is a reference for two situations: diagnosing a host that misbehaves, and understanding why the interface is built the way it is. If you are looking for the firmware's overall structure instead, see [[Firmware Architecture]].
 
-## The PIO clock is fixed
+## The PIO clock follows the system clock
 
-Both host interface state machines run on `pio1` with a clock divider chosen so the PIO rate is **252 MHz on every system clock preset**, giving a **3.968 ns cycle**.
+Both host interface state machines run on `pio1` with `clkdiv = 1.0` - that is, **at the full system clock**, whatever preset is selected. There is one timing profile per preset, not one overall:
 
-This matters because the system clock is user-configurable (252, 302.4 or 352 MHz for VGA; 270 or 324 MHz for SCART). Without the divider, every `[n]` delay in the PIO programs would shrink by up to 40% when the clock was raised, quietly changing the bus timing. Pinning the rate means there is one timing profile to reason about, and the numbers below hold whatever clock preset is selected.
+| Preset | System clock | PIO cycle |
+|--------|--------------|-----------|
+| VGA 0 (default) | 252 MHz | 3.968 ns |
+| VGA 1 | 302.4 MHz | 3.307 ns |
+| VGA 2 | 352 MHz | 2.841 ns |
+| SCART 0 (default) | 270 MHz | 3.704 ns |
+| SCART 1 and 2 | 324 MHz | 3.086 ns |
+
+Every `[n]` delay in the PIO programs is a cycle count, so the settling windows and guard bands below shrink by **28% between the slowest and the fastest preset**. Read the tables that follow as cycle counts first and nanoseconds second, and scale the nanosecond column by the row for your preset.
+
+> [!NOTE]
+> The nanosecond figures throughout the rest of this page are the 252 MHz column, and they also assume the pre-v1.2.0 instruction order described in the banner above. Treat them as the shape of the timing rather than as measurements.
 
 ## Signal path
 
@@ -96,7 +114,7 @@ On the read path the equivalent check happens after the bus has already been dri
 
 ## Notes
 
-* All timings assume the fixed 252 MHz PIO rate described above. They do not change with the configured system clock.
+* All nanosecond figures are the 252 MHz column. They **do** move with the configured system clock - multiply the cycle counts by that preset's PIO cycle from the table above.
 * Buffer delays are taken from the 74LVC245A and 74HC245 datasheets and vary with temperature and supply voltage; the ranges given are typical, not worst case.
 * `tw(CS-H1)` = 8 us is the datasheet's minimum interval between accesses. Fast hosts violate it routinely, a 4 MHz Z80 running `OTIR` manages about 5.25 us, and the original part drops or corrupts accesses under that condition. The PICO9918 does not.
 * The board revisions differ in the data path only. v1.3 has two buffer hops (U5 and U4), v2.0 has one (U5). MODE and strobe timing is identical on both.
