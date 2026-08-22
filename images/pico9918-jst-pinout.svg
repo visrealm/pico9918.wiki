@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 214" width="820" height="214" role="img" aria-label="The 6-pin, 1.25 millimetre JST video header carried by PICO9918 v0.4, v1.0 and v1.1, before the FFC interface replaced it in v1.2. Drawn as a strip of six contacts. Pin 1 is vertical sync, pin 2 is horizontal sync, pin 3 is blue, pin 4 is green, pin 5 is red and pin 6 is ground. The two sync pins each have 47 ohms in series with them on the board. Compared with the 12-pin FFC interface that replaced it, this header has no ground between the signals and no power pin at all, because the only accessory it ever drove was a VGA dongle whose cable was hard-wired into it: there was no detachable cable and no HDMI or SCART option on these boards. The board silkscreens the order as a ground symbol followed by R, G, B, H, V, which is the same sequence read from pin 6 back to pin 1."><style>
+:root{--alt:#2f6d7d;--chip:#15181b;--faint:#8a929a;--ffcbody:#dcdcd7;--ffcline:#aeaea9;--ffctape:#2f6fb5;--gold:#c9a44a;--grn:#1d5a3a;--grnedge:#0c3a24;--hous:#f1f0ea;--ink:#191d21;--metal:#bcc0c4;--metald:#90959a;--muted:#5f686f;--panel:#ffffff;--pcb:#23282e;--pcbedge:#0d1013;--rule:#dedcd6;--signal:#b26a12;--silk:#f4f6f7;--vga:#2a4d9b;--wireblk:#22262a;--wirered:#c8382f}
+@media (prefers-color-scheme:dark){:root{--alt:#6ba9b8;--chip:#20252a;--faint:#6e777f;--ffcbody:#b9bcbf;--ffcline:#8f9498;--ffctape:#5197dd;--gold:#d8b96a;--grn:#2f7d54;--grnedge:#4f9c74;--hous:#d9dcde;--ink:#e7e9eb;--metal:#c6cbd0;--metald:#9ba1a7;--muted:#98a0a8;--panel:#1a1e22;--pcb:#2e343b;--pcbedge:#555d65;--rule:#272c32;--signal:#dfa152;--silk:#f0f3f5;--vga:#4a72c8;--wireblk:#79848e;--wirered:#ea6a60}}
+.f-alt{fill:var(--alt)}.s-alt{stroke:var(--alt)}.f-chip{fill:var(--chip)}.s-chip{stroke:var(--chip)}.f-faint{fill:var(--faint)}.s-faint{stroke:var(--faint)}.f-ffcbody{fill:var(--ffcbody)}.s-ffcbody{stroke:var(--ffcbody)}.f-ffcline{fill:var(--ffcline)}.s-ffcline{stroke:var(--ffcline)}.f-ffctape{fill:var(--ffctape)}.s-ffctape{stroke:var(--ffctape)}.f-gold{fill:var(--gold)}.s-gold{stroke:var(--gold)}.f-grn{fill:var(--grn)}.s-grn{stroke:var(--grn)}.f-grnedge{fill:var(--grnedge)}.s-grnedge{stroke:var(--grnedge)}.f-hous{fill:var(--hous)}.s-hous{stroke:var(--hous)}.f-ink{fill:var(--ink)}.s-ink{stroke:var(--ink)}.f-metal{fill:var(--metal)}.s-metal{stroke:var(--metal)}.f-metald{fill:var(--metald)}.s-metald{stroke:var(--metald)}.f-muted{fill:var(--muted)}.s-muted{stroke:var(--muted)}.f-panel{fill:var(--panel)}.s-panel{stroke:var(--panel)}.f-pcb{fill:var(--pcb)}.s-pcb{stroke:var(--pcb)}.f-pcbedge{fill:var(--pcbedge)}.s-pcbedge{stroke:var(--pcbedge)}.f-rule{fill:var(--rule)}.s-rule{stroke:var(--rule)}.f-signal{fill:var(--signal)}.s-signal{stroke:var(--signal)}.f-silk{fill:var(--silk)}.s-silk{stroke:var(--silk)}.f-vga{fill:var(--vga)}.s-vga{stroke:var(--vga)}.f-wireblk{fill:var(--wireblk)}.s-wireblk{stroke:var(--wireblk)}.f-wirered{fill:var(--wirered)}.s-wirered{stroke:var(--wirered)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style><rect x="0.0" y="0.0" width="820.0" height="214.0" class="f-panel" fill="#ffffff"/>
+<text class="f-ink" x="20.0" y="22.0" font-size="11.5" fill="#191d21" text-anchor="start">Six pins, one ground and no power: a hard-wired VGA cable was all it ever drove.</text>
+<text class="f-faint" x="20.0" y="40.0" font-size="9" fill="#8a929a" text-anchor="start">v0.4, v1.0 and v1.1, before the FFC interface replaced it in v1.2</text>
+<rect x="120.0" y="66.0" width="96.7" height="44.0" class="f-alt s-alt" fill="#2f6d7d" stroke="#2f6d7d" stroke-width="1.2" fill-opacity="0.50"/>
+<text class="f-alt" x="168.3" y="58.0" font-size="10" fill="#2f6d7d" text-anchor="middle">1</text>
+<text class="f-ink" x="168.3" y="92.0" font-size="10" fill="#191d21" text-anchor="middle">VSYNC</text>
+<rect x="216.7" y="66.0" width="96.7" height="44.0" class="f-alt s-alt" fill="#2f6d7d" stroke="#2f6d7d" stroke-width="1.2" fill-opacity="0.50"/>
+<text class="f-alt" x="265.0" y="58.0" font-size="10" fill="#2f6d7d" text-anchor="middle">2</text>
+<text class="f-ink" x="265.0" y="92.0" font-size="10" fill="#191d21" text-anchor="middle">HSYNC</text>
+<rect x="313.3" y="66.0" width="96.7" height="44.0" class="f-alt s-alt" fill="#2f6d7d" stroke="#2f6d7d" stroke-width="1.2" fill-opacity="0.50"/>
+<text class="f-alt" x="361.7" y="58.0" font-size="10" fill="#2f6d7d" text-anchor="middle">3</text>
+<text class="f-ink" x="361.7" y="92.0" font-size="10" fill="#191d21" text-anchor="middle">BLUE</text>
+<rect x="410.0" y="66.0" width="96.7" height="44.0" class="f-alt s-alt" fill="#2f6d7d" stroke="#2f6d7d" stroke-width="1.2" fill-opacity="0.50"/>
+<text class="f-alt" x="458.3" y="58.0" font-size="10" fill="#2f6d7d" text-anchor="middle">4</text>
+<text class="f-ink" x="458.3" y="92.0" font-size="10" fill="#191d21" text-anchor="middle">GREEN</text>
+<rect x="506.7" y="66.0" width="96.7" height="44.0" class="f-alt s-alt" fill="#2f6d7d" stroke="#2f6d7d" stroke-width="1.2" fill-opacity="0.50"/>
+<text class="f-alt" x="555.0" y="58.0" font-size="10" fill="#2f6d7d" text-anchor="middle">5</text>
+<text class="f-ink" x="555.0" y="92.0" font-size="10" fill="#191d21" text-anchor="middle">RED</text>
+<rect x="603.3" y="66.0" width="96.7" height="44.0" class="s-faint" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<text class="f-faint" x="651.7" y="58.0" font-size="10" fill="#8a929a" text-anchor="middle">6</text>
+<text class="f-faint" x="651.7" y="92.0" font-size="10" fill="#8a929a" text-anchor="middle">GND</text>
+<rect x="120.0" y="66.0" width="580.0" height="44.0" class="s-rule" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<line x1="216.7" y1="116.0" x2="216.7" y2="124.0" class="s-signal" fill="none" stroke="#b26a12" stroke-width="1.1"/>
+<line x1="216.7" y1="124.0" x2="313.3" y2="124.0" class="s-signal" fill="none" stroke="#b26a12" stroke-width="1.1"/>
+<text class="f-signal" x="224.7" y="138.0" font-size="8.5" fill="#b26a12" text-anchor="start">47 ohms in series on both sync pins (R22, R23)</text>
+<text class="f-muted" x="20.0" y="166.0" font-size="9" fill="#5f686f" text-anchor="start">No ground between the signals and no power pin, which is the whole difference from the 12-pin FFC interface that replaced it.</text>
+<text class="f-muted" x="20.0" y="181.0" font-size="9" fill="#5f686f" text-anchor="start">The board prints the order as a ground symbol then R G B H V: the same sequence, read from pin 6 back to pin 1.</text>
+<text class="f-signal" x="20.0" y="200.0" font-size="9" fill="#b26a12" text-anchor="start">These boards only ever had a VGA dongle, and its cable was hard-wired into it. No detachable cable, and no HDMI or SCART option.</text>
+</svg>

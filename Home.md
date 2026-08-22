@@ -41,8 +41,8 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
   * **[[VGA Dongle]]** - The default output: DE-15 VGA on the FFC interface
   * **[[Digital AV Dongle]]** - HDMI dongle for video and audio output
   * **[[SCART AV Dongle]]** - SCART RGB dongle with Sega 10-pin Mini-DIN output
-* **[[F18A to PICO9918 Dongle Adapter]]** - Adapter to use F18A MkI with PICO9918 dongles and the no-cut kit
-* **[[TI-99 4A No-Cut Mod]]** - No-cut installation mod for the TI-99/4A
+  * **[[F18A to PICO9918 Dongle Adapter]]** - Drives these dongles from an F18A MkI instead of a PICO9918
+  * **[[TI-99 4A No-Cut Mod]]** - Routes a dongle out of a TI-99/4A without cutting the case
 
 ### Supported Devices
 * **[[Supported Devices]]** - Overview of all compatible systems

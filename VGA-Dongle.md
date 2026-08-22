@@ -22,6 +22,8 @@ The dongle connects to the PICO9918 via a **12-pin 0.5 mm pitch FFC cable**: the
 
 See [Hardware Setup](Hardware-Setup#ffc-connector) for step-by-step cable connection instructions.
 
+![The VGA dongle's entire connection: one 12-way FFC ribbon from the PICO9918's socket to the dongle's, with no audio lead and no power, because the dongle is passive](images/pico9918-vga-dongle-wiring.svg)
+
 There are no active parts on the dongle. Its entire bill of materials is the FFC connector and the DE-15 socket, and its schematic runs `RED`, `GREEN`, `BLUE`, `HSYNC`, `VSYNC` and ground straight through between the two. The 12-bit RGB resistor DAC that produces the analog video levels lives on the PICO9918 mainboard, not on the dongle.
 
 > [!IMPORTANT]
