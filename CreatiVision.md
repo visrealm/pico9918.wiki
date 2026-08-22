@@ -37,8 +37,8 @@ VTech's own schematic (DWG 65-0159-01, *ROM TV GAME*, May 1981) draws U5's pins 
 
 A 3D-printable no-cut mod is available for the CreatiVision, allowing you to route the PICO9918's video output through the rear panel without modifying the case. There are two parts:
 
-* **`pico9918-nocut-creativision-vga.stl`** — replacement rear panel cover with the VGA cutout
-* **`pico9918-nocut-creativision-vga-rca-cover.stl`** — internal cover for the RCA connector
+* **`pico9918-nocut-creativision-vga.stl`**: replacement rear panel cover with the VGA cutout
+* **`pico9918-nocut-creativision-vga-rca-cover.stl`**: internal cover for the RCA connector
 
 ![CreatiVision no-cut mod](images/creativision_nocut.jpg)
 
@@ -60,7 +60,7 @@ Until it ships, configure the board over USB with the [web-based configurator](h
 
 ## Related
 
-* [[TMS9918 Family]] — the original parts and their variants
-* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
-* [[Configurator]] — configurator ROMs and the web configurator
-* [[Firmware]] — installing and updating firmware
+* [[TMS9918 Family]]: the original parts and their variants
+* [[Hardware Setup]]: FFC cable, CPU and GRM jumpers
+* [[Configurator]]: configurator ROMs and the web configurator
+* [[Firmware]]: installing and updating firmware

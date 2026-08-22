@@ -71,7 +71,7 @@ Write 0x1C to register 57    ; second unlock step - F18A now unlocked
 
 Only the top 6 bits of the value are tested, so `0x1C`, `0x1D`, `0x1E` and `0x1F` are all accepted. `0x1C` is the conventional choice.
 
-The value was picked because on a real TMS9918A, writing to register 57 maps to register 1 (only the low 3 bits of the register number are used). The value `0x1C` in register 1 selects 4K VRAM, blanks the screen, disables interrupts, selects an illegal mode (both M1 and M2 set) and sets the unused bit 2 — a combination no working software would ever use, let alone write twice consecutively.
+The value was picked because on a real TMS9918A, writing to register 57 maps to register 1 (only the low 3 bits of the register number are used). The value `0x1C` in register 1 selects 4K VRAM, blanks the screen, disables interrupts, selects an illegal mode (both M1 and M2 set) and sets the unused bit 2: a combination no working software would ever use, let alone write twice consecutively.
 
 > **Important:** After unlocking, you should immediately restore register 1 to a sane value (e.g. `0xE0`), since on non-F18A hardware the unlock writes landed in register 1. That aliasing is also what the [GPU detection](#vdp-detection-code) trick relies on: on a stock VDP the register number is masked to 3 bits, so writes to registers 8-63 land in registers 0-7. On the PICO9918, writes to registers above 7 are ignored while locked, with register 57 the one exception so that unlocking is always possible.
 
@@ -85,11 +85,11 @@ The value was picked because on a real TMS9918A, writing to register 57 maps to 
 
 **Locking (reset to standard TMS9918A):**
 
-Writing any value with bit 7 set to register 50 performs a reset: it re-locks the F18A and restores every register to its power-on default, leaving VRAM and the palette untouched. If bit 6 is also set (`0xC0`), palette 0 is additionally restored from the configured startup palette **(PICO9918)**. Register 50 is the only way to re-lock — further writes to register 57 do not.
+Writing any value with bit 7 set to register 50 performs a reset: it re-locks the F18A and restores every register to its power-on default, leaving VRAM and the palette untouched. If bit 6 is also set (`0xC0`), palette 0 is additionally restored from the configured startup palette **(PICO9918)**. Register 50 is the only way to re-lock: further writes to register 57 do not.
 
 **Detection:**
 
-Status register 1 returns `0xE8` when F18A mode is available (`0xE0` = F18A identifier, `0x08` = emulation marker indicating this is in fact a PICO9918). Bits 1-0 of that register are live status flags, so always mask them off before comparing — see [Status Register 1](#status-register-1---f18a-identification).
+Status register 1 returns `0xE8` when F18A mode is available (`0xE0` = F18A identifier, `0x08` = emulation marker indicating this is in fact a PICO9918). Bits 1-0 of that register are live status flags, so always mask them off before comparing. See [Status Register 1](#status-register-1---f18a-identification).
 
 ## Register Map
 
@@ -656,9 +656,9 @@ The TMS9918A has a single status port. On a standard TMS9918A, reading this port
 
 ### How It Works
 
-1. **S0 (default):** When R15 bits 3-0 are `0` (the power-on default), reading the status port returns S0 — the standard TMS9918A status with interrupt, 5th-sprite, and collision flags. **Reading S0 clears the interrupt flag and the collision / 5th-sprite bits.**
+1. **S0 (default):** When R15 bits 3-0 are `0` (the power-on default), reading the status port returns S0: the standard TMS9918A status with interrupt, 5th-sprite, and collision flags. **Reading S0 clears the interrupt flag and the collision / 5th-sprite bits.**
 
-2. **S1-S15:** To read an extended status register, first write the desired register number (1-15) to R15 bits 3-0. Then read the status port — it returns the selected status register. Only S1 has a flag side effect: **reading S1 clears the HF flag** and releases the horizontal interrupt. S2-S15 clear nothing.
+2. **S1-S15:** To read an extended status register, first write the desired register number (1-15) to R15 bits 3-0. Then read the status port. It returns the selected status register. Only S1 has a flag side effect: **reading S1 clears the HF flag** and releases the horizontal interrupt. S2-S15 clear nothing.
 
 ### Side effects of a status read
 
@@ -852,7 +852,7 @@ Contains the RP2040/RP2350 core temperature encoded as `(tempC * 4 + 0.5)` as a 
 
 ### Status Register 14 - Version
 
-Returns `0x1A` — the F18A feature level the PICO9918 implements, expressed as major/minor nibbles (version 1.A). A real F18A returns its own firmware version here instead, so treat this as a version number to compare against, not a constant to match: the final F18A release, v1.9, returns `0x19`.
+Returns `0x1A`: the F18A feature level the PICO9918 implements, expressed as major/minor nibbles (version 1.A). A real F18A returns its own firmware version here instead, so treat this as a version number to compare against, not a constant to match: the final F18A release, v1.9, returns `0x19`.
 
 ### Status Register 15 - Register Select Mirror (PICO9918)
 
@@ -1319,7 +1319,7 @@ The GPU sees each entry as a big-endian word at `0x5000 + index * 2`, so a word 
 
 Red comes first. Getting the two bytes the wrong way round swaps red for green and blue, which is the most common palette bug.
 
-**Example** — set entry 5 to a mid orange, R=`F` G=`8` B=`2`:
+**Example**: set entry 5 to a mid orange, R=`F` G=`8` B=`2`:
 
 ```
 write 0x85 to register 47      ; palette mode, index 5, no auto-increment
@@ -1328,7 +1328,7 @@ write 0x82 to data port        ; low byte: green, blue
                                ; DPM self-clears, data port is back to VRAM
 ```
 
-**Example** — fill palette 1 (entries 16-31) from a table of 32 bytes, high byte first:
+**Example**: fill palette 1 (entries 16-31) from a table of 32 bytes, high byte first:
 
 ```
 write 0xD0 to register 47      ; palette mode + auto-increment, index 16
@@ -1409,7 +1409,7 @@ The GPU can be set to automatically trigger on each scanline or frame:
 * **From the host:** S2 bit 7 is set while the GPU is executing. On the PICO9918 this is the only host-side route, because the F18A's S15 register read-back is not implemented.
 * **From a GPU program:** bit 0 of the memory-mapped R56 at `>6038`, which is also how a program stops itself.
 
-The GPU reports arbitrary progress to the host through the low 7 bits of S2 — see [Status Register 2](#status-register-2---gpu--flash-status).
+The GPU reports arbitrary progress to the host through the low 7 bits of S2. See [Status Register 2](#status-register-2---gpu--flash-status).
 
 ### GPU Memory Access
 
@@ -1486,7 +1486,7 @@ Both two-stage sequences share one flip-flop, and **reading the status port rese
 
 ## VDP Detection Code
 
-The widely accepted method for detecting an F18A or PICO9918 is to use a self-modifying GPU program. A tiny 6-byte TMS9900 program is written to VRAM and triggered via the GPU. If the F18A/PICO9918 is present, the GPU executes the program which clears its own first instruction — proving the GPU exists. On a stock TMS9918A, the GPU registers (54 and 55) map to registers 6 and 7, so no GPU executes and the program bytes remain unchanged.
+The widely accepted method for detecting an F18A or PICO9918 is to use a self-modifying GPU program. A tiny 6-byte TMS9900 program is written to VRAM and triggered via the GPU. If the F18A/PICO9918 is present, the GPU executes the program which clears its own first instruction: proving the GPU exists. On a stock TMS9918A, the GPU registers (54 and 55) map to registers 6 and 7, so no GPU executes and the program bytes remain unchanged.
 
 ### GPU Detection Program (TMS9900 Machine Code)
 

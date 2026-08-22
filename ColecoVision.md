@@ -12,7 +12,7 @@ The PICO9918 is fully compatible with the ColecoVision family of consoles. The o
 ## Installation
 
 > [!WARNING]
-> The ColecoVision's TMS9928A is soldered directly to the motherboard — it is **not** socketed. A 40-pin DIP socket has to be fitted in its place before a PICO9918 can be installed, so plan for desoldering a 40-pin DIP before opening the console.
+> The ColecoVision's TMS9928A is soldered directly to the motherboard. It is **not** socketed. A 40-pin DIP socket has to be fitted in its place before a PICO9918 can be installed, so plan for desoldering a 40-pin DIP before opening the console.
 
 1. Power off and open the ColecoVision console
 2. Desolder the existing TMS9928A from the motherboard
@@ -26,7 +26,7 @@ The PICO9918 is fully compatible with the ColecoVision family of consoles. The o
 ## Expansion Module 1 Compatibility
 
 > [!CAUTION]
-> The ColecoVision Expansion Module 1 (Atari 2600 adapter) may require the **CPU jumper** to be cut on PICO9918 v1.x boards, so that the PICO9918 stops driving CPUCLK — a signal the TMS9928A never had. Cutting a jumper is destructive. From firmware v1.1.1 the same result is available in software by selecting **TMS992xA** [device mode](TMS9918-Family#device-mode-configuration); try that first and cut only if the signal has to be physically disconnected.
+> The ColecoVision Expansion Module 1 (Atari 2600 adapter) may require the **CPU jumper** to be cut on PICO9918 v1.x boards, so that the PICO9918 stops driving CPUCLK: a signal the TMS9928A never had. Cutting a jumper is destructive. From firmware v1.1.1 the same result is available in software by selecting **TMS992xA** [device mode](TMS9918-Family#device-mode-configuration); try that first and cut only if the signal has to be physically disconnected.
 
 See [CPU and GRM Jumpers](Hardware-Setup#cpu-and-grm-jumpers) for instructions on cutting and restoring jumpers.
 
@@ -44,8 +44,8 @@ The ColecoVision has **full configurator** support (`.rom`, 16KB banks), includi
 
 ## Related
 
-* [[Supported Devices]] — every tested system and its configurator tier
-* [Device mode configuration](TMS9918-Family#device-mode-configuration) — the software alternative to cutting the CPU jumper
-* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
-* [[Configurator]] — the ColecoVision ROM and the web configurator
-* [[Firmware]] — installing and updating firmware
+* [[Supported Devices]]: every tested system and its configurator tier
+* [Device mode configuration](TMS9918-Family#device-mode-configuration): the software alternative to cutting the CPU jumper
+* [[Hardware Setup]]: FFC cable, CPU and GRM jumpers
+* [[Configurator]]: the ColecoVision ROM and the web configurator
+* [[Firmware]]: installing and updating firmware

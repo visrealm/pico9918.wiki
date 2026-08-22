@@ -22,7 +22,7 @@ The PICO9918 extends the F18A's row-30 mode with additional row counts, allowing
 
 ### Row 30 (F18A Standard)
 
-Set R49 bit 6 (ROW30) to enable 30-row mode (240 active lines). The `0xD0` sprite Y terminator is disabled in this mode rather than moved to another value — use R51 to limit sprite processing. See [Row 30 Mode Sprites](F18A-Programmers-Reference#row-30-mode-sprites).
+Set R49 bit 6 (ROW30) to enable 30-row mode (240 active lines). The `0xD0` sprite Y terminator is disabled in this mode rather than moved to another value. Use R51 to limit sprite processing. See [Row 30 Mode Sprites](F18A-Programmers-Reference#row-30-mode-sprites).
 
 ### Row 48 and Row 60 (PICO9918)
 
@@ -35,7 +35,7 @@ These extended modes use R0 bit 3 (M5) together with R49 bit 6 (ROW30) to select
 | 1 | 0 | 48 | 384 | 1x (no doubling) |
 | 1 | 1 | 60 | 480 | 1x (no doubling) |
 
-In 48-row and 60-row modes, vertical scaling is disabled — each scanline is rendered once, not doubled. This gives access to the full 480 lines of the VGA output.
+In 48-row and 60-row modes, vertical scaling is disabled: each scanline is rendered once, not doubled. This gives access to the full 480 lines of the VGA output.
 
 > **Note:** R0 bit 3 is unused on the F18A, so using it for row selection costs nothing. The horizontal interrupt enable is R0 bit 4 and is unaffected.
 
@@ -60,7 +60,7 @@ When set, every pixel of the sprite's 16-wide row is written, so the pattern's z
 
 ## Reset (PICO9918)
 
-Writing any value with bit 7 set to register 50 (R50, VR_RST) performs a soft reset — re-locking the F18A and restoring all registers to their power-on defaults. On the original F18A, the palette is always preserved across this reset.
+Writing any value with bit 7 set to register 50 (R50, VR_RST) performs a soft reset: re-locking the F18A and restoring all registers to their power-on defaults. On the original F18A, the palette is always preserved across this reset.
 
 The PICO9918 extends this behavior using bit 6 of the written value:
 
@@ -160,7 +160,7 @@ R63 provides access to the PICO9918's onboard flash for both program data storag
 |-----|-------------|
 | 7 | Direction (0 = read, 1 = write) |
 | 6 | Mode (0 = program data, 1 = firmware update) |
-| 5-0 | VRAM address MSB — the 256-byte data block is at `(R63 & 0x3F) << 8` in VRAM |
+| 5-0 | VRAM address MSB: the 256-byte data block is at `(R63 & 0x3F) << 8` in VRAM |
 
 ### Status Register 2 - Flash Operation Status
 
@@ -183,8 +183,8 @@ Before triggering a read or write, prepare a 256-byte block in VRAM:
 
 | Offset | Size | Contents |
 |--------|------|----------|
-| 0-3 | 4 bytes | Block ID hint (little-endian). Set to `0xFFFFFFFF` on first use. After a successful read, the firmware writes the actual block index here — cache it for future operations. |
-| 4-19 | 16 bytes | 128-bit GUID — unique identifier for this program |
+| 0-3 | 4 bytes | Block ID hint (little-endian). Set to `0xFFFFFFFF` on first use. After a successful read, the firmware writes the actual block index here, cache it for future operations. |
+| 4-19 | 16 bytes | 128-bit GUID, unique identifier for this program |
 | 20-35 | 16 bytes | Program name (human-readable, padded to 16 bytes) |
 | 36-255 | 220 bytes | Program data (arbitrary format) |
 
@@ -201,7 +201,7 @@ The GUID is the primary key. Generate a unique GUID for your program (any standa
 7. Read your data from bytes 36-255
 8. Re-enable VDP interrupts
 
-If the GUID is not found in flash, a new block is allocated and the block ID is written back — the data area will be uninitialized.
+If the GUID is not found in flash, a new block is allocated and the block ID is written back: the data area will be uninitialized.
 
 ### Writing Program Data
 

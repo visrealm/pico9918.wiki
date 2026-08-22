@@ -24,19 +24,19 @@ Firmware filenames follow the pattern:
 pico9918[pro][-vgaonly]-v<major>-<minor>-<patch>.uf2
 ```
 
-Version numbers are hyphenated, not dotted — v1.2.0 appears as `v1-2-0`.
+Version numbers are hyphenated, not dotted, v1.2.0 appears as `v1-2-0`.
 
 The **combined** UF2 (`pico9918-v1-2-0.uf2`) works on both RP2040 (PICO9918) and RP2350 (PICO9918 PRO) hardware, and is the recommended download for most users. A `pico9918pro-` prefix marks an RP2350-only build.
 
 > [!NOTE]
-> One firmware image covers every output. VGA, HDMI and SCART all come from the same file — the dongle is detected at boot and the SCART field rate comes from your saved configuration, so there is no separate SCART download. The `-vgaonly` suffix marks a build compiled without SCART detection, which is a build option rather than a release download.
+> One firmware image covers every output. VGA, HDMI and SCART all come from the same file: the dongle is detected at boot and the SCART field rate comes from your saved configuration, so there is no separate SCART download. The `-vgaonly` suffix marks a build compiled without SCART detection, which is a build option rather than a release download.
 
 If you want to build the firmware yourself, see [[Building from Source]].
 
 ## Installing Firmware
 
 > [!CAUTION]
-> On PICO9918 v1.2 and older, remove the board from your device before connecting USB. On v1.3 and newer hardware (including PRO) that isn't necessary — those can be updated in place, as long as the host system is powered off.
+> On PICO9918 v1.2 and older, remove the board from your device before connecting USB. On v1.3 and newer hardware (including PRO) that isn't necessary: those can be updated in place, as long as the host system is powered off.
 
 1. Hold the **BOOT** (BOOTSEL) button while plugging the Pico into a PC via USB
 2. A new USB drive will appear with the volume label **RPI-RP2** (RP2040) or **RP2350** (PICO9918 PRO)
@@ -52,7 +52,7 @@ The same process is used for:
 > Your configuration lives in its own sector at the top of flash (offset `0x1FF000`), with a second sector below it for a pending display change, so it survives a firmware update. Two things will still reset it: moving the flash to a different Pico model, and any stored value that falls outside its valid range. Settings introduced *after* the firmware you are upgrading from are also written fresh at their defaults rather than carried over.
 
 > [!TIP]
-> Nothing you can flash here is unrecoverable. The firmware only ever writes the first 256 KB of flash, so holding **BOOT** and dropping a release UF2 on the drive always gets you back to a working board — including after a bad configuration or an interrupted ROM update.
+> Nothing you can flash here is unrecoverable. The firmware only ever writes the first 256 KB of flash, so holding **BOOT** and dropping a release UF2 on the drive always gets you back to a working board: including after a bad configuration or an interrupted ROM update.
 
 ## Video Output Modes
 
@@ -74,14 +74,14 @@ HDMI output is provided via the optional [[Digital AV Dongle]], which connects t
 
 ### SCART RGBs
 
-SCART RGBs output comes from the [[SCART AV Dongle]]. The firmware detects the dongle at boot — it bridges the hsync and vsync pins — and switches the output to RGBs. Which field rate you get is a saved setting, not a compile-time choice.
+SCART RGBs output comes from the [[SCART AV Dongle]]. The firmware detects the dongle at boot (it bridges the hsync and vsync pins) and switches the output to RGBs. Which field rate you get is a saved setting, not a compile-time choice.
 
 | Mode | Resolution | Field Rate | Setting |
 |------|-----------|------------|---------|
 | PAL | 720x576i | 50 Hz | SCART mode = PAL (default) |
 | NTSC | 720x480i | 60 Hz | SCART mode = NTSC |
 
-Set it under **Output** in the [[Configurator]], along with the display driver (Auto / VGA / SCART) if you need to override detection. SCART modes use 1x vertical scaling (no line doubling) and interlaced output, and they run on their own clock presets — 270 / 324 MHz rather than the VGA 252 / 302.4 / 352 MHz. See [[SCART Output Reference]] for detailed timing and voltage specifications.
+Set it under **Output** in the [[Configurator]], along with the display driver (Auto / VGA / SCART) if you need to override detection. SCART modes use 1x vertical scaling (no line doubling) and interlaced output, and they run on their own clock presets: 270 / 324 MHz rather than the VGA 252 / 302.4 / 352 MHz. See [[SCART Output Reference]] for detailed timing and voltage specifications.
 
 ## TMS9918A Emulation
 

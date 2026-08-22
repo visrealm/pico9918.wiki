@@ -33,9 +33,9 @@ The TI-99/4A relies on the VDP to provide clock signals used by other components
 | **GROMCLK** | ~447 kHz (crystal / 24) | Clocks the GROM chips (graphics ROM) |
 | **CPUCLK** | ~3.58 MHz (crystal / 3) | Clocks the TMS9919 sound chip (and optionally GROMs) |
 
-The TMS9900 CPU itself is **not** clocked by the VDP — it receives its clock from the TIM9904 clock generator, which has its own crystal oscillator. The name "CPUCLK" is a misnomer inherited from the TMS9918A datasheet.
+The TMS9900 CPU itself is **not** clocked by the VDP. It receives its clock from the TIM9904 clock generator, which has its own crystal oscillator. The name "CPUCLK" is a misnomer inherited from the TMS9918A datasheet.
 
-The PICO9918 generates both GROMCLK and CPUCLK using dedicated PIO state machines, derived from the standard TMS9918A crystal frequency of **10,738,635 Hz**. GROMCLK is essential — without it, the GROMs cannot be read and the TI-99 will not boot.
+The PICO9918 generates both GROMCLK and CPUCLK using dedicated PIO state machines, derived from the standard TMS9918A crystal frequency of **10,738,635 Hz**. GROMCLK is essential: without it, the GROMs cannot be read and the TI-99 will not boot.
 
 ### No-Cut Mod
 
@@ -53,7 +53,7 @@ The image below highlights several possible connection points on the TI-99/4A ma
 
 ## F18A Software on the TI-99
 
-The F18A was built for the TI-99, so this is the platform with real software behind the PICO9918's [F18A compatibility](Firmware#f18a-compatibility) — and the only one where the on-board TMS9900 GPU is running code written for the machine's own instruction set rather than as a curiosity.
+The F18A was built for the TI-99, so this is the platform with real software behind the PICO9918's [F18A compatibility](Firmware#f18a-compatibility), and the only one where the on-board TMS9900 GPU is running code written for the machine's own instruction set rather than as a curiosity.
 
 [![PICO9918 F18A mode demo](https://img.visualrealmsoftware.com/youtube/thumb/TabTIPL1xQY)](https://youtu.be/TabTIPL1xQY)
 
@@ -72,8 +72,8 @@ The TI-99/4A has **full configurator** support (`.bin`, 8KB banks), including fi
 
 ## Related
 
-* [[TI-99 4A No-Cut Mod]] — reversible installation with no case modification
-* [[Digital AV Dongle]] — HDMI output, including the audio wiring for this machine
-* [[F18A Programmers Reference]] — the enhanced registers, GPU and 80-column mode
-* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
-* [[Configurator]] — the TI-99/4A ROM and the web configurator
+* [[TI-99 4A No-Cut Mod]]: reversible installation with no case modification
+* [[Digital AV Dongle]]: HDMI output, including the audio wiring for this machine
+* [[F18A Programmers Reference]]: the enhanced registers, GPU and 80-column mode
+* [[Hardware Setup]]: FFC cable, CPU and GRM jumpers
+* [[Configurator]]: the TI-99/4A ROM and the web configurator

@@ -13,7 +13,7 @@ The mod replaces the original A/V DIN connector on the TI-99/4A motherboard with
 * No-cut A/V OUT PCB, plus the small DIN1 daughterboard
 * VGA connector and two RCA jacks
 * 3-pin header for the 5P/6P jumper
-* The cable itself — an FFC ribbon or a JST lead, depending on which kit you have
+* The cable itself: an FFC ribbon or a JST lead, depending on which kit you have
 * 3D-printed PCB spacer and enclosure (printed yourself, or supplied)
 
 ![No-cut A/V OUT kit with the FFC ribbon cable](images/nocut-ffc.jpg)

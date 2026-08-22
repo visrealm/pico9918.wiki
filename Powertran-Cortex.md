@@ -36,7 +36,7 @@ There is no native configurator ROM for the Powertran Cortex. Use the [web-based
 
 ## Related
 
-* [[TMS9918 Family]] — the original parts and their variants
-* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
-* [[Configurator]] — configuring over USB with the web configurator
-* [[Firmware]] — installing and updating firmware
+* [[TMS9918 Family]]: the original parts and their variants
+* [[Hardware Setup]]: FFC cable, CPU and GRM jumpers
+* [[Configurator]]: configuring over USB with the web configurator
+* [[Firmware]]: installing and updating firmware

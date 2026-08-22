@@ -9,7 +9,7 @@ The Casio MX-10 is an entry-level MSX1 computer released by Casio in 1984. It fe
 ## Installation
 
 > [!WARNING]
-> The Casio MX-10 has its TMS9118 **soldered directly to the board**, not socketed. Fitting a PICO9918 means desoldering a 40-pin DIP and soldering a socket in its place — plan for that before opening the case.
+> The Casio MX-10 has its TMS9118 **soldered directly to the board**, not socketed. Fitting a PICO9918 means desoldering a 40-pin DIP and soldering a socket in its place. Plan for that before opening the case.
 
 > [!IMPORTANT]
 > The MX-10's TMS9118 has no GROMCLK output and carries CPUCLK on pin 38, so set the PICO9918 to **TMS9118** [device mode](TMS9918-Family#device-mode-configuration) over USB before fitting it. That mode drives CPUCLK on pin 38 and holds pin 37 low.
@@ -38,7 +38,7 @@ As an MSX computer, the Casio MX-10 has **full configurator** support using the 
 
 ## Related
 
-* [[MSX]] — shared MSX installation and configurator notes
-* [TMS9118](TMS9918-Family#tms9118) — the variant this machine uses
-* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
-* [[Configurator]] — the MSX ROMs and the web configurator
+* [[MSX]]: shared MSX installation and configurator notes
+* [TMS9118](TMS9918-Family#tms9118): the variant this machine uses
+* [[Hardware Setup]]: FFC cable, CPU and GRM jumpers
+* [[Configurator]]: the MSX ROMs and the web configurator

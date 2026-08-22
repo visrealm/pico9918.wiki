@@ -123,9 +123,9 @@ The 16 custom palette entries (bytes 128-159) are not version-stamped - they are
 
 ## Related
 
-* [[Firmware]] — downloading, installing and updating firmware, and what each output mode does
-* [Hardware > Revision History](Hardware#revision-history) — the PCB revision history this page mirrors
-* [[Configurator]] — the native and web configurators, and which settings each exposes
-* [Configuration Byte Map](Configurator-Technical-Reference#configuration-byte-map) — every config byte, its range and its meaning
-* [Firmware Architecture > Configuration Storage](Firmware-Architecture#configuration-storage) — flash layout, version stamping and the migration rule
-* [Releases](https://github.com/visrealm/pico9918/releases) — the downloads and full release notes for every version above
+* [[Firmware]]: downloading, installing and updating firmware, and what each output mode does
+* [Hardware > Revision History](Hardware#revision-history): the PCB revision history this page mirrors
+* [[Configurator]]: the native and web configurators, and which settings each exposes
+* [Configuration Byte Map](Configurator-Technical-Reference#configuration-byte-map): every config byte, its range and its meaning
+* [Firmware Architecture > Configuration Storage](Firmware-Architecture#configuration-storage): flash layout, version stamping and the migration rule
+* [Releases](https://github.com/visrealm/pico9918/releases): the downloads and full release notes for every version above

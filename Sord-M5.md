@@ -27,7 +27,7 @@ There is no native configurator ROM for the Sord M5. Use the [web-based configur
 
 ## Related
 
-* [TMS9918A](TMS9918-Family#tms9918a) — the variant this machine uses
-* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
-* [[Configurator]] — configuring over USB with the web configurator
-* [[Firmware]] — installing and updating firmware
+* [TMS9918A](TMS9918-Family#tms9918a): the variant this machine uses
+* [[Hardware Setup]]: FFC cable, CPU and GRM jumpers
+* [[Configurator]]: configuring over USB with the web configurator
+* [[Firmware]]: installing and updating firmware

@@ -34,7 +34,7 @@ The native configurator runs directly on the retro computer and is distributed a
 | MSX (Konami) | Full (config + firmware update) | `.rom` | Alternative mapper |
 | SG-1000/SC-3000 | Lite (settings only) | `.sg` | No firmware update |
 | NABU | Lite (settings only) | `.nabu` | No firmware update |
-| CreatiVision | Lite (settings only) | `.bin` | **Planned for v1.2.1 — does not ship yet** |
+| CreatiVision | Lite (settings only) | `.bin` | **Planned for v1.2.1: does not ship yet** |
 
 Pre-built configurator ROMs are available from the [Releases](https://github.com/visrealm/pico9918/releases) page. To build them yourself, see [[Building from Source]].
 

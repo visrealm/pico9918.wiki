@@ -4,7 +4,7 @@ The SCART RGB A/V dongle provides RGB video and audio output directly to any SCA
 
 ![SCART RGB A/V dongle](images/scart_with_audio.jpg)
 
-When fitted, the SCART dongle is automatically detected by the PICO9918 and outputs a clean RGB PAL 576i @ 50 Hz signal by default. NTSC 480i @ 60 Hz output is also supported — see [[SCART Output Reference]] for timing details and build flags.
+When fitted, the SCART dongle is automatically detected by the PICO9918 and outputs a clean RGB PAL 576i @ 50 Hz signal by default. NTSC 480i @ 60 Hz output is also supported. See [[SCART Output Reference]] for timing details and build flags.
 
 The auto-detection only occurs on first power-up. If the dongle is swapped while the PICO9918 is powered, the output signals will not change.
 
@@ -24,7 +24,7 @@ The SCART RGB A/V dongle is compatible with all FFC-equipped PICO9918 boards:
 * PICO9918 SCART RGB A/V dongle
 * 2-pin audio lead + header
 
-An FFC cable and the SCART cable itself are **not** included — see below.
+An FFC cable and the SCART cable itself are **not** included. See below.
 
 ## Connection
 
@@ -52,7 +52,7 @@ The dongle's Mini-DIN output follows the standard Sega Saturn RGB SCART pinout, 
 
 | Mini-DIN Pin | Dongle Signal | SCART Pin |
 |--------------|---------------|-----------|
-| 1 | *(unused)* | — |
+| 1 | *(unused)* | - |
 | 2 | Audio | 2 |
 | 3 | Audio | 6 |
 | 4 | +5 V | 8, and 16 via 180 Ω |
@@ -60,8 +60,8 @@ The dongle's Mini-DIN output follows the standard Sega Saturn RGB SCART pinout, 
 | 6 | Green | 11 |
 | 7 | Blue | 7 |
 | 8 | Composite sync | 20 |
-| 9 | *(unused)* | — |
-| 10 | *(unused)* | — |
+| 9 | *(unused)* | - |
+| 10 | *(unused)* | - |
 | Shell | Ground | 4 / 5 / 9 / 13 / 17 / 18 / 21 |
 
 > [!NOTE]
@@ -69,7 +69,7 @@ The dongle's Mini-DIN output follows the standard Sega Saturn RGB SCART pinout, 
 
 Composite sync is driven on pin 8 and fed to SCART pin 20 by the cable. The dongle itself is passive - the only component on it besides the connectors is the 1 k detect resistor - so RGB blanking through sync and the back porch is done by the firmware. See [Line Timing](SCART-Output-Reference#line-timing).
 
-The **180 Ω resistor to SCART pin 16** (RGB select) lives in the *cable*, not the dongle — there is no such part on the dongle's bill of materials. A ready-made Saturn SCART cable already has it; a hand-made cable needs it, or the display will show the composite signal on pin 20 instead of RGB.
+The **180 Ω resistor to SCART pin 16** (RGB select) lives in the *cable*, not the dongle. There is no such part on the dongle's bill of materials. A ready-made Saturn SCART cable already has it; a hand-made cable needs it, or the display will show the composite signal on pin 20 instead of RGB.
 
 ### Making your own cable
 
@@ -86,7 +86,7 @@ Plug the Mini-DIN end into the dongle and the SCART end into your display or ups
 ## Installation
 
 1. Fit an FFC cable between the PICO9918's FFC connector and the SCART dongle. See [Hardware Setup](Hardware-Setup#ffc-connector).
-2. Solder the supplied 2-pin header to the audio tap point on your host system's mainboard and plug in the audio lead (optional — video works without this).
+2. Solder the supplied 2-pin header to the audio tap point on your host system's mainboard and plug in the audio lead (optional, video works without this).
 3. Connect a Sega Saturn SCART cable from the dongle's 10-pin Mini-DIN socket to your SCART display or upscaler.
 4. Power on. The PICO9918 will detect the dongle and switch to SCART RGBs output automatically.
 
@@ -101,6 +101,6 @@ Both modes are interlaced RGBs at a 13.5 MHz pixel clock. For full timing, volta
 
 ## Related
 
-* [[SCART Output Reference]] — PAL/NTSC timing and voltage specifications
-* [[Digital AV Dongle]] — HDMI alternative
-* [[Hardware Setup]] — FFC cable routing
+* [[SCART Output Reference]]: PAL/NTSC timing and voltage specifications
+* [[Digital AV Dongle]]: HDMI alternative
+* [[Hardware Setup]]: FFC cable routing

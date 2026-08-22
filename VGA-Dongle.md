@@ -14,11 +14,11 @@ The VGA dongle is compatible with all FFC-equipped PICO9918 boards:
 
 v1.2 is the revision that introduced the 12-pin FFC connector along with the separate VGA dongle PCB. On earlier integrated boards (v0.4 to v1.1) VGA comes off a 6-pin 1.25 mm JST header on the board itself, and v0.3 has its own VGA breakout PCB, so the dongle does not apply to either.
 
-This is the standard VGA output dongle for the PICO9918. Stock varies by seller — check [Lectronz](https://lectronz.com/stores/visrealm), [Tindie](https://www.tindie.com/search/?q=PICO9918) and [ArcadeShopper](https://www.arcadeshopper.com/wp/store/#!/~/search/keyword=*PICO9918*), the same three outlets that carry the boards.
+This is the standard VGA output dongle for the PICO9918. Stock varies by seller. Check [Lectronz](https://lectronz.com/stores/visrealm), [Tindie](https://www.tindie.com/search/?q=PICO9918) and [ArcadeShopper](https://www.arcadeshopper.com/wp/store/#!/~/search/keyword=*PICO9918*), the same three outlets that carry the boards.
 
 ## Connection
 
-The dongle connects to the PICO9918 via a **12-pin 0.5 mm pitch FFC cable** — the same cable used by the [[Digital AV Dongle]] and the [[SCART AV Dongle]], so one cable serves whichever dongle you have fitted.
+The dongle connects to the PICO9918 via a **12-pin 0.5 mm pitch FFC cable**: the same cable used by the [[Digital AV Dongle]] and the [[SCART AV Dongle]], so one cable serves whichever dongle you have fitted.
 
 See [Hardware Setup](Hardware-Setup#ffc-connector) for step-by-step cable connection instructions.
 
@@ -39,12 +39,12 @@ There are no active parts on the dongle. Its entire bill of materials is the FFC
 | Color depth | 12-bit RGB (4 bits per channel, 4096 colors) |
 | Connector | DE-15 (HD-15) female |
 
-640x480 @ 60 Hz is the only VGA timing the firmware offers today — the configurator's **VGA/HDMI mode** setting has a single option, `480p60`. The [[Digital AV Dongle]] runs from the same timing and the same setting.
+640x480 @ 60 Hz is the only VGA timing the firmware offers today: the configurator's **VGA/HDMI mode** setting has a single option, `480p60`. The [[Digital AV Dongle]] runs from the same timing and the same setting.
 
 ## Related
 
-* [[Display Output]] — how the output driver is chosen at boot, and how to change it without losing your picture
-* [[Hardware Setup]] — FFC connector and cable routing
-* [[Digital AV Dongle]] — HDMI alternative on the same FFC interface
-* [[SCART AV Dongle]] — RGBs alternative on the same FFC interface
-* [Video Output Modes](Firmware#video-output-modes) — all three output paths in the firmware
+* [[Display Output]]: how the output driver is chosen at boot, and how to change it without losing your picture
+* [[Hardware Setup]]: FFC connector and cable routing
+* [[Digital AV Dongle]]: HDMI alternative on the same FFC interface
+* [[SCART AV Dongle]]: RGBs alternative on the same FFC interface
+* [Video Output Modes](Firmware#video-output-modes): all three output paths in the firmware

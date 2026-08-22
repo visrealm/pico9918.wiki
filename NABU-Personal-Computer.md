@@ -21,10 +21,10 @@ The NABU PC was a Canadian home computer from the early 1980s, originally design
 
 A 3D-printable no-cut mod is available for the NABU, allowing you to route the PICO9918's video output through the rear panel without modifying the case. Four variants are available to cover different output and connector configurations:
 
-* **VGA** — rear panel cover with VGA cutout
-* **VGA + USB boot** — VGA with USB boot button access
-* **HDMI** — rear panel cover with HDMI cutout
-* **HDMI + USB boot** — HDMI with USB boot button access
+* **VGA**: rear panel cover with VGA cutout
+* **VGA + USB boot**: VGA with USB boot button access
+* **HDMI**: rear panel cover with HDMI cutout
+* **HDMI + USB boot**: HDMI with USB boot button access
 
 ![NABU no-cut mod rear](images/nabu-nocut-back.jpg)
 
@@ -43,7 +43,7 @@ The NABU has a **lite configurator** (`.nabu`, settings only, no firmware update
 
 ## Related
 
-* [TMS9918A](TMS9918-Family#tms9918a) — the variant this machine uses
-* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
-* [[Configurator]] — the NABU lite ROM and the web configurator
-* [[Firmware]] — installing and updating firmware
+* [TMS9918A](TMS9918-Family#tms9918a): the variant this machine uses
+* [[Hardware Setup]]: FFC cable, CPU and GRM jumpers
+* [[Configurator]]: the NABU lite ROM and the web configurator
+* [[Firmware]]: installing and updating firmware

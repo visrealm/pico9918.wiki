@@ -32,13 +32,13 @@ There is no native configurator ROM for the Tomy Tutor. Use the [web-based confi
 ## Technical Notes
 
 * The Tomy Tutor uses a TMS9995 CPU, which is part of the TI TMS9900 family
-* The TMS9995 and TMS9918A share the same 10.738 MHz master oscillator — the CPU divides it by 4 internally (~2.68 MHz), while the VDP divides it by 3 for color burst
+* The TMS9995 and TMS9918A share the same 10.738 MHz master oscillator: the CPU divides it by 4 internally (~2.68 MHz), while the VDP divides it by 3 for color burst
 * GROMCLK and CPUCLK output pins from the PICO9918 are not used by the Tomy Tutor, so the default TMS9918A device mode is correct
 * The VDP's `/INT` output is not connected to anything on the Pyuuta board, so the machine polls the status register rather than taking a frame interrupt
 
 ## Related
 
-* [TMS9918A](TMS9918-Family#tms9918a) — the variant this machine uses
-* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
-* [[Configurator]] — configuring over USB with the web configurator
-* [[Firmware]] — installing and updating firmware
+* [TMS9918A](TMS9918-Family#tms9918a): the variant this machine uses
+* [[Hardware Setup]]: FFC cable, CPU and GRM jumpers
+* [[Configurator]]: configuring over USB with the web configurator
+* [[Firmware]]: installing and updating firmware

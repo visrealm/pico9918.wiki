@@ -12,7 +12,7 @@ If ordering replacement cables from a third party, look for **12-pin 0.5mm pitch
 
 ![FFC connector with open latch](images/ffc_0.jpg)
 
-**Step 1** — Open the FFC connector latch by lifting the locking tab upward.
+**Step 1**: Open the FFC connector latch by lifting the locking tab upward.
 
 > [!CAUTION]
 > Do not force or over-extend the locking tab. It snaps, and the connector is soldered to the board.
@@ -22,19 +22,19 @@ If ordering replacement cables from a third party, look for **12-pin 0.5mm pitch
 > [!WARNING]
 > Insert the cable **contacts facing down**. Inserted the other way up the dongle simply will not work, and the FFC connector is a reflowed 0.5 mm-pitch part that is not field-replaceable if it is damaged getting the cable back out.
 
-**Step 2** — Insert the FFC cable into the connector with the **contacts facing down**.
+**Step 2**: Insert the FFC cable into the connector with the **contacts facing down**.
 
 ![FFC cable seated in connector](images/ffc_2.jpg)
 
-**Step 3** — Push the cable fully into the connector until it seats flush.
+**Step 3**: Push the cable fully into the connector until it seats flush.
 
 ![Closing the FFC latch](images/ffc_3.jpg)
 
-**Step 4** — Close the latch by pressing the locking tab back down until it clicks.
+**Step 4**: Close the latch by pressing the locking tab back down until it clicks.
 
 ![FFC cable secured](images/ffc_4.jpg)
 
-**Step 5** — Confirm the cable is secure and the latch is fully closed.
+**Step 5**: Confirm the cable is secure and the latch is fully closed.
 
 ## CPU and GRM Jumpers
 

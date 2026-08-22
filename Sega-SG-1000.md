@@ -40,7 +40,7 @@ However, the SG-1000 compatibility mode present in the Mark III/Master System VD
 
 ## Related
 
-* [[Supported Devices]] — every tested system and its configurator tier
-* [TMS9918A](TMS9918-Family#tms9918a) — the variant these consoles use
-* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
-* [[Configurator]] — the SG-1000 lite ROM and the web configurator
+* [[Supported Devices]]: every tested system and its configurator tier
+* [TMS9918A](TMS9918-Family#tms9918a): the variant these consoles use
+* [[Hardware Setup]]: FFC cable, CPU and GRM jumpers
+* [[Configurator]]: the SG-1000 lite ROM and the web configurator

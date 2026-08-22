@@ -1,6 +1,6 @@
 # Firmware Architecture
 
-This page documents the internal architecture of the PICO9918 firmware — how the RP2040 and RP2350 hardware features are utilized to implement a fully-featured TMS9918A-compatible VDP.
+This page documents the internal architecture of the PICO9918 firmware: how the RP2040 and RP2350 hardware features are utilized to implement a fully-featured TMS9918A-compatible VDP.
 
 The PICO9918 is a demanding real-time application. It must simultaneously:
 - Capture every host CPU read/write on the TMS9918A bus with sub-microsecond latency
@@ -31,23 +31,23 @@ All of this runs on a dual-core microcontroller with no operating system, using 
 
 The two CPU cores have clearly separated responsibilities:
 
-### Core 0 — GPU and Configuration
+### Core 0: GPU and Configuration
 
 Core 0 is the "main" core. After initialization, it enters `gpuLoop()` which runs indefinitely:
 
-- **TMS9900 GPU emulation** — When a GPU trigger occurs (via register write, VSYNC, or HSYNC), Core 0 executes the TMS9900 instruction emulator (`run9900()`) implemented in ARM Thumb assembly. This runs until the GPU program executes an `IDLE` instruction or hits a fault.
-- **Flash operations** — Firmware update writes (triggered via register 63) are handled here, as flash erase/write requires careful timing and disables XIP (execute-in-place).
-- **Configuration saves** — Writing configuration to flash when the save flag is set.
-- **Temperature monitoring** — Reads the on-chip temperature sensor every 64 frames and updates status register 13.
+- **TMS9900 GPU emulation**: When a GPU trigger occurs (via register write, VSYNC, or HSYNC), Core 0 executes the TMS9900 instruction emulator (`run9900()`) implemented in ARM Thumb assembly. This runs until the GPU program executes an `IDLE` instruction or hits a fault.
+- **Flash operations**: Firmware update writes (triggered via register 63) are handled here, as flash erase/write requires careful timing and disables XIP (execute-in-place).
+- **Configuration saves**: Writing configuration to flash when the save flag is set.
+- **Temperature monitoring**: Reads the on-chip temperature sensor every 64 frames and updates status register 13.
 
-### Core 1 — Bus Interface and Display
+### Core 1: Bus Interface and Display
 
 Core 1 handles all real-time I/O:
 
-- **TMS9918A bus interface** — Sets up the PIO state machines that capture host CPU reads and writes. The two PIO interrupt handlers (`tmsWriteIrqHandler()` on `PIO1_IRQ_0` and `tmsReadIrqHandler()` on `PIO1_IRQ_1`) run on Core 1, processing each bus transaction in real time. Both are `__not_in_flash_func`, so a flash write on Core 0 cannot stall a host cycle.
-- **VGA scanline rendering** — Runs `vgaLoop()`, which receives scanline requests from the DMA interrupt handler via the multicore FIFO. For each scanline, it calls the TMS9918A display emulator to generate a row of pixels, then converts palette indices to 12-bit BGR for VGA output.
-- **Interrupt management** — Drives the /INT output pin based on VDP status (frame interrupts, horizontal interrupts, sprite collisions).
-- **Reset handling** — On hardware v0.4+, monitors the /RST pin and reinitializes the VDP state on hardware reset.
+- **TMS9918A bus interface**: Sets up the PIO state machines that capture host CPU reads and writes. The two PIO interrupt handlers (`tmsWriteIrqHandler()` on `PIO1_IRQ_0` and `tmsReadIrqHandler()` on `PIO1_IRQ_1`) run on Core 1, processing each bus transaction in real time. Both are `__not_in_flash_func`, so a flash write on Core 0 cannot stall a host cycle.
+- **VGA scanline rendering**: Runs `vgaLoop()`, which receives scanline requests from the DMA interrupt handler via the multicore FIFO. For each scanline, it calls the TMS9918A display emulator to generate a row of pixels, then converts palette indices to 12-bit BGR for VGA output.
+- **Interrupt management**: Drives the /INT output pin based on VDP status (frame interrupts, horizontal interrupts, sprite collisions).
+- **Reset handling**: On hardware v0.4+, monitors the /RST pin and reinitializes the VDP state on hardware reset.
 
 ### Inter-Core Communication
 
@@ -73,7 +73,7 @@ The cores communicate through the RP2040's hardware multicore FIFO (SIO):
 10. Initialize diagnostic overlays
 11. Signal Core 1 that VGA is ready
 12. Initialize GPU
-13. Enter `gpuLoop()` — runs forever on Core 0
+13. Enter `gpuLoop()`: runs forever on Core 0
 
 ### Core 1 (`proc1Entry()`)
 
@@ -83,13 +83,13 @@ The cores communicate through the RP2040's hardware multicore FIFO (SIO):
 4. Detect hardware version
 5. Set up GPIO interrupt for reset pin (v0.4+ only)
 6. Wait for Core 0 ready signal
-7. Enter `vgaLoop()` — runs forever on Core 1
+7. Enter `vgaLoop()`: runs forever on Core 1
 
 ## PIO State Machines
 
 The PICO9918 uses both PIO blocks with a total of 6 state machines:
 
-### PIO1 — TMS9918A Bus Interface and Host Clocks
+### PIO1: TMS9918A Bus Interface and Host Clocks
 
 PIO1 runs four state machines: two that continuously monitor the bus control signals, and two that generate the host system clocks.
 
@@ -104,7 +104,7 @@ Captures host CPU writes to the VDP:
 
 The two 16-bit snapshots are packed into a single 32-bit FIFO word. The PIO RX FIFO triggers an interrupt, and the handler extracts the data byte and MODE bit to determine whether this is a data write or an address/register write.
 
-**Clock divider:** 1.0 (full system clock — must react as fast as possible)
+**Clock divider:** 1.0 (full system clock, must react as fast as possible)
 
 #### SM1: tmsRead (20 instructions)
 
@@ -119,17 +119,17 @@ Provides data to the host CPU on reads, using a read-ahead buffer:
 3. Captures the final pin state and pushes to RX FIFO
 4. Returns CD0-7 to input mode
 
-The key innovation is the **read-ahead mechanism**: the TX FIFO always contains a pre-computed 32-bit word with pin direction, data value, and status value. After every bus transaction (read or write), the interrupt handler immediately updates the read-ahead value. This means the PIO can respond to reads with virtually zero latency — the data is already waiting.
+The key innovation is the **read-ahead mechanism**: the TX FIFO always contains a pre-computed 32-bit word with pin direction, data value, and status value. After every bus transaction (read or write), the interrupt handler immediately updates the read-ahead value. This means the PIO can respond to reads with virtually zero latency: the data is already waiting.
 
-**Read-ahead format (32 bits)** — built by `updateTmsReadAhead()` in `src/tms_bus.c:49-64`:
+**Read-ahead format (32 bits)**: built by `updateTmsReadAhead()` in `src/tms_bus.c:49-64`:
 
 ![The 32-bit read-ahead word: bits 27-24 the selected status register number, 23-16 its value, 15-8 the data read-ahead byte, 7-0 the CD0-7 pin direction mask](images/pico9918-bits-read-ahead-word.svg)
 
 Bits 27-24 are only populated once the F18A registers are unlocked; while locked, bits 23-16 always carry status register 0 and the register-number field stays zero.
 
-**Clock divider:** 1.0 — both bus state machines run at the full system clock, so every `[n]` delay in these programs scales with the selected clock preset.
+**Clock divider:** 1.0. Both bus state machines run at the full system clock, so every `[n]` delay in these programs scales with the selected clock preset.
 
-### PIO0 — VGA Output
+### PIO0: VGA Output
 
 PIO0 handles display output, using two state machines:
 
@@ -162,11 +162,11 @@ Outputs 12-bit RGB pixel data:
 
 The pixel output timing is controlled by a delay embedded in the output instruction, calculated at initialization to match the pixel clock for the chosen display mode.
 
-**Pixel format:** 16 bits per output — 12-bit BGR (4 bits each for Blue, Green, Red)
+**Pixel format:** 16 bits per output, 12-bit BGR (4 bits each for Blue, Green, Red)
 
 #### PIO1 SM2: GROM Clock / PIO1 SM3: CPU Clock
 
-Simple toggle programs generating the host system clocks. Which pin carries which clock, and whether a pin is clocked at all, comes from the configured [device mode](TMS9918-Family#device-mode-configuration) — an unused clock pin is driven low rather than left floating.
+Simple toggle programs generating the host system clocks. Which pin carries which clock, and whether a pin is clocked at all, comes from the configured [device mode](TMS9918-Family#device-mode-configuration): an unused clock pin is driven low rather than left floating.
 
 | Clock | SM | Frequency | Derivation |
 |-------|-----|-----------|------------|
@@ -209,7 +209,7 @@ Reads a single 32-bit background color value (no increment) and writes it across
 | DMA_IRQ_0 | DMA channels 0, 1 | 0 | `dmaIrqHandler()` | Manage VGA sync and RGB output timing |
 | IO_IRQ_BANK0 | GPIO 23 edge | 1 | `gpioIrqHandler()` | Hardware reset (v0.4+ only) |
 
-### PIO1_IRQ_0 / PIO1_IRQ_1 — Bus Transactions
+### PIO1_IRQ_0 / PIO1_IRQ_1: Bus Transactions
 
 Reads and writes have separate IRQs and separate handlers. Each fires when its state machine has data in its RX FIFO:
 
@@ -218,12 +218,12 @@ Reads and writes have separate IRQs and separate handlers. Each fires when its s
 
 Both handlers are marked `__not_in_flash_func` to run from RAM, avoiding flash access latency.
 
-### DMA_IRQ_0 — Display Timing
+### DMA_IRQ_0: Display Timing
 
 - **Sync DMA complete:** Advances the vertical line counter. Selects the appropriate sync data buffer. At the end of vertical back porch, signals Core 1 to begin rendering. At front porch, signals end-of-active-display.
 - **RGB DMA complete:** Advances the display line counter. Handles 2x Y-scaling (each TMS9918A scanline output twice for VGA). Applies CRT scanline darkening on alternate lines when enabled. Requests the next scanline from Core 1 via multicore FIFO.
 
-### IO_IRQ_BANK0 — Hardware Reset
+### IO_IRQ_BANK0: Hardware Reset
 
 On v0.4+, a falling edge on GPIO 23 (/RST) triggers a full VDP reset: clears emulation state, drains PIO FIFOs, restores saved palette, reinitializes /INT.
 
@@ -231,7 +231,7 @@ On v0.4+, a falling edge on GPIO 23 (/RST) triggers a full VDP reset: clears emu
 
 ![The display pipeline over four scanline periods: DMA channel 1 outputs one line from one scanline buffer while core 1 renders the next line into the other](images/pico9918-display-pipeline.svg)
 
-The sync DMA (channel 0) is not in this loop — it drives horizontal and vertical timing continuously, on its own, whatever the renderer is doing. Only channel 1 asks for lines.
+The sync DMA (channel 0) is not in this loop. It drives horizontal and vertical timing continuously, on its own, whatever the renderer is doing. Only channel 1 asks for lines.
 
 Within one line, `vrEmuTms9918ScanLine()` composites the bitmap layer, then sprites, then tile layer 2, then tile layer 1 and the backdrop, and finally converts palette indices to 12-bit BGR through `pram[]`. The exact front-to-back order, including the one thing R31 bit 6 changes, is in [Compositing Order](F18A-Programmers-Reference#compositing-and-layer-priority).
 
@@ -293,14 +293,14 @@ At initialization, a default GPU program is loaded into GRAM at `0x4000`. This p
 
 | Offset | Size | Content |
 |--------|------|---------|
-| 0x000000 - 0x03FFFF | 256 KB | Firmware — the only region a firmware update writes |
+| 0x000000 - 0x03FFFF | 256 KB | Firmware: the only region a firmware update writes |
 | 0x040000 - 0x0FFFFF | 768 KB | Unused |
 | 0x100000 - 0x13FFFF | 256 KB | Program data storage (1024 x 256-byte blocks) |
 | 0x140000 - 0x1FDFFF | 760 KB | Unused |
 | 0x1FE000 | 4 KB sector | Pending display change (16 bytes used) |
 | 0x1FF000 | 4 KB sector | Configuration (256 bytes used) |
 
-Configuration survives firmware updates because a firmware write only ever touches the first 256 KB, while the config and pending blocks sit in their own sectors at the very top. That is also why a bad flash is always recoverable over USB — see [[Firmware]].
+Configuration survives firmware updates because a firmware write only ever touches the first 256 KB, while the config and pending blocks sit in their own sectors at the very top. That is also why a bad flash is always recoverable over USB. See [[Firmware]].
 
 > [!NOTE]
 > The pending sector is deliberately written **before** the main config, so a power loss between the two writes still reverts cleanly rather than leaving a half-applied display change.
@@ -336,13 +336,13 @@ Configuration survives firmware updates because a firmware write only ever touch
 | 19 | `CONF_DIAG_PALETTE` | 0-1 | 0 |
 | 20 | `CONF_DIAG_ADDRESS` | 0-1 | 0 |
 | 128-159 | `CONF_PALETTE_IDX_0..15` | 16 x 2 bytes | Default TMS9918A palette |
-| 200-204 | `CONF_PENDING_*` | — | Read-only mirror of the pending display block |
-| 252 | `CONF_SAVE_FORCED` | — | Command |
-| 253 | `CONF_PENDING_CANCEL` | — | Command |
-| 254 | `CONF_PENDING_CONFIRM` | — | Command |
+| 200-204 | `CONF_PENDING_*` | - | Read-only mirror of the pending display block |
+| 252 | `CONF_SAVE_FORCED` | - | Command |
+| 253 | `CONF_PENDING_CANCEL` | - | Command |
+| 254 | `CONF_PENDING_CONFIRM` | - | Command |
 | 255 | `CONF_SAVE_TO_FLASH` | 0-1 | 0 (trigger) |
 
-Each tracked field carries the firmware version it was introduced in. On an upgrade, fields newer than the firmware you came from are written fresh at their defaults rather than carried over — so upgrading from a pre-v1.2.0 build resets the SCART mode, display driver preference and VGA mode, and upgrading from pre-v1.1.1 also resets the device mode.
+Each tracked field carries the firmware version it was introduced in. On an upgrade, fields newer than the firmware you came from are written fresh at their defaults rather than carried over, so upgrading from a pre-v1.2.0 build resets the SCART mode, display driver preference and VGA mode, and upgrading from pre-v1.1.1 also resets the device mode.
 
 ### Clock Presets
 
@@ -379,11 +379,11 @@ The firmware supports receiving UF2 updates via the [[Configurator]]:
 
 | GPIO | Signal | TMS Pin | Direction | Notes |
 |------|--------|---------|-----------|-------|
-| 0 | HSYNC | — | Output | VGA horizontal sync |
-| 1 | VSYNC | — | Output | VGA vertical sync |
-| 2-5 | RED 0-3 | — | Output | VGA red (4-bit) |
-| 6-9 | GREEN 0-3 | — | Output | VGA green (4-bit) |
-| 10-13 | BLUE 0-3 | — | Output | VGA blue (4-bit) |
+| 0 | HSYNC | - | Output | VGA horizontal sync |
+| 1 | VSYNC | - | Output | VGA vertical sync |
+| 2-5 | RED 0-3 | - | Output | VGA red (4-bit) |
+| 6-9 | GREEN 0-3 | - | Output | VGA green (4-bit) |
+| 10-13 | BLUE 0-3 | - | Output | VGA blue (4-bit) |
 | 14-21 | CD7-CD0 | 24-17 | Bidir | 8-bit data bus |
 | 22 | /INT | 16 | Output | Interrupt (active low) |
 | 23 | /RST (v0.4+) | 34 | Input | Reset (active low) |
@@ -392,7 +392,7 @@ The firmware supports receiving UF2 updates via the [[Configurator]]:
 | 26 | /CSR | 15 | Input | Chip select read (active low) |
 | 27 | /CSW | 14 | Input | Chip select write (active low) |
 | 28 | MODE | 13 | Input | 0 = data, 1 = address/status |
-| 29 | MODE1 (v0.4+) | — | Input | Extended mode (V9938 support) |
+| 29 | MODE1 (v0.4+) | - | Input | Extended mode (V9938 support) |
 
 > **v0.3 differences:** GPIO 23 = CPUCLK, GPIO 29 = GROMCLK, no hardware reset pin.
 
@@ -417,6 +417,6 @@ Most hardware features (PIO, DMA, GPIO, multicore) use the standard Pico SDK and
 | PIO blocks | 2 | 2 (RP2040) / 3 (RP2350) | PIO0: VGA; PIO1: TMS9918A bus + host clocks |
 | PIO state machines | 6 | 8 (RP2040) | PIO0: SM0-1; PIO1: SM0-3 |
 | DMA channels | 3 | 12 | Sync, RGB, background fill |
-| Interrupts | 4 | — | PIO1_IRQ_0, PIO1_IRQ_1, DMA_IRQ_0, IO_IRQ_BANK0 |
+| Interrupts | 4 | - | PIO1_IRQ_0, PIO1_IRQ_1, DMA_IRQ_0, IO_IRQ_BANK0 |
 | Flash | 8 KB + 256 KB | 2 MB | Config sector, pending sector, program data |
 | GPIO pins | ~26 | 30 | Data bus, control, VGA, clocks |

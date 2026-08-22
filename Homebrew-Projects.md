@@ -59,7 +59,7 @@ There are no native configurator ROMs for homebrew projects. Use the [web-based 
 
 ## Related
 
-* [[Host Bus Timing]] — read and write cycle timing for your own bus design
-* [[TMS9918 Family]] — pinouts and the clock outputs per variant
-* [[Hardware]] — board revisions, connectors and buffer topology
-* [[PICO9918 Programmers Reference]] — register and VRAM behaviour
+* [[Host Bus Timing]]: read and write cycle timing for your own bus design
+* [[TMS9918 Family]]: pinouts and the clock outputs per variant
+* [[Hardware]]: board revisions, connectors and buffer topology
+* [[PICO9918 Programmers Reference]]: register and VRAM behaviour
