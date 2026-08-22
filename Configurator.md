@@ -10,14 +10,15 @@ All configurators support the following settings:
 |--------|-------|-------------|
 | **Clock rate** | Preset 0-2 | 252 MHz (default), 302.4 MHz, or 352 MHz |
 | **CRT scanlines** | On/Off | Simulated CRT scanline effect |
-| **Scanline sprite limit** | 0-3 | No limit (0), 8 (1), 16 (2), or 32 (3) sprites per scanline |
+| **Scanline sprite limit** | 0-3 | 4 (0), 8 (1), 16 (2) or 32 (3) sprites per scanline |
 | **Default palette** | Preset or custom | TMS9918A, V9938, EGA, Greyscale, Sepia, or 16 custom 12-bit RGB colors |
 | **Diagnostic overlays** | 4 individual flags | Registers, Performance, Palette, Address |
 | **Device mode** | TMS9918A / TMS992xA / TMS9118 / TMS912x | Web configurator only. Sets GROMCLK/CPUCLK pin behaviour to match the original VDP. See [Device Mode Configuration](TMS9918-Family#device-mode-configuration) |
 
 See [[Diagnostic Overlays]] for detailed information about each overlay type.
 
-> **Note:** Device mode is intentionally web-only. It should be set via USB before installing the PICO9918, so it can't be accidentally changed from within a working system via the ROM configurator.
+> [!TIP]
+> Device mode is intentionally web-only, so it can't be changed by accident from inside a working system. Set it over USB **before** installing the PICO9918 - on a machine that won't boot without the right clock pins, the ROM configurator isn't reachable.
 
 ## Native Configurator
 
@@ -51,10 +52,13 @@ Navigation is consistent across platforms:
 | Down | X, Down arrow, or joystick down |
 | Left | S, Left arrow, or joystick left |
 | Right | D, Right arrow, or joystick right |
-| OK / Select | Space, Enter, or joystick button 1 |
-| Cancel | Q or Escape |
+| OK / Select | Space, Enter, or joystick button 2 |
+| Cancel | Q, Escape, or joystick button 1 |
 
-> **TI-99 note:** CTRL maps to controller button 2, FCTN maps to secondary controller input.
+Left and Right also accept `,` and `.`, and menu items can be picked directly by number.
+
+> [!NOTE]
+> On the TI-99 the joystick OK path is not built, because CTRL and FCTN land on the button inputs the configurator would otherwise use. Use Space or Enter instead.
 
 ### Firmware Updates
 

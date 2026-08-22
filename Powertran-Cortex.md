@@ -23,3 +23,10 @@ There is no native configurator ROM for the Powertran Cortex. Use the [web-based
 
 * The Powertran Cortex uses a TMS9995 CPU (same family as the TI-99) with its own 12 MHz crystal oscillator
 * CPUCLK and GROMCLK outputs from the PICO9918 are not used (no GROMs, and the TMS9995 has its own clock source)
+
+## Related
+
+* [[TMS9918 Family]] — the original parts and their variants
+* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
+* [[Configurator]] — configuring over USB with the web configurator
+* [[Firmware]] — installing and updating firmware

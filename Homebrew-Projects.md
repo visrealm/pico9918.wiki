@@ -1,6 +1,6 @@
 # Homebrew Projects
 
-The PICO9918 is compatible with modern homebrew computers that use the [[TMS9918 Family|TMS9918A]] VDP. These projects demonstrate that the TMS9918A (and by extension the PICO9918) remains a popular choice for new retro-style computer designs.
+The PICO9918 is compatible with modern homebrew computers that use the [TMS9918A](TMS9918-Family#TMS9918A) VDP. These projects demonstrate that the TMS9918A (and by extension the PICO9918) remains a popular choice for new retro-style computer designs.
 
 ## Tested Homebrew Systems
 
@@ -56,3 +56,10 @@ The PICO9918 additionally provides the **MDE1** pin (reserved for future V9938 s
 ## Configurator
 
 There are no native configurator ROMs for homebrew projects. Use the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html) to generate configuration and firmware update UF2 files.
+
+## Related
+
+* [[Host Bus Timing]] — read and write cycle timing for your own bus design
+* [[TMS9918 Family]] — pinouts and the clock outputs per variant
+* [[Hardware]] — board revisions, connectors and buffer topology
+* [[PICO9918 Programmers Reference]] — register and VRAM behaviour

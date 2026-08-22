@@ -2,7 +2,7 @@
 
 The PICO9918 supports SCART RGBs output in both PAL and NTSC timing modes. This page documents the timing specifications and voltage levels for SCART output.
 
-SCART output is enabled at compile time with the `-DPICO9918_SCART_RGBS=ON` flag. See [[Building from Source]] for build instructions.
+SCART output needs no special firmware. The shipping image supports VGA and SCART together; the dongle is detected at boot and PAL or NTSC comes from a saved setting. (`PICO9918_ENABLE_SCART` defaults to `ON`; setting it `OFF` builds a VGA-only image, suffixed `-vgaonly`.) See [[Building from Source]] for build instructions.
 
 ## Auto detection
 
@@ -12,10 +12,12 @@ Once the output mode is detected, the auto-detection routine is NOT re-run, so y
 
 ## Output Modes
 
-| Mode | Resolution | Field Rate | Build Flag |
-|------|-----------|------------|------------|
-| NTSC | 720x480i | 60 Hz (59.94) | `-DPICO9918_SCART_RGBS=ON` |
-| PAL | 720x576i | 50 Hz | `-DPICO9918_SCART_RGBS=ON -DPICO9918_SCART_PAL=ON` |
+| Mode | Raster | Active area | Field Rate | Setting |
+|------|--------|-------------|------------|---------|
+| PAL | 720x576i | 636 x 268 | 50 Hz | SCART mode = PAL (default) |
+| NTSC | 720x480i | 636 x 220 | 60 Hz (59.94) | SCART mode = NTSC |
+
+The active area is smaller than the raster because a 42-pixel horizontal and 10-line vertical border is folded into the porches. Set the mode under **Output** in the [[Configurator]]; the display driver can also be forced to VGA or SCART there if you would rather not rely on dongle detection.
 
 Both modes use interlaced output at 13.5 MHz pixel clock. The PICO9918 uses 1x vertical scaling in SCART mode (no line doubling), unlike VGA mode which uses 2x scaling.
 

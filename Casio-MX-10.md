@@ -8,7 +8,11 @@ The Casio MX-10 is an entry-level MSX1 computer released by Casio in 1984. It fe
 
 ## Installation
 
-The Casio MX-10 has the TMS9118 **soldered directly to the board** rather than socketed. A socket must be soldered in place before installing the PICO9918.
+> [!WARNING]
+> The Casio MX-10 has its TMS9118 **soldered directly to the board**, not socketed. Fitting a PICO9918 means desoldering a 40-pin DIP and soldering a socket in its place — plan for that before opening the case.
+
+> [!IMPORTANT]
+> The MX-10's TMS9118 has no GROMCLK output and carries CPUCLK on pin 38, so set the PICO9918 to **TMS9118** [device mode](TMS9918-Family#device-mode-configuration) over USB before fitting it. That mode drives CPUCLK on pin 38 and holds pin 37 low.
 
 1. Power off and open the Casio MX-10
 2. Desolder the TMS9118 VDP from the board
@@ -17,7 +21,7 @@ The Casio MX-10 has the TMS9118 **soldered directly to the board** rather than s
 5. Connect the VGA dongle, [[Digital AV Dongle]], or SCART cable
 6. Close the computer and power on
 
-![Casio MX-10 board with original TMS9918A removed](images/casio_mx10_1_guidry.jpg)
+![Casio MX-10 board with the original TMS9118 removed](images/casio_mx10_1_guidry.jpg)
 
 ![PICO9918 installed in a Casio MX-10](images/casio_mx10_3_guidry.jpg)
 
@@ -31,3 +35,10 @@ As an MSX computer, the Casio MX-10 has **full configurator** support using the 
 
 * The Casio MX-10 uses NTSC video timing with a TMS9118 VDP
 * See [MSX Technical Notes](MSX#technical-notes) for general MSX VDP technical details
+
+## Related
+
+* [[MSX]] — shared MSX installation and configurator notes
+* [TMS9118](TMS9918-Family#TMS9118) — the variant this machine uses
+* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
+* [[Configurator]] — the MSX ROMs and the web configurator

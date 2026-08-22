@@ -48,7 +48,7 @@ Flash status register 2 provides real-time feedback:
 |------|-------|--------|
 | 7 | Running | Operation in progress |
 | 6-5 | Retry count | 0-3 |
-| 4-2 | Error code | 0=OK, 1=Header, 2=Sequence, 3=Full, 4=Size, 5=Verify |
+| 4-2 | Error code | 0=OK, 1=Header, 2=Sequence, 3=Size, 4=Verify, 5=Busy, 6=Full |
 | 1-0 | Status | 0=Idle, 1=Validating, 2=Erasing, 3=Writing |
 
 ## Web Configurator Technical Details
@@ -63,7 +63,7 @@ The web configurator generates a UF2 file containing the 256-byte configuration 
 | RP2350 family ID | `0xE48BFF59` |
 | Browser support | Chrome, Firefox, Safari, Edge |
 
-The firmware auto-detects which block to use based on the running hardware. The web tool produces byte-identical output to the Python command-line tool (`configtool/tools/config_uf2.py`).
+The firmware auto-detects which block to use based on the running hardware.
 
 ### Color Format
 

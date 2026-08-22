@@ -49,7 +49,7 @@ The cores communicate through the RP2040's hardware multicore FIFO (SIO):
 2. Initialize vrEmuTms9918 emulation library
 3. Launch Core 1
 4. Read configuration from flash
-5. Handle clock preset testing/validation (10-second stability test for new presets)
+5. Apply any pending display change, then resolve the display driver
 6. Initialize GROMCLK and CPUCLK PIO outputs
 7. Set up DMA channel for display border fill
 8. Initialize VGA output (PIO programs, DMA channels, timing parameters)
@@ -73,11 +73,11 @@ The cores communicate through the RP2040's hardware multicore FIFO (SIO):
 
 The PICO9918 uses both PIO blocks with a total of 6 state machines:
 
-### PIO1 — TMS9918A Bus Interface
+### PIO1 — TMS9918A Bus Interface and Host Clocks
 
-PIO1 is dedicated to the TMS9918A bus, running two state machines that continuously monitor the bus control signals.
+PIO1 runs four state machines: two that continuously monitor the bus control signals, and two that generate the host system clocks.
 
-#### SM0: tmsWrite (4 instructions)
+#### SM0: tmsWrite (9 instructions)
 
 Captures host CPU writes to the VDP:
 
@@ -112,11 +112,11 @@ Bits 15-8:  Data read-ahead value
 Bits 7-0:   Pin direction mask (0xFF = all inputs when idle)
 ```
 
-**Clock divider:** 4.0 (slower than write — the host CPU needs time to read the data bus)
+**Clock divider:** 1.0 — both bus state machines run at the full system clock, so every `[n]` delay in these programs scales with the selected clock preset.
 
-### PIO0 — VGA Output and Clock Generation
+### PIO0 — VGA Output
 
-PIO0 handles display output and host system clock generation using all 4 state machines:
+PIO0 handles display output, using two state machines:
 
 #### SM0: vga_sync (4 instructions)
 
@@ -151,9 +151,9 @@ The pixel output timing is controlled by a delay embedded in the output instruct
 
 **Pixel format:** 16 bits per output — 12-bit BGR (4 bits each for Blue, Green, Red)
 
-#### SM2: GROM Clock / SM3: CPU Clock
+#### PIO1 SM2: GROM Clock / PIO1 SM3: CPU Clock
 
-Simple 2-instruction toggle programs generating host system clocks:
+Simple toggle programs generating the host system clocks. Which pin carries which clock, and whether a pin is clocked at all, comes from the configured [device mode](TMS9918-Family#device-mode-configuration) — an unused clock pin is driven low rather than left floating.
 
 | Clock | SM | Frequency | Derivation |
 |-------|-----|-----------|------------|
@@ -191,18 +191,19 @@ Reads a single 32-bit background color value (no increment) and writes it across
 
 | IRQ | Source | Core | Handler | Purpose |
 |-----|--------|------|---------|---------|
-| PIO1_IRQ_0 | PIO1 RX FIFO | 1 | `pio_irq_handler()` | Process TMS9918A bus reads/writes |
-| DMA_IRQ_0 | DMA channels 0, 1 | 1 | `dmaIrqHandler()` | Manage VGA sync and RGB output timing |
+| PIO1_IRQ_0 | PIO1 write RX FIFO | 1 | `tmsWriteIrqHandler()` | Process TMS9918A bus writes |
+| PIO1_IRQ_1 | PIO1 read RX FIFO | 1 | `tmsReadIrqHandler()` | Process TMS9918A bus reads |
+| DMA_IRQ_0 | DMA channels 0, 1 | 0 | `dmaIrqHandler()` | Manage VGA sync and RGB output timing |
 | IO_IRQ_BANK0 | GPIO 23 edge | 1 | `gpioIrqHandler()` | Hardware reset (v0.4+ only) |
 
-### PIO1_IRQ_0 — Bus Transactions
+### PIO1_IRQ_0 / PIO1_IRQ_1 — Bus Transactions
 
-Triggered when the TMS9918A bus PIO state machines have data in their RX FIFOs:
+Reads and writes have separate IRQs and separate handlers. Each fires when its state machine has data in its RX FIFO:
 
 - **Write FIFO not empty:** A host write has been captured. Calls the TMS9918A emulator's write function (`vrEmuTms9918WriteAddrImpl` or `vrEmuTms9918WriteDataImpl`), updates the /INT pin state, and refreshes the read-ahead buffer.
 - **Read FIFO not empty:** A host read has completed. For data reads, advances the read-ahead pointer. For status reads, clears the appropriate interrupt/collision flags and updates /INT. Refreshes the read-ahead buffer.
 
-This handler is marked `__not_in_flash_func` to run from RAM, avoiding flash access latency.
+Both handlers are marked `__not_in_flash_func` to run from RAM, avoiding flash access latency.
 
 ### DMA_IRQ_0 — Display Timing
 
@@ -296,13 +297,19 @@ At initialization, a default GPU program is loaded into GRAM at `0x4000`. This p
 
 ### Flash Layout
 
-| Address | Size | Content |
-|---------|------|---------|
-| 0x000000 - 0x0FFFFF | 1 MB | Firmware |
-| 0x100000 - 0x1FEFFF | ~1 MB | Program data storage (256 x 256-byte blocks) |
-| 0x1FF000 - 0x1FF0FF | 256 bytes | Configuration |
+| Offset | Size | Content |
+|--------|------|---------|
+| 0x000000 - 0x03FFFF | 256 KB | Firmware — the only region a firmware update writes |
+| 0x040000 - 0x0FFFFF | 768 KB | Unused |
+| 0x100000 - 0x13FFFF | 256 KB | Program data storage (1024 x 256-byte blocks) |
+| 0x140000 - 0x1FDFFF | 760 KB | Unused |
+| 0x1FE000 | 4 KB sector | Pending display change (16 bytes used) |
+| 0x1FF000 | 4 KB sector | Configuration (256 bytes used) |
 
-Configuration survives firmware updates because the firmware occupies the lower portion of flash and the configuration is stored at the very top.
+Configuration survives firmware updates because a firmware write only ever touches the first 256 KB, while the config and pending blocks sit in their own sectors at the very top. That is also why a bad flash is always recoverable over USB — see [[Firmware]].
+
+> [!NOTE]
+> The pending sector is deliberately written **before** the main config, so a power loss between the two writes still reverts cleanly rather than leaving a half-applied display change.
 
 ### Configuration Structure (256 bytes)
 
@@ -314,7 +321,7 @@ Configuration survives firmware updates because the firmware occupies the lower 
 | 1 | `CONF_HW_VERSION` | 0x03 = V0.3, 0x10 = V1.0+, 0x20 = V2.0+ |
 | 2 | `CONF_SW_VERSION` | Upper nibble = major, lower nibble = minor |
 | 3 | `CONF_SW_PATCH_VERSION` | Patch version number |
-| 4 | `CONF_CLOCK_TESTED` | Last successfully tested clock preset (0-2) |
+| 4 | `CONF_CLOCK_TESTED` | Legacy. Zeroed on a full config reset, never read |
 | 5 | `CONF_DISP_DRIVER` | 0 = VGA, 1 = NTSC SCART, 2 = PAL SCART |
 | 6 | `CONF_FLASH_STATUS` | Reserved for flash operations |
 
@@ -323,15 +330,25 @@ Configuration survives firmware updates because the firmware occupies the lower 
 | Byte | Name | Range | Default |
 |------|------|-------|---------|
 | 8 | `CONF_CRT_SCANLINES` | 0-1 | 0 (off) |
-| 9 | `CONF_SCANLINE_SPRITES` | 0-3 | 0 (no limit) |
-| 10 | `CONF_CLOCK_PRESET_ID` | 0-2 | 0 (252 MHz) |
-| 16 | `CONF_DIAG` | 0-1 | 0 (off) |
+| 9 | `CONF_SCANLINE_SPRITES` | 0-3 | 0 (4 sprites; the limit is `1 << (value + 2)`) |
+| 10 | `CONF_CLOCK_PRESET_ID` | 0-2 | 0 (252 MHz VGA / 270 MHz SCART) |
+| 11 | `CONF_SCART_MODE` | 0-1 | 0 (PAL 576i); 1 = NTSC 480i |
+| 12 | `CONF_VDP_DEVICE` | 0-3 | 0 = TMS9918A, 1 = TMS992xA, 2 = TMS9118, 3 = TMS912x |
+| 13 | `CONF_DISP_DRIVER_PREF` | 0-2 | 0 = auto-detect dongle, 1 = force VGA, 2 = force SCART |
+| 14 | `CONF_VGA_MODE` | 0 | 0 = 480p60 (extensible) |
+| 16 | `CONF_DIAG` | 0-1 | Derived: the OR of bytes 17-20. Not settable |
 | 17 | `CONF_DIAG_REGISTERS` | 0-1 | 0 |
 | 18 | `CONF_DIAG_PERFORMANCE` | 0-1 | 0 |
 | 19 | `CONF_DIAG_PALETTE` | 0-1 | 0 |
 | 20 | `CONF_DIAG_ADDRESS` | 0-1 | 0 |
 | 128-159 | `CONF_PALETTE_IDX_0..15` | 16 x 2 bytes | Default TMS9918A palette |
+| 200-204 | `CONF_PENDING_*` | — | Read-only mirror of the pending display block |
+| 252 | `CONF_SAVE_FORCED` | — | Command |
+| 253 | `CONF_PENDING_CANCEL` | — | Command |
+| 254 | `CONF_PENDING_CONFIRM` | — | Command |
 | 255 | `CONF_SAVE_TO_FLASH` | 0-1 | 0 (trigger) |
+
+Each tracked field carries the firmware version it was introduced in. On an upgrade, fields newer than the firmware you came from are written fresh at their defaults rather than carried over — so upgrading from a pre-v1.2.0 build resets the SCART mode, display driver preference and VGA mode, and upgrading from pre-v1.1.1 also resets the device mode.
 
 ### Clock Presets
 
@@ -341,7 +358,15 @@ Configuration survives firmware updates because the firmware occupies the lower 
 | 1 | 1,512 MHz | 5, 1 | 1.20V | 302.4 MHz |
 | 2 | 1,056 MHz | 3, 1 | 1.30V | 352 MHz |
 
-When a new clock preset is selected, the firmware runs a 10-second (600-frame) stability test. The `CONF_CLOCK_TESTED` byte records which preset last passed successfully; if the system fails to boot at a higher preset, it falls back to the last known good.
+With a SCART dongle attached the firmware selects a different preset table, chosen so the pixel clock is an exact multiple of 13.5 MHz:
+
+| Preset | System Clock |
+|--------|-------------|
+| 0 | 270 MHz |
+| 1 | 324 MHz |
+| 2 | 324 MHz |
+
+A change to the clock preset or any display setting is written to a separate pending block one sector below the config, applied on the next boot, and **reverted automatically on the boot after that** unless it is confirmed in the configurator. `CONF_CLOCK_TESTED` is a legacy field: it is zeroed on a full config reset and never read.
 
 ### Firmware Updates
 
@@ -395,9 +420,9 @@ Most hardware features (PIO, DMA, GPIO, multicore) use the standard Pico SDK and
 | Resource | Used | Total | Purpose |
 |----------|------|-------|---------|
 | CPU cores | 2 | 2 | Core 0: GPU + config; Core 1: bus + display |
-| PIO blocks | 2 | 2 | PIO0: VGA + clocks; PIO1: TMS9918A bus |
-| PIO state machines | 6 | 8 | PIO0: SM0-3; PIO1: SM0-1 |
+| PIO blocks | 2 | 2 (RP2040) / 3 (RP2350) | PIO0: VGA; PIO1: TMS9918A bus + host clocks |
+| PIO state machines | 6 | 8 (RP2040) | PIO0: SM0-1; PIO1: SM0-3 |
 | DMA channels | 3 | 12 | Sync, RGB, background fill |
-| Interrupts | 3 | — | PIO1_IRQ_0, DMA_IRQ_0, IO_IRQ_BANK0 |
-| Flash | 4 KB | 2 MB | Configuration (top sector) |
+| Interrupts | 4 | — | PIO1_IRQ_0, PIO1_IRQ_1, DMA_IRQ_0, IO_IRQ_BANK0 |
+| Flash | 8 KB + 256 KB | 2 MB | Config sector, pending sector, program data |
 | GPIO pins | ~26 | 30 | Data bus, control, VGA, clocks |

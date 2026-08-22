@@ -1,6 +1,6 @@
 # Sord M5
 
-The [Sord M5](https://en.wikipedia.org/wiki/Sord_M5) uses a [[TMS9918 Family|TMS9918A]] VDP and is compatible with the PICO9918.
+The [Sord M5](https://en.wikipedia.org/wiki/Sord_M5) uses a [TMS9918A](TMS9918-Family#TMS9918A) VDP and is compatible with the PICO9918.
 
 ## About the Sord M5
 
@@ -24,3 +24,10 @@ There is no native configurator ROM for the Sord M5. Use the [web-based configur
 * The Sord M5 uses a Z80A CPU with its own clock source
 * CPUCLK and GROMCLK outputs from the PICO9918 are not used
 * VDP is addressed via standard Z80 I/O ports
+
+## Related
+
+* [TMS9918A](TMS9918-Family#TMS9918A) — the variant this machine uses
+* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
+* [[Configurator]] — configuring over USB with the web configurator
+* [[Firmware]] — installing and updating firmware

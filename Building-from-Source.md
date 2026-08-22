@@ -9,20 +9,21 @@ If you're not interested in building yourself, pre-built firmware and configurat
 ### Required Tools
 
 * **CMake 3.13+** - Build system generator
-* **ARM GNU Toolchain 13.2.1-1.1** - Cross-compiler for ARM Cortex-M0+
+* **ARM GNU Toolchain 15.2.Rel1** - Cross-compiler for ARM Cortex-M33 (RP2350) and Cortex-M0+ (RP2040)
 * **Raspberry Pi Pico SDK 2.1.1** - Firmware compilation (this specific version is recommended)
 * **Python 3** with Pillow library - Build scripts and asset conversion
 * **Git** - For submodules and dependencies
 
-> **Important:** Use Pico SDK 2.1.1 specifically. Newer versions (e.g. 2.2.0) may cause linker errors and memory overflow issues.
+> [!IMPORTANT]
+> Use Pico SDK 2.1.1 specifically. Newer versions (e.g. 2.2.0) may cause linker errors and memory overflow issues. All platforms use ARM GNU Toolchain 15.2.Rel1 so that builds are identical.
 
 ## Platform-Specific Setup
 
 ### Windows
 
 ```bash
-# Download and install ARM GNU Toolchain 13.2.1-1.1 from:
-# https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v13.2.1-1.1/xpack-arm-none-eabi-gcc-13.2.1-1.1-win32-x64.zip
+# Download and install ARM GNU Toolchain 15.2.Rel1 from:
+# https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
 # Extract to C:\arm-toolchain\ and add to PATH
 
 # Python dependencies
@@ -60,11 +61,9 @@ cd ..
 # Install dependencies via Homebrew
 brew install cmake ninja python3 git
 
-# Install ARM GNU Toolchain
-curl -L "https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/download/v13.2.1-1.1/xpack-arm-none-eabi-gcc-13.2.1-1.1-darwin-arm64.tar.gz" -o arm-toolchain.tar.gz
-sudo tar -xzf arm-toolchain.tar.gz -C /opt
-echo 'export PATH="/opt/xpack-arm-none-eabi-gcc-13.2.1-1.1/bin:$PATH"' >> ~/.zshrc
-source ~/.zshrc
+# Install ARM GNU Toolchain 15.2.Rel1 (macOS package) from:
+# https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
+# then add its bin directory to PATH in ~/.zshrc
 
 # Python dependencies (may require --break-system-packages on newer macOS)
 pip3 install pillow
@@ -107,18 +106,27 @@ cmake --build . --target build_configurators
 ```
 
 Outputs in `build/dist/`:
-* **Combined firmware**: `pico9918-vga-<version>.uf2` - works on both RP2040 and RP2350
+* **Combined firmware**: `pico9918-v<version>.uf2` (e.g. `pico9918-v1-3-0.uf2`) - works on both RP2040 and RP2350
 * **Configurator ROMs**: All platform ROMs, each embedding the combined firmware
 
-### Firmware Only (RP2040)
+### Firmware Only (Single Board)
+
+> [!IMPORTANT]
+> `PICO_BOARD` defaults to `pico9918pro`, so a bare `cmake ..` builds **RP2350 (PRO)** firmware. For the RP2040 board you must pass `-DPICO_BOARD=pico9918`, otherwise the image you flash will not run.
 
 ```bash
 mkdir build && cd build
+
+# PICO9918 PRO (RP2350) - the default
 cmake ..
+cmake --build . --target firmware
+
+# PICO9918 (RP2040)
+cmake .. -DPICO_BOARD=pico9918
 cmake --build . --target firmware
 ```
 
-Output: `build/dist/pico9918-vga-build-<version>.uf2`
+Output: `build/dist/pico9918pro-v<version>.uf2` or `build/dist/pico9918-v<version>.uf2`
 
 ### Firmware Configuration Options
 
@@ -126,22 +134,20 @@ Configure output mode and features with `-D` flags:
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `PICO9918_SCART_RGBS` | OFF | Enable SCART RGBs output instead of VGA |
-| `PICO9918_SCART_PAL` | OFF | Use PAL 576i timing instead of NTSC 480i |
+| `PICO9918_ENABLE_SCART` | ON | Runtime SCART dongle autodetect. VGA is always supported; with a dongle present the output switches to RGBs and the PAL/NTSC timing comes from the saved configuration. `OFF` produces a VGA-only image with no detection code, suffixed `-vgaonly` |
+| `PICO9918_TEXT80_8BPP` | ON (RP2350) / OFF (RP2040) | 8bpp 80-column text, which buys tile palette select, ECM and the bitmap layer in T80 |
+| `PICO9918_COLD_IN_FLASH` | ON | Keep boot-only code resident in flash rather than copying it to RAM |
 | `PICO9918_NO_SPLASH` | OFF | Disable splash screen on startup |
 | `PICO9918_DIAG` | OFF | Enable diagnostic overlays by default |
 
 #### Examples
 
 ```bash
-# VGA output (default)
+# VGA and SCART, dongle detected at boot (default)
 cmake ..
 
-# SCART RGBs NTSC output
-cmake .. -DPICO9918_SCART_RGBS=ON
-
-# SCART RGBs PAL output
-cmake .. -DPICO9918_SCART_RGBS=ON -DPICO9918_SCART_PAL=ON
+# VGA only, no SCART detection code
+cmake .. -DPICO9918_ENABLE_SCART=OFF
 
 # Diagnostic build with no splash
 cmake .. -DPICO9918_DIAG=ON -DPICO9918_NO_SPLASH=ON
@@ -175,9 +181,18 @@ cmake --build . --target coleco            # ColecoVision
 cmake --build . --target msx_asc16         # MSX ASCII16
 cmake --build . --target msx_konami        # MSX Konami
 cmake --build . --target nabu              # NABU
-cmake --build . --target creativision      # CreatiVision
-cmake --build . --target nabu_mame_package # NABU MAME (.npz)
+cmake --build . --target sg1000            # SG-1000 / SC-3000
+cmake --build . --target creativision      # CreatiVision (see note below)
+
+# "lite" variants are settings-only ROMs, built with -DNO_UPGRADE=1
+cmake --build . --target ti99_lite
+cmake --build . --target coleco_lite
+cmake --build . --target msx_asc16_lite
+cmake --build . --target msx_konami_lite
 ```
+
+> [!NOTE]
+> `creativision` is deliberately left out of the `configurator_all` master target: the ROM overflows its 16KB limit and `gasm80` rejects it, so including it would fail every build. Build it on its own if you need it.
 
 ### Using Pre-installed Tools (Optional)
 
@@ -209,8 +224,7 @@ Set build options in `.vscode/settings.json`:
 ```json
 {
   "cmake.configureArgs": [
-    "-DPICO9918_SCART_RGBS=OFF",
-    "-DPICO9918_SCART_PAL=OFF",
+    "-DPICO9918_ENABLE_SCART=ON",
     "-DPICO9918_NO_SPLASH=OFF",
     "-DPICO9918_DIAG=OFF"
   ]
@@ -245,10 +259,10 @@ cmake --build . --target combined --parallel 8
 ```
 build/
 ├── dist/                                      # Final artifacts
-│   ├── pico9918-vga-<version>.uf2             # Combined RP2040+RP2350 firmware
-│   ├── pico9918_<version>_ti99_8.bin          # TI-99/4A ROM
-│   ├── pico9918_<version>_cv.rom              # ColecoVision ROM
-│   ├── pico9918_<version>_msx_asc16.rom       # MSX ROM
+│   ├── pico9918-v<version>.uf2                # Combined RP2040+RP2350 firmware
+│   ├── pico9918conf-v<version>_ti99_8.bin          # TI-99/4A ROM
+│   ├── pico9918conf-v<version>_cv.rom              # ColecoVision ROM
+│   ├── pico9918conf-v<version>_msx_asc16.rom       # MSX ROM
 │   └── ...                                    # Other platform ROMs
 ├── pico9918/dist/                             # RP2040-only firmware
 ├── pico9918pro/dist/                          # RP2350-only firmware
@@ -260,7 +274,7 @@ build/
 ```
 build/
 ├── dist/                                      # Final artifacts
-│   └── pico9918-vga-build-<version>.uf2       # RP2040 firmware
+│   └── pico9918pro-v<version>.uf2             # Single-board firmware
 └── src/                                       # Build intermediates
 ```
 

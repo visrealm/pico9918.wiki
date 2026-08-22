@@ -27,7 +27,7 @@ The model number encodes key characteristics:
 
 | Chip | Output | Input | Timing | GFX II | DRAM | GROMCLK | CPUCLK | Notes |
 |------|-------------|-------------|--------|--------|------|---------|--------|-------|
-| <a id="TMS9918"></a>TMS9918 | Composite | Composite | 60 Hz NTSC | No | 8x 4164 | Pin 37 | Pin 38 | Original. Only used in TI-99/4 |
+| <a id="TMS9918"></a>TMS9918 | Composite | Composite | 60 Hz NTSC | No | 8x 4164 | Pin 37 | Pin 38 | Original part, no Graphics II |
 | <a id="TMS9918A"></a>TMS9918A | Composite | Composite | 60 Hz NTSC | Yes | 8x 4164 | Pin 37 | Pin 38 | Most common variant |
 | <a id="TMS9928A"></a>TMS9928A | Y/R-Y/B-Y | - | 60 Hz NTSC | Yes | 8x 4164 | Pin 37 | - | Component output, NTSC timing |
 | <a id="TMS9929A"></a>TMS9929A | Y/R-Y/B-Y | - | 50 Hz PAL | Yes | 8x 4164 | Pin 37 | - | Component output, PAL timing |
@@ -69,16 +69,18 @@ The PICO9918 replaces all variants in this family. See [[Supported Devices]] for
 
 From firmware v1.1.1, the PICO9918 can be configured to match the GROMCLK / CPUCLK pin behaviour of the specific TMS9918 family variant it is replacing. This is set via the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html) only — it is deliberately not exposed in the ROM-based configurator, so it cannot be accidentally changed from inside a working system. Set the device mode over USB **before installing** the PICO9918, then use the native configurator on the target machine for day-to-day settings.
 
+![Which PICO9918 device mode to set is decided entirely by which of pins 37 and 38 the original VDP drove. The TMS9918 and TMS9918A drove GROMCLK on pin 37 and CPUCLK on pin 38, which is the default mode. The TMS9928A and TMS9929A drove only GROMCLK on pin 37, so TMS992xA mode holds pin 38 low. The TMS9118 drove only CPUCLK, on pin 38, so TMS9118 mode holds pin 37 low. The TMS9128 and TMS9129 drove CPUCLK on pin 37 instead of pin 38, so TMS912x mode moves the clock to the other pin - leaving those machines on the default mode puts GROMCLK where CPUCLK should be and the machine will not boot.](images/pico9918-device-mode-selector.svg)
+
 | Device | Pin 37 | Pin 38 | Notes |
 |---|---|---|---|
-| **TMS9918A** | GROMCLK (~447 kHz) | CPUCLK (~3.58 MHz) | Default.  |
-| **TMS992xA** | GROMCLK (~447 kHz) | pulled low | CPUCLK output disabled. |
-| **TMS9118** | pulled low | CPUCLK (~3.58 MHz) | GROMCLK output disabled.  |
+| **TMS9918A** | GROMCLK (~447 kHz) | CPUCLK (~3.58 MHz) | Default |
+| **TMS992xA** | GROMCLK (~447 kHz) | pulled low | CPUCLK output disabled |
+| **TMS9118** | pulled low | CPUCLK (~3.58 MHz) | GROMCLK output disabled |
 | **TMS912x** | CPUCLK (~3.58 MHz) | pulled low | CPUCLK on pin 37 |
 
-To pick the right mode, find your original VDP in the [Chip Variants](#chip-variants) table above and match the GROMCLK / CPUCLK columns to the rows here.
+Find your original VDP in the left column. The mode you need is the one that reproduces the clocks it drove, on the pins it drove them on — see [Chip Variants](#chip-variants) above if your part is not listed.
 
-If you need to fully disconnect either signal (e.g. when another source on the board drives the same net), use the [CPU and GRM jumpers](https://github.com/visrealm/pico9918/wiki/Hardware-Setup#cpu-and-grm-jumpers) instead of — or in addition to — the device mode setting.
+If you need to fully disconnect either signal (e.g. when another source on the board drives the same net), use the [CPU and GRM jumpers](Hardware-Setup#cpu-and-grm-jumpers) instead of — or in addition to — the device mode setting.
 
 ## External Links
 

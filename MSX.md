@@ -24,7 +24,8 @@ Other MSX1 computers using a TMS9918A or TMS9928A in a standard 40-pin DIP socke
 
 ## Installation
 
-**Important:** Check your device's existing VDP model. You may need to apply [device type configuration](TMS9918-Family#device-mode-configuration) prior to installation.
+> [!IMPORTANT]
+> Check which VDP your machine actually has before you start. MSX1 machines shipped with the TMS9918A, TMS9928A, TMS9118 and TMS9129, and the last two put their clock outputs on different pins — so they need a matching [device mode](TMS9918-Family#device-mode-configuration) applied over USB *before* the PICO9918 is fitted.
 
 1. Power off and open the MSX computer
 2. Locate the TMS9918A/TMS9928A VDP (40-pin DIP package)
@@ -33,7 +34,8 @@ Other MSX1 computers using a TMS9918A or TMS9928A in a standard 40-pin DIP socke
 5. Connect the VGA dongle, [[Digital AV Dongle]], or SCART cable
 6. Close the computer and power on
 
-> **Note:** Some MSX computers have the VDP soldered directly to the board rather than socketed. In these cases, a socket must be soldered in place first.
+> [!WARNING]
+> Some MSX computers have the VDP soldered directly to the board rather than socketed — the [[Casio MX-10]] is one. On those machines a 40-pin DIP has to be desoldered and a socket fitted first.
 
 ## Configurator
 
@@ -54,3 +56,11 @@ Both provide the same functionality. Pre-built ROMs for both mappers are availab
 ## MSX2 Note
 
 The PICO9918 replaces the MSX1 VDP only. MSX2 and later systems use the V9938/V9958 which have a different (and incompatible) pinout. The **MDE1 pin** on the PICO9918 v1.x is reserved for future V9938 support - see [MDE1 Pin](Hardware-Setup#mde1-pin).
+
+## Related
+
+* [[Casio MX-10]] — soldered TMS9118, needs TMS9118 device mode
+* [[Spectravideo SVI-728]] — TMS9129, needs TMS912x device mode
+* [Device mode configuration](TMS9918-Family#device-mode-configuration) — matching the clock pins of the VDP you are replacing
+* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
+* [[Configurator]] — the ASCII16 and Konami ROMs and the web configurator

@@ -10,16 +10,22 @@ Pre-built firmware is available from the [Releases](https://github.com/visrealm/
 
 Firmware filenames follow the pattern:
 ```
-pico9918-[vga|rgbs-ntsc480i|rgbs-pal576i]-v1.1.1.uf2
+pico9918[pro][-vgaonly]-v<major>-<minor>-<patch>.uf2
 ```
 
-The **combined** UF2 file (`pico9918-vga-<version>.uf2`) works on both RP2040 (PICO9918) and RP2350 (PICO9918 PRO) hardware - this is the recommended download for most users.
+Version numbers are hyphenated, not dotted — v1.3.0 appears as `v1-3-0`.
+
+The **combined** UF2 (`pico9918-v1-3-0.uf2`) works on both RP2040 (PICO9918) and RP2350 (PICO9918 PRO) hardware, and is the recommended download for most users. A `pico9918pro-` prefix marks an RP2350-only build.
+
+> [!NOTE]
+> One firmware image covers every output. VGA, HDMI and SCART all come from the same file — the dongle is detected at boot and the SCART field rate comes from your saved configuration, so there is no separate SCART download. The `-vgaonly` suffix marks a build compiled without SCART detection, which is a build option rather than a release download.
 
 If you want to build the firmware yourself, see [[Building from Source]].
 
 ## Installing Firmware
 
-> **Note:** For PICO9918 version 1.2 and old, it's recommended to remove the PICO9918 from your device before connecting USB. For v1.3 and newer hardware (including PRO), that isn't necessary. The newer devices can be updated in place as long as the host system is powered off.
+> [!CAUTION]
+> On PICO9918 v1.2 and older, remove the board from your device before connecting USB. On v1.3 and newer hardware (including PRO) that isn't necessary — those can be updated in place, as long as the host system is powered off.
 
 1. Hold the **BOOT** (BOOTSEL) button while plugging the Pico into a PC via USB
 2. A new USB drive will appear with the volume label **RPI-RP2** (RP2040) or **RP2350** (PICO9918 PRO)
@@ -31,7 +37,11 @@ The same process is used for:
 * Firmware updates
 * Applying configuration files from the [Web-based Configurator](Configurator#web-based-configurator)
 
-> **Note:** Your configuration is stored at the top of flash memory (address 0x1FF000) and is preserved across firmware updates.
+> [!NOTE]
+> Your configuration lives in its own sector at the top of flash (offset `0x1FF000`), with a second sector below it for a pending display change, so it survives a firmware update. Two things will still reset it: moving the flash to a different Pico model, and any stored value that falls outside its valid range. Settings introduced *after* the firmware you are upgrading from are also written fresh at their defaults rather than carried over.
+
+> [!TIP]
+> Nothing you can flash here is unrecoverable. The firmware only ever writes the first 256 KB of flash, so holding **BOOT** and dropping a release UF2 on the drive always gets you back to a working board — including after a bad configuration or an interrupted ROM update.
 
 ## Video Output Modes
 
@@ -53,14 +63,14 @@ HDMI output is provided via the optional [[Digital AV Dongle]], which connects t
 
 ### SCART RGBs
 
-Two SCART output modes are available as compile-time options:
+SCART RGBs output comes from the [[SCART AV Dongle]]. The firmware detects the dongle at boot — it bridges the hsync and vsync pins — and switches the output to RGBs. Which field rate you get is a saved setting, not a compile-time choice.
 
-| Mode | Resolution | Field Rate | Build Flag |
-|------|-----------|------------|------------|
-| NTSC | 720x480i | 60 Hz | `-DPICO9918_SCART_RGBS=ON` |
-| PAL | 720x576i | 50 Hz | `-DPICO9918_SCART_RGBS=ON -DPICO9918_SCART_PAL=ON` |
+| Mode | Resolution | Field Rate | Setting |
+|------|-----------|------------|---------|
+| PAL | 720x576i | 50 Hz | SCART mode = PAL (default) |
+| NTSC | 720x480i | 60 Hz | SCART mode = NTSC |
 
-SCART modes use 1x vertical scaling (no line doubling) and interlaced output. See [[SCART Output Reference]] for detailed timing and voltage specifications.
+Set it under **Output** in the [[Configurator]], along with the display driver (Auto / VGA / SCART) if you need to override detection. SCART modes use 1x vertical scaling (no line doubling) and interlaced output, and they run on their own clock presets — 270 / 324 MHz rather than the VGA 252 / 302.4 / 352 MHz. See [[SCART Output Reference]] for detailed timing and voltage specifications.
 
 ## TMS9918A Emulation
 
@@ -122,7 +132,7 @@ The firmware supports persistent configuration stored in flash. Options include:
 |--------|-------|-------------|
 | Clock preset | 0-2 | 252 MHz (default), 302.4 MHz, 352 MHz |
 | CRT scanlines | 0-1 | Simulated CRT scanline effect |
-| Scanline sprite limit | 0-3 | No limit, 8, 16, or 32 sprites per scanline |
+| Scanline sprite limit | 0-3 | 4, 8, 16 or 32 sprites per scanline |
 | Default palette | 16 x 12-bit RGB | TMS9918A, V9938, Greyscale, Sepia, or custom |
 | Diagnostic overlays | 5 flags | Master enable + 4 individual overlay flags |
 
@@ -138,7 +148,8 @@ Configuration is stored at flash address `0x1FF000` (top 4KB of 2MB flash) and s
 | 1 | 302.4 MHz | 1512 MHz / 5 | 1.20V | Higher performance |
 | 2 | 352 MHz | 1056 MHz / 3 | 1.30V | Maximum speed |
 
-When a new clock preset is selected, the firmware runs a **10-second stability test** (600 frames). If the system fails to boot at a higher preset, it automatically falls back to the last known good preset.
+> [!WARNING]
+> A change to the clock preset, display driver, VGA mode or SCART mode does not take effect until the next power cycle, and it **reverts by itself on the power cycle after that** unless you confirm it in the configurator. The screen shows `POWER CYCLE TO TEST NEW CONFIGURATION`, then `OPEN CONFIGURATOR TO CONFIRM NEW SETTINGS`. So if a new setting leaves you with no picture, power-cycle twice and the previous setting comes back.
 
 ## Build Status
 

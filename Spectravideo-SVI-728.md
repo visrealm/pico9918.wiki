@@ -8,7 +8,8 @@ The SVI-728 was released by Spectravideo in 1985 as their first MSX-compatible c
 
 ## Installation
 
-**Important:** The SVI-728 uses a **TMS9129** VDP. The PICO9918 must be configured for TMS9129 device mode **before** installation, otherwise the CPUCLK signal on pin 37 will not be driven correctly and the machine will not boot. Use the [web configurator](https://pico9918.visrealm.com/configurator/) to apply the [device mode setting](TMS9918-Family#device-mode-configuration) before fitting the PICO9918.
+> [!WARNING]
+> The SVI-728 uses a **TMS9129** VDP, so the PICO9918 must be set to **TMS912x** device mode **before** it is fitted. The TMS9129 carries CPUCLK on pin 37 rather than pin 38; in the default mode that pin is driven as GROMCLK instead and the machine will not boot. Apply the [device mode setting](TMS9918-Family#device-mode-configuration) over USB with the [web configurator](https://visrealm.github.io/pico9918/config/index.html) first — it cannot be changed from a machine that will not start.
 
 1. Configure the PICO9918 for **TMS9129** device mode using the web configurator
 2. Power off and open the SVI-728
@@ -27,3 +28,10 @@ As an MSX computer, the SVI-728 has **full configurator** support using the MSX 
 * The SVI-728 uses PAL video timing with a TMS9129 VDP
 * The TMS9129 provides CPUCLK on pin 37 (not pin 38 as on the TMS9918A) — this is why the device mode must be set correctly before installation
 * See [MSX Technical Notes](MSX#technical-notes) for general MSX VDP technical details
+
+## Related
+
+* [[MSX]] — shared MSX installation and configurator notes
+* [TMS9129](TMS9918-Family#TMS9129) — the variant this machine uses
+* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
+* [[Configurator]] — the MSX ROMs and the web configurator

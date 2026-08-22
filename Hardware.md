@@ -10,7 +10,7 @@ The latest version, powered by the more powerful RP2350 (RP2354A with integrated
 
 ![PICO9918 PRO v2.0](images/pico9918pro_800_1.jpg)
 
-This is the version currently available pre-assembled from [Tindie](https://www.tindie.com/search/?q=PICO9918) and [ArcadeShopper](https://www.arcadeshopper.com/wp/store/#!/~/search/keyword=*PICO9918*).
+This is the version currently available pre-assembled from [Lectronz](https://lectronz.com/stores/visrealm), [Tindie](https://www.tindie.com/search/?q=PICO9918) and [ArcadeShopper](https://www.arcadeshopper.com/wp/store/#!/~/search/keyword=*PICO9918*).
 
 ### v1.x (RP2040 Integrated)
 
@@ -26,7 +26,8 @@ v0.3 is relatively cheap and easy to build. This version uses an external Pi Pic
 
 The [v0.3 board is also available as a PCBWay Project](https://www.pcbway.com/project/shareproject/PICO9918_Drop_in_replacement_for_the_classic_TMS9918A_family_of_VDPs_fc11359a.html).
 
-> **Note:** Due to GROMCLK and CPUCLK using GPIO23 and GPIO29, a genuine Raspberry Pi Pico can't be used with v0.3. It is designed for the DWEII? RP2040 USB-C module which exposes these additional GPIOs.
+> [!NOTE]
+> Because GROMCLK and CPUCLK use GPIO23 and GPIO29, a genuine Raspberry Pi Pico can't be used with v0.3. It is designed for the DWEII RP2040 USB-C module, which exposes those additional GPIOs.
 
 ---
 

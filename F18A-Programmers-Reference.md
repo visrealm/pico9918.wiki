@@ -48,7 +48,7 @@ When F18A mode is active, the GPU can access a 16-bit address space. The followi
 | `0x7002`-`0x7FFF` | ~4 KB | GRAM3 **(PICO9918)** |
 | `0x8000`-`0x801F` | 32 B | Reserved. `0x8000`-`0x8008` is the [GPU DMA](#gpu-dma) command block; the whole page is write-protected to detect the trigger |
 | `0x8020`-`0xAFFF` | ~12 KB | GRAM3 continued **(PICO9918)** |
-| `0xB000`-`0xB00F` | 16 B | Status registers S0-S15 (readable and writable by the GPU) |
+| `0xB000`-`0xB00F` | 16 B | Status registers S0-S15, readable and writable by the GPU **(PICO9918)** |
 | `0xB010`-`0xFFFD` | ~20 KB | GRAM4 **(PICO9918)** |
 | `0xFFFE`-`0xFFFF` | 2 B | GPU workspace register R0 - **not free** |
 
@@ -119,7 +119,7 @@ All 64 registers at a glance. Registers marked *unused* are decoded but ignored:
 | 27 | `0x1B` | [Tile 1 Horizontal Scroll](#register-27-0x1b---tile-1-horizontal-scroll) | `0x00` | |
 | 28 | `0x1C` | [Tile 1 Vertical Scroll](#register-28-0x1c---tile-1-vertical-scroll) | `0x00` | |
 | 29 | `0x1D` | [Page Size and Pattern Offset](#register-29-0x1d---page-size-and-pattern-offset-control) | `0x00` | |
-| 30 | `0x1E` | [Max Sprites Per Scanline](#register-30-0x1e---maximum-scanline-sprites) | 32 | Power-on value comes from the [[Configurator]] sprites-per-scanline option (4, 8, 16 or 32) |
+| 30 | `0x1E` | [Max Sprites Per Scanline](#register-30-0x1e---maximum-scanline-sprites) | 4 | Power-on value comes from the [[Configurator]] sprites-per-scanline option (4, 8, 16 or 32; 4 by default) |
 | 31 | `0x1F` | [Bitmap Layer Control](#register-31-0x1f---bitmap-layer-control) | `0x00` | |
 | 32 | `0x20` | [Bitmap Layer base address](#register-32-0x20---bitmap-layer-base-address-msb) | `0x00` | |
 | 33 | `0x21` | [Bitmap Layer X position](#register-33-0x21---bitmap-layer-x-position) | `0x00` | |
@@ -140,9 +140,9 @@ All 64 registers at a glance. Registers marked *unused* are decoded but ignored:
 | 58 | `0x3A` | [Configuration Option Index](#register-58-0x3a---configuration-option-index-pico9918) | `0x00` | **(PICO9918)** |
 | 59 | `0x3B` | [Configuration Option Value](#register-59-0x3b---configuration-option-value-pico9918) | `0x00` | **(PICO9918)** |
 | 60-62 | `0x3C`-`0x3E` | *unused* | - | |
-| 63 | `0x3F` | [Firmware Update Control](#register-63-0x3f---firmware-update-control-pico9918) | `0x00` | **(PICO9918)** |
+| 63 | `0x3F` | [Flash Operation Control](#register-63-0x3f---flash-operation-control-pico9918) | `0x00` | **(PICO9918)** |
 
-VDP registers cannot be read back through the host interface. The GPU can read and write all of them at `0x6000`-`0x603F`.
+The GPU can read and write all of them at `0x6000`-`0x603F`. From the host side, an F18A can read a register back through S15: set a *read* address of `0xrr00` and then read S15, which returns register `rr`. **On the PICO9918 that path does not exist** - S15 mirrors the R15 select value instead, so host code that recovers VDP state this way will not work. See [Differences from the F18A](#differences-from-the-f18a).
 
 ## Standard Registers (R00-R07)
 
@@ -492,9 +492,12 @@ It only bites at ECM2 and ECM3, since ECM0 and ECM1 use a single plane. Tiles an
 
 ### Register 30 (0x1E) - Maximum Scanline Sprites
 
-Maximum number of sprites rendered per scanline. The power-on value comes from the [[Configurator]]'s sprites-per-scanline option (4, 8, 16 or 32; 32 by default), and unlocking sets it to 31. Writing 0 sets it to 31.
+Maximum number of sprites rendered per scanline. The power-on value comes from the [[Configurator]]'s sprites-per-scanline option (4, 8, 16 or 32), which defaults to **4**. This register controls what is *displayed*; what gets *reported* in S0 is selected separately by R50 bit 3.
 
-Values of 31 or more mean "no limit", since only 32 sprites exist. This register controls what is *displayed*; what gets *reported* in S0 is selected separately by R50 bit 3.
+> [!NOTE]
+> Completing the unlock sequence overwrites R30 with 31, so set it **after** unlocking, not before. Writing 0 also sets it to 31 - where an F18A restores the value selected by its jumper.
+
+On an F18A, 31 is an explicit "no limit" sentinel and all 32 sprites draw. The PICO9918 has no sentinel: at R30 = 31 the 32nd sprite is dropped. Values of 1 to 4 also do not reduce the count below 4.
 
 ### Register 31 (0x1F) - Bitmap Layer Control
 
@@ -619,7 +622,7 @@ Low byte of the GPU program start address. **Writing this register triggers GPU 
 |-----|-------------|
 | 0 | 0 = load the PC from R54/R55 without running, 1 = trigger execution |
 
-The register also carries the GPU's run state: it reads as 1 while the GPU is running and 0 when it stops. Only the GPU can see that, by reading its own memory-mapped copy at `0x6038`; a GPU program can also stop itself by clearing bit 0 there. The host has no register read path, so from the host side the run state comes from S2 bit 7.
+The register also carries the GPU's run state: it reads as 1 while the GPU is running and 0 when it stops. A GPU program sees that by reading its own memory-mapped copy at `0x6038`, and can stop itself by clearing bit 0 there. From the host side, use S2 bit 7 - on an F18A you could also read R56 back through S15, but the PICO9918 does not implement that path.
 
 ### Register 57 (0x39) - F18A Unlock
 
@@ -633,17 +636,19 @@ Selects which configuration option to read/write via R59. Writing this register 
 
 Writes the specified value to the configuration option selected by R58. Only writable for option indices >= 8 (read-only hardware info options cannot be changed). The written value is also mirrored in status register 12.
 
-### Register 63 (0x3F) - Firmware Update Control (PICO9918)
+### Register 63 (0x3F) - Flash Operation Control (PICO9918)
 
-![Register 63 Firmware Update Control bit layout: bit 7 execute firmware update operation, bit 6 operation type where 0 is verify and 1 is write, bits 5 to 0 address for 256-byte page access.](images/pico9918-bits-r63-firmware-update-control.svg)
+![Register 63 flash operation control bit layout: bit 7 direction where 0 is read and 1 is write, bit 6 target where 0 is program data storage and 1 is firmware, bits 5 to 0 the VRAM page holding the block.](images/pico9918-bits-r63-firmware-update-control.svg)
 
 | Bit | Description |
 |-----|-------------|
-| 7 | Execute firmware update operation |
-| 6 | Operation type (0 = verify, 1 = write) |
-| 5-0 | Address for 256-byte page access |
+| 7 | Direction (0 = read, 1 = write) |
+| 6 | Target (0 = program data storage, 1 = firmware) |
+| 5-0 | VRAM page holding the block, on 256-byte boundaries |
 
-Used by the [[Configurator]] for firmware updates via the VDP interface. Reads one UF2 frame (512 bytes). Will not execute if the GPU is currently running (sets error status in SR02).
+Writing this register is itself the trigger - there is no separate execute bit. Bit 6 selects which of two facilities you are driving: the [[Configurator]]'s firmware update path, or the 1024-block program data store (see [[PICO9918 Programmers Reference]]). The staged firmware block is a 292-byte structure - a 32-byte header, a 256-byte payload and an end marker - not a 512-byte UF2 frame.
+
+It will not execute while the GPU is running; that sets error code 5 (Busy) in S2.
 
 ## Reading Status Registers
 
@@ -766,6 +771,9 @@ See [Reading Status Registers](#reading-status-registers) for how to select and 
 
 A GPU program reports progress to the host by writing bits 6-0. The status registers are memory-mapped for the GPU at `0xB000`-`0xB00F`, so S2 is the byte at `0xB002`. Preserve bit 7 when writing it, since that is the run flag the host polls:
 
+> [!WARNING]
+> **Address `0xB000` is not interchangeable between the two devices.** An F18A decodes the whole `0xB000` page on its top nibble alone and treats any write there as "set the 7 user status bits in S2". The PICO9918 maps the sixteen status registers individually, so `0xB000` is S0 - and a write there clobbers the interrupt, collision and 5th-sprite flags the host is polling. Port F18A GPU code to the exact address `0xB002`, and read-modify-write it as shown rather than storing a whole byte.
+
 ```
        MOVB @>B002,R1        ; current S2
        ANDI R1,>8000         ; keep the running flag
@@ -775,18 +783,18 @@ A GPU program reports progress to the host by writing bits 6-0. The status regis
 
 **During firmware operations (PICO9918):**
 
-![Status register 2 bit layout during firmware operations: bit 7 operation running, bits 6 and 5 retry count, bits 4 to 2 error code, bits 1 and 0 operation status](images/pico9918-bits-s02-flash-status.svg)
+![Status register 2 bit layout during firmware operations: bit 7 operation running, bits 6 and 5 unused, bits 4 to 2 error code, bits 1 and 0 operation status](images/pico9918-bits-s02-flash-status.svg)
 
 | Bit | Description |
 |-----|-------------|
 | 7 | Operation running |
-| 6-5 | Retry count |
-| 4-2 | Error code: 0=OK, 1=Header, 2=Sequence, 3=Size, 4=Verify, 5=Busy |
+| 6-5 | Unused - always reads 0 |
+| 4-2 | Error code: 0=OK, 1=Header, 2=Sequence, 3=Size, 4=Verify, 5=Busy, 6=Full |
 | 1-0 | Status: 0=Idle, 1=Validating, 2=Erasing, 3=Writing |
 
 ### Status Register 3 - Current Scanline
 
-Current scanline, counting from 0 at the first active display line. The counter keeps running through the bottom border and the vertical blanking interval, wrapping at 256; through the top border it holds the value it last reached. It does not return to 0 outside the active area.
+Current scanline, counting from 0 at the first active display line. It keeps counting through the bottom border. On the PICO9918 it is then **parked at 255** for the whole of vertical blanking and the top border, rather than continuing to count and wrap. It does not return to 0 until the next active line.
 
 The same value is available to the GPU at `0x7000`, and it is what R19 compares against.
 
@@ -812,10 +820,14 @@ Elapsed whole seconds, 0-65535. S10 is the low byte, S11 the high byte.
 |-----|------|-----------------|
 | 6 | CNT_RST | Restart the elapsed time from zero |
 | 5 | CNT_SNAP | Capture the current time without stopping the timer |
-| 4 | CNT_START | Leave the timer running |
+| 4 | CNT_START | Start the timer (F18A). See the caution below |
+
+> [!CAUTION]
+> **The start/stop control does not behave as documented on either device, and the two differ.**
+> On an F18A the counter is frozen until CNT_START is set, and it resets to stopped - so a bare `0x40` (CNT_RST alone) never starts counting and every reading comes back zero. The natural fix, `0x50` (CNT_RST + CNT_START), is the write the PICO9918 mishandles: it resets the origin and then immediately discards it, and clearing bit 4 does not stop the timer either. Until this is resolved, treat the elapsed time as usable only on the PICO9918, and only via CNT_RST followed by CNT_SNAP as shown below.
 
 ```
-; Reset the elapsed time
+; Reset the elapsed time (PICO9918)
 write 0x40 to register 15      ; CNT_RST
 
 ; ... work to be measured ...
@@ -1209,7 +1221,10 @@ In ECM1-3 the color table entry for a tile becomes an attribute byte:
 | 4 | TRANS | Treat color index 0 as transparent |
 | 3-0 | PS | Palette select (see Enhanced Color Modes) |
 
-In ECM0 this byte keeps its standard meaning of a foreground / background color pair, so none of these flags are available. ECM0 tiles can still gain priority as a whole layer through T2_PRI.
+In ECM0 this byte keeps its standard meaning of a foreground / background color pair, so none of these flags are available.
+
+> [!CAUTION]
+> **On the PICO9918, T2_PRI has no effect in ECM0.** An F18A gives the whole T2 layer priority over sprites when R50 bit 0 is clear, in ECM0 as in any other mode. The PICO9918 only applies it in ECM1-3, so in ECM0 - including the text modes - T2 always loses to sprites. This triggers on the power-on value of R50 with no bitmap layer involved, so it is easy to hit by accident.
 
 ### Resolution Order
 
@@ -1255,10 +1270,10 @@ The only way to show T1 in front is to leave a hole: T1 is visible exactly where
 * **The bitmap layer is never drawn above sprites.** BML_PRI positions the bitmap layer against tile layer 1 only. Because a bitmap pixel carries no priority flag, a sprite wins over the bitmap layer even where BML_PRI is set and the tile beneath it had priority.
 * **Tile layer 2 covers the bitmap layer, priority or not.** The bitmap layer is resolved against T1, and T2 is applied afterwards, so an opaque T2 pixel hides a bitmap pixel even with BML_PRI set. BML_PRI is not a way to put the bitmap layer on top of everything - it only chooses which side of T1 it sits on.
 * **Transparent pixels forfeit priority.** A transparent tile pixel has nothing to prioritize, so sprites, the bitmap layer and the backdrop show through it regardless of the PRI bit.
-* **T2_PRI is active low.** Clearing R50 bit 0 places T2 above sprites unconditionally; setting it makes T2 obey the per-tile PRI bit in the same way as T1.
+* **T2_PRI is active low.** Clearing R50 bit 0 places T2 above sprites unconditionally; setting it makes T2 obey the per-tile PRI bit in the same way as T1. On the PICO9918 this only works in ECM1-3 - see the caution under [Tile Attribute Byte](#tile-attribute-byte-ecm1-3).
 * **A non-priority bitmap layer still shows through transparent tiles.** With BML_PRI clear the bitmap layer sits below tile layer 1, but it remains visible wherever the tile pixels above it are transparent.
 * **Sprite to sprite priority** is unchanged from the TMS9918A: the lowest numbered sprite in the attribute table wins.
-* **The backdrop is not a layer you can hide.** R07's low nibble is the only thing behind everything else, and it also fills the border outside the active display.
+* **The backdrop is not a layer you can hide.** It sits behind everything else and also fills the border outside the active display. Its colour is a 6-bit palette address, not just R07's low nibble: the top two bits come from **tile layer 1's** palette select (R24 bits 1-0), so changing T1's palette also changes the border.
 
 ## Palette RAM
 
@@ -1380,7 +1395,7 @@ The GPU can be set to automatically trigger on each scanline or frame:
 
 ### GPU Status
 
-* **From the host:** S2 bit 7 is set while the GPU is executing. This is the only way the host can see the run state, since VDP registers cannot be read back.
+* **From the host:** S2 bit 7 is set while the GPU is executing. On the PICO9918 this is the only host-side route, because the F18A's S15 register read-back is not implemented.
 * **From a GPU program:** bit 0 of the memory-mapped R56 at `>6038`, which is also how a program stops itself.
 
 The GPU reports arbitrary progress to the host through the low 7 bits of S2 — see [Status Register 2](#status-register-2---gpu--flash-status).
@@ -1526,8 +1541,8 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 
 **Registers and control**
 
-* Writes to registers above R7 are ignored while locked, rather than being masked down onto R0-R7. Register 57 is still always writable so that unlocking works. See the note under [Unlock Sequence](#unlock-sequence).
-* Writing register 57 again while unlocked does not re-lock the VDP. Use R50 bit 7.
+* Writes to registers above R7 are always ignored while locked. An F18A's locked behaviour depends on R00 bit 1 (M4): with M4 set it also ignores them, but with M4 clear it masks the register number down onto R0-R7. Register 57 is still always writable here so that unlocking works. See the note under [Unlock Sequence](#unlock-sequence).
+* Writing register 57 again while unlocked does not re-lock the VDP; use R50 bit 7. On an F18A **any** R57 write whose top six bits are not the unlock pattern re-locks immediately.
 * R50 bit 6 combined with the reset bit (`0xC0`) also restores palette 0 from the configured startup palette.
 * R58, R59 and R63 expose configuration and firmware update, which do not exist on an F18A.
 
@@ -1539,3 +1554,20 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 * `0xA000` is ordinary RAM. An F18A decodes the whole `0xA000`-`0xAFFF` page as its version number, major in bits 7-4 and minor in bits 3-0, so a GPU program that identifies its host by reading `0xA000` gets back whatever it last wrote there. Read [S14](#status-register-14---version) from the host side instead, or [S1](#status-register-1---f18a-identification) to detect the device at all.
 * The DMA command block is not mirrored. An F18A decodes the DMA registers as `8xx0` to `8xx8` throughout `0x8000`-`0x8FFF`, so `0x8F00` and `0x8010` serve as well as `0x8000`. Here only `0x8000`-`0x8008` is the command block; the rest of the write-protected `0x8000`-`0x801F` page traps but does nothing, and `0x8020` upward is ordinary RAM where a DMA write never starts a transfer.
 * A DMA transfer runs when the GPU core is re-entered after the trigger write, not as part of that instruction. The normal write-then-poll sequence behaves identically, but the trigger is cleared with a 16-bit store, so `0x8009` is zeroed along with `0x8008`. Do not keep anything at `0x8009`.
+
+**Status and timing**
+
+* **S15 is not a register read-back port.** On an F18A, setting a read address of `0xrr00` latches register `rr` into S15, giving the host its only way to read a VDP register. Here S15 mirrors the R15 select value instead.
+* **The GPU's `0xB000` page is decoded differently.** An F18A treats a write anywhere in `0xB000`-`0xBFFF` as setting the 7 user status bits of S2. Here the sixteen status registers are mapped individually, so `0xB000` is S0 and writing it destroys the host's interrupt and collision flags.
+* **The elapsed-time counter cannot be started or stopped.** R15 bit 4 (CNT_START) does not work - see the caution under [Status Registers 8-9](#status-registers-8-9---millisecond-counter). The counter also samples only on an R15 write, so a 16-bit pair can straddle a carry.
+* **The horizontal interrupt only fires inside the active display.** An F18A compares R19 against a scanline counter that keeps running through the borders, so a line number past the last displayed row still triggers. Here the comparison is made only while rendering active lines.
+* **S3 is parked at 255 through vertical blanking** rather than continuing to count and wrap.
+* **The fifth-sprite number is not a transparent latch.** An F18A lets the number follow the sprite being scanned while the 5S flag is clear, so a program polling S0 across a scanline can watch the scan progress. Here it is merged once per line and reads a constant 31.
+* **R07's power-on value is `0x00`**, and a register reset sets it to `0xF2`. An F18A resets it to `0x1F` in both cases.
+* **R30 handling differs at the edges.** Completing the unlock overwrites it with 31; writing 0 restores 31 rather than the configured default; 31 is not a no-limit sentinel, so the 32nd sprite is dropped; and values 1-4 do not reduce the count below 4.
+* **R50 bit 2 (simulated scanlines) is effectively read-only** - the video output follows the configuration option, so a host write changes the register byte and nothing else.
+* **Palette RAM reads back 12 bits, not 16, once written by the host.** A host palette write masks the high nibble, so an entry reads back `0x0RGB` - but the power-on defaults are stored raw and read back `0xFRGB`. An F18A is always `0x0RGB`.
+* **T2_PRI is ignored in ECM0** (including the text modes), so T2 always loses to sprites there. An F18A applies it at every ECM level.
+* **A full-width opaque priority bitmap suppresses both tile layers.** With BML_EN and BML_PRI set, BML_TRANS clear and R35 = 0, neither T1 nor T2 renders.
+* **A colour-0 ECM0 sprite blanks a later sprite's overlapping pixels** instead of letting the later sprite draw through.
+* **GPU register read-back is raw.** An F18A forces unimplemented bits to 0 when a register is read back; here the stored byte is returned verbatim.

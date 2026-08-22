@@ -27,3 +27,10 @@ There is no native configurator ROM for the Memotech MTX. Use the [web-based con
 * The Memotech MTX uses a TMS9929A (PAL variant) rather than the NTSC TMS9918A
 * The PICO9918 replaces any TMS9918A family variant - the VGA/HDMI output is independent of the original video standard
 * The Z80 CPU has its own clock source; CPUCLK and GROMCLK from the PICO9918 are not used
+
+## Related
+
+* [TMS9929A](TMS9918-Family#TMS9929A) — the PAL variant this machine uses
+* [[SCART AV Dongle]] — RGB output for a PAL television
+* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
+* [[Configurator]] — configuring over USB with the web configurator

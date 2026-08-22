@@ -2,7 +2,7 @@
 
 A drop-in replacement for the classic **TMS9918A Video Display Processor (VDP)** powered by the Raspberry Pi Pico (RP2040/RP2350) microcontroller.
 
-![PICO9918 v1.2](images/pico9918_v1_2_top_sm.jpg)
+![PICO9918 PRO with the Digital A/V (HDMI), VGA and SCART dongles](images/pro-with-dongles-2.jpg)
 
 The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible VDPs](TMS9918-Family) found in dozens of retro computers and game consoles from the late 1970s through the 1980s. The TMS9918A emulation is handled by the [vrEmuTms9918 library](https://github.com/visrealm/vrEmuTms9918), included as a submodule.
 
@@ -16,7 +16,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 * Configurable clock rate (252 / 302.4 / 352 MHz), scanlines, sprite limits, palettes and [[Diagnostic Overlays]]
 * Native [[Configurator]] ROMs for TI-99/4A, ColecoVision and MSX
 * [Web-based configurator](https://visrealm.github.io/pico9918/config/index.html) for all devices
-* Dual-core architecture: Core 0 for TMS9918A emulation, Core 1 for video output
+* Dual-core architecture: Core 1 for the host bus interface and scanline rendering, Core 0 for the F18A GPU, flash and configuration
 * PIO-driven hardware-timed bus interface and clock generation
 * Flash-based persistent configuration (survives firmware updates)
 * Tested and confirmed working on 40+ retro systems
@@ -26,6 +26,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 ### Getting Started
 * **[[Firmware]]** - Installation, updates, output modes and F18A compatibility
 * **[[Configurator]]** - Native and web-based configuration tools
+* **[[Configurator Technical Reference]]** - configuration byte layout and ROM internals
 * **[[Diagnostic Overlays]]** - On-screen debugging and performance information
 
 ### Hardware
@@ -42,6 +43,8 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 * **[[ColecoVision]]** - ColecoVision, Coleco ADAM, CV-NUC+, Dina
 * **[[Texas Instruments TI-99]]** - TI-99/4, TI-99/4A, TI-99/4QI, TI-99/22
 * **[[MSX]]** - Casio, Gradiente, National, Sharp, Sony, Toshiba, Yamaha MSX systems
+  * **[[Casio MX-10]]** - soldered TMS9118, needs TMS9118 device mode
+  * **[[Spectravideo SVI-728]]** - TMS9129, needs TMS912x device mode
 * **[[Sega SG-1000]]** - SG-1000, SG-1000 II, SC-3000
 * **[[NABU Personal Computer]]**
 * **[[Memotech MTX]]**
@@ -55,6 +58,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 * **[[Building from Source]]** - Build instructions for firmware and configurator
 * **[[Firmware Architecture]]** - Technical internals, PIO, DMA, memory layout
 * **[[F18A Programmers Reference]]** - F18A enhanced registers, ECM, GPU, palette RAM
+* **[[PICO9918 Programmers Reference]]** - PICO9918-only registers and extensions
 
 ### Reference
 * **[[TMS9918 Family]]** - TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible VDPs
@@ -65,6 +69,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 
 Fully assembled and tested PICO9918 PROs are available from:
 
+* [Lectronz](https://lectronz.com/stores/visrealm) - all regions, best choice for the EU. Also stocks the [[Digital AV Dongle]], VGA dongle and no-cut kits
 * [Tindie](https://www.tindie.com/search/?q=PICO9918)
 * [ArcadeShopper](https://www.arcadeshopper.com/wp/store/#!/~/search/keyword=*PICO9918*) (North America)
 

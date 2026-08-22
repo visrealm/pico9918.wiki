@@ -40,3 +40,10 @@ The NABU has a **lite configurator** (`.nabu`, settings only, no firmware update
 * The NABU uses a Z80 CPU with its own clock source
 * GROMCLK and CPUCLK outputs from the PICO9918 are not used
 * The NABU MAME build target includes a special testing flag for emulator validation
+
+## Related
+
+* [TMS9918A](TMS9918-Family#TMS9918A) — the variant this machine uses
+* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
+* [[Configurator]] — the NABU lite ROM and the web configurator
+* [[Firmware]] — installing and updating firmware

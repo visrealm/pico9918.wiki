@@ -63,10 +63,19 @@ See [[F18A Programmers Reference]] for full details on F18A enhanced features.
 
 The TI-99/4A has **full configurator** support (`.bin`, 8KB banks), including firmware updates. Pre-built ROMs are available from the [Releases](https://github.com/visrealm/pico9918/releases) page. See [[Configurator]] for details.
 
-> **Requirement:** The configurator ROM requires a **32KB Memory Expansion**. It can be loaded via flash cartridge, FinalGROM, or any other cartridge loading method.
+> [!IMPORTANT]
+> The configurator ROM requires a **32KB Memory Expansion**. It can be loaded via flash cartridge, FinalGROM, or any other cartridge loading method.
 
 ## Technical Notes
 
 * The TI-99 uses memory-mapped VDP access at addresses `>8800` (read data), `>8802` (read status), `>8C00` (write data), `>8C02` (write register/address)
 * The TMS9900 CPU is a 16-bit processor with word-aligned memory access
 * The PICO9918 provides GROMCLK (essential for GROM access) and CPUCLK (used by the TMS9919 sound chip). The TMS9900 CPU clock comes from the TIM9904, not the VDP
+
+## Related
+
+* [[TI-99 4A No-Cut Mod]] — reversible installation with no case modification
+* [[Digital AV Dongle]] — HDMI output, including the audio wiring for this machine
+* [[F18A Programmers Reference]] — the enhanced registers, GPU and 80-column mode
+* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
+* [[Configurator]] — the TI-99/4A ROM and the web configurator

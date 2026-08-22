@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 356" width="820" height="356" role="img" aria-label="Which PICO9918 device mode to set is decided entirely by which of pins 37 and 38 the original VDP drove. The TMS9918 and TMS9918A drove GROMCLK on pin 37 and CPUCLK on pin 38, which is the default mode. The TMS9928A and TMS9929A drove only GROMCLK on pin 37, so TMS992xA mode holds pin 38 low. The TMS9118 drove only CPUCLK, on pin 38, so TMS9118 mode holds pin 37 low. The TMS9128 and TMS9129 drove CPUCLK on pin 37 instead of pin 38, so TMS912x mode moves the clock to the other pin - leaving those machines on the default mode puts GROMCLK where CPUCLK should be and the machine will not boot.">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.wa{fill:none;stroke:var(--alt)}.ws{fill:none;stroke:var(--signal)}.wf{fill:none;stroke:var(--faint)}
+.bx{fill:none;stroke:var(--rule)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<rect class="bg" width="820" height="356" fill="#ffffff"/>
+<text class="tf" x="106" y="34" font-size="11" text-anchor="middle" fill="#8a929a">ORIGINAL VDP</text>
+<text class="tf" x="251" y="34" font-size="11" text-anchor="middle" fill="#8a929a">PIN 37</text>
+<text class="tf" x="383" y="34" font-size="11" text-anchor="middle" fill="#8a929a">PIN 38</text>
+<text class="tf" x="523" y="34" font-size="11" text-anchor="middle" fill="#8a929a">DEVICE MODE</text>
+<text class="tf" x="600" y="34" font-size="11" fill="#8a929a">IF LEFT ON THE DEFAULT</text>
+<line x1="40" y1="42" x2="790" y2="42" stroke="#dedcd6" stroke-width="1"/>
+<text class="t" x="40" y="68" font-size="12" fill="#191d21">TMS9918</text>
+<text class="t" x="40" y="84" font-size="12" fill="#191d21">TMS9918A</text>
+<rect class="bx" x="190" y="52" width="122" height="46" rx="3" fill="none" stroke="#dedcd6"/>
+<text class="ta" x="251" y="67" font-size="10" text-anchor="middle" fill="#2f6d7d">GROMCLK</text>
+<polyline class="wa" points="210.0,90.0 210.0,74.0 223.7,74.0 223.7,90.0 237.3,90.0 237.3,74.0 251.0,74.0 251.0,90.0 264.7,90.0 264.7,74.0 278.3,74.0 278.3,90.0 292.0,90.0" fill="none" stroke="#2f6d7d" stroke-width="1.8"/>
+<rect class="bx" x="322" y="52" width="122" height="46" rx="3" fill="none" stroke="#dedcd6"/>
+<text class="ta" x="383" y="67" font-size="10" text-anchor="middle" fill="#2f6d7d">CPUCLK</text>
+<polyline class="wa" points="342.0,90.0 342.0,74.0 355.7,74.0 355.7,90.0 369.3,90.0 369.3,74.0 383.0,74.0 383.0,90.0 396.7,90.0 396.7,74.0 410.3,74.0 410.3,90.0 424.0,90.0" fill="none" stroke="#2f6d7d" stroke-width="1.8"/>
+<text class="t" x="523" y="74" font-size="12" text-anchor="middle" fill="#191d21">TMS9918A</text>
+<text class="tf" x="523" y="90" font-size="9" text-anchor="middle" fill="#8a929a">TI-99/4A, SG-1000, M5</text>
+<text class="tf" x="600" y="79" font-size="11" fill="#8a929a">nothing to change</text>
+<line x1="40" y1="110" x2="790" y2="110" stroke="#dedcd6" stroke-width="1"/>
+<text class="t" x="40" y="136" font-size="12" fill="#191d21">TMS9928A</text>
+<text class="t" x="40" y="152" font-size="12" fill="#191d21">TMS9929A</text>
+<rect class="bx" x="190" y="120" width="122" height="46" rx="3" fill="none" stroke="#dedcd6"/>
+<text class="ta" x="251" y="135" font-size="10" text-anchor="middle" fill="#2f6d7d">GROMCLK</text>
+<polyline class="wa" points="210.0,158.0 210.0,142.0 223.7,142.0 223.7,158.0 237.3,158.0 237.3,142.0 251.0,142.0 251.0,158.0 264.7,158.0 264.7,142.0 278.3,142.0 278.3,158.0 292.0,158.0" fill="none" stroke="#2f6d7d" stroke-width="1.8"/>
+<rect class="bx" x="322" y="120" width="122" height="46" rx="3" fill="none" stroke="#dedcd6"/>
+<line class="wf" x1="342" y1="152" x2="424" y2="152" stroke="#8a929a" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text class="tf" x="383" y="135" font-size="10" text-anchor="middle" fill="#8a929a">HELD LOW</text>
+<text class="t" x="523" y="142" font-size="12" text-anchor="middle" fill="#191d21">TMS992xA</text>
+<text class="tf" x="523" y="158" font-size="9" text-anchor="middle" fill="#8a929a">ColecoVision, MTX</text>
+<text class="tm" x="600" y="140" font-size="11" fill="#5f686f">pin 38 driven with a clock</text>
+<text class="tm" x="600" y="155" font-size="11" fill="#5f686f">the chip never had</text>
+<line x1="40" y1="178" x2="790" y2="178" stroke="#dedcd6" stroke-width="1"/>
+<text class="t" x="40" y="204" font-size="12" fill="#191d21">TMS9118</text>
+<rect class="bx" x="190" y="188" width="122" height="46" rx="3" fill="none" stroke="#dedcd6"/>
+<line class="wf" x1="210" y1="220" x2="292" y2="220" stroke="#8a929a" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text class="tf" x="251" y="203" font-size="10" text-anchor="middle" fill="#8a929a">HELD LOW</text>
+<rect class="bx" x="322" y="188" width="122" height="46" rx="3" fill="none" stroke="#dedcd6"/>
+<text class="ta" x="383" y="203" font-size="10" text-anchor="middle" fill="#2f6d7d">CPUCLK</text>
+<polyline class="wa" points="342.0,226.0 342.0,210.0 355.7,210.0 355.7,226.0 369.3,226.0 369.3,210.0 383.0,210.0 383.0,226.0 396.7,226.0 396.7,210.0 410.3,210.0 410.3,226.0 424.0,226.0" fill="none" stroke="#2f6d7d" stroke-width="1.8"/>
+<text class="t" x="523" y="210" font-size="12" text-anchor="middle" fill="#191d21">TMS9118</text>
+<text class="tf" x="523" y="226" font-size="9" text-anchor="middle" fill="#8a929a">Casio MX-10</text>
+<text class="tm" x="600" y="208" font-size="11" fill="#5f686f">pin 37 driven with a clock</text>
+<text class="tm" x="600" y="223" font-size="11" fill="#5f686f">the chip never had</text>
+<line x1="40" y1="246" x2="790" y2="246" stroke="#dedcd6" stroke-width="1"/>
+<text class="t" x="40" y="272" font-size="12" fill="#191d21">TMS9128</text>
+<text class="t" x="40" y="288" font-size="12" fill="#191d21">TMS9129</text>
+<rect class="bx" x="190" y="256" width="122" height="46" rx="3" fill="none" stroke="#dedcd6"/>
+<text class="ts" x="251" y="271" font-size="10" text-anchor="middle" fill="#b26a12">CPUCLK</text>
+<polyline class="ws" points="210.0,294.0 210.0,278.0 223.7,278.0 223.7,294.0 237.3,294.0 237.3,278.0 251.0,278.0 251.0,294.0 264.7,294.0 264.7,278.0 278.3,278.0 278.3,294.0 292.0,294.0" fill="none" stroke="#b26a12" stroke-width="1.8"/>
+<rect class="bx" x="322" y="256" width="122" height="46" rx="3" fill="none" stroke="#dedcd6"/>
+<line class="wf" x1="342" y1="288" x2="424" y2="288" stroke="#8a929a" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text class="tf" x="383" y="271" font-size="10" text-anchor="middle" fill="#8a929a">HELD LOW</text>
+<text class="t" x="523" y="278" font-size="12" text-anchor="middle" fill="#191d21">TMS912x</text>
+<text class="tf" x="523" y="294" font-size="9" text-anchor="middle" fill="#8a929a">SVI-728</text>
+<text class="ts" x="600" y="276" font-size="11" fill="#b26a12">pin 37 gets GROMCLK, not</text>
+<text class="ts" x="600" y="291" font-size="11" fill="#b26a12">CPUCLK: will not boot</text>
+<line x1="40" y1="320" x2="600" y2="320" stroke="#dedcd6" stroke-width="1"/>
+<text class="tm" x="40" y="338" font-size="11" fill="#5f686f">Only the TMS912x row moves a clock to a different pin. That is the row that will not boot.</text>
+</svg>

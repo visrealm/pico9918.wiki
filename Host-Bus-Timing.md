@@ -2,7 +2,18 @@
 
 This page documents what the PICO9918 actually does on the TMS9918A host bus, cycle by cycle. Every figure here is derived from the PIO programs in `src/tms9918.pio` as they ship, measured against the CPU-VDP interface timing in the TMS9918A datasheet (Figures 5-3 and 5-4).
 
-**The timings on this page are correct for firmware v1.2.1.** Earlier firmware differs.
+> [!IMPORTANT]
+> **The figures on this page were derived from firmware v1.2.1 and have not yet been re-derived for v1.3.0.**
+> Three things changed in v1.3.0 that invalidate the numbers below, so treat them as historical until this
+> page is revised:
+>
+> * The PIO clock is no longer pinned to 252 MHz. v1.2.1 set the divider from `clk_sys / TMS_PIO_HZ`
+>   (`releases-v1.2.1/src/main.c:53,698`); v1.3.0 sets `clkdiv = 1.0` (`src/tms_bus.c:223,237`), so the PIO runs
+>   at the system clock and every nanosecond figure here scales with the selected clock preset.
+> * The read program now performs its settling check and samples MODE **before** driving the data bus, not
+>   after (`src/tms9918.pio:47-59`). The read cycle section below describes the old order.
+> * The write program delays its MODE sample by 8 PIO cycles (`wait 0 gpio CSW_PIN [7]`,
+>   `src/tms9918.pio:87`), where v1.2.1 sampled immediately.
 
 It is a reference for two situations: diagnosing a host that misbehaves, and understanding why the interface is built the way it is. If you are looking for the firmware's overall structure instead, see [[Firmware Architecture]].
 

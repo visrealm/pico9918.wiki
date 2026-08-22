@@ -8,7 +8,8 @@ When fitted, the SCART dongle is automatically detected by the PICO9918 and outp
 
 The auto-detection only occurs on first power-up. If the dongle is swapped while the PICO9918 is powered, the output signals will not change.
 
-> **Note:** Requires PICO9918 firmware v1.2.0 or newer.
+> [!IMPORTANT]
+> Requires PICO9918 firmware v1.2.0 or newer - that is the release which added the SCART mode setting.
 
 ## Compatibility
 
@@ -46,6 +47,9 @@ If the audio lead is left disconnected the video signal still works normally; on
 ## Sega 10-Pin Mini-DIN Pinout
 
 The dongle's Mini-DIN output follows the standard Sega Saturn RGB SCART pinout. The diagram below shows the wiring used by a typical Saturn → SCART cable (view looking at the rear of the console into the connector):
+
+> [!CAUTION]
+> This table is transcribed from a third-party Saturn cable diagram, not from the PICO9918 SCART dongle's own schematic, and the two disagree on which pins carry +5 V and ground. **Verify against `pcb/scart/pico9918_scart_v1_3.pdf` and your own cable with a multimeter before wiring anything** - getting these two pins the wrong way round shorts 5 V to ground.
 
 ![Sega 10-pin Mini-DIN to SCART pinout](images/scart_pinout.jpg)
 

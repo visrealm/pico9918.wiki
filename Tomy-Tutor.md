@@ -1,6 +1,6 @@
 # Tomy Tutor
 
-The Tomy Tutor family of computers uses a [[TMS9918 Family|**TMS9918A**]] VDP and is compatible with the PICO9918.
+The Tomy Tutor family of computers uses a [**TMS9918A**](TMS9918-Family#TMS9918A) VDP and is compatible with the PICO9918.
 
 ## Compatible Models
 
@@ -29,3 +29,10 @@ There is no native configurator ROM for the Tomy Tutor. Use the [web-based confi
 * The Tomy Tutor uses a TMS9995 CPU, which is part of the TI TMS9900 family
 * The TMS9995 and TMS9918A share the same 10.738 MHz master oscillator — the CPU divides it by 4 internally (~2.68 MHz), while the VDP divides it by 3 for color burst
 * GROMCLK and CPUCLK output pins from the PICO9918 are not used by the Tomy Tutor
+
+## Related
+
+* [TMS9918A](TMS9918-Family#TMS9918A) — the variant this machine uses
+* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
+* [[Configurator]] — configuring over USB with the web configurator
+* [[Firmware]] — installing and updating firmware

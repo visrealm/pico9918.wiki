@@ -41,7 +41,10 @@ The opaque flag is bit 4 of sprite attribute byte 3 (the color byte), and only a
 | **4** | **Opaque (PICO9918, 16x16 mode only)** |
 | 3-0 | Color / ECM palette select |
 
-When set, transparent pixels within the sprite are drawn as the background color from palette entry 0, making the sprite fully opaque.
+When set, every pixel of the sprite's 16-wide row is written, so the pattern's zero bits are filled instead of left transparent. In ECM0 the fill is the sprite's own colour from attribute byte 3; in ECM1-3 it is colour index 0 of the sprite's selected sub-palette. It is not palette entry 0.
+
+> [!NOTE]
+> Because the whole row is written, an opaque sprite also reports collisions across its full bounding box, not just its visible pixels. And in ECM0 a sprite whose attribute colour is 0 is still discarded entirely, opaque flag or not.
 
 ## Reset (PICO9918)
 
@@ -54,7 +57,7 @@ The PICO9918 extends this behavior using bit 6 of the written value:
 | `0x80` (bit 7 only) | Reset registers, palette preserved (F18A-compatible) |
 | `0xC0` (bits 7 and 6) | Reset registers **and** reset palette to defaults **(PICO9918)** |
 
-Bit 6 is ignored by the original F18A, so software targeting both devices can safely write `0xC0` when a full reset (including palette) is desired — F18A hardware will reset registers only, while PICO9918 will additionally restore the default palette.
+Bit 6 of R50 is the GPU horizontal trigger enable on an F18A, not an unused bit. Writing `0xC0` is still safe on both devices, because the reset in bit 7 clears the trigger enable on the next clock - so F18A hardware resets registers only, while the PICO9918 additionally restores the default palette.
 
 After a reset, the F18A is locked again. The [unlock sequence](F18A-Programmers-Reference#unlock-sequence) must be repeated to access enhanced features.
 
@@ -68,7 +71,7 @@ Writing to R58 selects which configuration option to access. The current value o
 
 ### Register 59 (0x3B) - Configuration Option Value
 
-Writing to R59 sets the value of the configuration option currently selected by R58. Only writable for option indices >= 8 (hardware info options 0-6 are read-only).
+Writing to R59 sets the value of the configuration option currently selected by R58. Only writable for option indices >= 8 (hardware info options 0-7 are read-only).
 
 ### Status Register 12 - Configuration Mirror
 
@@ -93,7 +96,7 @@ Returns the current value of the configuration option selected by R58. Updated w
 | Index | Name | Range | Default |
 |-------|------|-------|---------|
 | 8 | CRT scanlines | 0-1 | 0 (off) |
-| 9 | Scanline sprite limit | 0-3 | 0 (no limit) |
+| 9 | Scanline sprite limit | 0-3 | 0 (4 sprites; the limit is `1 << (value + 2)`) |
 | 10 | Clock preset | 0-2 | 0 (252 MHz) |
 | 16 | Diagnostic overlays master | 0-1 | 0 (off) |
 | 17 | Diagnostic overlay: registers | 0-1 | 0 |
@@ -155,12 +158,12 @@ All flash operations report progress via SR2. Poll until bit 7 clears, then chec
 |------|-------|--------|
 | 7 | Running | Operation in progress |
 | 6-5 | Retry count | 0-3 |
-| 4-2 | Error code | 0=OK, 1=Header, 2=Sequence/Full, 3=Size, 4=Verify, 5=Busy |
+| 4-2 | Error code | 0=OK, 1=Header, 2=Sequence, 3=Size, 4=Verify, 5=Busy, 6=Full |
 | 1-0 | Status | 0=Idle, 1=Validating, 2=Erasing, 3=Writing |
 
 ## Program Data Storage (PICO9918)
 
-The PICO9918 provides persistent storage for game saves, high scores, and other program data. Each program identifies itself with a 128-bit GUID, so multiple programs can store data independently. Up to ~4096 programs can store data simultaneously.
+The PICO9918 provides persistent storage for game saves, high scores, and other program data. Each program identifies itself with a 128-bit GUID, so multiple programs can store data independently. Up to 1024 programs can store data simultaneously.
 
 ### VRAM Block Format (256 bytes)
 
@@ -223,8 +226,8 @@ if (value AND 0x80): goto .poll
 | Property | Value |
 |----------|-------|
 | Data per program | 220 bytes |
-| Maximum programs | ~4096 |
-| Flash region | ~1 MB at flash offset 0x100000 |
+| Maximum programs | 1024 |
+| Flash region | 256 KB at flash offset 0x100000 |
 
 ### Example Game
 

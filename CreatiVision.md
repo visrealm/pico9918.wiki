@@ -1,6 +1,6 @@
 # CreatiVision
 
-The VTech CreatiVision uses a [[TMS9918 Family|TMS9918-family]] VDP and is compatible with the PICO9918.
+The VTech CreatiVision uses a [TMS9918-family](TMS9918-Family) VDP and is compatible with the PICO9918.
 
 ## Compatible Models
 
@@ -43,3 +43,10 @@ The CreatiVision has a **lite configurator** (`.bin`, settings only, no firmware
 * The 6502 CPU runs at 2 MHz with VDP access delay calculations tuned accordingly
 * The CVBasic compiler targets the CreatiVision using a 6502 prologue (`cvbasic_6502_prologue.asm`) rather than the Z80 prologue used by most other platforms
 * GROMCLK and CPUCLK outputs from the PICO9918 are not used
+
+## Related
+
+* [[TMS9918 Family]] — the original parts and their variants
+* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
+* [[Configurator]] — configurator ROMs and the web configurator
+* [[Firmware]] — installing and updating firmware

@@ -1,6 +1,6 @@
 # ColecoVision
 
-The PICO9918 is fully compatible with the ColecoVision family of consoles. The original ColecoVision uses a [**TMS9928A**](TMS9918-Family) VDP (the Y/Pb/Pr variant of the TMS9918A).
+The PICO9918 is fully compatible with the ColecoVision family of consoles. The original ColecoVision uses a [**TMS9928A**](TMS9918-Family#TMS9928A) VDP (the Y/R-Y/B-Y variant of the TMS9918A).
 
 ## Compatible Models
 
@@ -11,7 +11,8 @@ The PICO9918 is fully compatible with the ColecoVision family of consoles. The o
 
 ## Installation
 
-The ColecoVision's TMS9928A is soldered directly to the motherboard — it is **not** socketed by default. A 40-pin DIP socket must be installed before the PICO9918 can be used.
+> [!WARNING]
+> The ColecoVision's TMS9928A is soldered directly to the motherboard — it is **not** socketed. A 40-pin DIP socket has to be fitted in its place before a PICO9918 can be installed, so plan for desoldering a 40-pin DIP before opening the console.
 
 1. Power off and open the ColecoVision console
 2. Desolder the existing TMS9928A from the motherboard
@@ -20,9 +21,12 @@ The ColecoVision's TMS9928A is soldered directly to the motherboard — it is **
 5. Connect the VGA dongle, [[Digital AV Dongle]], or SCART cable
 6. Close the console and power on
 
+![PICO9918 seated in the ColecoVision VDP socket, between the TMM416P-3 VRAM row and the SN76489AN sound chip](images/colecovision-install.jpg)
+
 ## Expansion Module 1 Compatibility
 
-The ColecoVision Expansion Module 1 (Atari 2600 adapter) may require the **CPU jumper** to be cut on PICO9918 v1.x boards. This is needed to ensure compatibility with TMS992xA timing requirements when the expansion module is active.
+> [!CAUTION]
+> The ColecoVision Expansion Module 1 (Atari 2600 adapter) may require the **CPU jumper** to be cut on PICO9918 v1.x boards, so that the PICO9918 stops driving CPUCLK — a signal the TMS9928A never had. Cutting a jumper is destructive. From firmware v1.1.1 the same result is available in software by selecting **TMS992xA** [device mode](TMS9918-Family#device-mode-configuration); try that first and cut only if the signal has to be physically disconnected.
 
 See [CPU and GRM Jumpers](Hardware-Setup#cpu-and-grm-jumpers) for instructions on cutting and restoring jumpers.
 
@@ -37,3 +41,11 @@ The ColecoVision has **full configurator** support (`.rom`, 16KB banks), includi
 * The ColecoVision addresses the VDP at I/O ports `$BE` (data) and `$BF` (register/address)
 * GROMCLK and CPUCLK outputs from the PICO9918 are active but not used by the ColecoVision (the Z80 has its own clock source)
 * The PICO9918 directly replaces the TMS9928A without level-shifting concerns since both operate at 5V logic levels
+
+## Related
+
+* [[Supported Devices]] — every tested system and its configurator tier
+* [Device mode configuration](TMS9918-Family#device-mode-configuration) — the software alternative to cutting the CPU jumper
+* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
+* [[Configurator]] — the ColecoVision ROM and the web configurator
+* [[Firmware]] — installing and updating firmware

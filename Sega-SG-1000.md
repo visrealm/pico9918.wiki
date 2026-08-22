@@ -1,6 +1,6 @@
 # Sega SG-1000
 
-The PICO9918 is compatible with Sega's first generation of home consoles and computers, which use the [[TMS9918 Family|TMS9918A]] VDP.
+The PICO9918 is compatible with Sega's first generation of home consoles and computers, which use the [TMS9918A](TMS9918-Family#TMS9918A) VDP.
 
 ## Compatible Models
 
@@ -31,10 +31,16 @@ The SG-1000/SC-3000 has a **lite configurator** (`.sg`, settings only, no firmwa
 * The SG-1000 addresses the VDP at I/O ports `$BE` (data) and `$BF` (register/status) - the same as ColecoVision
 * The SG-1000 and SC-3000 use a Z80 CPU with its own clock source
 * GROMCLK and CPUCLK outputs from the PICO9918 are not used by Sega systems
-* The Sega Mark III / Master System uses a different VDP (Sega VDP / 315-5124) and is **not** compatible
 
 ## Sega Mark III / Master System
 
 The Sega Mark III and Master System use Sega's own custom VDP (315-5124 / 315-5246), which is not a TMS9918A variant and has a different pinout. The PICO9918 is not compatible with these systems.
 
 However, the SG-1000 compatibility mode present in the Mark III/Master System VDP demonstrates the TMS9918A heritage - the original SG-1000 truly used a standard TMS9918A, making it fully compatible with the PICO9918.
+
+## Related
+
+* [[Supported Devices]] — every tested system and its configurator tier
+* [TMS9918A](TMS9918-Family#TMS9918A) — the variant these consoles use
+* [[Hardware Setup]] — FFC cable, CPU and GRM jumpers
+* [[Configurator]] — the SG-1000 lite ROM and the web configurator

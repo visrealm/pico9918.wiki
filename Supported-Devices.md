@@ -48,23 +48,12 @@ The PICO9918 [[Configurator]] is available in different tiers depending on the p
 
 So far, there aren't any known incompatible devices.
 
-## [[TMS9918 Family]] VDP Variants
+## VDP Variants
 
-The PICO9918 replaces the following VDP variants:
+The PICO9918 replaces every part in the family — TMS9918, TMS9918A, TMS9928A, TMS9929A, TMS9118, TMS9128 and TMS9129. All of them share the same 40-pin DIP pinout and are register-compatible, and the PICO9918 outputs VGA (or SCART/HDMI via dongles) whichever one it replaces. See [Chip Variants](TMS9918-Family#chip-variants) for how they differ.
 
-| VDP |
-|-----|
-| TMS9118 |
-| TMS9128 |
-| TMS9129 |
-| TMS9918 |
-| TMS9918A |
-| TMS9928A |
-| TMS9929A |
-
-All variants share the same 40-pin DIP pinout and are register-compatible. The PICO9918 outputs VGA (or SCART/HDMI via dongles) regardless of which variant it replaces.
-
-> **Note:** The TMS9118, TMS9128, and TMS9129 variants may require their CPUCLK and/or GROMCLK jumpers to be removed or reconfigured. See [CPU and GRM Jumpers](Hardware-Setup#cpu-and-grm-jumpers) for details.
+> [!IMPORTANT]
+> The TMS9118, TMS9128 and TMS9129 put their clock outputs on different pins from the TMS9918A. Replacing one of those needs a matching [device mode](TMS9918-Family#device-mode-configuration) set over USB before installation, or the [CPU and GRM jumpers](Hardware-Setup#cpu-and-grm-jumpers) reconfigured.
 
 ---
 
