@@ -4,8 +4,6 @@ This page is the order to do things in. Every step below is documented in full e
 
 If you already know your board is set up for your machine, skip straight to its page in [[Supported Devices]] and follow the installation steps there.
 
-![PICO9918 PRO with the Digital A/V (HDMI), VGA and SCART dongles](images/pro-with-dongles-2.jpg)
-
 ![The install order, and the one step that has to happen before the board goes in the socket](images/pico9918-install-order.svg)
 
 ## What You Need

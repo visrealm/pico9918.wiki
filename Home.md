@@ -2,7 +2,7 @@
 
 A drop-in replacement for the classic **TMS9918A Video Display Processor (VDP)** powered by the Raspberry Pi Pico (RP2040/RP2350) microcontroller.
 
-![PICO9918 PRO with the Digital A/V (HDMI), VGA and SCART dongles](images/pro-with-dongles-2.jpg)
+![The PICO9918 PRO, with the Digital A/V dongle on its FFC cable](images/pico9918pro_800_1.jpg)
 
 The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible VDPs](TMS9918-Family) found in dozens of retro computers and game consoles from the late 1970s through the 1980s. The TMS9918A emulation is handled by the [vrEmuTms9918 library](https://github.com/visrealm/vrEmuTms9918), included as a submodule.
 
