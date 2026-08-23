@@ -2,7 +2,10 @@
 
 The PICO9918 firmware includes multiple on-screen diagnostic overlays that display real-time information about VDP state, performance, and configuration. These are rendered directly onto the video output using a 6x6 pixel bitmap font.
 
-![All four diagnostic overlays on at once, with each panel marked](images/pico9918-diagnostic-overlays-annotated.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/pico9918-diagnostic-overlays-annotated-dark.png">
+  <img alt="All four diagnostic overlays on at once, with each panel marked" src="images/pico9918-diagnostic-overlays-annotated.png">
+</picture>
 
 Diagnostic overlays can be enabled via the [[Configurator]] (both native and web-based) or by setting the appropriate configuration bytes.
 

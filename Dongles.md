@@ -23,7 +23,10 @@ The firmware picks its output driver at boot, and only the SCART dongle needs de
 
 Cables are **12-pin, 0.5 mm pitch**, and any dongle takes the same one, so a spare is a spare. PICO9918 FFC cables come in 120 mm, 200 mm and 300 mm lengths.
 
-![The 12-pin FFC video interface, shown against the socket on a PICO9918 PRO: pin 1 is the triangle end and carries BOOT, RED, GREEN, BLUE, HSYNC and VSYNC are on the odd pins 3 to 11, ground is on pins 2, 4, 6, 8 and 10, and +5V is on pin 12](images/pico9918-ffc-pinout.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/pico9918-ffc-pinout-dark.png">
+  <img alt="The 12-pin FFC video interface, shown against the socket on a PICO9918 PRO: pin 1 is the triangle end and carries BOOT, RED, GREEN, BLUE, HSYNC and VSYNC are on the odd pins 3 to 11, ground is on pins 2, 4, 6, 8 and 10, and +5V is on pin 12" src="images/pico9918-ffc-pinout.png">
+</picture>
 
 | Pin | Signal | Notes |
 |-----|--------|-------|
