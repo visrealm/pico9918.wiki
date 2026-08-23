@@ -53,7 +53,7 @@ The PICO9918 is clearly working; the machine around it is not. Almost always the
 No picture, no host activity, and the board seemed fine on the bench. This is the classic wrong-device-mode signature.
 
 * **A TMS9128 or TMS9129 machine left on the default mode.** These parts carry CPUCLK on **pin 37**, not pin 38. On the default mode that pin is driven as GROMCLK instead, and the machine will not boot. Set **TMS912x**. The [[Spectravideo SVI-728]] is one of these.
-* **A TMS9118 machine.** No GROMCLK, CPUCLK on pin 38: set **TMS9118**. The [[Casio MX-10]] is one of these.
+* **A TMS9118 machine.** No GROMCLK, CPUCLK on pin 38: set **TMS9118**. The [Casio MX-10](Casio-MX‐10) is one of these.
 * **You cannot fix it from inside the machine.** Device mode is deliberately exposed only in the [web configurator](Configurator#web-based-configurator), because a machine that will not boot cannot run the ROM configurator. Apply it over USB, then refit the board.
 
 > [!IMPORTANT]

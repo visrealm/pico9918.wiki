@@ -22,7 +22,7 @@
   * [[ColecoVision]]
   * [[Texas Instruments TI-99]]
   * [[MSX]]
-    * [[Casio MX-10]]
+    * [Casio MX-10](Casio-MX‐10)
     * [[Spectravideo SVI-728]]
   * [[Sega SG-1000]]
   * [[NABU Personal Computer]]

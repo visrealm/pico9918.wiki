@@ -49,7 +49,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 * **[[ColecoVision]]** - ColecoVision, Coleco ADAM, CV-NUC+, Dina
 * **[[Texas Instruments TI-99]]** - TI-99/4, TI-99/4A, TI-99/4QI, TI-99/22
 * **[[MSX]]** - Casio, Gradiente, National, Sharp, Sony, Toshiba, Yamaha MSX systems
-  * **[[Casio MX-10]]** - soldered TMS9118, needs TMS9118 device mode
+  * **[Casio MX-10](Casio-MX‐10)** - soldered TMS9118, needs TMS9118 device mode
   * **[[Spectravideo SVI-728]]** - TMS9129, needs TMS912x device mode
 * **[[Sega SG-1000]]** - SG-1000, SG-1000 II, SC-3000
 * **[[NABU Personal Computer]]**

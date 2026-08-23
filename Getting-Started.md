@@ -41,7 +41,7 @@ If your machine shipped a plain TMS9918 or TMS9918A (a TI-99, most MSX machines,
 Most machines hold the VDP in a 40-pin DIP socket, and the swap needs no tools beyond something to lift the old chip out. Some do not:
 
 * **ColecoVision**: the TMS9928A is soldered to the motherboard. See [[ColecoVision]].
-* **Casio MX-10**, and some other MSX machines: soldered TMS9118. See [[Casio MX-10]] and [[MSX]].
+* **Casio MX-10**, and some other MSX machines: soldered TMS9118. See [Casio MX-10](Casio-MX‐10) and [[MSX]].
 * **Spectravideo SVI-728**: may be either; check before you start. See [[Spectravideo SVI-728]].
 
 On those the original has to be desoldered and a 40-pin DIP socket fitted in its place before a PICO9918 can go in. That is a different job with different tools, so find out which case you are in before you open anything. Your device page in [[Supported Devices]] says which.

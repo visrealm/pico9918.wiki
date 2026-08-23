@@ -6,7 +6,7 @@ The PICO9918 is compatible with a wide range of MSX computers. The original MSX 
 
 The following MSX computers have been tested and confirmed working:
 
-* [Casio MX-10](https://www.msx.org/wiki/Casio_MX-10) - see also [[Casio MX-10]]
+* [Casio MX-10](https://www.msx.org/wiki/Casio_MX-10) - see also [Casio MX-10](Casio-MX‐10)
 * [Casio PV-7](https://www.msx.org/wiki/Casio_PV-7)
 * [Casio PV-16](https://www.msx.org/wiki/Casio_PV-16)
 * [Gradiente Expert XP-800](https://www.msx.org/wiki/Gradiente_Expert_XP-800)
@@ -35,7 +35,7 @@ Other MSX1 computers using a TMS9918A or TMS9928A in a standard 40-pin DIP socke
 6. Close the computer and power on
 
 > [!WARNING]
-> Some MSX computers have the VDP soldered directly to the board rather than socketed: the [[Casio MX-10]] is one. On those machines a 40-pin DIP has to be desoldered and a socket fitted first.
+> Some MSX computers have the VDP soldered directly to the board rather than socketed: the [Casio MX-10](Casio-MX‐10) is one. On those machines a 40-pin DIP has to be desoldered and a socket fitted first.
 
 ## Configurator
 
@@ -59,7 +59,7 @@ The PICO9918 replaces the MSX1 VDP only. MSX2 and later systems use the V9938/V9
 
 ## Related
 
-* [[Casio MX-10]]: soldered TMS9118, needs TMS9118 device mode
+* [Casio MX-10](Casio-MX‐10): soldered TMS9118, needs TMS9118 device mode
 * [[Spectravideo SVI-728]]: TMS9129, needs TMS912x device mode
 * [Device mode configuration](TMS9918-Family#device-mode-configuration): matching the clock pins of the VDP you are replacing
 * [[Hardware Setup]]: FFC cable, CPU and GRM jumpers
