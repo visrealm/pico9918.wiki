@@ -90,4 +90,4 @@ If you need to fully disconnect either signal (e.g. when another source on the b
 ## External Links
 
 * [TMS9918 on Wikipedia](https://en.wikipedia.org/wiki/TMS9918)
-* [TMS9918A Datasheet (PDF)](http://www.bitsavers.org/components/ti/TMS9900/TMS9918A_TMS9928A_TMS9929A_Video_Display_Processors_Nov82.pdf)
+* [TMS9918A / TMS9928A / TMS9929A Video Display Processors datasheet](https://archive.org/details/Texas_Instruments_TMS9918A) (Internet Archive)
