@@ -29,6 +29,8 @@ This is the mechanism behind nearly every "flickering", "missing lines" or "corr
 
 Core 0's DMA interrupt handler pushes one request per rendered line into the inter-core FIFO. Core 1 pops a request, renders that line, and comes back for the next. If it is still working when the next request arrives, the request queues. When core 1 does come back, it drains everything queued and renders **only the newest line**: because by then the earlier line's slot has already been clocked out to the display, and drawing it would be drawing into the past.
 
+![The two line buffers alternating over four scanline periods: core 1 always renders one line ahead of the buffer DMA is reading, and the gap between a buffer being ready and DMA reaching it is the whole of the slack a line has](images/pico9918-display-pipeline.svg)
+
 > [!IMPORTANT]
 > A scanline that misses its deadline is **never drawn late: the next one is dropped instead**. There are only two line buffers, indexed by line parity, so a dropped line outputs whatever was last written to its buffer: the same-parity line from two rendered lines earlier, or the same slot from the previous frame. It looks like a stale, repeated or torn row, not a black one, which is exactly why it reads as a rendering bug rather than as a timing problem.
 
