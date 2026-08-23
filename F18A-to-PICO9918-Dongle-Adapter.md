@@ -49,7 +49,7 @@ Whether you need either of them depends on the accessory.
 
 Both accessories are passive: they draw no 5V rail and have no audio pins, so the two FFC cables are the whole install and both extra headers are left alone.
 
-![F18A adapter wired to a VGA dongle or no-cut kit: the 22-way FFC in and the 12-way FFC out are the whole install, with the HDMI PWR and AOUT/AGND headers unused](images/pico9918-f18a-adapter-vga.svg)
+![F18A adapter wired to a VGA dongle or no-cut kit: the 22-way FFC in and the 12-way FFC out are the whole install, with the HDMI PWR and AOUT/AGND headers unused](images/pico9918-f18a-adapter-vga.png)
 
 ### With an HDMI dongle
 
@@ -57,7 +57,7 @@ The HDMI dongle adds the 5V lead, because its MS9288C encoder runs off the +5V o
 
 Audio is wired exactly as it is on a PICO9918: a 2-wire lead from a point on the host mainboard straight to the dongle's `AUDIO IN`/`GND` header. It does not go through the F18A or the adapter, so the adapter's `AOUT`/`AGND` pads are left unused. See [Audio Wiring](Digital-AV-Dongle#audio-wiring) for the dongle end, and the per-machine tap points linked from there.
 
-![F18A adapter wired to an HDMI dongle: the same two FFC cables, plus a required 5V lead from the host board into the HDMI PWR header which feeds FFC pin 12, plus an audio lead running from the mainboard straight to the dongle and bypassing both the F18A and the adapter](images/pico9918-f18a-adapter-hdmi.svg)
+![F18A adapter wired to an HDMI dongle: the same two FFC cables, plus a required 5V lead from the host board into the HDMI PWR header which feeds FFC pin 12, plus an audio lead running from the mainboard straight to the dongle and bypassing both the F18A and the adapter](images/pico9918-f18a-adapter-hdmi.png)
 
 ## Installation
 
