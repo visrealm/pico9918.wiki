@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 86" width="820" height="86" role="img" aria-label="Register 49 Enhanced Features 1 bit layout: bit 7 T2_EN tile layer 2 enable, bit 6 ROW30 row 30 mode, bits 5 and 4 ECMT tile 1 enhanced colour mode level, bit 3 Y_REAL sprite Y coordinate mode, bit 2 reserved, bits 1 and 0 ECMS sprite enhanced colour mode level.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 86" width="1640" height="172" role="img" aria-label="Register 49 Enhanced Features 1 bit layout: bit 7 T2_EN tile layer 2 enable, bit 6 ROW30 row 30 mode, bits 5 and 4 ECMT tile 1 enhanced colour mode level, bit 3 Y_REAL sprite Y coordinate mode, bit 2 reserved, bits 1 and 0 ECMS sprite enhanced colour mode level.">
 <style>
 :root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
 @media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}

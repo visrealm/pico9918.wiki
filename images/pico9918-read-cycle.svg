@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" width="840" height="400" role="img" aria-label="Read cycle: U5 turns toward the host on the CSR edge and the PIO drives the data byte 35 to 51 nanoseconds later, so the transceiver is never driving from an undriven input for long">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" width="1680" height="800" role="img" aria-label="Read cycle: U5 turns toward the host on the CSR edge and the PIO drives the data byte 35 to 51 nanoseconds later, so the transceiver is never driving from an undriven input for long">
 <style>
 :root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
 @media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}

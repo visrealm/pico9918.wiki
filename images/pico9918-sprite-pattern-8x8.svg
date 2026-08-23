@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 316" width="820" height="316" role="img" aria-label="An 8x8 sprite pattern is eight bytes, one per row. The grid shows a space invader shape, with bit 7 as the leftmost pixel of each row, and the eight bytes 0x18, 0x3C, 0x7E, 0xDB, 0xFF, 0x24, 0x5A and 0xA5 listed beside their rows at offsets +0 to +7. The pattern address is the table base plus the sprite name times 8">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 316" width="1640" height="632" role="img" aria-label="An 8x8 sprite pattern is eight bytes, one per row. The grid shows a space invader shape, with bit 7 as the leftmost pixel of each row, and the eight bytes 0x18, 0x3C, 0x7E, 0xDB, 0xFF, 0x24, 0x5A and 0xA5 listed beside their rows at offsets +0 to +7. The pattern address is the table base plus the sprite name times 8">
 <style>
 :root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
 @media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}

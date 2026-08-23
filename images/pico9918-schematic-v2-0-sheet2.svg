@@ -1,5 +1,5 @@
-<svg id="p9918-s2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 1200" width="1760" height="1200" role="img" aria-label="Schematic sheet 2 of the PICO9918 v2.0: the RP2354A MCU, its GPIO map and supply pins, USB-C, ESD protection, power ORing and regulation, the 12 MHz clock and the debug tail.">
-<title>PICO9918 v2.0 - schematic sheet 2 of 2</title>
+<svg id="p9918-s2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 1200" width="3520" height="2400" role="img" aria-label="Schematic sheet 2 of the PICO9918 v2.0: the RP2354A MCU, its GPIO map and supply pins, USB-C, ESD protection, power ORing and regulation, the 12 MHz clock and the debug tail.">
+<title>PICO9918 v2.0: schematic sheet 2 of 2</title>
 <desc>MCU sheet: the RP2354A with its supply pins, GPIO map and unbonded external QSPI bus, the USB-C device port with CC pulldowns and ESD array, the LM66200 power OR between the VDP socket 5 V and USB 5 V, the AMS1117 3.3 V LDO, the core buck inductor, the 12 MHz crystal, the BOOTSEL button and the SWD debug tail.</desc>
 <style>
 #p9918-s2 { color:#14171c; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; max-width:100%; height:auto; }
@@ -500,7 +500,7 @@
 <path class="gs" d="M1160 1004 V1009 M1153.5 1009 H1166.5 M1156 1012.5 H1164 M1158.25 1016 H1161.75"/>
 <text class="ph" x="916" y="1054">SUPPLY PINS</text>
 <text class="nd" x="916" y="1078">+3V3   ADC_AVDD 44 · IOVDD 1, 11, 20, 30, 38, 45 · QSPI_IOVDD 54 · USB_OTP_VDD 53 · VREG_VIN 49</text>
-<text class="nd" x="916" y="1094">+1V1   DVDD 6, 23, 39 - the core buck drives VREG_LX 48 through L1 and senses at VREG_FB 50</text>
+<text class="nd" x="916" y="1094">+1V1   DVDD 6, 23, 39: the core buck drives VREG_LX 48 through L1 and senses at VREG_FB 50</text>
 <text class="nd" x="916" y="1110">GND    VREG_PGND 47 and the exposed pad 61</text>
 <text class="nt" x="916" y="1140">RUN 26 is left unconnected, so there is no external reset pin. The host RST line</text>
 <text class="nt" x="916" y="1154">arrives on GPIO23 as an ordinary input, and RST goes back out through U9.</text>
@@ -601,7 +601,7 @@
 <text class="tb" x="1716" y="727" text-anchor="end">11</text>
 <path class="rule" d="M1456 429 H1716"/>
 <text class="nt" x="1456" y="752">GPIO0-13 are video only; they never leave the board. The VDP</text>
-<text class="nt" x="1456" y="766">column is the DIP-40 socket position - see sheet 1.</text>
+<text class="nt" x="1456" y="766">column is the DIP-40 socket position: see sheet 1.</text>
 <rect class="panel" x="1440" y="804" width="292" height="176" rx="8"/><text class="ph" x="1456" y="828">NOTES</text>
 <text class="nh" x="1456" y="848">Why the 1k on XOUT</text>
 <text class="nd" x="1456" y="863">R2 damps the crystal drive level. The</text>

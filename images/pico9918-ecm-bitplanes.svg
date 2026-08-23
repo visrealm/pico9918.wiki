@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-label="ECM3 bitplane composition: three pattern planes held 2048 bytes apart supply bit 0, bit 1 and bit 2 of every pixel in a row, and the three bits stack to give each pixel a value from 0 to 7">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="1640" height="660" role="img" aria-label="ECM3 bitplane composition: three pattern planes held 2048 bytes apart supply bit 0, bit 1 and bit 2 of every pixel in a row, and the three bits stack to give each pixel a value from 0 to 7">
 <style>
 :root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
 @media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}

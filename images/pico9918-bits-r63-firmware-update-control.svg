@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 86" width="820" height="86" role="img" aria-label="Register 63 Firmware Update Control bit layout: bit 7 execute firmware update operation, bit 6 operation type where 0 is verify and 1 is write, bits 5 to 0 address for 256-byte page access.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 86" width="1640" height="172" role="img" aria-label="Register 63 Firmware Update Control bit layout: bit 7 execute firmware update operation, bit 6 operation type where 0 is verify and 1 is write, bits 5 to 0 address for 256-byte page access.">
 <style>
 :root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
 @media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 86" width="820" height="86" role="img" aria-label="Register 24 Palette Select bit layout: bits 7 to 6 reserved, bits 5 to 4 sprite palette select 0 to 3, bits 3 to 2 tile layer 2 palette select 0 to 3, bits 1 to 0 tile layer 1 palette select 0 to 3">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 86" width="1640" height="172" role="img" aria-label="Register 24 Palette Select bit layout: bits 7 to 6 reserved, bits 5 to 4 sprite palette select 0 to 3, bits 3 to 2 tile layer 2 palette select 0 to 3, bits 1 to 0 tile layer 1 palette select 0 to 3">
 <style>
 :root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
 @media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}

@@ -1,5 +1,5 @@
-<svg id="p9918-s1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 1200" width="1760" height="1200" role="img" aria-label="Schematic sheet 1 of the PICO9918 v2.0: host headers, level shifters U5, U6 and U9, the /CSR delay chain, the flat-flex video connector and the RGB resistor ladder.">
-<title>PICO9918 v2.0 - schematic sheet 1 of 2</title>
+<svg id="p9918-s1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 1200" width="3520" height="2400" role="img" aria-label="Schematic sheet 1 of the PICO9918 v2.0: host headers, level shifters U5, U6 and U9, the /CSR delay chain, the flat-flex video connector and the RGB resistor ladder.">
+<title>PICO9918 v2.0: schematic sheet 1 of 2</title>
 <desc>Host interface sheet: the TMS9918A socket headers H1-H4, the three level-shifting buffers U6 (control in), U5 (data transceiver) and U9 (clock, interrupt and reset out), the /CSR delay chain through four channels of U6, the FPC1 flat-flex video connector, the twelve-resistor RGB ladder, the two activity LEDs and the local rail decoupling.</desc>
 <style>
 #p9918-s1 { color:#14171c; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; max-width:100%; height:auto; }
@@ -215,7 +215,7 @@
 <g class="d5"><path class="lead" d="M274 690 H282"/><text class="lb" x="285" y="693.4">CD3</text></g>
 <text class="ph" x="44" y="748">SOCKET MAP</text>
 <text class="nd" x="44" y="768">Numbered as the package is: 1-20 down the left, 40-21 down the right.</text>
-<text class="nd" x="44" y="782">Ticks mark the 16 positions the board leaves open - it only needs the</text>
+<text class="nd" x="44" y="782">Ticks mark the 16 positions the board leaves open. It only needs the</text>
 <text class="nd" x="44" y="796">CPU side of the part, not the VRAM bus or the video output.</text>
 <text class="nd" x="44" y="818">H1-H4 are snapped out of one 1x40 2.54 mm male strip (LCSC C9742), so a</text>
 <text class="nd" x="44" y="832">single strip covers a board exactly: 2 + 10 + 4 + 8 fitted, 16 left over.</text>
@@ -312,7 +312,7 @@
 <path class="w" d="M816 480 H830"/>
 <g class="d3"><text class="lb" x="834" y="483.4">/CSR_L</text></g>
 <text class="nd" x="416" y="512">Four passes, not one. /CSR_L reaches the MCU 11-20 ns after MODE_L does for the</text>
-<text class="nd" x="416" y="526">same host edge - margin the read cycle does not specify. Do not "optimise" it away.</text>
+<text class="nd" x="416" y="526">same host edge: margin the read cycle does not specify. Do not "optimise" it away.</text>
 <rect class="panel" x="400" y="556" width="500" height="336" rx="8"/><text class="ph" x="416" y="580">I/O · DATA · U5 · 74HC245BQ</text><text class="nt" x="416" y="598">Bidirectional data, VCC = +5 V. DIR = /CSR_L, so the transceiver only turns</text>
 <text class="nt" x="416" y="616">toward the host bus for a read. OE# = /BOE, which is static after reset.</text>
 <rect class="body" x="600" y="632" width="140" height="242" rx="4"/>
@@ -477,7 +477,7 @@
 <rect class="cbody" x="1268" y="376.5" width="28" height="11" rx="1.5"/><path class="w" d="M1261 382 H1268 M1296 382 H1303"/><text class="rd" x="1282" y="372" text-anchor="middle">R28</text><text class="rv" x="1282" y="385.2" text-anchor="middle">47</text>
 <path class="w" d="M1303 382 H1314"/>
 <g class="dv"><path class="lead" d="M1314 382 H1322"/><text class="lb" x="1325" y="385.4">HSYNC</text></g>
-<rect class="panel" x="920" y="524" width="480" height="320" rx="8"/><text class="ph" x="936" y="548">VIDEO DAC · WEIGHTED RESISTOR LADDER</text><text class="nt" x="936" y="566">Four GPIO bits per channel summed through 3k9 / 1k8 / 910 / 470 - an 8:4:2:1</text>
+<rect class="panel" x="920" y="524" width="480" height="320" rx="8"/><text class="ph" x="936" y="548">VIDEO DAC · WEIGHTED RESISTOR LADDER</text><text class="nt" x="936" y="566">Four GPIO bits per channel summed through 3k9 / 1k8 / 910 / 470, an 8:4:2:1</text>
 <text class="nt" x="936" y="584">ratio into the 75 ohm monitor load. Twelve resistors, three colours.</text>
 <g class="d3"><path class="lead" d="M989 636 H981"/><text class="lb" x="978" y="639.4" text-anchor="end">R0</text></g>
 <rect class="cbody" x="996" y="630.5" width="28" height="11" rx="1.5"/><path class="w" d="M989 636 H996 M1024 636 H1031"/><text class="rd" x="1010" y="626" text-anchor="middle">R11</text><text class="rv" x="1010" y="639.2" text-anchor="middle">3k9</text>
@@ -584,7 +584,7 @@
 <text class="nd" x="1444" y="620">v1.3 ran host - U5 - U4 - MCU. v2.0 drops</text>
 <text class="nd" x="1444" y="633">U4: the U5 B side lands straight on the</text>
 <text class="nd" x="1444" y="646">RP2354A. About 4 ns less lag against a</text>
-<text class="nd" x="1444" y="659">100 ns tsu(D-WH) budget - not a difference</text>
+<text class="nd" x="1444" y="659">100 ns tsu(D-WH) budget, not a difference</text>
 <text class="nd" x="1444" y="672">that shows up in host compatibility.</text>
 <text class="nh" x="1444" y="697">SB1 / SB2</text>
 <text class="nd" x="1444" y="712">Solder bridges. Cut one to stop driving</text>
