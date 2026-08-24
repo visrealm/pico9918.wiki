@@ -1,2 +1,5 @@
 CLAUDE.md
 .scratch/
+# board masters now live in tools/masters, which is the submodule's to keep.
+# this was the old drop point and is left only so an existing copy is not committed.
+temp/
