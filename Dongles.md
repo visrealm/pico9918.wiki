@@ -14,7 +14,7 @@ From **v1.2** onward the PICO9918 does not carry a video connector at all. It ex
 
 All three fit any FFC-equipped board: **PRO v2.0**, **v1.3** and **v1.2**.
 
-The firmware picks its output driver at boot, and only the SCART dongle needs detecting: it bridges HSYNC and VSYNC through a single 1 kΩ resistor, and that bridge is the whole mechanism. VGA and HDMI both run from the same VGA driver and need nothing configured. [[Display Output]] covers how that decision is made and how to change it without ending up on a display that cannot show you the configurator.
+The firmware picks its output driver at boot. Only the SCART dongle needs detecting, and it is detected automatically, with nothing to set. VGA and HDMI both run from the same VGA driver and need nothing configured. [[Display Output]] covers how that decision is made and how to change it without ending up on a display that cannot show you the configurator.
 
 > [!NOTE]
 > The detect probe runs once, at boot, before video starts. Swapping dongles on a powered board will not change the output, so power the host off first.
@@ -34,9 +34,9 @@ Cables are **12-pin, 0.5 mm pitch**, and any dongle takes the same one, so a spa
 | 3 | RED | |
 | 5 | GREEN | |
 | 7 | BLUE | |
-| 9 | HSYNC | The SCART dongle bridges this to pin 11 through 1 kΩ |
+| 9 | HSYNC | Also used to detect the SCART dongle |
 | 11 | VSYNC | |
-| 12 | +5V | Powers the [[Digital AV Dongle]]'s encoder. The [[SCART AV Dongle]] passes it out on Mini-DIN pin 4, which the cable takes to SCART pin 8 and, through 180 Ω, pin 16. Only the [[VGA Dongle]] leaves it unconnected |
+| 12 | +5V | Powers the [[Digital AV Dongle]]'s encoder. The [[SCART AV Dongle]] passes it out on Mini-DIN pin 4, which the cable needs to switch the display to its AV input and to RGB. Only the [[VGA Dongle]] leaves it unconnected |
 | 2, 4, 6, 8, 10 | GND | Ground return, one immediately ahead of every signal |
 
 **Pin 1 is the triangle end.** The board silkscreens a small triangle beside the socket, and that is what the numbering above is keyed to.
