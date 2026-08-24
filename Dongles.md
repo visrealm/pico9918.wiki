@@ -10,7 +10,7 @@ From **v1.2** onward the PICO9918 does not carry a video connector at all. It ex
 |--------|--------|--------|-------|---------|
 | [[VGA Dongle]] | DE-15 VGA | 640x480 @ 60 Hz progressive | No | No |
 | [[Digital AV Dongle]] | HDMI | 640x480 @ 60 Hz progressive | Yes, from a separate lead | Yes, from FFC pin 12 |
-| [[SCART AV Dongle]] | SCART RGBs, via a 10-pin Sega Saturn Mini-DIN | PAL 576i @ 50 Hz, or NTSC 480i @ 60 Hz | Yes, from a separate lead | No |
+| [[SCART AV Dongle]] | SCART RGBs, via a 10-pin Sega Saturn Mini-DIN | PAL 576i @ 50 Hz, or NTSC 480i @ 60 Hz | Yes, from a separate lead | Yes, from FFC pin 12, passed out to the cable |
 
 All three fit any FFC-equipped board: **PRO v2.0**, **v1.3** and **v1.2**.
 
@@ -36,7 +36,7 @@ Cables are **12-pin, 0.5 mm pitch**, and any dongle takes the same one, so a spa
 | 7 | BLUE | |
 | 9 | HSYNC | The SCART dongle bridges this to pin 11 through 1 kΩ |
 | 11 | VSYNC | |
-| 12 | +5V | Powers the [[Digital AV Dongle]]'s encoder. A passive dongle leaves it unconnected |
+| 12 | +5V | Powers the [[Digital AV Dongle]]'s encoder. The [[SCART AV Dongle]] passes it out on Mini-DIN pin 4, which the cable takes to SCART pin 8 and, through 180 Ω, pin 16. Only the [[VGA Dongle]] leaves it unconnected |
 | 2, 4, 6, 8, 10 | GND | Ground return, one immediately ahead of every signal |
 
 **Pin 1 is the triangle end.** The board silkscreens a small triangle beside the socket, and that is what the numbering above is keyed to.
