@@ -32,6 +32,38 @@ There are no active parts on the dongle. Its entire bill of materials is the FFC
 > [!IMPORTANT]
 > Leave the configurator's **Output → Driver** setting on **Auto** when using the VGA dongle. Because the dongle keeps HSYNC and VSYNC as separate nets, boot-time dongle detection correctly reports "no SCART dongle" and selects the VGA driver. Forcing **SCART** instead produces interlaced RGBs timing that a VGA monitor will not display. See [[Display Output]] for how that is detected and how to recover a blank screen.
 
+## DE-15 Pinout
+
+The dongle's DE-15 output follows the standard VGA pinout, so any VGA cable works unmodified. The signals below come from the dongle's own schematic (`pcb/vga/pico9918_vga_v1_2_schematic.pdf`); the contact positions come from the numbers moulded into the connector itself.
+
+![The VGA dongle's DE-15 socket viewed looking into it, with what the dongle puts on each of the fifteen contacts, which FFC way it comes from, and the pin's function in the VGA standard](images/pico9918-vga-pinout.svg)
+
+| DE-15 Pin | On This Dongle | From FFC | Standard Function |
+|-----------|----------------|----------|-------------------|
+| 1 | Red | 3 | Red video |
+| 2 | Green | 5 | Green video |
+| 3 | Blue | 7 | Blue video |
+| 4 | *(not connected)* | - | Monitor ID |
+| 5 | Ground | GND net | Ground |
+| 6 | Ground | GND net | Red return |
+| 7 | Ground | GND net | Green return |
+| 8 | Ground | GND net | Blue return |
+| 9 | *(not connected)* | - | +5 V from the host, for DDC |
+| 10 | Ground | GND net | Sync return |
+| 11 | *(not connected)* | - | Monitor ID |
+| 12 | *(not connected)* | - | DDC data (SDA) |
+| 13 | Horizontal sync | 9 | Horizontal sync |
+| 14 | Vertical sync | 11 | Vertical sync |
+| 15 | *(not connected)* | - | DDC clock (SCL) |
+| Shell | Ground | GND net | Shield |
+
+> [!NOTE]
+> Looking into the socket, **pin 1 is the top right contact** and each row counts leftwards. That is the ordinary rule for a female D-sub seen from its mating face, and the plug that mates with it is the mirror image. Plenty of published VGA pinout drawings put pin 1 at the top left without saying they are drawing the plug, so check which view you are reading before counting.
+
+The five grounds and the metal shell are one net on the dongle, landing on FFC ways 2, 4, 6, 8 and 10: one ground immediately ahead of each signal, as the [FFC pinout](Dongles#the-ffc-interface) lays them out. The only two FFC ways the dongle leaves alone are way 1 (`BOOT`) and way 12 (`+5V`), because a passive adapter needs neither.
+
+Pins 4, 9, 11, 12 and 15 are the DDC and monitor-ID pins, and all five are open, so nothing can read the monitor's EDID through this dongle. That costs nothing here: the firmware offers a single timing, 640x480 @ 60 Hz, so there is nothing to negotiate for.
+
 ## Output Format
 
 | Property | Value |

@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 428" width="1640" height="856" role="img" aria-label="The PICO9918 VGA dongle's DE-15 socket, viewed looking into it, with the signal on each of the fifteen contacts. Pin 1 is at the top right of the socket and each row counts leftwards, which is the ordinary rule for a female D-sub seen from its mating face: the top row reads 5, 4, 3, 2, 1 from left to right, the middle row 10, 9, 8, 7, 6, and the bottom row 15, 14, 13, 12, 11. The middle row sits half a contact pitch to the right of the other two, so pin 6 is the furthest-right contact in the socket. Pin 1 is red, pin 2 is green, pin 3 is blue, pin 13 is horizontal sync and pin 14 is vertical sync. Pins 5, 6, 7, 8 and 10 are ground, and so is the metal shell: all six are one net. Pins 4, 9, 11, 12 and 15 are not connected at all, and are drawn with a dashed outline to say so. Those five are the DDC and monitor identification pins, meaning nothing can read the monitor's EDID through this dongle, which costs nothing because the firmware offers one timing, 640 by 480 at 60 Hz, and has nothing to negotiate for. The dongle is passive: its whole bill of materials is the DE-15 and the FFC socket, and every DE-15 pin runs straight through to an FFC way. Red comes from FFC way 3, green from 5, blue from 7, horizontal sync from 9, vertical sync from 11, and the ground net from ways 2, 4, 6, 8 and 10. The only two FFC ways this dongle does not use are way 1, which carries BOOT, and way 12, which carries plus 5 volts, because nothing on the board needs power."><style>
+:root{--alt:#2f6d7d;--chip:#15181b;--faint:#8a929a;--ffcbody:#dcdcd7;--ffcline:#aeaea9;--ffctape:#2f6fb5;--gold:#c9a44a;--grn:#1d5a3a;--grnedge:#0c3a24;--hous:#f1f0ea;--ink:#191d21;--metal:#bcc0c4;--metald:#90959a;--muted:#5f686f;--panel:#ffffff;--pcb:#23282e;--pcbedge:#0d1013;--rule:#dedcd6;--signal:#b26a12;--silk:#f4f6f7;--vga:#2a4d9b;--wireblk:#22262a;--wirered:#e33230}
+@media (prefers-color-scheme:dark){:root{--alt:#6ba9b8;--chip:#20252a;--faint:#6e777f;--ffcbody:#b9bcbf;--ffcline:#8f9498;--ffctape:#5197dd;--gold:#d8b96a;--grn:#2f7d54;--grnedge:#4f9c74;--hous:#d9dcde;--ink:#e7e9eb;--metal:#c6cbd0;--metald:#9ba1a7;--muted:#98a0a8;--panel:#1a1e22;--pcb:#2e343b;--pcbedge:#555d65;--rule:#272c32;--signal:#dfa152;--silk:#f0f3f5;--vga:#4a72c8;--wireblk:#79848e;--wirered:#ea6a60}}
+.f-alt{fill:var(--alt)}.s-alt{stroke:var(--alt)}.f-chip{fill:var(--chip)}.s-chip{stroke:var(--chip)}.f-faint{fill:var(--faint)}.s-faint{stroke:var(--faint)}.f-ffcbody{fill:var(--ffcbody)}.s-ffcbody{stroke:var(--ffcbody)}.f-ffcline{fill:var(--ffcline)}.s-ffcline{stroke:var(--ffcline)}.f-ffctape{fill:var(--ffctape)}.s-ffctape{stroke:var(--ffctape)}.f-gold{fill:var(--gold)}.s-gold{stroke:var(--gold)}.f-grn{fill:var(--grn)}.s-grn{stroke:var(--grn)}.f-grnedge{fill:var(--grnedge)}.s-grnedge{stroke:var(--grnedge)}.f-hous{fill:var(--hous)}.s-hous{stroke:var(--hous)}.f-ink{fill:var(--ink)}.s-ink{stroke:var(--ink)}.f-metal{fill:var(--metal)}.s-metal{stroke:var(--metal)}.f-metald{fill:var(--metald)}.s-metald{stroke:var(--metald)}.f-muted{fill:var(--muted)}.s-muted{stroke:var(--muted)}.f-panel{fill:var(--panel)}.s-panel{stroke:var(--panel)}.f-pcb{fill:var(--pcb)}.s-pcb{stroke:var(--pcb)}.f-pcbedge{fill:var(--pcbedge)}.s-pcbedge{stroke:var(--pcbedge)}.f-rule{fill:var(--rule)}.s-rule{stroke:var(--rule)}.f-signal{fill:var(--signal)}.s-signal{stroke:var(--signal)}.f-silk{fill:var(--silk)}.s-silk{stroke:var(--silk)}.f-vga{fill:var(--vga)}.s-vga{stroke:var(--vga)}.f-wireblk{fill:var(--wireblk)}.s-wireblk{stroke:var(--wireblk)}.f-wirered{fill:var(--wirered)}.s-wirered{stroke:var(--wirered)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style><rect x="0.0" y="0.0" width="820.0" height="428.0" class="f-panel" fill="#ffffff"/>
+<text class="f-ink" x="20.0" y="22.0" font-size="11.5" fill="#191d21" text-anchor="start">Five signals and five grounds, straight through from the FFC. Nothing else is connected at all.</text>
+<text class="f-faint" x="20.0" y="40.0" font-size="9" fill="#8a929a" text-anchor="start">VGA dongle DE-15, looking into the socket: pin 1 is the top right contact, and a plug seen face on is the mirror image</text>
+<polygon points="57.0,93.0 243.0,93.0 232.0,211.0 68.0,211.0" class="s-rule" fill="none" stroke="#dedcd6" stroke-width="1.4"/>
+<polygon points="66.0,102.0 234.0,102.0 224.0,202.0 76.0,202.0" class="s-rule" fill="none" stroke="#dedcd6" stroke-width="1.0"/>
+<circle cx="50.0" cy="152.0" r="7" class="s-rule" fill="none" stroke="#dedcd6" stroke-width="1.2"/>
+<circle cx="50.0" cy="152.0" r="3.2" class="s-rule" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<circle cx="250.0" cy="152.0" r="7" class="s-rule" fill="none" stroke="#dedcd6" stroke-width="1.2"/>
+<circle cx="250.0" cy="152.0" r="3.2" class="s-rule" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<circle cx="197.2" cy="124.0" r="11.5" class="s-alt" fill="none" stroke="#2f6d7d" stroke-width="1.6"/>
+<text class="f-alt" x="197.2" y="127.5" font-size="10" fill="#2f6d7d" text-anchor="middle">1</text>
+<circle cx="170.2" cy="124.0" r="11.5" class="s-alt" fill="none" stroke="#2f6d7d" stroke-width="1.6"/>
+<text class="f-alt" x="170.2" y="127.5" font-size="10" fill="#2f6d7d" text-anchor="middle">2</text>
+<circle cx="143.2" cy="124.0" r="11.5" class="s-alt" fill="none" stroke="#2f6d7d" stroke-width="1.6"/>
+<text class="f-alt" x="143.2" y="127.5" font-size="10" fill="#2f6d7d" text-anchor="middle">3</text>
+<circle cx="116.2" cy="124.0" r="11.5" class="s-faint" fill="none" stroke="#8a929a" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+<text class="f-faint" x="116.2" y="127.5" font-size="10" fill="#8a929a" text-anchor="middle">4</text>
+<circle cx="89.2" cy="124.0" r="11.5" class="s-muted" fill="none" stroke="#5f686f" stroke-width="1.6"/>
+<text class="f-muted" x="89.2" y="127.5" font-size="10" fill="#5f686f" text-anchor="middle">5</text>
+<circle cx="210.8" cy="152.0" r="11.5" class="s-muted" fill="none" stroke="#5f686f" stroke-width="1.6"/>
+<text class="f-muted" x="210.8" y="155.5" font-size="10" fill="#5f686f" text-anchor="middle">6</text>
+<circle cx="183.8" cy="152.0" r="11.5" class="s-muted" fill="none" stroke="#5f686f" stroke-width="1.6"/>
+<text class="f-muted" x="183.8" y="155.5" font-size="10" fill="#5f686f" text-anchor="middle">7</text>
+<circle cx="156.8" cy="152.0" r="11.5" class="s-muted" fill="none" stroke="#5f686f" stroke-width="1.6"/>
+<text class="f-muted" x="156.8" y="155.5" font-size="10" fill="#5f686f" text-anchor="middle">8</text>
+<circle cx="129.8" cy="152.0" r="11.5" class="s-faint" fill="none" stroke="#8a929a" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+<text class="f-faint" x="129.8" y="155.5" font-size="10" fill="#8a929a" text-anchor="middle">9</text>
+<circle cx="102.8" cy="152.0" r="11.5" class="s-muted" fill="none" stroke="#5f686f" stroke-width="1.6"/>
+<text class="f-muted" x="102.8" y="155.5" font-size="10" fill="#5f686f" text-anchor="middle">10</text>
+<circle cx="197.2" cy="180.0" r="11.5" class="s-faint" fill="none" stroke="#8a929a" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+<text class="f-faint" x="197.2" y="183.5" font-size="10" fill="#8a929a" text-anchor="middle">11</text>
+<circle cx="170.2" cy="180.0" r="11.5" class="s-faint" fill="none" stroke="#8a929a" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+<text class="f-faint" x="170.2" y="183.5" font-size="10" fill="#8a929a" text-anchor="middle">12</text>
+<circle cx="143.2" cy="180.0" r="11.5" class="s-alt" fill="none" stroke="#2f6d7d" stroke-width="1.6"/>
+<text class="f-alt" x="143.2" y="183.5" font-size="10" fill="#2f6d7d" text-anchor="middle">13</text>
+<circle cx="116.2" cy="180.0" r="11.5" class="s-alt" fill="none" stroke="#2f6d7d" stroke-width="1.6"/>
+<text class="f-alt" x="116.2" y="183.5" font-size="10" fill="#2f6d7d" text-anchor="middle">14</text>
+<circle cx="89.2" cy="180.0" r="11.5" class="s-faint" fill="none" stroke="#8a929a" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+<text class="f-faint" x="89.2" y="183.5" font-size="10" fill="#8a929a" text-anchor="middle">15</text>
+<line x1="150.0" y1="211" x2="150.0" y2="225" class="s-muted" fill="none" stroke="#5f686f" stroke-width="1.2"/>
+<text class="f-muted" x="150.0" y="237.0" font-size="10" fill="#5f686f" text-anchor="middle">shell = GND</text>
+<rect x="34.0" y="282.0" width="19.3" height="30.0" class="s-faint" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<line x1="39.2" y1="301.5" x2="48.2" y2="292.5" class="s-faint" fill="none" stroke="#8a929a" stroke-width="1"/>
+<line x1="39.2" y1="292.5" x2="48.2" y2="301.5" class="s-faint" fill="none" stroke="#8a929a" stroke-width="1"/>
+<text class="f-faint" x="43.7" y="275.0" font-size="8" fill="#8a929a" text-anchor="middle">1</text>
+<rect x="53.3" y="282.0" width="19.3" height="30.0" class="f-faint s-faint" fill="#8a929a" stroke="#8a929a" stroke-width="1" fill-opacity="0.16"/>
+<text class="f-faint" x="63.0" y="275.0" font-size="8" fill="#8a929a" text-anchor="middle">2</text>
+<rect x="72.7" y="282.0" width="19.3" height="30.0" class="f-alt s-alt" fill="#2f6d7d" stroke="#2f6d7d" stroke-width="1.2" fill-opacity="0.45"/>
+<text class="f-alt" x="82.3" y="275.0" font-size="8" fill="#2f6d7d" text-anchor="middle">3</text>
+<text class="f-ink" x="82.3" y="301.0" font-size="9" fill="#191d21" text-anchor="middle">R</text>
+<rect x="92.0" y="282.0" width="19.3" height="30.0" class="f-faint s-faint" fill="#8a929a" stroke="#8a929a" stroke-width="1" fill-opacity="0.16"/>
+<text class="f-faint" x="101.7" y="275.0" font-size="8" fill="#8a929a" text-anchor="middle">4</text>
+<rect x="111.3" y="282.0" width="19.3" height="30.0" class="f-alt s-alt" fill="#2f6d7d" stroke="#2f6d7d" stroke-width="1.2" fill-opacity="0.45"/>
+<text class="f-alt" x="121.0" y="275.0" font-size="8" fill="#2f6d7d" text-anchor="middle">5</text>
+<text class="f-ink" x="121.0" y="301.0" font-size="9" fill="#191d21" text-anchor="middle">G</text>
+<rect x="130.7" y="282.0" width="19.3" height="30.0" class="f-faint s-faint" fill="#8a929a" stroke="#8a929a" stroke-width="1" fill-opacity="0.16"/>
+<text class="f-faint" x="140.3" y="275.0" font-size="8" fill="#8a929a" text-anchor="middle">6</text>
+<rect x="150.0" y="282.0" width="19.3" height="30.0" class="f-alt s-alt" fill="#2f6d7d" stroke="#2f6d7d" stroke-width="1.2" fill-opacity="0.45"/>
+<text class="f-alt" x="159.7" y="275.0" font-size="8" fill="#2f6d7d" text-anchor="middle">7</text>
+<text class="f-ink" x="159.7" y="301.0" font-size="9" fill="#191d21" text-anchor="middle">B</text>
+<rect x="169.3" y="282.0" width="19.3" height="30.0" class="f-faint s-faint" fill="#8a929a" stroke="#8a929a" stroke-width="1" fill-opacity="0.16"/>
+<text class="f-faint" x="179.0" y="275.0" font-size="8" fill="#8a929a" text-anchor="middle">8</text>
+<rect x="188.7" y="282.0" width="19.3" height="30.0" class="f-alt s-alt" fill="#2f6d7d" stroke="#2f6d7d" stroke-width="1.2" fill-opacity="0.45"/>
+<text class="f-alt" x="198.3" y="275.0" font-size="8" fill="#2f6d7d" text-anchor="middle">9</text>
+<text class="f-ink" x="198.3" y="301.0" font-size="9" fill="#191d21" text-anchor="middle">H</text>
+<rect x="208.0" y="282.0" width="19.3" height="30.0" class="f-faint s-faint" fill="#8a929a" stroke="#8a929a" stroke-width="1" fill-opacity="0.16"/>
+<text class="f-faint" x="217.7" y="275.0" font-size="8" fill="#8a929a" text-anchor="middle">10</text>
+<rect x="227.3" y="282.0" width="19.3" height="30.0" class="f-alt s-alt" fill="#2f6d7d" stroke="#2f6d7d" stroke-width="1.2" fill-opacity="0.45"/>
+<text class="f-alt" x="237.0" y="275.0" font-size="8" fill="#2f6d7d" text-anchor="middle">11</text>
+<text class="f-ink" x="237.0" y="301.0" font-size="9" fill="#191d21" text-anchor="middle">V</text>
+<rect x="246.7" y="282.0" width="19.3" height="30.0" class="s-faint" fill="none" stroke="#8a929a" stroke-width="1" stroke-dasharray="3 2.5"/>
+<line x1="251.8" y1="301.5" x2="260.8" y2="292.5" class="s-faint" fill="none" stroke="#8a929a" stroke-width="1"/>
+<line x1="251.8" y1="292.5" x2="260.8" y2="301.5" class="s-faint" fill="none" stroke="#8a929a" stroke-width="1"/>
+<text class="f-faint" x="256.3" y="275.0" font-size="8" fill="#8a929a" text-anchor="middle">12</text>
+<rect x="34.0" y="282.0" width="232.0" height="30.0" class="s-rule" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<text class="f-muted" x="34.0" y="328.0" font-size="8.5" fill="#5f686f" text-anchor="start">The 12-way FFC it comes from: five</text>
+<text class="f-muted" x="34.0" y="340.0" font-size="8.5" fill="#5f686f" text-anchor="start">signals, five grounds, and the two ways</text>
+<text class="f-muted" x="34.0" y="352.0" font-size="8.5" fill="#5f686f" text-anchor="start">it drops, 1 (BOOT) and 12 (+5V).</text>
+<text class="f-faint" x="300.0" y="62.0" font-size="10" fill="#8a929a" text-anchor="start">PIN</text>
+<text class="f-faint" x="352.0" y="62.0" font-size="10" fill="#8a929a" text-anchor="start">ON THIS DONGLE</text>
+<text class="f-faint" x="470.0" y="62.0" font-size="10" fill="#8a929a" text-anchor="start">FROM FFC</text>
+<text class="f-faint" x="560.0" y="62.0" font-size="10" fill="#8a929a" text-anchor="start">STANDARD FUNCTION</text>
+<line x1="300" y1="70" x2="796" y2="70" class="s-rule" fill="none" stroke="#dedcd6" stroke-width="1"/>
+<text class="f-faint" x="300.0" y="88.0" font-size="10" fill="#8a929a" text-anchor="start">1</text>
+<text class="f-alt" x="352.0" y="88.0" font-size="10" fill="#2f6d7d" text-anchor="start">Red</text>
+<text class="f-muted" x="470.0" y="88.0" font-size="10" fill="#5f686f" text-anchor="start">3</text>
+<text class="f-faint" x="560.0" y="88.0" font-size="10" fill="#8a929a" text-anchor="start">Red video</text>
+<text class="f-faint" x="300.0" y="106.0" font-size="10" fill="#8a929a" text-anchor="start">2</text>
+<text class="f-alt" x="352.0" y="106.0" font-size="10" fill="#2f6d7d" text-anchor="start">Green</text>
+<text class="f-muted" x="470.0" y="106.0" font-size="10" fill="#5f686f" text-anchor="start">5</text>
+<text class="f-faint" x="560.0" y="106.0" font-size="10" fill="#8a929a" text-anchor="start">Green video</text>
+<text class="f-faint" x="300.0" y="124.0" font-size="10" fill="#8a929a" text-anchor="start">3</text>
+<text class="f-alt" x="352.0" y="124.0" font-size="10" fill="#2f6d7d" text-anchor="start">Blue</text>
+<text class="f-muted" x="470.0" y="124.0" font-size="10" fill="#5f686f" text-anchor="start">7</text>
+<text class="f-faint" x="560.0" y="124.0" font-size="10" fill="#8a929a" text-anchor="start">Blue video</text>
+<text class="f-faint" x="300.0" y="142.0" font-size="10" fill="#8a929a" text-anchor="start">4</text>
+<text class="f-faint" x="352.0" y="142.0" font-size="10" fill="#8a929a" text-anchor="start">not connected</text>
+<text class="f-faint" x="470.0" y="142.0" font-size="10" fill="#8a929a" text-anchor="start">-</text>
+<text class="f-faint" x="560.0" y="142.0" font-size="10" fill="#8a929a" text-anchor="start">Monitor ID</text>
+<text class="f-faint" x="300.0" y="160.0" font-size="10" fill="#8a929a" text-anchor="start">5</text>
+<text class="f-muted" x="352.0" y="160.0" font-size="10" fill="#5f686f" text-anchor="start">Ground</text>
+<text class="f-muted" x="470.0" y="160.0" font-size="10" fill="#5f686f" text-anchor="start">GND net</text>
+<text class="f-faint" x="560.0" y="160.0" font-size="10" fill="#8a929a" text-anchor="start">Ground</text>
+<text class="f-faint" x="300.0" y="178.0" font-size="10" fill="#8a929a" text-anchor="start">6</text>
+<text class="f-muted" x="352.0" y="178.0" font-size="10" fill="#5f686f" text-anchor="start">Ground</text>
+<text class="f-muted" x="470.0" y="178.0" font-size="10" fill="#5f686f" text-anchor="start">GND net</text>
+<text class="f-faint" x="560.0" y="178.0" font-size="10" fill="#8a929a" text-anchor="start">Red return</text>
+<text class="f-faint" x="300.0" y="196.0" font-size="10" fill="#8a929a" text-anchor="start">7</text>
+<text class="f-muted" x="352.0" y="196.0" font-size="10" fill="#5f686f" text-anchor="start">Ground</text>
+<text class="f-muted" x="470.0" y="196.0" font-size="10" fill="#5f686f" text-anchor="start">GND net</text>
+<text class="f-faint" x="560.0" y="196.0" font-size="10" fill="#8a929a" text-anchor="start">Green return</text>
+<text class="f-faint" x="300.0" y="214.0" font-size="10" fill="#8a929a" text-anchor="start">8</text>
+<text class="f-muted" x="352.0" y="214.0" font-size="10" fill="#5f686f" text-anchor="start">Ground</text>
+<text class="f-muted" x="470.0" y="214.0" font-size="10" fill="#5f686f" text-anchor="start">GND net</text>
+<text class="f-faint" x="560.0" y="214.0" font-size="10" fill="#8a929a" text-anchor="start">Blue return</text>
+<text class="f-faint" x="300.0" y="232.0" font-size="10" fill="#8a929a" text-anchor="start">9</text>
+<text class="f-faint" x="352.0" y="232.0" font-size="10" fill="#8a929a" text-anchor="start">not connected</text>
+<text class="f-faint" x="470.0" y="232.0" font-size="10" fill="#8a929a" text-anchor="start">-</text>
+<text class="f-faint" x="560.0" y="232.0" font-size="10" fill="#8a929a" text-anchor="start">+5 V from the host, for DDC</text>
+<text class="f-faint" x="300.0" y="250.0" font-size="10" fill="#8a929a" text-anchor="start">10</text>
+<text class="f-muted" x="352.0" y="250.0" font-size="10" fill="#5f686f" text-anchor="start">Ground</text>
+<text class="f-muted" x="470.0" y="250.0" font-size="10" fill="#5f686f" text-anchor="start">GND net</text>
+<text class="f-faint" x="560.0" y="250.0" font-size="10" fill="#8a929a" text-anchor="start">Sync return</text>
+<text class="f-faint" x="300.0" y="268.0" font-size="10" fill="#8a929a" text-anchor="start">11</text>
+<text class="f-faint" x="352.0" y="268.0" font-size="10" fill="#8a929a" text-anchor="start">not connected</text>
+<text class="f-faint" x="470.0" y="268.0" font-size="10" fill="#8a929a" text-anchor="start">-</text>
+<text class="f-faint" x="560.0" y="268.0" font-size="10" fill="#8a929a" text-anchor="start">Monitor ID</text>
+<text class="f-faint" x="300.0" y="286.0" font-size="10" fill="#8a929a" text-anchor="start">12</text>
+<text class="f-faint" x="352.0" y="286.0" font-size="10" fill="#8a929a" text-anchor="start">not connected</text>
+<text class="f-faint" x="470.0" y="286.0" font-size="10" fill="#8a929a" text-anchor="start">-</text>
+<text class="f-faint" x="560.0" y="286.0" font-size="10" fill="#8a929a" text-anchor="start">DDC data (SDA)</text>
+<text class="f-faint" x="300.0" y="304.0" font-size="10" fill="#8a929a" text-anchor="start">13</text>
+<text class="f-alt" x="352.0" y="304.0" font-size="10" fill="#2f6d7d" text-anchor="start">Horizontal sync</text>
+<text class="f-muted" x="470.0" y="304.0" font-size="10" fill="#5f686f" text-anchor="start">9</text>
+<text class="f-faint" x="560.0" y="304.0" font-size="10" fill="#8a929a" text-anchor="start">Horizontal sync</text>
+<text class="f-faint" x="300.0" y="322.0" font-size="10" fill="#8a929a" text-anchor="start">14</text>
+<text class="f-alt" x="352.0" y="322.0" font-size="10" fill="#2f6d7d" text-anchor="start">Vertical sync</text>
+<text class="f-muted" x="470.0" y="322.0" font-size="10" fill="#5f686f" text-anchor="start">11</text>
+<text class="f-faint" x="560.0" y="322.0" font-size="10" fill="#8a929a" text-anchor="start">Vertical sync</text>
+<text class="f-faint" x="300.0" y="340.0" font-size="10" fill="#8a929a" text-anchor="start">15</text>
+<text class="f-faint" x="352.0" y="340.0" font-size="10" fill="#8a929a" text-anchor="start">not connected</text>
+<text class="f-faint" x="470.0" y="340.0" font-size="10" fill="#8a929a" text-anchor="start">-</text>
+<text class="f-faint" x="560.0" y="340.0" font-size="10" fill="#8a929a" text-anchor="start">DDC clock (SCL)</text>
+<text class="f-faint" x="300.0" y="358.0" font-size="10" fill="#8a929a" text-anchor="start">shell</text>
+<text class="f-muted" x="352.0" y="358.0" font-size="10" fill="#5f686f" text-anchor="start">Ground</text>
+<text class="f-muted" x="470.0" y="358.0" font-size="10" fill="#5f686f" text-anchor="start">GND net</text>
+<text class="f-faint" x="560.0" y="358.0" font-size="10" fill="#8a929a" text-anchor="start">Shield</text>
+<text class="f-muted" x="20.0" y="386.0" font-size="11" fill="#5f686f" text-anchor="start">The five grounds and the shell are one net on the dongle, and land on FFC ways 2, 4, 6, 8 and 10.</text>
+<text class="f-signal" x="20.0" y="402.0" font-size="11" fill="#b26a12" text-anchor="start">Pins 4, 9, 11, 12 and 15 are the DDC and monitor-ID pins. All five are open, so nothing reads the monitor's EDID.</text>
+<text class="f-faint" x="20.0" y="418.0" font-size="11" fill="#8a929a" text-anchor="start">That costs nothing here: the firmware has one timing, 640x480 at 60 Hz, and nothing to negotiate for.</text>
+</svg>
