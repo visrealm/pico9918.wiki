@@ -1,5 +1,3 @@
-# Supported Devices
-
 The PICO9918 is a drop-in replacement for the TMS9918A family of Video Display Processors. It is compatible with any system that uses a TMS9918A, TMS9918, TMS9928A, TMS9929A or compatible VDP in a standard 40-pin DIP socket.
 
 The following devices have been tested and confirmed to work. Each device family has its own wiki page with detailed compatibility notes, installation tips, and configurator support information.
@@ -9,8 +7,8 @@ The following devices have been tested and confirmed to work. Each device family
 | Device | VDP | Configurator | Page |
 |--------|-----|-------------|------|
 | ColecoVision (+ ADAM, CV-NUC+, Dina) | TMS9928A | Full (with firmware update) | [[ColecoVision]] |
-| Sega SG-1000 / SC-3000 | TMS9918A | Lite (settings only) | [[Sega SG-1000]] |
-| Sega SG-1000 II | TMS9918A | Lite (settings only) | [[Sega SG-1000]] |
+| Sega SG-1000 / SC-3000 | TMS9918A | Lite (settings only) | [Sega SG-1000](Sega-SG‐1000) |
+| Sega SG-1000 II | TMS9918A | Lite (settings only) | [Sega SG-1000](Sega-SG‐1000) |
 | VTech CreatiVision / Dick Smith Wizzard | [TMS9929A](TMS9918-Family#tms9929a) | Planned (v1.2.1) | [[CreatiVision]] |
 | Tomy Pyuuta / Tomy Tutor / Pyuuta Jr | [TMS9918A](TMS9918-Family#tms9918a) | - | [[Tomy Tutor]] |
 
@@ -18,7 +16,7 @@ The following devices have been tested and confirmed to work. Each device family
 
 | Device | VDP | Configurator | Page |
 |--------|-----|-------------|------|
-| Texas Instruments TI-99/4, 4A, 4QI | TMS9918A / TMS9928A | Full (with firmware update) | [[Texas Instruments TI-99]] |
+| Texas Instruments TI-99/4, 4A, 4QI | TMS9918A / TMS9928A | Full (with firmware update) | [Texas Instruments TI-99](Texas-Instruments-TI‐99) |
 | MSX (12+ models tested) | TMS9918A / TMS9928A | Full (with firmware update) | [[MSX]] |
 | NABU Personal Computer | TMS9918A | Lite (settings only) | [[NABU Personal Computer]] |
 | Memotech MTX500 | TMS9929A | - | [[Memotech MTX]] |

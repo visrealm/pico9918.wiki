@@ -1,5 +1,3 @@
-# F18A Programmer's Reference
-
 This page is a programmer's reference for the F18A-compatible enhanced features available on the PICO9918 (firmware v1.0.1 and newer). The F18A is an FPGA-based TMS9918A replacement created by Matthew Hagerty. The PICO9918 implements many of its enhanced features.
 
 The F18A extensions are fully backwards-compatible. When locked (the default state at power-on), the PICO9918 behaves as a standard TMS9918A. Enhanced features are only available after performing the [unlock sequence](#unlock-sequence).

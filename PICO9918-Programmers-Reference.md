@@ -1,5 +1,3 @@
-# PICO9918 Programmer's Reference
-
 This page documents programming features that are specific to the PICO9918 and are not present on the original F18A hardware. All features on this page require the F18A [unlock sequence](F18A-Programmers-Reference#unlock-sequence) to be active.
 
 For the full F18A-compatible register set, see [[F18A Programmers Reference]].

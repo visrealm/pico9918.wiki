@@ -1,5 +1,3 @@
-# Firmware Version History
-
 Every published PICO9918 firmware release, newest first, and a table of which release each setting first appeared in. This is the firmware counterpart to [Hardware > Revision History](Hardware#revision-history) - board revisions and firmware versions advance independently and share no numbering.
 
 All releases and their `.uf2` and configurator ROM downloads live on the [Releases](https://github.com/visrealm/pico9918/releases) page. See [[Firmware]] for how to install one.
@@ -24,7 +22,7 @@ The web configurator is not one of them. It always targets the newest firmware a
 
 The first release with SCART RGB support out of the box.
 
-* Correct SCART interlaced timing, and boot-time auto-detection of the [[SCART AV Dongle]]
+* Correct SCART interlaced timing, and boot-time auto-detection of the [SCART AV Dongle](SCART-RGB-AV-Dongle)
 * Output driver selection - Auto (default), VGA/HDMI or SCART - and a SCART display mode switch between PAL RGBs 576i @ 50 Hz and NTSC RGBs 480i @ 60 Hz
 * Display and clock changes now go through a confirm-or-roll-back flow - the setting is applied on the next boot and reverts unless you re-open the configurator and confirm it
 * Configurator refuses to run against firmware older than it supports, and offers the upgrade instead

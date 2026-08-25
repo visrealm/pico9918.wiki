@@ -1,5 +1,3 @@
-# Firmware
-
 The PICO9918 firmware is the core component - a real-time TMS9918A VDP emulator running on the Raspberry Pi Pico (RP2040 or RP2350). It handles VDP register emulation, VRAM management, scanline rendering, video output, and configuration storage.
 
 For deep technical details about the firmware internals, see [[Firmware Architecture]].
@@ -70,11 +68,11 @@ This is the default output mode. Connect via the on-board VGA connector (v0.3) o
 
 ### Digital A/V (HDMI)
 
-HDMI output is provided via the optional [[Digital AV Dongle]], which connects through the FFC connector on v1.2+ boards. The dongle provides both video and audio output to any HDMI-compatible display.
+HDMI output is provided via the optional [Digital AV Dongle](Digital-AV-(HDMI)-Dongle), which connects through the FFC connector on v1.2+ boards. The dongle provides both video and audio output to any HDMI-compatible display.
 
 ### SCART RGBs
 
-SCART RGBs output comes from the [[SCART AV Dongle]]. The firmware detects the dongle at boot (it bridges the hsync and vsync pins) and switches the output to RGBs. Which field rate you get is a saved setting, not a compile-time choice.
+SCART RGBs output comes from the [SCART AV Dongle](SCART-RGB-AV-Dongle). The firmware detects the dongle at boot (it bridges the hsync and vsync pins) and switches the output to RGBs. Which field rate you get is a saved setting, not a compile-time choice.
 
 | Mode | Resolution | Field Rate | Setting |
 |------|-----------|------------|---------|

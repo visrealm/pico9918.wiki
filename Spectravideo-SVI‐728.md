@@ -1,5 +1,3 @@
-# Spectravideo SVI-728
-
 The [Spectravideo SVI-728](https://en.wikipedia.org/wiki/SVI-728) is an MSX1 computer that uses a [TMS9129](TMS9918-Family#tms9129) VDP and is compatible with the PICO9918. For general MSX information, see the [[MSX]] page.
 
 ## About the Spectravideo SVI-728
@@ -16,7 +14,7 @@ The SVI-728 was released by Spectravideo in 1985 as their first MSX-compatible c
 3. Locate the TMS9129 VDP (40-pin DIP package)
 4. Carefully remove the existing VDP from its socket (if socketed) or desolder it and fit a 40-pin DIP socket
 5. Insert the PICO9918 in the same orientation (pin 1 aligned)
-6. Connect the VGA dongle, [[Digital AV Dongle]], or SCART cable
+6. Connect the VGA dongle, [Digital AV Dongle](Digital-AV-(HDMI)-Dongle), or SCART cable
 7. Close the computer and power on
 
 ## Configurator

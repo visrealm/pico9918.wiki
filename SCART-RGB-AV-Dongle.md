@@ -1,5 +1,3 @@
-# SCART RGB A/V Dongle
-
 The SCART RGB A/V dongle provides RGB video and audio output directly to any SCART-compatible display. It connects to the PICO9918 via the FFC connector available on v1.2+ boards.
 
 ![SCART RGB A/V dongle](images/scart_with_audio.jpg)
@@ -30,7 +28,7 @@ An FFC cable and the SCART cable itself are **not** included. See below.
 
 ### FFC Cable
 
-The dongle connects to the PICO9918 via a 12-pin 0.5 mm pitch FFC cable (same cable used by the [[Digital AV Dongle]] and VGA dongle). If you already have one fitted, it can be reused. FFC cables are available as an option when purchasing.
+The dongle connects to the PICO9918 via a 12-pin 0.5 mm pitch FFC cable (same cable used by the [Digital AV Dongle](Digital-AV-(HDMI)-Dongle) and VGA dongle). If you already have one fitted, it can be reused. FFC cables are available as an option when purchasing.
 
 See [Hardware Setup](Hardware-Setup#ffc-connector) for detailed cable connection instructions.
 
@@ -47,7 +45,7 @@ Audio does not travel over the FFC cable. The 12-way FFC carries video only, so 
 
 | System | Wiring Guide |
 |--------|-------------|
-| **TI-99/4A** | [HDMI Dongle Audio Wiring](Texas-Instruments-TI-99#hdmi-dongle-audio-wiring) (same audio tap point as the HDMI dongle) |
+| **TI-99/4A** | [HDMI Dongle Audio Wiring](Texas-Instruments-TI‐99#hdmi-dongle-audio-wiring) (same audio tap point as the HDMI dongle) |
 
 If the audio lead is left disconnected the video signal still works normally; only the audio pins on the SCART connector will be silent.
 
@@ -110,5 +108,5 @@ Both modes are interlaced RGBs at a 13.5 MHz pixel clock. For full timing, volta
 
 * [[Dongles]]: all three dongles compared, and the FFC pinout they share
 * [[SCART Output Reference]]: PAL/NTSC timing and voltage specifications
-* [[Digital AV Dongle]]: HDMI alternative
+* [Digital AV Dongle](Digital-AV-(HDMI)-Dongle): HDMI alternative
 * [[Hardware Setup]]: FFC cable routing

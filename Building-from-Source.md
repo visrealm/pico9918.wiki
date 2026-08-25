@@ -1,5 +1,3 @@
-# Building from Source
-
 This page describes how to build the PICO9918 firmware and configurator ROMs from source.
 
 If you're not interested in building yourself, pre-built firmware and configurator ROMs are available from the [Releases](https://github.com/visrealm/pico9918/releases) page.

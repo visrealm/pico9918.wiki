@@ -1,5 +1,3 @@
-# CreatiVision
-
 The VTech CreatiVision uses a [**TMS9929A**](TMS9918-Family#tms9929a) VDP and is compatible with the PICO9918.
 
 ## Compatible Models
@@ -22,7 +20,7 @@ VTech's own schematic (DWG 65-0159-01, *ROM TV GAME*, May 1981) draws U5's pins 
 2. Locate the TMS9929A VDP in its 40-pin DIP socket
 3. Carefully remove the existing VDP
 4. Insert the PICO9918 in the same orientation (pin 1 aligned)
-5. Connect video output (VGA dongle, [[Digital AV Dongle]], or SCART)
+5. Connect video output (VGA dongle, [Digital AV Dongle](Digital-AV-(HDMI)-Dongle), or SCART)
 6. Reassemble and power on
 
 ![PICO9918 installed in a CreatiVision](images/creativision_troy.jpg)

@@ -1,5 +1,3 @@
-# Getting Started
-
 This page is the order to do things in. Every step below is documented in full elsewhere in this wiki: what is easy to get wrong is the *sequence*, because one step can only be done over USB and stops being available the moment the board is sitting in a machine that will not boot.
 
 If you already know your board is set up for your machine, skip straight to its page in [[Supported Devices]] and follow the installation steps there.
@@ -10,7 +8,7 @@ If you already know your board is set up for your machine, skip straight to its 
 
 * A **PICO9918** or **PICO9918 PRO** board. See [[Hardware]] for the differences between revisions.
 * A **USB-C cable** and a PC. Every board from v0.4 onward carries a USB-C socket, and v0.3 uses a USB-C RP2040 module. This is needed for step 2 and for firmware updates, not for normal use.
-* A **video output**: the [[VGA Dongle]], the [[Digital AV Dongle]] or the [[SCART AV Dongle]]. On v1.2 and later boards all three attach through the FFC connector, so you also need a **12-pin 0.5 mm pitch FFC cable**. FFC cables are a purchase option rather than something always in the box.
+* A **video output**: the [[VGA Dongle]], the [Digital AV Dongle](Digital-AV-(HDMI)-Dongle) or the [SCART AV Dongle](SCART-RGB-AV-Dongle). On v1.2 and later boards all three attach through the FFC connector, so you also need a **12-pin 0.5 mm pitch FFC cable**. FFC cables are a purchase option rather than something always in the box.
 * The **display cable** for whichever output you chose. The SCART dongle takes an off-the-shelf **Sega Saturn SCART cable**, which is not supplied.
 * Whatever opens your machine, plus something thin and flat to lift a 40-pin DIP out of its socket without bending the legs.
 * **If your machine's VDP is soldered down** (step 3): a 40-pin DIP socket and the means to desolder forty pins.
@@ -42,7 +40,7 @@ Most machines hold the VDP in a 40-pin DIP socket, and the swap needs no tools b
 
 * **ColecoVision**: the TMS9928A is soldered to the motherboard. See [[ColecoVision]].
 * **Casio MX-10**, and some other MSX machines: soldered TMS9118. See [Casio MX-10](Casio-MX‐10) and [[MSX]].
-* **Spectravideo SVI-728**: may be either; check before you start. See [[Spectravideo SVI-728]].
+* **Spectravideo SVI-728**: may be either; check before you start. See [Spectravideo SVI-728](Spectravideo-SVI‐728).
 
 On those the original has to be desoldered and a 40-pin DIP socket fitted in its place before a PICO9918 can go in. That is a different job with different tools, so find out which case you are in before you open anything. Your device page in [[Supported Devices]] says which.
 
@@ -64,8 +62,8 @@ One firmware image covers all three outputs: the dongle is detected at boot.
 | Output | Dongle | Notes |
 |--------|--------|-------|
 | VGA 640x480 @ 60 Hz | [[VGA Dongle]] | The default output |
-| Digital A/V (HDMI) | [[Digital AV Dongle]] | Video and audio; audio needs the 2-pin lead |
-| SCART RGBs | [[SCART AV Dongle]] | PAL 576i or NTSC 480i, from a saved setting |
+| Digital A/V (HDMI) | [Digital AV Dongle](Digital-AV-(HDMI)-Dongle) | Video and audio; audio needs the 2-pin lead |
+| SCART RGBs | [SCART AV Dongle](SCART-RGB-AV-Dongle) | PAL 576i or NTSC 480i, from a saved setting |
 
 Fit the dongle and its FFC cable **before** powering on: the SCART dongle is only detected at first power-up, so swapping a dongle on a live board changes nothing. The cable goes in **contacts facing down**; [FFC Connector](Hardware-Setup#ffc-connector) has the full procedure and the reasons not to get it wrong.
 

@@ -1,5 +1,3 @@
-# Configurator Technical Reference
-
 This page documents the internal technical details of the PICO9918 Configurator system. For user-level documentation, see [[Configurator]].
 
 ## Native Configurator Internals

@@ -1,5 +1,3 @@
-# TI-99/4A No-Cut Mod
-
 The no-cut mod for the TI-99/4A allows installing the PICO9918 without permanently modifying the computer's enclosure. It consists of a custom PCB which replaces the original A/V DIN socket, plus a 3D-printed enclosure.
 
 ## Overview

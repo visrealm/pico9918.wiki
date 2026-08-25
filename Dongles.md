@@ -1,5 +1,3 @@
-# Dongles
-
 From **v1.2** onward the PICO9918 does not carry a video connector at all. It exposes its video output over a 12-pin FFC interface, and a small dongle on the other end of the cable decides what comes out: VGA, HDMI or SCART RGB. One cable, three choices, swappable without touching the board.
 
 ![PICO9918 PRO with the Digital A/V, VGA and SCART RGB A/V dongles](images/pro-with-dongles-2.jpg)
@@ -9,8 +7,8 @@ From **v1.2** onward the PICO9918 does not carry a video connector at all. It ex
 | Dongle | Output | Signal | Audio | Powered |
 |--------|--------|--------|-------|---------|
 | [[VGA Dongle]] | DE-15 VGA | 640x480 @ 60 Hz progressive | No | No |
-| [[Digital AV Dongle]] | HDMI | 640x480 @ 60 Hz progressive | Yes, from a separate lead | Yes, from FFC pin 12 |
-| [[SCART AV Dongle]] | SCART RGBs, via a 10-pin Sega Saturn Mini-DIN | PAL 576i @ 50 Hz, or NTSC 480i @ 60 Hz | Yes, from a separate lead | Yes, from FFC pin 12, passed out to the cable |
+| [Digital AV Dongle](Digital-AV-(HDMI)-Dongle) | HDMI | 640x480 @ 60 Hz progressive | Yes, from a separate lead | Yes, from FFC pin 12 |
+| [SCART AV Dongle](SCART-RGB-AV-Dongle) | SCART RGBs, via a 10-pin Sega Saturn Mini-DIN | PAL 576i @ 50 Hz, or NTSC 480i @ 60 Hz | Yes, from a separate lead | Yes, from FFC pin 12, passed out to the cable |
 
 All three fit any FFC-equipped board: **PRO v2.0**, **v1.3** and **v1.2**.
 
@@ -36,7 +34,7 @@ Cables are **12-pin, 0.5 mm pitch**, and any dongle takes the same one, so a spa
 | 7 | BLUE | |
 | 9 | HSYNC | Also used to detect the SCART dongle |
 | 11 | VSYNC | |
-| 12 | +5V | Powers the [[Digital AV Dongle]]'s encoder. The [[SCART AV Dongle]] passes it out on Mini-DIN pin 4, which the cable needs to switch the display to its AV input and to RGB. Only the [[VGA Dongle]] leaves it unconnected |
+| 12 | +5V | Powers the [Digital AV Dongle](Digital-AV-(HDMI)-Dongle)'s encoder. The [SCART AV Dongle](SCART-RGB-AV-Dongle) passes it out on Mini-DIN pin 4, which the cable needs to switch the display to its AV input and to RGB. Only the [[VGA Dongle]] leaves it unconnected |
 | 2, 4, 6, 8, 10 | GND | Ground return, one immediately ahead of every signal |
 
 **Pin 1 is the triangle end.** The board silkscreens a small triangle beside the socket, and that is what the numbering above is keyed to.
@@ -93,10 +91,10 @@ Two things make this a different proposition from the FFC interface:
 ## Related
 
 * [[VGA Dongle]] - the default output, and a passive one
-* [[Digital AV Dongle]] - HDMI, with audio and a 5V rail
-* [[SCART AV Dongle]] - SCART RGBs, and the dongle that gets detected
+* [Digital AV Dongle](Digital-AV-(HDMI)-Dongle) - HDMI, with audio and a 5V rail
+* [SCART AV Dongle](SCART-RGB-AV-Dongle) - SCART RGBs, and the dongle that gets detected
 * [[F18A to PICO9918 Dongle Adapter]] - drives these dongles from an F18A MkI instead
-* [[TI-99 4A No-Cut Mod]] - routes a dongle out of a TI-99/4A without cutting the case
+* [TI-99/4A No-Cut Mod](TI‐99∕4A-No‐Cut-Mod) - routes a dongle out of a TI-99/4A without cutting the case
 * [Hardware Setup](Hardware-Setup#ffc-connector) - fitting the cable, and which way up
 * [[Display Output]] - how the driver is chosen, and changing it safely
 * [[Hardware]] - board revisions and what each one changed

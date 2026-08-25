@@ -1,5 +1,3 @@
-# Digital A/V (HDMI) Dongle
-
 The Digital A/V dongle provides video and audio output directly to any HDMI-compatible display. It connects to the PICO9918 via the FFC connector available on v1.2+ boards.
 
 ![Digital A/V dongle](images/digital_av_m.jpg)
@@ -33,7 +31,7 @@ Without it, video still works normally and the HDMI output is simply silent.
 
 | System | Wiring Guide |
 |--------|-------------|
-| **TI-99/4A** | [HDMI Dongle Audio Wiring](Texas-Instruments-TI-99#hdmi-dongle-audio-wiring) |
+| **TI-99/4A** | [HDMI Dongle Audio Wiring](Texas-Instruments-TI‐99#hdmi-dongle-audio-wiring) |
 
 ## PCB Design
 
@@ -45,7 +43,7 @@ A VGA dongle PCB is also available in [`pcb/vga/`](https://github.com/visrealm/p
 
 * [[Dongles]]: all three dongles compared, and the FFC pinout they share
 * [[VGA Dongle]]: the passive alternative on the same FFC interface
-* [[SCART AV Dongle]]: RGBs alternative on the same FFC interface
+* [SCART AV Dongle](SCART-RGB-AV-Dongle): RGBs alternative on the same FFC interface
 * [Hardware Setup](Hardware-Setup#ffc-connector): fitting the FFC cable, and which way up
 * [[Display Output]]: how the output driver is chosen at boot
 * [[F18A to PICO9918 Dongle Adapter]]: driving this dongle from an F18A MkI

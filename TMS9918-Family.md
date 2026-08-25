@@ -1,5 +1,3 @@
-# TMS9918 Family
-
 The TMS9918 is a Video Display Processor (VDP) designed by Texas Instruments, first released in 1979. It was used in a wide range of home computers and game consoles throughout the 1980s. The PICO9918 is a drop-in replacement for all variants in this family.
 
 ![TMS9918A chip](images/TMS9918A_01.jpg)
@@ -43,7 +41,7 @@ Every part in the family shares one 40-pin DIP footprint. Pins 1-34, 39 and 40 a
 - **Y/R-Y/B-Y** (`x2x8` and `x2x9` variants): Component output providing separate luminance (Y) and colour difference (R-Y, B-Y) signals. These require an external encoder (e.g. MC1377, TBA520) to generate composite or S-Video output. No video input pin.
 
 > [!IMPORTANT]
-> **The PICO9918 does not reproduce either of these.** It drives no composite on pin 36 and no Y/R-Y/B-Y on pins 35/36/38, so once it is fitted the host's own video output - RF modulator, composite jack or SCART socket - goes dead. Video comes out of the PICO9918 instead, over VGA, the [[Digital AV Dongle]] or the [[SCART AV Dongle]]. Plan a route for that cable before closing the case; several machines have a [no-cut kit](Supported-Devices) for exactly this.
+> **The PICO9918 does not reproduce either of these.** It drives no composite on pin 36 and no Y/R-Y/B-Y on pins 35/36/38, so once it is fitted the host's own video output - RF modulator, composite jack or SCART socket - goes dead. Video comes out of the PICO9918 instead, over VGA, the [Digital AV Dongle](Digital-AV-(HDMI)-Dongle) or the [SCART AV Dongle](SCART-RGB-AV-Dongle). Plan a route for that cable before closing the case; several machines have a [no-cut kit](Supported-Devices) for exactly this.
 
 ### DRAM Interface
 

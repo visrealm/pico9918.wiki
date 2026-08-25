@@ -1,5 +1,3 @@
-# Host Bus Timing
-
 This page documents what the PICO9918 actually does on the TMS9918A host bus, cycle by cycle. Every figure here is derived from the PIO programs in `src/tms9918.pio`, measured against the CPU-VDP interface timing in the TMS9918A datasheet (Figures 5-3 and 5-4). Read the note below before relying on a number.
 
 > [!IMPORTANT]

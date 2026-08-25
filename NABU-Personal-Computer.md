@@ -1,5 +1,3 @@
-# NABU Personal Computer
-
 The [NABU Personal Computer](https://en.wikipedia.org/wiki/NABU_Network) uses a [TMS9918A](TMS9918-Family#tms9918a) VDP and is fully compatible with the PICO9918.
 
 ## About the NABU
@@ -12,7 +10,7 @@ The NABU PC was a Canadian home computer from the early 1980s, originally design
 2. Locate the TMS9918A VDP in its 40-pin DIP socket
 3. Carefully remove the existing VDP
 4. Insert the PICO9918 in the same orientation (pin 1 aligned)
-5. Connect video output (VGA dongle, [[Digital AV Dongle]], or SCART)
+5. Connect video output (VGA dongle, [Digital AV Dongle](Digital-AV-(HDMI)-Dongle), or SCART)
 6. Reassemble and power on
 
 ![NABU no-cut mod installed](images/nabu-install.jpg)

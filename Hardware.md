@@ -1,5 +1,3 @@
-# Hardware
-
 There are three main variants of the PICO9918 hardware. Schematics and Gerbers for all working revisions are available in the [pcb/](https://github.com/visrealm/pico9918/tree/main/pcb) directory of the repository. The PRO v2.0 schematic is also redrawn sheet by sheet in [[Schematics]].
 
 ## Hardware Variants

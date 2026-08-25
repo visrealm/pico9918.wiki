@@ -1,5 +1,3 @@
-# Firmware Architecture
-
 This page documents the internal architecture of the PICO9918 firmware: how the RP2040 and RP2350 hardware features are utilized to implement a fully-featured TMS9918A-compatible VDP.
 
 The PICO9918 is a demanding real-time application. It must simultaneously:

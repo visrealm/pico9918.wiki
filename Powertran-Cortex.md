@@ -1,5 +1,3 @@
-# Powertran Cortex
-
 The [Powertran Cortex](http://powertrancortex.com/) uses a [TMS9929A](TMS9918-Family#tms9929a) VDP and is compatible with the PICO9918.
 
 ## About the Powertran Cortex
@@ -16,7 +14,7 @@ The Cortex II main-board parts list gives **IC48 = TMS9929**, and Cortex BASIC's
 2. Locate the TMS9929A VDP in its 40-pin DIP socket
 3. Carefully remove the existing VDP
 4. Insert the PICO9918 in the same orientation (pin 1 aligned)
-5. Connect video output (VGA dongle, [[Digital AV Dongle]], or SCART)
+5. Connect video output (VGA dongle, [Digital AV Dongle](Digital-AV-(HDMI)-Dongle), or SCART)
 6. Power on
 
 > [!IMPORTANT]

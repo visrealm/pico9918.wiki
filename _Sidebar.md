@@ -12,19 +12,19 @@
 * [[Schematics]]
 * [[Dongles]]
   * [[VGA Dongle]]
-  * [Digital AV (HDMI) Dongle](Digital-AV-Dongle)
-  * [[SCART AV Dongle]]
+  * [Digital AV (HDMI) Dongle](Digital-AV-(HDMI)-Dongle)
+  * [SCART RGB AV Dongle](SCART-RGB-AV-Dongle)
   * [[F18A to PICO9918 Dongle Adapter]]
-  * [[TI-99 4A No-Cut Mod]]
+  * [TI-99/4A No-Cut Mod](TI‐99∕4A-No‐Cut-Mod)
 
 **Supported Devices**
 * [[Supported Devices]]
   * [[ColecoVision]]
-  * [[Texas Instruments TI-99]]
+  * [Texas Instruments TI-99](Texas-Instruments-TI‐99)
   * [[MSX]]
     * [Casio MX-10](Casio-MX‐10)
-    * [[Spectravideo SVI-728]]
-  * [[Sega SG-1000]]
+    * [Spectravideo SVI-728](Spectravideo-SVI‐728)
+  * [Sega SG-1000](Sega-SG‐1000)
   * [[NABU Personal Computer]]
   * [[Memotech MTX]]
   * [[Sord M5]]

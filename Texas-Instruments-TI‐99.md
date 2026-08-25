@@ -1,5 +1,3 @@
-# Texas Instruments TI-99
-
 The PICO9918 is fully compatible with the Texas Instruments TI-99 family. The TI-99 was the original home of the [TMS9918A](TMS9918-Family#tms9918a) VDP, and the PICO9918 provides the most complete compatibility with this platform, including F18A enhanced features and the TMS9900 GPU.
 
 ## Compatible Models
@@ -16,7 +14,7 @@ The PICO9918 replaces the TMS9918A (or TMS9918 in the TI-99/4) in its 40-pin DIP
 1. Power off and open the TI-99
 2. Carefully remove the existing TMS9918A from its socket
 3. Insert the PICO9918 in the same orientation (pin 1 aligned)
-4. Connect the VGA dongle, [[Digital AV Dongle]], or SCART cable
+4. Connect the VGA dongle, [Digital AV Dongle](Digital-AV-(HDMI)-Dongle), or SCART cable
 5. Close the console and power on
 
 ### TI-99/4
@@ -39,13 +37,13 @@ The PICO9918 generates both GROMCLK and CPUCLK using dedicated PIO state machine
 
 ### No-Cut Mod
 
-For a non-destructive installation that preserves the original A/V connector while adding PICO9918 output, see [[TI-99 4A No-Cut Mod]].
+For a non-destructive installation that preserves the original A/V connector while adding PICO9918 output, see [TI-99/4A No-Cut Mod](TI‐99∕4A-No‐Cut-Mod).
 
 ![No-cut mod installed on TI-99/4A](images/nocut-ti99-installed-enclosure.jpg)
 
 ## HDMI Dongle Audio Wiring
 
-The [[Digital AV Dongle]] has two audio wires that need to be connected to the TI-99/4A mainboard to pass the computer's audio through to the HDMI output. Without this connection, the HDMI output will have video only.
+The [Digital AV Dongle](Digital-AV-(HDMI)-Dongle) has two audio wires that need to be connected to the TI-99/4A mainboard to pass the computer's audio through to the HDMI output. Without this connection, the HDMI output will have video only.
 
 The image below highlights several possible connection points on the TI-99/4A mainboard near the audio jack. You can choose either of the highlighted **AUDIO-IN** pads for the audio signal, and either of the highlighted **GROUND** pads for the ground connection.
 
@@ -72,8 +70,8 @@ The TI-99/4A has **full configurator** support (`.bin`, 8KB banks), including fi
 
 ## Related
 
-* [[TI-99 4A No-Cut Mod]]: reversible installation with no case modification
-* [[Digital AV Dongle]]: HDMI output, including the audio wiring for this machine
+* [TI-99/4A No-Cut Mod](TI‐99∕4A-No‐Cut-Mod): reversible installation with no case modification
+* [Digital AV Dongle](Digital-AV-(HDMI)-Dongle): HDMI output, including the audio wiring for this machine
 * [[F18A Programmers Reference]]: the enhanced registers, GPU and 80-column mode
 * [[Hardware Setup]]: FFC cable, CPU and GRM jumpers
 * [[Configurator]]: the TI-99/4A ROM and the web configurator

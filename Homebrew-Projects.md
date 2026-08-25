@@ -1,5 +1,3 @@
-# Homebrew Projects
-
 The PICO9918 is compatible with modern homebrew computers that use the [TMS9918A](TMS9918-Family#tms9918a) VDP. These projects demonstrate that the TMS9918A (and by extension the PICO9918) remains a popular choice for new retro-style computer designs.
 
 ## Tested Homebrew Systems

@@ -1,5 +1,3 @@
-# PICO9918
-
 A drop-in replacement for the classic **TMS9918A Video Display Processor (VDP)** powered by the Raspberry Pi Pico (RP2040/RP2350) microcontroller.
 
 ![The PICO9918 PRO, with the Digital A/V dongle on its FFC cable](images/pico9918pro_800_1.jpg)
@@ -10,7 +8,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 
 * Drop-in 40-pin DIP replacement - no host modifications required for most systems
 * **VGA output** - 640x480 @ 60Hz, 12-bit RGB (4096 colors)
-* **Digital A/V (HDMI) output** via optional [[Digital AV Dongle]]
+* **Digital A/V (HDMI) output** via optional [Digital AV Dongle](Digital-AV-(HDMI)-Dongle)
 * **SCART RGBs output** - PAL 576i or NTSC 480i
 * **F18A compatibility** - Enhanced VDP features including TMS9900 GPU emulation
 * Configurable clock rate (252 / 302.4 / 352 MHz), scanlines, sprite limits, palettes and [[Diagnostic Overlays]]
@@ -39,19 +37,19 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 * **[[Schematics]]** - Component-level schematics for the PRO v2.0 board
 * **[[Dongles]]** - Choosing an output dongle, the 12-pin FFC pinout, and the JST header that came before it
   * **[[VGA Dongle]]** - The default output: DE-15 VGA on the FFC interface
-  * **[[Digital AV Dongle]]** - HDMI dongle for video and audio output
-  * **[[SCART AV Dongle]]** - SCART RGB dongle with Sega 10-pin Mini-DIN output
+  * **[Digital AV (HDMI) Dongle](Digital-AV-(HDMI)-Dongle)** - HDMI dongle for video and audio output
+  * **[SCART RGB AV Dongle](SCART-RGB-AV-Dongle)** - SCART RGB dongle with Sega 10-pin Mini-DIN output
   * **[[F18A to PICO9918 Dongle Adapter]]** - Drives these dongles from an F18A MkI instead of a PICO9918
-  * **[[TI-99 4A No-Cut Mod]]** - Routes a dongle out of a TI-99/4A without cutting the case
+  * **[TI-99/4A No-Cut Mod](TI‐99∕4A-No‐Cut-Mod)** - Routes a dongle out of a TI-99/4A without cutting the case
 
 ### Supported Devices
 * **[[Supported Devices]]** - Overview of all compatible systems
 * **[[ColecoVision]]** - ColecoVision, Coleco ADAM, CV-NUC+, Dina
-* **[[Texas Instruments TI-99]]** - TI-99/4, TI-99/4A, TI-99/4QI, TI-99/22
+* **[Texas Instruments TI-99](Texas-Instruments-TI‐99)** - TI-99/4, TI-99/4A, TI-99/4QI, TI-99/22
 * **[[MSX]]** - Casio, Gradiente, National, Sharp, Sony, Toshiba, Yamaha MSX systems
   * **[Casio MX-10](Casio-MX‐10)** - soldered TMS9118, needs TMS9118 device mode
-  * **[[Spectravideo SVI-728]]** - TMS9129, needs TMS912x device mode
-* **[[Sega SG-1000]]** - SG-1000, SG-1000 II, SC-3000
+  * **[Spectravideo SVI-728](Spectravideo-SVI‐728)** - TMS9129, needs TMS912x device mode
+* **[Sega SG-1000](Sega-SG‐1000)** - SG-1000, SG-1000 II, SC-3000
 * **[[NABU Personal Computer]]**
 * **[[Memotech MTX]]**
 * **[[Sord M5]]**
@@ -77,7 +75,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 
 Fully assembled and tested PICO9918 PROs are available from:
 
-* [Lectronz](https://lectronz.com/stores/visrealm) - all regions, best choice for the EU. Also stocks the [[Digital AV Dongle]], VGA dongle and no-cut kits
+* [Lectronz](https://lectronz.com/stores/visrealm) - all regions, best choice for the EU. Also stocks the [Digital AV Dongle](Digital-AV-(HDMI)-Dongle), VGA dongle and no-cut kits
 * [Tindie](https://www.tindie.com/search/?q=PICO9918)
 * [ArcadeShopper](https://www.arcadeshopper.com/wp/store/#!/~/search/keyword=*PICO9918*) (North America)
 

@@ -1,5 +1,3 @@
-# Firmware Testing
-
 > [!IMPORTANT]
 > **Two of the four directories on this page are in a release; two are not.** `test/host/` and `test/qc/` are in every release up to and including `v1.2.0`, the newest. `test/live/`, `test/bench/`, `DEBUGGING.md`, the `Doxyfile` and the `PICO9918_LIVE_TEST` build option exist only on the development branch: `git ls-tree main test/` returns `CMakeLists.txt`, `host` and `qc`, and nothing else. If you have cloned a release tag rather than the branch, the live harness and the benchmark ROM are not there to run.
 

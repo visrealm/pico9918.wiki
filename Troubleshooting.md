@@ -1,5 +1,3 @@
-# Troubleshooting
-
 A symptom-first index for a PICO9918 that is not behaving. Find the symptom as you would describe it, then follow the link to the page that owns the detail.
 
 ## Start here
@@ -34,7 +32,7 @@ No logo, no overlays, nothing.
 * **Cable not seated, or the latch left open.** Push the cable fully home and press the locking tab down until it clicks.
 * **Wrong output selected.** The display driver setting is **Auto**, **VGA/HDMI** or **SCART**, under **Output** in the [[Configurator]]. Forced to SCART with a VGA monitor attached, or the reverse, there is no picture. Auto selects SCART only when a SCART dongle is detected.
 * **Dongle swapped while powered.** SCART detection runs once, at power-on, by testing continuity between HSYNC and VSYNC. Power off to change dongles. See [Auto detection](SCART-Output-Reference#auto-detection).
-* **A hand-made SCART cable with no RGB select.** The 180 Ω resistor to SCART pin 16 lives in the *cable*, not the dongle. Without it the display stays on the composite signal on pin 20 instead of switching to RGB. See [[SCART AV Dongle]] and [RGB Mode Enable (Pin 16)](SCART-Output-Reference#rgb-mode-enable-pin-16).
+* **A hand-made SCART cable with no RGB select.** The 180 Ω resistor to SCART pin 16 lives in the *cable*, not the dongle. Without it the display stays on the composite signal on pin 20 instead of switching to RGB. See [SCART AV Dongle](SCART-RGB-AV-Dongle) and [RGB Mode Enable (Pin 16)](SCART-Output-Reference#rgb-mode-enable-pin-16).
 * **The display cannot lock to the mode.** VGA and HDMI output is 640x480 @ 60 Hz progressive; SCART is interlaced 576i @ 50 Hz or 480i @ 60 Hz. See [Video Output Modes](Firmware#video-output-modes).
 * **An output setting that was changed and then reverted.** See [the section below](#the-display-went-black-after-i-changed-an-output-setting).
 * **A v0.3 board built with a genuine Raspberry Pi Pico.** GROMCLK and CPUCLK need GPIO23 and GPIO29, which a genuine Pico does not expose: v0.3 is designed for the DWEII RP2040 USB-C module. See [v0.3 (DIY Piggybacked Pi Pico)](Hardware#v03-diy-piggybacked-pi-pico).
@@ -43,7 +41,7 @@ No logo, no overlays, nothing.
 
 The PICO9918 is clearly working; the machine around it is not. Almost always the GROMCLK / CPUCLK pins.
 
-* **A TI-99 that will not boot.** GROMCLK is essential on this machine: without it the GROMs cannot be read and the TI-99 does not start. The default device mode drives it on pin 37. A cut GRM jumper, or TMS9118 device mode (which holds pin 37 low), leaves the machine dead. See [GROMCLK and CPUCLK](Texas-Instruments-TI-99#gromclk-and-cpuclk).
+* **A TI-99 that will not boot.** GROMCLK is essential on this machine: without it the GROMs cannot be read and the TI-99 does not start. The default device mode drives it on pin 37. A cut GRM jumper, or TMS9118 device mode (which holds pin 37 low), leaves the machine dead. See [GROMCLK and CPUCLK](Texas-Instruments-TI‐99#gromclk-and-cpuclk).
 * **A TI-99 with no sound.** CPUCLK clocks the TMS9919 sound chip. TMS992xA device mode holds pin 38 low, and a cut CPU jumper disconnects it entirely. See [CPUCLK and GROMCLK](TMS9918-Family#cpuclk-and-gromclk).
 * **ColecoVision with Expansion Module 1.** The TMS9928A never had CPUCLK, and the module may need the PICO9918 to stop driving it. Select **TMS992xA** device mode first; cutting the CPU jumper is the destructive fallback. See [Expansion Module 1 Compatibility](ColecoVision#expansion-module-1-compatibility).
 * **Something else on the host board drives the same net.** Device mode only stops the PICO9918 driving the pin. If the signal has to be physically disconnected, use the [CPU and GRM jumpers](Hardware-Setup#cpu-and-grm-jumpers).
@@ -52,7 +50,7 @@ The PICO9918 is clearly working; the machine around it is not. Almost always the
 
 No picture, no host activity, and the board seemed fine on the bench. This is the classic wrong-device-mode signature.
 
-* **A TMS9128 or TMS9129 machine left on the default mode.** These parts carry CPUCLK on **pin 37**, not pin 38. On the default mode that pin is driven as GROMCLK instead, and the machine will not boot. Set **TMS912x**. The [[Spectravideo SVI-728]] is one of these.
+* **A TMS9128 or TMS9129 machine left on the default mode.** These parts carry CPUCLK on **pin 37**, not pin 38. On the default mode that pin is driven as GROMCLK instead, and the machine will not boot. Set **TMS912x**. The [Spectravideo SVI-728](Spectravideo-SVI‐728) is one of these.
 * **A TMS9118 machine.** No GROMCLK, CPUCLK on pin 38: set **TMS9118**. The [Casio MX-10](Casio-MX‐10) is one of these.
 * **You cannot fix it from inside the machine.** Device mode is deliberately exposed only in the [web configurator](Configurator#web-based-configurator), because a machine that will not boot cannot run the ROM configurator. Apply it over USB, then refit the board.
 

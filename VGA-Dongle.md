@@ -1,5 +1,3 @@
-# VGA Dongle
-
 The VGA dongle is the PICO9918's default video output. It is a passive adapter that breaks the board's 12-pin FFC video interface out to a standard DE-15 VGA connector, so any VGA monitor, capture device or upscaler can be driven directly. Nothing needs configuring: with the VGA dongle fitted the firmware boots straight into VGA mode.
 
 ![The PICO9918 VGA dongle, front and back - a DE-15 VGA socket on one side, the 12-pin FFC connector and PICO9918 silkscreen on the other](images/vga_dongle.jpg)
@@ -18,7 +16,7 @@ This is the standard VGA output dongle for the PICO9918. Stock varies by seller.
 
 ## Connection
 
-The dongle connects to the PICO9918 via a **12-pin 0.5 mm pitch FFC cable**: the same cable used by the [[Digital AV Dongle]] and the [[SCART AV Dongle]], so one cable serves whichever dongle you have fitted.
+The dongle connects to the PICO9918 via a **12-pin 0.5 mm pitch FFC cable**: the same cable used by the [Digital AV Dongle](Digital-AV-(HDMI)-Dongle) and the [SCART AV Dongle](SCART-RGB-AV-Dongle), so one cable serves whichever dongle you have fitted.
 
 See [Hardware Setup](Hardware-Setup#ffc-connector) for step-by-step cable connection instructions.
 
@@ -76,13 +74,13 @@ Pins 4, 9, 11, 12 and 15 are the DDC and monitor-ID pins, and all five are open,
 | Color depth | 12-bit RGB (4 bits per channel, 4096 colors) |
 | Connector | DE-15 (HD-15) female |
 
-640x480 @ 60 Hz is the only VGA timing the firmware offers today: the configurator's **VGA/HDMI mode** setting has a single option, `480p60`. The [[Digital AV Dongle]] runs from the same timing and the same setting.
+640x480 @ 60 Hz is the only VGA timing the firmware offers today: the configurator's **VGA/HDMI mode** setting has a single option, `480p60`. The [Digital AV Dongle](Digital-AV-(HDMI)-Dongle) runs from the same timing and the same setting.
 
 ## Related
 
 * [[Dongles]]: all three dongles compared, and the FFC pinout they share
 * [[Display Output]]: how the output driver is chosen at boot, and how to change it without losing your picture
 * [[Hardware Setup]]: FFC connector and cable routing
-* [[Digital AV Dongle]]: HDMI alternative on the same FFC interface
-* [[SCART AV Dongle]]: RGBs alternative on the same FFC interface
+* [Digital AV Dongle](Digital-AV-(HDMI)-Dongle): HDMI alternative on the same FFC interface
+* [SCART AV Dongle](SCART-RGB-AV-Dongle): RGBs alternative on the same FFC interface
 * [Video Output Modes](Firmware#video-output-modes): all three output paths in the firmware

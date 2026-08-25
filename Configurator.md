@@ -1,5 +1,3 @@
-# Configurator
-
 The PICO9918 Configurator is a software tool for modifying PICO9918 settings. It is available in two forms: a **native configurator** that runs directly on retro hardware, and a **web-based configurator** that runs in any modern browser.
 
 ## Configuration Options

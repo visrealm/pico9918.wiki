@@ -1,5 +1,3 @@
-# Performance and Timing
-
 The PICO9918 has no frame buffer. Core 1 builds each display line during the line before it goes out, so every line carries a hard deadline, and the renderer either finishes inside it or the line is lost. Two configuration options move that balance (the [system clock preset](Firmware#clock-presets) and the sprites-per-scanline limit) and one board difference decides what 80-column text can do at all.
 
 This page is about the deadline: what has to fit inside it, what raising the clock buys, what raising the sprite limit costs, and how to tell which side of the line you are on. For how the pipeline is wired, see [Display Pipeline](Firmware-Architecture#display-pipeline); for the host side of the bus, see [[Host Bus Timing]].
@@ -51,7 +49,7 @@ The system clock is a saved setting with three presets. Raising it does not chan
 | 1 | 302.4 MHz | 1.20 V | ~19,200 | +20% |
 | 2 | 352 MHz | 1.30 V | ~22,400 | +40% |
 
-With a [[SCART AV Dongle]] attached the firmware switches to a second preset table at boot, chosen so the system clock is an exact multiple of the 13.5 MHz SCART pixel clock: **270 MHz** (20 x 13.5), then **324 MHz** (24 x 13.5), then 324 MHz again. Presets 1 and 2 are therefore the same clock on SCART, so there is nothing above preset 1 to gain.
+With a [SCART AV Dongle](SCART-RGB-AV-Dongle) attached the firmware switches to a second preset table at boot, chosen so the system clock is an exact multiple of the 13.5 MHz SCART pixel clock: **270 MHz** (20 x 13.5), then **324 MHz** (24 x 13.5), then 324 MHz again. Presets 1 and 2 are therefore the same clock on SCART, so there is nothing above preset 1 to gain.
 
 252 MHz is the floor the whole design is specified against: the published per-scanline budget assumes it, the firmware's own performance records are all taken at it, and the VGA timing generator refuses any system clock too slow to produce the active mode at all. Raising the preset is therefore pure headroom: the payoff is the dense 80-column, ECM, two-layer, 32-sprite and 48/60-row scenes that do not fit at 252 MHz, and nothing else changes.
 

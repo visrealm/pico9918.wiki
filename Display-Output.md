@@ -1,6 +1,4 @@
-# Display Output
-
-The PICO9918 has one video pipeline and two output drivers behind it. The **VGA driver** produces 640x480 @ 60 Hz progressive for the [[VGA Dongle]], the on-board VGA header and the [[Digital AV Dongle]]; the **SCART driver** produces interlaced RGBs for the [[SCART AV Dongle]]. Which one runs is decided once, at boot.
+The PICO9918 has one video pipeline and two output drivers behind it. The **VGA driver** produces 640x480 @ 60 Hz progressive for the [[VGA Dongle]], the on-board VGA header and the [Digital AV Dongle](Digital-AV-(HDMI)-Dongle); the **SCART driver** produces interlaced RGBs for the [SCART AV Dongle](SCART-RGB-AV-Dongle). Which one runs is decided once, at boot.
 
 This page covers how that decision is made, and, more importantly, how the firmware lets you change it without ending up staring at a display that cannot show you the configurator.
 
@@ -17,7 +15,7 @@ Before anything claims the video pins, the firmware probes for a SCART dongle:
 
 ![One 1 k resistor is the whole detection mechanism: the same pin pair with and without the SCART dongle](images/pico9918-scart-detect-probe.svg)
 
-The bridge is the SCART dongle's only component besides its two connectors: a single **1 kΩ resistor** between HSYNC and VSYNC. The VGA dongle has no resistors at all: its bill of materials is the FFC connector and the DE-15 socket, and its schematic keeps HSYNC and VSYNC as separate nets, so it reads as "no SCART dongle", as does an empty FFC connector where GPIO 1 simply follows its own pull-down. The [[Digital AV Dongle]] likewise runs from the VGA driver; the configurator calls the setting for that timing **VGA/HDMI mode** for exactly that reason.
+The bridge is the SCART dongle's only component besides its two connectors: a single **1 kΩ resistor** between HSYNC and VSYNC. The VGA dongle has no resistors at all: its bill of materials is the FFC connector and the DE-15 socket, and its schematic keeps HSYNC and VSYNC as separate nets, so it reads as "no SCART dongle", as does an empty FFC connector where GPIO 1 simply follows its own pull-down. The [Digital AV Dongle](Digital-AV-(HDMI)-Dongle) likewise runs from the VGA driver; the configurator calls the setting for that timing **VGA/HDMI mode** for exactly that reason.
 
 The result is resolved into `CONF_DISP_DRIVER` (config byte 5): `0` = VGA, `1` = NTSC SCART, `2` = PAL SCART. The SCART value comes from the saved SCART mode, so PAL versus NTSC is a setting rather than something the probe can see.
 
@@ -108,8 +106,8 @@ The pending flow itself is not conditional: in a `-vgaonly` build it still guard
 ## Related
 
 * [[VGA Dongle]]: the default output and its timing
-* [[Digital AV Dongle]]: HDMI, driven from the VGA path and the same `480p60` setting
-* [[SCART AV Dongle]]: the dongle carrying the 1 kΩ detect bridge
+* [Digital AV Dongle](Digital-AV-(HDMI)-Dongle): HDMI, driven from the VGA path and the same `480p60` setting
+* [SCART AV Dongle](SCART-RGB-AV-Dongle): the dongle carrying the 1 kΩ detect bridge
 * [[SCART Output Reference]]: PAL/NTSC timing, voltage levels and the 13.5 MHz pixel clock
 * [[Configurator]]: where the Output settings and the confirmation prompt live
 * [Configuration Storage](Firmware-Architecture#configuration-storage): flash layout and the full configuration byte map

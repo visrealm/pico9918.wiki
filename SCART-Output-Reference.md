@@ -1,5 +1,3 @@
-# SCART Output Reference
-
 The PICO9918 supports SCART RGBs output in both PAL and NTSC timing modes. This page documents the timing specifications and voltage levels for SCART output.
 
 SCART output needs no special firmware. The shipping image supports VGA and SCART together; the dongle is detected at boot and PAL or NTSC comes from a saved setting. (`PICO9918_ENABLE_SCART` defaults to `ON`; setting it `OFF` builds a VGA-only image, suffixed `-vgaonly`.) See [[Building from Source]] for build instructions.
@@ -39,7 +37,7 @@ Every SCART line is clocked at **13.5 MHz** (ITU-R BT.601) in both modes. PAL an
 **42 px at each end of the active window is overscan folded into the porches.** That is the only reason the active window is 636 px and not the full 720. Inside those 636 pixels the split is fixed: 62 px of backdrop, 512 px carrying the VDP's 256 pixels at double width, then 62 px of backdrop again (`src/renderer.c:168`).
 
 > [!IMPORTANT]
-> The RGB outputs are held at **0 V for the whole sync pulse and back porch** - 174 px (12.89 us) on PAL, 164 px (12.15 us) on NTSC. The firmware does this itself. The [[SCART AV Dongle]] is passive apart from its detect resistor, so nothing external will blank the signal for you.
+> The RGB outputs are held at **0 V for the whole sync pulse and back porch** - 174 px (12.89 us) on PAL, 164 px (12.15 us) on NTSC. The firmware does this itself. The [SCART AV Dongle](SCART-RGB-AV-Dongle) is passive apart from its detect resistor, so nothing external will blank the signal for you.
 
 ## Frame and Field Structure
 
@@ -119,7 +117,7 @@ Both modes use a 13.5 MHz pixel clock, and the SCART system clock presets exist 
 | Signal level | 1 V peak-to-peak |
 | Impedance | ~20 kOhm |
 
-The [[SCART AV Dongle]] drives both pins from a single mono net, so audio appears on both channels regardless of which way round the cable wires them.
+The [SCART AV Dongle](SCART-RGB-AV-Dongle) drives both pins from a single mono net, so audio appears on both channels regardless of which way round the cable wires them.
 
 ### Load Impedance
 

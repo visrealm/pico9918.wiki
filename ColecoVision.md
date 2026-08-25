@@ -1,5 +1,3 @@
-# ColecoVision
-
 The PICO9918 is fully compatible with the ColecoVision family of consoles. The original ColecoVision uses a [**TMS9928A**](TMS9918-Family#tms9928a) VDP (the Y/R-Y/B-Y variant of the TMS9918A).
 
 ## Compatible Models
@@ -18,7 +16,7 @@ The PICO9918 is fully compatible with the ColecoVision family of consoles. The o
 2. Desolder the existing TMS9928A from the motherboard
 3. Solder a 40-pin DIP socket in its place
 4. Insert the PICO9918 into the socket (pin 1 aligned)
-5. Connect the VGA dongle, [[Digital AV Dongle]], or SCART cable
+5. Connect the VGA dongle, [Digital AV Dongle](Digital-AV-(HDMI)-Dongle), or SCART cable
 6. Close the console and power on
 
 ![PICO9918 seated in the ColecoVision VDP socket, between the TMM416P-3 VRAM row and the SN76489AN sound chip](images/colecovision-install.jpg)

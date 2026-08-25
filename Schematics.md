@@ -1,5 +1,3 @@
-# Schematics
-
 The PRO v2.0 schematic, redrawn as two sheets. Same circuit, same reference designators, same pin numbers as the EasyEDA sheets - the difference is that nets are coloured by which side of the level shifters they live on, and the parts that are easy to misread carry a note next to them.
 
 The authoritative source is still the EasyEDA export: [pico9918_v2_0_schematic.pdf](https://github.com/visrealm/pico9918/blob/main/pcb/v2.0/pico9918_v2_0_schematic.pdf), alongside the BOM, pick-and-place and Gerbers in [pcb/v2.0/](https://github.com/visrealm/pico9918/tree/main/pcb/v2.0). Earlier revisions have their own schematic PDFs in the same place.
