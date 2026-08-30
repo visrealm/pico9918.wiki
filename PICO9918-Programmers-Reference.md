@@ -268,4 +268,6 @@ On the original F18A, the GPU address space has defined regions with gaps betwee
 
 Two areas inside those ranges are **not** free: `0x8000`-`0x801F` is the DMA command block and is write-protected to detect the trigger, and `0xFFFE`-`0xFFFF` holds the GPU's workspace register R0.
 
+The [GPU DMA](F18A-Programmers-Reference#gpu-dma) engine reaches all of it. Its source and destination are full 16-bit addresses here, so it will blit into and out of this RAM, and equally into the palette, the VDP registers and the status page. An F18A truncates those addresses to 14 bits and can only touch VRAM, so anything built on this is PICO9918 only, and a wrong address that would have wrapped into VRAM on an F18A can land on a GPU program held in GRAM here.
+
 See [Memory Map (F18A Mode)](F18A-Programmers-Reference#memory-map-f18a-mode) for the full address space layout.
