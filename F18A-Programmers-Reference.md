@@ -23,6 +23,7 @@ The F18A extensions are fully backwards-compatible. When locked (the default sta
 * [Compositing and Layer Priority](#compositing-and-layer-priority)
 * [Palette RAM](#palette-ram)
 * [GPU (TMS9900 Processor)](#gpu-tms9900-processor)
+  * [GPU DMA](#gpu-dma)
 * [VRAM Access Protocol](#vram-access-protocol)
 * [VDP Detection Code](#vdp-detection-code)
 * [Differences from the F18A](#differences-from-the-f18a)
@@ -1415,26 +1416,68 @@ The GPU has full access to the 64KB address space described in the [Memory Map](
 
 ### GPU DMA
 
-The GPU provides a block DMA engine controlled via a command structure at address `0x8000`:
+The GPU has a block move engine driven by a command block at `0x8000`. It is available to the GPU only - there is no host-side equivalent - and it moves bytes anywhere within the GPU's 64KB address space, not just within base VRAM.
 
 | Offset | Size | Field | Description |
 |--------|------|-------|-------------|
-| `+0x00` | 2 bytes | Source | Source VRAM address (big-endian) |
-| `+0x02` | 2 bytes | Dest | Destination VRAM address (big-endian) |
-| `+0x04` | 1 byte | Width | Bytes to copy per row |
-| `+0x05` | 1 byte | Height | Number of rows |
-| `+0x06` | 1 byte | Stride | Row pitch in VRAM, applied to source and destination |
-| `+0x07` | 1 byte | Params | Bit 0: FILL, Bit 1: DEC (see below) |
-| `+0x08` | 1 byte | Trigger | Write non-zero to start; cleared to 0 when the transfer completes |
+| `+0x00` | 2 bytes | Source | Source address, big-endian |
+| `+0x02` | 2 bytes | Dest | Destination address, big-endian |
+| `+0x04` | 1 byte | Width | Bytes to copy per row (0-255) |
+| `+0x05` | 1 byte | Height | Number of rows (0-255) |
+| `+0x06` | 1 byte | Stride | Row pitch, applied to source and destination alike |
+| `+0x07` | 1 byte | Params | Bit 0: FILL, bit 1: DEC (see below) |
+| `+0x08` | 1 byte | Trigger | Write non-zero to start; reads back 0 once the transfer is done |
 
-| Params bit | Name | Effect |
-|-----------|------|--------|
-| 0 | FILL | One byte is read from the source and written across the whole destination. The source address does not advance |
-| 1 | DEC | Addresses step backwards instead of forwards. Applies to **both** source and destination |
+#### Geometry
 
-Width is the number of bytes copied per row and stride is the distance from the start of one row to the start of the next, so a rectangular blit inside a larger bitmap sets width to the rectangle and stride to the bitmap's row pitch. The same stride applies at both ends, so source and destination need matching pitches.
+A transfer copies `Height` rows of `Width` bytes each. After each row both addresses move on so that the next row begins `Stride` bytes after the current one, at **both** ends - there is no separate source and destination pitch, so a blit between two bitmaps needs matching row pitches.
 
-Writing the trigger byte at `+0x08` starts the transfer; it is complete by the time the next instruction that reads the trigger sees zero. The whole `0x8000`-`0x801F` page is write-protected in order to detect that write, which is why it cannot be used as general RAM.
+![How the GPU DMA command block's Width, Height and Stride describe a transfer. Above, the source and destination regions are drawn as grids one Stride wide per row, a Stride of 32 bytes being one name table row: the same 8 byte by 4 row window is copied from one to the other, starting at a different address in each, and both ends use the same Stride because the engine has only one row pitch. Below, the same transfer laid out as addresses, showing the first two rows: separate 8 byte runs, each starting one Stride after the last, with the 24 bytes of Stride minus Width between them skipped](images/pico9918-dma-geometry.svg)
+
+* `Stride` equal to `Width` gives one contiguous block of `Width * Height` bytes.
+* `Stride` greater than `Width` gives a rectangular blit inside a larger bitmap: `Width` is the rectangle, `Stride` is the bitmap's row pitch.
+* `Stride` smaller than `Width` is defined but rarely useful - successive rows overlap.
+
+Both counts are single bytes, so the largest transfer is 255 x 255 (65,025 bytes) and a width or height of 0 copies nothing at all rather than 256.
+
+#### Params
+
+| Bit | Name | Effect |
+|-----|------|--------|
+| 0 | FILL | The source address is held still. One byte is read from `Source` and written across every byte of the destination, on all rows |
+| 1 | DEC | Addresses step backwards instead of forwards |
+
+The two combine, and FILL takes precedence over DEC at the source end - a held source has no direction to step in:
+
+| Params | Source steps | Destination steps |
+|--------|--------------|-------------------|
+| `0x00` | forwards | forwards |
+| `0x01` (FILL) | held | forwards |
+| `0x02` (DEC) | backwards | backwards |
+| `0x03` (FILL+DEC) | held | backwards |
+
+With DEC set, `Dest` is the address of the **last** byte written and the region runs downwards from it; rows likewise step back by `Stride`. That is what makes DEC useful for overlapping moves, such as scrolling a buffer: pick the direction that reads each byte before the copy overwrites it. Under FILL, `Stride` still applies at the destination, so a fill can paint a rectangle inside a larger bitmap just as a copy can.
+
+#### Triggering and completion
+
+Writing a non-zero byte to the trigger at `+0x08` starts the transfer. The whole `0x8000`-`0x801F` page is write-protected so that the write can be detected, which is why that page cannot double as general RAM.
+
+The transfer is synchronous: it runs to completion before the GPU executes its next instruction, and the trigger byte is cleared as part of it (along with the byte at `+0x09`). There is nothing to poll and no completion interrupt - by the time a program could look, the data has moved.
+
+Two consequences of how the trigger is detected are worth knowing:
+
+* **Write the trigger last.** Every write inside the guarded page is trapped, not just the one to `+0x08`, and each trap checks the trigger byte. Filling the block in an order that touches `+0x08` before the other fields would start a transfer with a half-written command.
+* **Repeating a transfer costs one write.** The command block is read fresh each time and nothing but the trigger is modified, so re-running an identical transfer - a repeated fill, say - only needs the trigger byte set again.
+
+#### Addressing
+
+Source and destination are full 16-bit addresses in the [64KB GPU address space](#memory-map-f18a-mode) **(PICO9918)** - an F18A masks both to 14 bits, so a transfer there can never leave base VRAM. Here every structure mapped into the space is valid at either end: base VRAM, any GRAM region, palette RAM at `0x5000`, the VDP registers at `0x6000` and the status registers at `0xB000`. A whole palette can be loaded from a table in GRAM in a single transfer, for instance. The same caveats as ordinary [GPU memory access](#gpu-memory-access) apply - registers written this way take effect on the display but do not run the side effects a host register write would - and the workspace at `0xFFFE` is no safer a destination here than anywhere else.
+
+Addresses are used exactly as given. There is no clipping, no wrapping and no check that a transfer stays inside a region, so it is the program's job to keep both ends within the map.
+
+#### Cost
+
+This is a block move performed while the GPU is paused, not a background engine running alongside it. It is far quicker than the equivalent TMS9900 copy loop, but the time still scales with `Width * Height` and the GPU does not resume until the last byte has moved. A full-size transfer is roughly 64KB of copying.
 
 ## VRAM Access Protocol
 
@@ -1561,6 +1604,7 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 * The 9900 core implements some instructions an F18A leaves out, including `LWPI`, `STWP`, `LIMI`, `BLWP` and `RTWP`. Code written for the PICO9918 GPU using those will not run on an F18A.
 * CRU instructions (`LDCR`, `STCR`, `CKON`, `CKOF`) are accepted and ignored; there is no SPI port for a GPU program to drive.
 * `0xA000` is ordinary RAM. An F18A decodes the whole `0xA000`-`0xAFFF` page as its version number, major in bits 7-4 and minor in bits 3-0, so a GPU program that identifies its host by reading `0xA000` gets back whatever it last wrote there. Read [S14](#status-register-14---version) from the host side instead, or [S1](#status-register-1---f18a-identification) to detect the device at all.
+* DMA reaches the whole 64KB address space. An F18A masks the DMA source and destination to 14 bits, confining a transfer to the 16KB of base VRAM; here the full 16-bit address is used, so GRAM, palette RAM, the registers and the status file are all valid at either end. A transfer written for an F18A, whose high address bits the mask discarded, lands wherever the unmasked address points instead.
 * The DMA command block is not mirrored. An F18A decodes the DMA registers as `8xx0` to `8xx8` throughout `0x8000`-`0x8FFF`, so `0x8F00` and `0x8010` serve as well as `0x8000`. Here only `0x8000`-`0x8008` is the command block; the rest of the write-protected `0x8000`-`0x801F` page traps but does nothing, and `0x8020` upward is ordinary RAM where a DMA write never starts a transfer.
 * **DMA reaches the whole 64KB address space.** Source and destination are used as full 16-bit addresses, so a transfer can move data into and out of GRAM, palette RAM, the VDP registers and the status page, not just VRAM. An F18A truncates both addresses to 14 bits and wires the engine to the 16KB of VRAM alone, so the same command there stays inside `0x0000`-`0x3FFF`. A GPU program that relies on this will not run on an F18A, and an address that would have wrapped harmlessly there can land on a GPU program living in GRAM here. A transfer that runs past `0xFFFF`, or below `0x0000` with DEC set, wraps around to the other end of the map rather than leaving it, since the address the engine forms is 16 bits either way.
 * A DMA transfer runs when the GPU core is re-entered after the trigger write, not as part of that instruction. The normal write-then-poll sequence behaves identically, but the trigger is cleared with a 16-bit store, so `0x8009` is zeroed along with `0x8008`. Do not keep anything at `0x8009`.
