@@ -1504,8 +1504,8 @@ The GPU has a block move engine driven by a command block at `0x8000`. It is ava
 |--------|------|-------|-------------|
 | `+0x00` | 2 bytes | Source | Source address, big-endian |
 | `+0x02` | 2 bytes | Dest | Destination address, big-endian |
-| `+0x04` | 1 byte | Width | Bytes to copy per row (0-255) |
-| `+0x05` | 1 byte | Height | Number of rows (0-255) |
+| `+0x04` | 1 byte | Width | Bytes to copy per row (1-255, 0 = 256) |
+| `+0x05` | 1 byte | Height | Number of rows (1-255, 0 = 256) |
 | `+0x06` | 1 byte | Stride | Row pitch, applied to source and destination alike |
 | `+0x07` | 1 byte | Params | Bit 0: FILL, bit 1: DEC (see below) |
 | `+0x08` | 1 byte | Trigger | Write non-zero to start; reads back 0 once the transfer is done |
@@ -1520,7 +1520,7 @@ A transfer copies `Height` rows of `Width` bytes each. After each row both addre
 * `Stride` greater than `Width` gives a rectangular blit inside a larger bitmap: `Width` is the rectangle, `Stride` is the bitmap's row pitch.
 * `Stride` smaller than `Width` is defined but rarely useful - successive rows overlap.
 
-Both counts are single bytes, so the largest transfer is 255 x 255 (65,025 bytes) and a width or height of 0 copies nothing at all rather than 256.
+Both counts are loop counters the engine decrements and tests against one, so a count of 0 walks the whole byte before it gets there and means **256**, not nothing. The largest transfer is therefore 256 x 256, the whole 64KB map. A 256-wide row is contiguous when `Stride` is 0, which is the same rule as `Stride` equal to `Width` read in eight bits.
 
 #### Params
 
