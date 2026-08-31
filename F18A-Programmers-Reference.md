@@ -1241,6 +1241,8 @@ In F18A mode, sprite attribute byte 3 (color) gains additional functionality:
 | 4 | - | Size, or opaque - see below |
 | 3-0 | Color | Color / ECM palette select |
 
+**Bits 6 and 5** flip the sprite horizontally and vertically. A 16x16 sprite flips **as one 16x16 image**, not as four independent 8x8 quadrants: the four patterns swap places as well as having their bits mirrored, so a flipped sprite is the mirror image of the one you drew and the pattern data needs no rearranging. Setting both bits gives a 180 degree rotation. The flip is applied to the pattern before magnification, and it moves nothing, the sprite still occupies the same box on screen. In ECM1-3 every bitplane flips together, so the colours travel with the shape.
+
 **Bit 4** is a per-sprite size override: set, it makes this one sprite 16x16 whatever R01's SI bit says. When R01 already selects 16x16 sprites globally the bit has no size work left to do, and the PICO9918 reuses it to mark the sprite **opaque**, so that colour index 0 is drawn rather than treated as transparent **(PICO9918)**.
 
 While locked, only bits 7 and 3-0 are used, as on a TMS9918A.
