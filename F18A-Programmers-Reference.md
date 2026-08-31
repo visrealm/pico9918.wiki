@@ -505,31 +505,22 @@ On an F18A, 31 is an explicit "no limit" sentinel and all 32 sprites draw. The P
 | Bit | Name | Description |
 |-----|------|-------------|
 | 7 | BML_EN | Bitmap layer enable (0 = disabled, 1 = enabled) |
-| 6 | BML_PRI | Bitmap layer priority (0 = below sprites, 1 = above tiles) |
+| 6 | BML_PRI | Bitmap layer priority (0 = below tile layer 1, 1 = above tile layer 1) |
 | 5 | BML_TRANS | Transparency enable (0 = opaque, 1 = palette index 0 is transparent) |
 | 4 | BML_FAT | Pixel format (0 = 2bpp 1x1 pixels, 1 = 4bpp 2x1 fat pixels) |
 | 3-0 | BML_PAL | Bitmap layer palette select |
 
-One byte of bitmap data always covers four *screen* pixels, but how many data pixels that is depends on the format:
-
-![How one bitmap byte becomes four screen pixels in each format. With BML_FAT clear the byte is four 2-bit pixels drawn one screen pixel wide, and the 6-bit palette address is BML_PAL bits 3-0 above the 2-bit pixel value. With BML_FAT set the byte is two 4-bit pixels drawn two screen pixels wide, and the palette address is BML_PAL bits 3-2 above the 4-bit pixel value, so BML_PAL bits 1-0 are ignored](images/pico9918-bitmap-pixel-formats.svg)
-
-| BML_FAT | Format | Data pixels per byte | Pixel size | Palette address |
-|---------|--------|---------------------|-----------|-----------------|
-| 0 | 2bpp, 4 colours | 4 | 1x1 | `((R31 & 0x0F) << 2) \| pixel` |
-| 1 | 4bpp, 16 colours | 2 | 2x1 | `((R31 & 0x0C) << 2) \| pixel` |
-
-A pixel value never picks a colour on its own. It is the low end of a six-bit [Palette RAM](#palette-ram) address and BML_PAL supplies the bits above it, so the layer draws from one 4-colour group of a palette in 2bpp, or from a whole 16-colour palette in 4bpp. In 4bpp the 4-bit pixel fills the low four bits, so bits 1-0 of BML_PAL are ignored and only the four 16-colour palettes can be selected.
-
-Where the finished pixels land in the frame is BML_PRI's job, and the bitmap layer is never drawn above sprites either way - see [Compositing and Layer Priority](#compositing-and-layer-priority).
+One byte of bitmap data always covers four *screen* pixels: four 2-bit pixels with BML_FAT clear, or two 4-bit pixels at double width with it set. BML_PAL supplies the bits above the pixel value in the palette address either way, and BML_PRI decides where the finished pixels land in the frame. The layer as a whole is described under [Bitmap Layer](#bitmap-layer), and the two formats under [Pixel Formats](#pixel-formats).
 
 ### Register 32 (0x20) - Bitmap Layer Base Address (MSB)
 
-High byte of bitmap layer VRAM address. Actual VRAM address = `R32 << 6`.
+The bitmap layer's base address in 64-byte units: `base = R32 << 6`, so the picture can start anywhere in base VRAM on a 64-byte boundary.
 
 ### Register 33 (0x21) - Bitmap Layer X Position
 
-Horizontal offset for the bitmap layer (0-255).
+Screen column where the bitmap layer starts (0-255). It places the layer, it does not offset the data: bitmap column 0 is the first pixel drawn whatever R33 holds, and the row address never depends on it.
+
+What becomes of the part that runs past the right edge of the screen differs between the two chips. See [Position and Cropping](#position-and-cropping).
 
 ### Register 34 (0x22) - Bitmap Layer Top Row
 
@@ -544,6 +535,8 @@ Because a byte always covers four screen pixels, the VRAM stride from one row to
 ### Register 36 (0x24) - Bitmap Layer Height
 
 Height of the bitmap layer in rows. It occupies scanlines R34 to `R34 + R36 - 1`; the row address is `(R32 << 6) + row * stride`.
+
+Unlike R35, **0 here means no rows at all**, not 256. A layer left at the power-on height never appears however the other five registers are set.
 
 ### Register 47 (0x2F) - Palette Data Port Control
 
@@ -1117,33 +1110,120 @@ Double-row mode needs vertical scale to spend, so it depends on the active outpu
 
 ## Bitmap Layer
 
-An independent pixel-mapped layer for bitmap graphics.
+The bitmap layer is a rectangle of directly addressed pixels, drawn from its own area of VRAM alongside everything else on the screen. Each pixel carries its own colour and nothing forces neighbouring pixels to share one, which is the limit Graphics II runs into whenever it is used to draw a picture. It is not a display mode either: the tile layers, the sprites and the text modes all carry on around it, so the layer is a rectangle placed into the existing display rather than a replacement for it.
 
-**Enable:** R31 bit 7
+Six registers describe it. R31 is the control byte, and reading its bits in order answers most of the questions about the layer: is it on, where does it sit in the layer stack, does pixel value 0 drop out, how wide is a pixel, and which palette does it draw from.
 
-| Register | Parameter | Notes |
-|----------|-----------|-------|
-| R31 | Control | Enable, priority, transparency, pixel format, palette |
-| R32 | Base address MSB | `address = R32 << 6` |
-| R33 | X position | Horizontal offset |
-| R34 | Top row | First visible scanline |
-| R35 | Width | In pixels, 0 = 256. Row stride is `(R35 + 3) >> 2` bytes |
-| R36 | Height | Number of rows |
+![Register 31 Bitmap Layer Control bit layout: bit 7 BML_EN bitmap layer enable, bit 6 BML_PRI bitmap layer priority, bit 5 BML_TRANS transparency enable, bit 4 BML_FAT pixel format two bits per pixel or four bits per pixel fat pixels, bits 3 to 0 BML_PAL bitmap layer palette select.](images/pico9918-bits-r31-bitmap-layer-control.svg)
 
-The bitmap data must live in the low 16KB, and each row starts at `(R32 << 6) + row * stride`.
+The other five are geometry. Between them they say where the rectangle sits, how big it is, and where its picture lives:
+
+| Register | Holds | Notes |
+|----------|-------|-------|
+| [R31](#register-31-0x1f---bitmap-layer-control) | Control | Enable, priority, transparency, pixel format, palette select |
+| [R32](#register-32-0x20---bitmap-layer-base-address-msb) | Base address | `base = R32 << 6`, so the picture starts on a 64-byte boundary |
+| [R33](#register-33-0x21---bitmap-layer-x-position) | X position | Screen column of the layer's left edge |
+| [R34](#register-34-0x22---bitmap-layer-top-row) | Top row | Scanline of the layer's top edge |
+| [R35](#register-35-0x23---bitmap-layer-width) | Width | In screen pixels, where **0 means 256** |
+| [R36](#register-36-0x24---bitmap-layer-height) | Height | In scanlines, where **0 means the layer does not appear** |
+
+The two zeros do not mean the same thing, which is the first thing to get wrong: R35 = 0 is the full 256 pixels, R36 = 0 is no rows at all.
+
+The layer is available in every mode the enhanced tile path draws, 40-column text included. The one exception is 80-column text on an RP2040 board, which has no bandwidth left for it (see [Text Modes](#text-modes)).
+
+### Setting Up a Layer
+
+A full-screen 256x192 four-colour bitmap, its data at `0x1000`:
+
+```
+R32 = 0x40      ; base = 0x40 << 6 = 0x1000
+R33 = 0x00      ; left edge at screen column 0
+R34 = 0x00      ; top edge at scanline 0
+R35 = 0x00      ; 256 pixels wide, so rows are 64 bytes apart
+R36 = 0xC0      ; 192 rows
+R31 = 0x80      ; BML_EN, 2bpp, opaque, below the tiles, palette entries 0-3
+```
+
+That layer runs from `0x1000` to `0x3FFF`, three quarters of base VRAM, and the name, colour, pattern and sprite tables have to fit in the 4KB below it. A full-screen bitmap is an expensive thing to ask for.
+
+### Where the Data Lives
+
+The picture is a plain row-major array of bytes in base VRAM, with no padding beyond the end of a row. **One byte always covers four screen pixels**, in both formats, so the row stride follows from the width alone:
+
+```
+stride = (R35 + 3) >> 2         ; bytes per row, and 64 when R35 = 0
+row    = (R32 << 6) + y * stride
+byte   = row + (x >> 2)         ; the byte holding layer pixel x, y
+```
+
+| Layer | Stride | VRAM |
+|-------|--------|------|
+| 256 x 192, the whole screen | 64 | 12,288 bytes |
+| 256 x 48, a band across the display | 64 | 3,072 bytes |
+| 128 x 96 | 32 | 3,072 bytes |
+| 64 x 64 | 16 | 1,024 bytes |
+
+Since the byte count depends only on the rectangle, the two pixel formats cost exactly the same. 4bpp buys colours by spending horizontal resolution, not VRAM: the same rectangle holds half as many distinct columns, each drawn two screen pixels wide.
+
+**Keep R35 a multiple of four**, so that a row is a whole number of bytes. A width that is not a multiple of four lands in the rounding: an F18A rounds the stride up and still draws the leftover pixels, while the PICO9918 rounds the width down to whole bytes and draws fewer of them **(PICO9918)**. On every multiple of four the two agree exactly.
+
+**The whole rectangle has to fit below `0x4000`.** The last byte the layer reads is `(R32 << 6) + R36 * stride - 1`, and neither chip clamps it: an F18A wraps its 14-bit address back to `0x0000` and starts drawing its own tables as picture data, while the PICO9918 carries on into the GPU address space above base VRAM **(PICO9918)**.
 
 ### Pixel Formats
 
-| R31 bit 4 | Format | Colours | Data pixels/byte | Pixel size | Palette address |
-|-----------|--------|---------|-----------------|-----------|-----------------|
-| 0 | 2bpp | 4 | 4 | 1x1 | `((R31 & 0x0F) << 2) \| pixel` |
-| 1 | 4bpp | 16 | 2 | 2x1 | `((R31 & 0x0C) << 2) \| pixel` |
+R31 bit 4 (BML_FAT) chooses how the four screen pixels in a byte are divided up:
 
-One byte always covers four screen pixels. In 4bpp mode that is two 4-bit pixels drawn at double width, and only the top two bits of the palette select are used.
+![How one bitmap byte becomes four screen pixels in each format. With BML_FAT clear the byte is four 2-bit pixels drawn one screen pixel wide, and the 6-bit palette address is BML_PAL bits 3-0 above the 2-bit pixel value. With BML_FAT set the byte is two 4-bit pixels drawn two screen pixels wide, and the palette address is BML_PAL bits 3-2 above the 4-bit pixel value, so BML_PAL bits 1-0 are ignored](images/pico9918-bitmap-pixel-formats.svg)
 
-**Priority:** When R31 bit 6 is set, the bitmap layer is rendered above the tile layers instead of below them. It is never drawn above sprites either way - see [Compositing and Layer Priority](#compositing-and-layer-priority).
+| BML_FAT | Format | Data pixels per byte | Pixel size | Palette address |
+|---------|--------|---------------------|-----------|-----------------|
+| 0 | 2bpp, 4 colours | 4 | 1x1 | `((R31 & 0x0F) << 2) \| pixel` |
+| 1 | 4bpp, 16 colours | 2 | 2x1 | `((R31 & 0x0C) << 2) \| pixel` |
 
-**Transparency:** When R31 bit 5 is set, palette index 0 pixels are transparent (lower layers show through).
+The leftmost pixel of a byte is at the top end in both formats, so inside the byte at `row + (x >> 2)`:
+
+* **2bpp:** the pixel is `x & 3`, shifted down by `6 - 2 * (x & 3)`. Pixel 0 is bits 7-6, pixel 3 is bits 1-0.
+* **4bpp:** the high nibble is the left fat pixel and the low nibble the right one, each covering two screen columns, so the nibble is `(x >> 1) & 1`.
+
+A pixel value never picks a colour on its own. It is the low end of a six-bit [Palette RAM](#palette-ram) address and BML_PAL supplies the bits above it, so the layer draws from one 4-colour group of a palette in 2bpp, or from a whole 16-colour palette in 4bpp. In 4bpp the 4-bit pixel fills the low four bits, so bits 1-0 of BML_PAL are ignored and only the four 16-colour palettes can be selected.
+
+### Position and Cropping
+
+R33 and R34 place the layer on the screen, they do not scroll it. Drawing always begins at bitmap row 0, column 0, and the row address `(R32 << 6) + row * stride` never depends on R33, so moving the layer moves the whole rectangle rather than sliding the picture inside it. The tile scroll registers do not reach it either (see [Scrolling](#scrolling)).
+
+Where the rectangle runs off the display it is **cropped, not wrapped**. A 256-pixel-wide layer (R35 = 0) at R33 = 16 puts bitmap columns 0 to 239 across screen columns 16 to 255, and columns 240 to 255 are never fetched: they do not reappear at the left edge. The bottom edge behaves the same way once `R34 + R36` reaches past the last displayed scanline. R33 starts a one-shot 256-pixel enable window on each scanline rather than indexing into the bitmap, and that window cannot come round a second time within a line, so scrolling a bitmap layer means rewriting its VRAM rows.
+
+**The PICO9918 wraps the horizontal overhang rather than dropping it (PICO9918).** It holds the screen column in a byte, so the same 256-wide layer at R33 = 16 draws bitmap columns 240 to 255 across screen columns 0 to 15 of the same scanline. Keep `R33 + R35` inside 256 and the two chips agree.
+
+### Priority and Transparency
+
+**R31 bit 6 (BML_PRI)** chooses which side of **tile layer 1** the layer sits on, and nothing else. Clear, the bitmap is behind T1 and shows through wherever a T1 pixel is transparent; set, it covers T1. Tile layer 2 covers the bitmap whichever way the bit is set, and so does a sprite: the layer is composited during the tile layer 1 pass and carries no priority flag of its own, so it can never be promoted above the sprites the way a priority tile can. [The Bitmap Layer Priority Flag](#the-bitmap-layer-priority-flag) draws the two cases side by side.
+
+**R31 bit 5 (BML_TRANS)** decides whether pixel value 0 is a colour or a hole. Set, a 0 pixel is transparent and whatever is behind the layer shows through it, which is what makes a bitmap usable as an overlay on a tiled screen. Clear, the layer is a solid rectangle: value 0 is drawn as its palette colour like any other value, and the rectangle's edges show against the rest of the display.
+
+A full-width opaque layer with priority (`R31 = 0xC0` with `R35 = 0`) therefore hides tile layer 1 completely. On the PICO9918 it hides tile layer 2 as well (see [Differences from the F18A](#differences-from-the-f18a)).
+
+### Drawing Into the Layer
+
+From the host there is nothing special about it: work the byte out as above, set the VRAM address and write through the data port, with [auto-increment](#auto-increment) carrying you along a row. Two GPU facilities exist for the job, and both save the arithmetic:
+
+* **[GPU DMA](#gpu-dma)** copies and fills with a stride, so setting `Stride` to the layer's row pitch and `Width` to the rectangle fills or blits any sub-rectangle of the picture in one command.
+* **`PIX`** takes a pixel's x and y and forms the address in hardware, reading R32 and R35 for itself as it executes.
+
+`PIX` occupies the `XOP` encoding. The source operand holds the coordinates, **x in bits 15-8 and y in bits 7-0**, and the destination register number selects a workspace register holding the options:
+
+| Bit | Name | Meaning |
+|-----|------|---------|
+| 15 | M | 1 = address a Graphics II bitmap instead of the bitmap layer |
+| 14 | A | 1 = write the byte address into the register and stop, plotting nothing |
+| 11 | R | 1 = read the pixel that was there back into PP, after any write |
+| 10 | W | 1 = do not write |
+| 9 | C | 1 = write only if the test in E passes |
+| 8 | E | 1 = write where the existing pixel equals OO, 0 = write where it differs |
+| 5-4 | OO | the pixel value to test against |
+| 1-0 | PP | the pixel value to write, and where a read leaves what it found |
+
+Between them those bits cover plotting, reading, read-modify-write, a masked plot that paints over one existing colour only, and address generation on its own. **`PIX` is 2bpp only**: it always replaces a two-bit pixel, so on a 4bpp layer it rewrites half of one. The address it forms comes from R32, so it only ever reaches the bitmap layer's own data in base VRAM.
 
 ## Sprite Enhancements
 
@@ -1622,6 +1702,8 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 * **R50 bit 2 (simulated scanlines) is effectively read-only** - the video output follows the configuration option, so a host write changes the register byte and nothing else.
 * **Palette RAM reads back 12 bits, not 16, once written by the host.** A host palette write masks the high nibble, so an entry reads back `0x0RGB` - but the power-on defaults are stored raw and read back `0xFRGB`. An F18A is always `0x0RGB`.
 * **T2_PRI is ignored in ECM0** (including the text modes), so T2 always loses to sprites there. An F18A applies it at every ECM level.
+* **The bitmap layer wraps at the right edge of the screen** rather than being cropped. The screen column is held in a byte, so a layer whose width carries it past column 255 continues at column 0 of the same scanline. An F18A drops those pixels. See [Position and Cropping](#position-and-cropping).
+* **A bitmap layer width that is not a multiple of four is rounded down**, to `(R35 >> 2)` whole bytes per row, and that many bytes are drawn. An F18A rounds the row stride up to `(R35 + 3) >> 2` and still draws all R35 pixels, so the same registers give a different stride and a different picture. Widths that are a multiple of four behave identically.
 * **A full-width opaque priority bitmap suppresses both tile layers.** With BML_EN and BML_PRI set, BML_TRANS clear and R35 = 0, neither T1 nor T2 renders.
 * **A colour-0 ECM0 sprite blanks a later sprite's overlapping pixels** instead of letting the later sprite draw through.
 * **GPU register read-back is raw.** An F18A forces unimplemented bits to 0 when a register is read back; here the stored byte is returned verbatim.
