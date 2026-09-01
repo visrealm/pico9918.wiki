@@ -719,16 +719,18 @@ Every status read also clears the data port palette mode and resets the write fl
 
 ### Status Register 0 - Standard Status
 
-![Status register 0 bit layout: bit 7 interrupt flag set on vertical blank, bit 6 fifth sprite on scanline detected, bit 5 sprite collision detected, bits 4 to 0 the fifth sprite or collision sprite number](images/pico9918-bits-s00-standard-status.svg)
+![Status register 0 bit layout: bit 7 interrupt flag set on vertical blank, bit 6 fifth sprite on scanline detected, bit 5 sprite collision detected, bits 4 to 0 the fifth sprite number, meaningful only while bit 6 is set](images/pico9918-bits-s00-standard-status.svg)
 
 | Bit | Name | Description |
 |-----|------|-------------|
 | 7 | INT | Interrupt flag (set on VBlank, cleared on read) |
 | 6 | 5S | 5th sprite on scanline detected |
 | 5 | C | Sprite collision detected |
-| 4-0 | NUM | 5th sprite number (when bit 6 set) or collision sprite |
+| 4-0 | NUM | 5th sprite number - only meaningful while bit 6 is set |
 
-Reading S0 (when R15 bits 3-0 = 0) clears the interrupt flag, resets the data port palette mode, and resets the 5th sprite / collision flags to `0x1F`.
+Reading S0 (when R15 bits 3-0 = 0) clears the interrupt flag, the 5th sprite flag and the collision flag, and resets the data port palette mode.
+
+**NUM is only a sprite number while 5S is set.** Setting 5S freezes the field on the fifth sprite until the read that clears the flag. With 5S clear the field is not a defined value at all: it exposes the sprite engine's own scan counter, so what it holds depends on where in the frame the read lands and on which chip is answering - real VDPs, an F18A and the various emulations all differ here, and none of them promise anything. Do not read NUM without 5S. On a PICO9918 it reads 0 whenever the sprite scan is not running, which is most of the frame.
 
 ### Status Register 1 - F18A Identification
 
@@ -1698,7 +1700,7 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 * **The elapsed-time counter cannot be started or stopped.** R15 bit 4 (CNT_START) does not work - see the caution under [Status Registers 8-9](#status-registers-8-9---millisecond-counter). The counter also samples only on an R15 write, so a 16-bit pair can straddle a carry.
 * **The horizontal interrupt only fires inside the active display.** An F18A compares R19 against a scanline counter that keeps running through the borders, so a line number past the last displayed row still triggers. Here the comparison is made only while rendering active lines.
 * **S3 is parked at 255 through vertical blanking** rather than continuing to count and wrap.
-* **The fifth-sprite number is not a transparent latch.** An F18A lets the number follow the sprite being scanned while the 5S flag is clear, so a program polling S0 across a scanline can watch the scan progress. Here the number is merged once per line, so it reads 0 - the value an F18A returns whenever its sprite scan is not running, which is most of the frame - and only a fifth-sprite condition ever puts a sprite number there.
+* **The fifth-sprite number is not a transparent latch.** An F18A lets the number follow the sprite being scanned while the 5S flag is clear, so a program polling S0 across a scanline can watch the scan progress. Here the number is merged once per line, so it reads 0 - the value an F18A returns whenever its sprite scan is not running, which is most of the frame - and only a fifth-sprite condition ever puts a sprite number there. No program should be able to tell: the field carries no defined value while 5S is clear, and it differs across real VDPs too. See [Status Register 0](#status-register-0---standard-status).
 * **R07's power-on value is `0x00`**, and a register reset sets it to `0xF2`. An F18A resets it to `0x1F` in both cases.
 * **R30 handling differs at the edges.** Completing the unlock overwrites it with 31; writing 0 restores 31 rather than the configured default; 31 is not a no-limit sentinel, so the 32nd sprite is dropped; and values 1-4 do not reduce the count below 4.
 * **R50 bit 2 (simulated scanlines) is effectively read-only** - the video output follows the configuration option, so a host write changes the register byte and nothing else.
