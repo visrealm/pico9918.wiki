@@ -41,7 +41,7 @@ When F18A mode is active, the GPU can access a 16-bit address space. The followi
 | Address Range | Size | Contents |
 |---------------|------|----------|
 | `0x0000`-`0x3FFF` | 16 KB | Base VRAM (standard TMS9918A compatible) |
-| `0x4000`-`0x4FFF` | 4 KB | GRAM - GPU RAM. All 4KB is real RAM here **(PICO9918)**; on an F18A only the low 2KB exists and `0x4800`-`0x4FFF` is a mirror of it. The default GPU program is preloaded at both `0x4000` and `0x4800` so that code written for either address finds it |
+| `0x4000`-`0x4FFF` | 4 KB | GRAM - GPU RAM. All 4KB is real RAM here **(PICO9918)**; on an F18A only the low 2KB exists and `0x4800`-`0x4FFF` is a mirror of it. **It boots blank here (PICO9918)**; an F18A boots with an undocumented resident program in it, reachable at both addresses through the mirror |
 | `0x5000`-`0x507F` | 128 B | PRAM - Palette RAM (64 entries x 2 bytes) |
 | `0x5080`-`0x5FFF` | ~4 KB | GRAM1b - free RAM **(PICO9918)** |
 | `0x6000`-`0x603F` | 64 B | VREG - VDP Registers (memory-mapped, read/write) |
@@ -1596,7 +1596,7 @@ xas99.py -18 -b -R -o gpu.bin gpu.a99
 | R56 = `0x00` | Loads the PC from R54/R55 **without** starting |
 | R56 = `0x01` | Starts the GPU at whatever the PC currently holds |
 
-The program counter is always forced even, so an odd start address is rounded down. The default GPU program addresses are `>4000` and `>4800` (preload areas in GRAM1).
+The program counter is always forced even, so an odd start address is rounded down. R54 resets to `>40`, so a bare `R56 = 0x01` with nothing else written starts the GPU at `>4000`. On an F18A that is where its own resident program sits; **GRAM boots blank here (PICO9918)**, so the same write runs whatever GRAM holds. Load a program and set an address rather than relying on either.
 
 #### IDLE is a yield, not just an exit
 
