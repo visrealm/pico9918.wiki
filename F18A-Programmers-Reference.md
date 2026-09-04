@@ -23,6 +23,10 @@ The F18A extensions are fully backwards-compatible. When locked (the default sta
 * [Compositing and Layer Priority](#compositing-and-layer-priority)
 * [Palette RAM](#palette-ram)
 * [GPU (TMS9900 Processor)](#gpu-tms9900-processor)
+  * [Getting a Program In](#getting-a-program-in)
+  * [Running a Program](#running-a-program)
+  * [Calling Into a Resident Program](#calling-into-a-resident-program)
+  * [What to Use It For](#what-to-use-it-for)
   * [GPU DMA](#gpu-dma)
 * [VRAM Access Protocol](#vram-access-protocol)
 * [VDP Detection Code](#vdp-detection-code)
@@ -682,7 +686,7 @@ else if ((value & 0xE0) == 0xE0):
 write 0x00 to register 15     ; R15 bits 3-0 = 0 (back to S0)
 ```
 
-> **Important:** After reading an extended status register, you should restore R15 to `0x00` so that subsequent status port reads return S0 again. If you leave R15 pointing at a non-zero register, the host system's interrupt handler will read the wrong status register and interrupts will not be acknowledged.
+> **Important:** After reading an extended status register, you should restore R15 to `0x00` so that subsequent status port reads return S0 again. If you leave R15 pointing at a non-zero register, the host system's interrupt handler will read the wrong status register and interrupts will not be acknowledged, so the handler is re-entered as soon as it returns. Keep the window as short as you can, and where it cannot be short, clear R01 bit 5 for the duration: a machine that wires the VDP interrupt to `/NMI`, as the ColecoVision and SG-1000 do, cannot mask it on the host side at all.
 
 ### TMS9900 Assembly Example
 
@@ -1456,18 +1460,19 @@ If auto-increment (bit 6) is enabled, the palette index advances after each comp
 
 The F18A includes a programmable TMS9900 processor ("GPU") that can execute code from VRAM. On the PICO9918, this is implemented in ARM Thumb assembly (Cortex-M0+ for RP2040 in `thumb9900_m0.S`, Cortex-M33 for RP2350 in `thumb9900_m33.S`).
 
-### Starting the GPU
+### Why Run Code on the VDP
 
-1. Write the program start address MSB to R54
-2. Write the program start address LSB to R55 (triggers execution)
+A host reaches VRAM one byte at a time through the two-stage port, and the TMS9918A datasheet asks for 8 us between accesses. A 4 MHz Z80 running `OTIR` manages about 5.25 us (see [[Host Bus Timing]]), so filling a 768-byte name table costs the host roughly 4 ms: a quarter of an NTSC frame spent doing nothing else.
 
-```
-; Start GPU program at VRAM address >4000
-Write 0x40 to R54     ; address MSB
-Write 0x00 to R55     ; address LSB - triggers execution
-```
+The GPU pays none of that. Its accesses are ordinary memory reads and writes into the [64KB address space](#memory-map-f18a-mode), and that space holds things the host cannot reach through the port at all: palette RAM, the VDP registers, the current scanline and the [DMA engine](#gpu-dma).
 
-The default GPU program addresses are `>4000` and `>4800` (preload areas in GRAM1). The program counter is always forced even, so an odd start address is rounded down.
+Three kinds of work follow from that:
+
+* **Anything that moves a lot of bytes.** Unpacking compressed data, expanding a compact map format into display tables, blitting, scrolling, clearing, palette fades.
+* **Anything that has to land at a particular point in the frame.** The GPU can spin on the scanline counter at `0x7000` and change a register part-way down the picture, which no host interrupt handler can place accurately enough.
+* **Anything that just wants a fast processor.** The GPU is far quicker than any host it goes into: in the region of a TMS9900 clocked at 80-100 MHz, against a host CPU running at 1 to 4 MHz. Work the host would have to spread across several frames often fits inside one.
+
+On the PICO9918 the GPU runs on core 0 while the display renderer and the host bus interface both run on core 1 (`src/main.c`). A GPU program therefore overlaps display generation and host port accesses rather than displacing them: it does not come out of the renderer's [per-scanline budget](Performance-and-Timing#the-per-scanline-budget), and the host can keep using the data port while it runs.
 
 ### Programming Model
 
@@ -1475,11 +1480,211 @@ The GPU is a TMS9900 core, with these differences from a full 9900:
 
 * **Workspace:** the workspace pointer is `>FFFE`, so R0 lives at `>FFFE`-`>FFFF` and R1-R15 sit in memory above the visible 64KB. Treat the top two bytes of GRAM4 as reserved.
 * **No interrupts and no vectors.** Nothing preempts a GPU program; it runs until it stops itself.
-* **Stopping:** `IDLE` halts the GPU. Clearing bit 0 of the memory-mapped R56 at `>6038` also stops it. Either way S2 bit 7 clears and the GPU waits for the next trigger.
-* **Extra instructions:** `PIX` (in the `XOP` encoding) for bitmap and Graphics II pixel addressing, plus `CALL`, `RET`, `PUSH` and `POP`, which use R15 as a stack pointer.
+* **Stopping:** `IDLE` halts the GPU. Clearing bit 0 of the memory-mapped R56 at `>6038` also stops it **(PICO9918)**. Either way S2 bit 7 clears and the GPU waits for the next trigger.
+* **Extra instructions:** `PIX` (in the `XOP` encoding) for bitmap and Graphics II pixel addressing, plus `SLC` (circular left shift), and `CALL`, `RET`, `PUSH` and `POP`, which use R15 as a stack pointer.
+* **The stack pointer is not set up for you.** `CALL`, `PUSH`, `POP` and `RET` all work through R15 and nothing initialises it, so point it at the top word of a scratch area before the first call (`LI R15, >9FFE`). `CALL` and `PUSH` store at R15 and then subtract 2, so the stack grows downwards and R15 always points at the next free word.
 * **CRU instructions do nothing.** `LDCR`, `STCR`, `CKON` and `CKOF` are accepted and ignored.
 
+Everything else is the ordinary 9900 instruction set, `MPY` and `DIV` included. A 16x16 multiply and a 32/16 divide are worth remembering on a Z80 or 6502 host that has neither.
+
 The GPU runs concurrently with the host interface rather than pausing it, so a host access and a GPU access can interleave between one byte and the next. Where the host and a GPU program share a multi-byte structure, use a flag byte to hand ownership over rather than assuming a whole structure can be read or written atomically.
+
+### GPU Memory Access
+
+The GPU has full access to the 64KB address space described in the [Memory Map](#memory-map-f18a-mode), including the memory-mapped VDP registers at `0x6000` and the status registers at `0xB000`. Registers written there take effect on the display, but they do not trigger the side effects a host register write would: writing R55 from a GPU program does not restart the GPU, and writing R50 bit 7 does not reset the VDP.
+
+> [!IMPORTANT]
+> **Nearly all of that 64KB is free RAM on the PICO9918 only.** Every address here is backed by real RAM, leaving close to 48KB outside the defined structures for a GPU program to use. **An F18A has 2KB**, at `0x4000`-`0x47FF`, mirrored through `0x4FFF`. The rest of its space is defined structures and mirrors of them, with a version byte through `0xA000`-`0xAFFF`, no readable status registers, and nothing at all above `0xC000`. GPU code that keeps its program, its variables or its working data anywhere but base VRAM and that 2KB will not run on an F18A without being laid out again. See the [Memory Map](#memory-map-f18a-mode) for what sits where on each.
+
+### Getting a Program In
+
+The [host's address port carries 14 bits](#address-register-two-stage-write), and the address is masked to 14 bits besides, so every write from the host lands somewhere in `0x0000`-`0x3FFF`. GRAM, palette RAM, the registers and the DMA command block are all out of reach. **Only the GPU can write above `0x3FFF`**, which is the one structural fact to plan around: a program starts life in base VRAM, and to live anywhere else it has to be carried there by something already running.
+
+Most programs never need that. Base VRAM is where the display tables live anyway, and a routine in a spare corner of it runs exactly as well as one in GRAM.
+
+![The two ways a program gets into the GPU, either side of the line at 0x4000 that no host write can be addressed past. In the usual way the host writes the program into base VRAM and the GPU runs it there, sharing the low 16KB with the picture data. In the other, the host writes a staged copy and a small relay stub into base VRAM, and the stub drives a DMA transfer that carries the program across the line into the GPU address space, leaving the low 16KB free. The program is the same either way](images/pico9918-gpu-upload.svg)
+
+#### The usual way
+
+Find a hole in the low 16KB that the display is not fetching from, and write the program there like any other data: the tail of the last name table page, unused pattern entries, or the top of VRAM when the tables are packed low. Then point R54 and R55 at it.
+
+```c
+vdp_vwrite(0x3F00, program, sizeof(program));  // program bytes, like any other VRAM data
+vdp_wreg(54, 0x3F);                            // GPU PC MSB
+vdp_wreg(55, 0x00);                            // GPU PC LSB, and go
+```
+
+That is the whole of it. The program stays put until something overwrites it, so a resident routine the host calls again and again costs one upload and then a register write per call.
+
+#### Lifting it out of base VRAM
+
+Everything below is worth the trouble only when the low 16KB is worth more as picture data than as program space, or when the program and its working data are larger than the holes left in it. **On the PICO9918 that is worth a great deal**: close to 48KB above `0x4000` is real RAM the display never fetches from and the host cannot disturb. An F18A has 2KB there, so the same move buys much less.
+
+The mechanism is a relay. Load a small stub into base VRAM once, then for each block of the real program: write the block into a staging buffer in base VRAM, and trigger the stub to copy it up.
+
+The stub is the whole mechanism. It reads a parameter block the host has filled in, copies it into the [DMA command block](#gpu-dma) at `0x8000`, and lets the DMA engine move the bytes:
+
+```
+; Relay stub. No absolute branches, so it runs wherever it is loaded.
+; The host fills the 8 byte parameter block before triggering it.
+PARAMS  EQU  >2F00                  ; any spare bytes below >4000
+DMA     EQU  >8000                  ; DMA command block
+
+relay:
+        LI    R0, PARAMS
+        LI    R1, DMA
+        MOV   *R0+, *R1+            ; source address
+        MOV   *R0+, *R1+            ; destination address
+        MOV   *R0+, *R1+            ; width, height
+        MOV   *R0+, *R1+            ; stride, params
+        SETO  *R1                   ; R1 now addresses the trigger: go
+        IDLE
+```
+
+Host side, once:
+
+```c
+vdp_vwrite(0x3F80, relay, sizeof(relay));      // relay stub, loaded once
+vdp_wreg(54, 0x3F);                            // GPU PC MSB, and it stays there
+```
+
+and then per block:
+
+```c
+void relay_block(const uint8_t *block, uint16_t dest)   // 2KB per call
+{
+    vdp_vwrite(0x1800, block, 2048);           // stage it in base VRAM
+
+    uint8_t p[8] = {
+        0x18, 0x00,                            // source: the staging buffer
+        dest >> 8, dest & 0xFF,                // destination: anywhere in the 64KB space
+        128, 16,                               // 128 bytes x 16 rows = 2048
+        128,                                   // stride equals width: one contiguous block
+        0x00                                   // copy, forwards
+    };
+    vdp_vwrite(0x2F00, p, 8);                  // parameter block
+    vdp_wreg(55, 0x80);                        // trigger the relay at >3F80
+}
+```
+
+Neither side waits. A [DMA transfer is synchronous](#triggering-and-completion), so by the time the host has finished the trigger write the bytes have already moved; the `IDLE` only stops the GPU running off the end of the stub.
+
+Three details make this work:
+
+* **The stub is position independent.** It contains no branches to absolute addresses, so the same bytes run correctly wherever they land, and the stub can move whenever the memory map does.
+* **The parameter block lives in base VRAM.** The host cannot write `0x8000` at all, and the stub is the right place for it anyway: it fills the command block in one pass and [writes the trigger last](#triggering-and-completion), which is what the write trap on that page requires.
+* **Only R55 is written per block.** R54 was set once and holds, so re-triggering the stub costs a single register write. That applies to every call below as well.
+
+Once the relay is up, the rest of the program follows a block at a time: stage, trigger, advance the destination, repeat. [RetroPLEX](https://github.com/visrealm/retroplex) loads its GPU engine to `0xB400` in 2KB chunks exactly this way, decompressing each chunk into the staging buffer before the copy.
+
+#### Assembling
+
+Any TMS9900 assembler will do; [xdt99](https://github.com/endlos99/xdt99)'s `xas99` is the usual choice. It needs **`-18`** (`--f18a`) to accept the GPU's added instructions, which is what puts `CALL`, `RET`, `PUSH`, `POP` and `SLC` in its opcode table. `PIX` is not among them, because it is encoded as `XOP` and every 9900 assembler already has that; write it as `XOP`.
+
+```
+xas99.py -18 -b -R -o gpu.bin gpu.a99
+```
+
+`-b` gives a raw binary and `-R` lets you write `R0`-`R15` for the workspace registers. Embed the result in the host program as a byte array. Very short routines are more often hand-assembled: the [detection program](#vdp-detection-code) is six bytes and is normally written out as opcodes.
+
+### Running a Program
+
+| Write | Effect |
+|-------|--------|
+| R54 | Sets the PC MSB. Nothing runs yet |
+| R55 | Sets the PC LSB **and starts the GPU** at `(R54 << 8) \| R55` |
+| R56 = `0x00` | Loads the PC from R54/R55 **without** starting |
+| R56 = `0x01` | Starts the GPU at whatever the PC currently holds |
+
+The program counter is always forced even, so an odd start address is rounded down. The default GPU program addresses are `>4000` and `>4800` (preload areas in GRAM1).
+
+#### IDLE is a yield, not just an exit
+
+The two ways of stopping leave the program counter in different places, and the difference is the useful part:
+
+* **`IDLE` saves the resume point.** The PC left behind is the instruction *after* the `IDLE`, so a later `R56 = 0x01` picks up exactly where the program stopped. That makes `IDLE` a yield: a long job can run in steps, handing the host a turn between them, and the host never has to know how far through it is.
+* **Clearing R56 bit 0 does not (PICO9918).** The PC is left as R54/R55 last set it, so the next trigger re-runs from the entry point.
+
+Writing R55, or `R56 = 0x00`, at any point discards a saved resume point, since both reload the PC.
+
+#### Waiting for it
+
+Polling S2 means holding R15 off S0 for as long as the wait lasts, and that has to be kept away from the host's interrupt handler. While R15 is non-zero the status port stops returning S0, and **a read of any register other than S0 clears nothing**: the interrupt flag stays set, `/INT` stays asserted, and a handler that reads the port to acknowledge the interrupt is re-entered immediately. That is a hang, not a glitch. See [Reading Status Registers](#reading-status-registers).
+
+So switch the VDP's own interrupt off for the window, not just R15 back afterwards:
+
+```c
+void gpu_wait(void)
+{
+    vdp_wreg(1, r01 & ~0x20);                // R01 bit 5: frame interrupt off
+    vdp_wreg(15, 2);                         // select S2
+    while (vdp_status_read() & 0x80) { }     // bit 7 is set while the GPU runs
+    vdp_wreg(15, 0);                         // back to S0
+    vdp_wreg(1, r01);                        // and the interrupt back on
+}
+```
+
+Do it at the VDP rather than on the host CPU. A `DI` is no help on a machine that wires the VDP interrupt to `/NMI`, as the ColecoVision and SG-1000 do, and going through R01 costs nothing anyway: the interrupt flag still sets in S0 while the wait runs, so the handler fires as soon as bit 5 goes back rather than being lost. A wait spanning several frames still leaves only the one flag, so the ticks are coalesced, not queued.
+
+`r01` is your own copy of R01. Host-side VDP registers are write-only, so keep a shadow of anything you have to modify and restore.
+
+Not every trigger needs a wait. A short routine is often finished before the host could ask, and work whose result nothing is about to read (a relay copy, a palette write) can be left running while the host gets on with something else. Wait immediately before reading what the GPU produced, not immediately after starting it.
+
+### Calling Into a Resident Program
+
+A program loaded into GRAM stays there, so the useful arrangement is not one program per job but one resident program with several entry points the host calls into.
+
+Put a branch table at the program's base, four bytes per entry:
+
+```
+        AORG  >B400
+Entry:
+        B     @LoadLevel            ; >B400
+        B     @GameFrame            ; >B404
+        B     @RenderText           ; >B408
+```
+
+Each routine ends in `IDLE` rather than `RET`, and the host picks one by triggering its address. Keep the whole table inside one 256-byte page and R54 never changes, so a call is a single register write:
+
+```c
+vdp_wreg(54, 0xB4);                            // once, at start-up
+...
+vdp_wreg(55, 0x08);                            // call RenderText
+gpu_wait();
+```
+
+#### Passing arguments
+
+The GPU can read every byte the host can write, so arguments go in a mailbox: a few bytes both sides agree on. Any spare address below `0x4000` will do, since the only requirement is that the host can reach it. Give it one symbol and address the fields as offsets, and moving it later costs one line:
+
+```
+MAILBOX   EQU  >2F00              ; any spare bytes below >4000
+TEXT_X    EQU  MAILBOX + 0
+TEXT_Y    EQU  MAILBOX + 1
+TEXT_PTR  EQU  MAILBOX + 2        ; where the string is, also below >4000
+TEXT_LEN  EQU  MAILBOX + 4
+TEXT_COL  EQU  MAILBOX + 5
+```
+
+```c
+#define MAILBOX 0x2F00
+
+vdp_vwrite(0x1F00, "SCORE", 5);         // the string itself
+vpoke(MAILBOX + 0, x);
+vpoke(MAILBOX + 1, y);
+vpoke(MAILBOX + 2, 0x1F);               // TEXT_PTR: where the string is
+vpoke(MAILBOX + 3, 0x00);
+vpoke(MAILBOX + 4, 5);
+vpoke(MAILBOX + 5, color);
+vdp_wreg(55, 0x08);                     // call RenderText
+```
+
+Results come back the same way, plus the seven user bits of [S2](#status-register-2---gpu--flash-status) for a small return value the host can read without a VRAM access at all.
+
+Two cautions:
+
+* **Nothing is atomic.** Host and GPU accesses interleave freely, so a mailbox wider than a byte can be read half-updated. Where that matters, add a flag byte written last and cleared by the reader, and hand ownership over with it.
+* **Everything the host has to touch goes below `0x4000`**, mailbox and string alike, because the host cannot write anywhere else. Only data the GPU alone reads can live in GRAM.
 
 ### GPU Auto-Trigger
 
@@ -1487,16 +1692,39 @@ The GPU can be set to automatically trigger on each scanline or frame:
 * **R50 bit 6 (GPU_HTRIG):** Triggers GPU on every horizontal sync (each scanline)
 * **R50 bit 5 (GPU_VTRIG):** Triggers GPU on every vertical sync (each frame)
 
+Both are triggers, not loads, so they behave exactly like `R56 = 0x01`: a program that ends each pass with `IDLE` **resumes after that `IDLE`** on the next sync rather than restarting at R54/R55. A per-frame routine is therefore written as a loop with the `IDLE` inside it:
+
+```
+frame:
+        CALL  @UpdateScroll
+        CALL  @UpdateSprites
+        IDLE                        ; give the frame back; VTRIG resumes here
+        JMP   frame
+```
+
+A trigger that arrives while the GPU is still running is lost, so a pass that overruns its frame simply waits for the next one.
+
+The alternative is not to use auto-trigger at all and let the program run continuously, polling `0x7000` for the scanline it wants. RetroPLEX does that: the host triggers the game loop once, and the loop only stops when the game does.
+
 ### GPU Status
 
-* **From the host:** S2 bit 7 is set while the GPU is executing. On the PICO9918 this is the only host-side route, because the F18A's S15 register read-back is not implemented.
+* **From the host:** S2 bit 7 is set while the GPU is executing. On the PICO9918 this is the only host-side route, because the F18A's S15 register read-back is not implemented. Reading it means selecting S2, so the caution under [Waiting for it](#waiting-for-it) applies to every such read.
 * **From a GPU program:** bit 0 of the memory-mapped R56 at `>6038`, which is also how a program stops itself.
 
 The GPU reports arbitrary progress to the host through the low 7 bits of S2. See [Status Register 2](#status-register-2---gpu--flash-status).
 
-### GPU Memory Access
+Because bit 7 clears whenever the GPU stops, a continuously running program can use it as a liveness signal in its own right: the host polls S2, and an `IDLE` deep inside the program is how the program says it has finished. RetroPLEX ends its game that way, its host frame loop exiting when S2 bit 7 goes low.
 
-The GPU has full access to the 64KB address space described in the [Memory Map](#memory-map-f18a-mode), including the memory-mapped VDP registers at `0x6000` and the status registers at `0xB000`. Registers written there take effect on the display, but they do not trigger the side effects a host register write would: writing R55 from a GPU program does not restart the GPU, and writing R50 bit 7 does not reset the VDP.
+### What to Use It For
+
+The patterns below are all things the GPU does far better than a host loop, and most of them cannot be done from the host at all.
+
+* **Palette fades and colour cycling.** Palette RAM at `0x5000` is GPU-only. A fade is a table of source colours in VRAM, a scale factor in a mailbox byte, and a routine that multiplies each of the three nibbles by the scale and writes 64 entries to `0x5000`. The host triggers it once per step and the whole screen fades without a pixel being rewritten.
+* **Raster splits.** Poll the scanline at `0x7000` until it reaches the line you want, then write a register at `0x6000 + n`. Changing the sprite attribute table address (R5) part-way down the picture gives the top and bottom halves of the screen a sprite table each, doubling the sprites available; changing a scroll register gives a fixed status panel under a scrolling playfield.
+* **Bulk moves and fills.** [GPU DMA](#gpu-dma) copies and fills rectangles with a stride, so scrolling a name table, clearing a region, or blitting into the [bitmap layer](#bitmap-layer) is one command block and a trigger.
+* **Data expansion.** Keep the compact form in base VRAM and expand it into GRAM, where the display never looks and the host cannot interfere. A one byte per cell map becoming a two byte per cell working structure with room for per-cell state is the typical shape.
+* **Pixel work.** `PIX` computes bitmap and Graphics II pixel addresses in one instruction, which makes plotting, line drawing and proportional text into the bitmap layer practical. Unpacking a 1bpp font into ECM3 nibbles is a few instructions per row on the GPU and hundreds of port writes from the host.
+* **Whole game logic.** Nothing stops the resident program owning the frame: input arrives through the mailbox, the GPU moves objects, rebuilds the sprite tables and streams tiles, and the host does little more than feed it input and swap in animation patterns.
 
 ### GPU DMA
 
