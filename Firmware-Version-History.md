@@ -1,4 +1,4 @@
-Every published PICO9918 firmware release, newest first, and a table of which release each setting first appeared in. This is the firmware counterpart to [Hardware > Revision History](Hardware#revision-history) - board revisions and firmware versions advance independently and share no numbering.
+Every published PICO9918 firmware release, newest first, plus the version in development, and a table of which release each setting first appeared in. This is the firmware counterpart to [Hardware > Revision History](Hardware#revision-history) - board revisions and firmware versions advance independently and share no numbering.
 
 All releases and their `.uf2` and configurator ROM downloads live on the [Releases](https://github.com/visrealm/pico9918/releases) page. See [[Firmware]] for how to install one.
 
@@ -17,6 +17,23 @@ The web configurator is not one of them. It always targets the newest firmware a
 > **"v2.0" is a board revision, not a firmware version.** The PICO9918 PRO is hardware v2.0; the newest firmware release is **v1.2.0**. There is no v2.0 firmware, and one universal `.uf2` covers every board from v0.3 to PRO v2.0.
 
 ## Release History
+
+### v1.3.0 (unreleased)
+
+**Not released.** This work lives on a branch and none of it is downloadable. It is listed because the settings table below stamps a config byte with it; every other entry on this page describes shipped firmware.
+
+The largest F18A release since F18A support arrived. Every display mode now runs through one shared tile pipeline instead of carrying its own special case, so features that existed in only some modes exist in all of them, and the shared path is faster than the per-mode code it replaced.
+
+* Tile layer 2, horizontal and vertical scrolling, Enhanced Color Mode and position-based attributes in **every** display mode: Graphics II, Multicolor and 40-column text included, where before they reached only Graphics I and 80-column text
+* 80-column text at eight bits a pixel on the **PICO9918 PRO**, which brings the tile palette select, ECM and the bitmap layer to TEXT80. Four bits a pixel cannot carry those, so it is a PRO capability; the RP2040 board keeps the packed 80-column line
+* Scanline interrupts become an interrupt source of their own, enabled by R0 bit 4 and latched in status register 1 until the host reads it, instead of borrowing the frame flag and R1's interrupt enable
+* Faster per-scanline rendering in every mode, faster GPU execution on the PRO, and GPU block copies that no longer move a byte at a time
+* A `RENDER` row on the [performance overlay](Diagnostic-Overlays#performance-overlay), giving the average per-scanline render time in microseconds beside the frame time, and a redrawn overlay font
+* F18A behaviour fixes: the backdrop and 40-column text take the tile palette select; a text cell above an ECM0 layer draws as the ECM tile it is; text takes no vertical page swap; the bitmap layer's row stride rounds up, so a layer whose width is not a multiple of four pixels stops reading each row from the wrong address; a locked device masks a register write above R7 to three bits and aliases it onto R0-R7 rather than ignoring it; SR0 reports a fifth-sprite number of 0 where there is no fifth sprite
+* GPU fixes: `PIX` addresses the bitmap layer the way the F18A does, `SLC` executes with an immediate shift count above 3, DMA reads a width or height of 0 as 256 and wraps a transfer that runs past the end of the 64 KB map, and a palette write from a GPU program now reaches the picture
+* The resident GPU program image is dropped. It is an SPI flash command server, and there is no SPI flash here to serve, so four of its five handlers could never do anything and the fifth duplicated the DMA engine. No configurator ROM or released software used it
+* The TMS9918A and F18A emulation is published as [pico9918-core](https://github.com/visrealm/pico9918-core), a library in its own right for emulator authors. The firmware builds the same code, so this changes nothing about the device
+* The host bus PIO programs are byte for byte v1.2.0's, so nothing here changes bus timing. The host interface work is v1.2.1's, on a separate branch
 
 ### v1.2.0 (2026-07-12)
 
@@ -87,18 +104,16 @@ Pre-configurator firmware. These builds had no persistent settings, so options s
 
 The original piggy-backed Pi Pico releases, for the v0.3 board only. **v0.3.1** (2024-07-12) moved the host bus interface from GPIO interrupts to PIO - the change the whole design still rests on - and cut the binary to about 26 KB. **v0.3.0** (2024-06-25) was the first public firmware.
 
-### Unreleased
+### Other unreleased work
 
-Work past v1.2.0 lives on branches and has not shipped; nothing below is downloadable yet.
+Neither v1.3.0 above nor anything here has shipped, and none of it is downloadable yet.
 
-* A **lite (settings-only) configurator ROM for the CreatiVision** is planned for **v1.2.1**. No CreatiVision ROM has appeared in any release so far.
-* One 1.2.1-stamped config byte exists in the working trees - `CONF_VDP_BASE`, byte 15, part of exploratory V9938 port decoding. No configurator exposes it and no downloadable firmware enables it.
-* A larger **v1.3.0** branch unifies the tile pipeline, widens F18A coverage and adds a live test harness. Its host bus PIO programs are the same as v1.2.0's, so it changes nothing about bus timing.
+* **v1.2.1** is a maintenance release for the host bus interface, addressing intermittent failures on specific machines. A **lite (settings-only) configurator ROM for the CreatiVision** is planned with it; no CreatiVision ROM has appeared in any release so far.
 * Separately, and not a branch matter: the cycle tables on [[Host Bus Timing]] were derived from a development state that predates v1.2.0, and do not describe any release. That page says so at the top.
 
 ## Settings by First Version
 
-Each configurable byte carries the version it was introduced in (`configFields[]` in `src/config.c`). This is what the firmware uses to decide what to migrate, so it is the authoritative answer to "can my firmware do this?".
+Each configurable byte carries the version it was introduced in: `configFields[]` in `src/config.c`, and `pico9918_config_fields[]` in `core/src/pico9918_config.c` from v1.3.0, where the table moves into the emulation core. This is what the firmware uses to decide what to migrate, so it is the authoritative answer to "can my firmware do this?".
 
 | Setting | Config byte | First version |
 |---------|-------------|---------------|
@@ -113,8 +128,11 @@ Each configurable byte carries the version it was introduced in (`configFields[]
 | SCART display mode (PAL 576i / NTSC 480i) | 11 | 1.2.0 |
 | Output driver preference (Auto / VGA / SCART) | 13 | 1.2.0 |
 | VGA mode | 14 | 1.2.0 |
+| Render base (TMS9918A / V9938) | 15 | 1.3.0 |
 
 The 16 custom palette entries (bytes 128-159) are not version-stamped - they are validated on their own terms and carry across every upgrade.
+
+Byte 15 is the one entry above that nothing can set. v1.3.0 claims it and stamps it, so a unit upgrading from any older release has it written fresh at the TMS9918A base rather than inheriting whatever was there, and reserves it for the V9938 render base planned for v2.0.0. No configurator exposes it and no firmware acts on its value yet.
 
 > [!NOTE]
 > A setting newer than the firmware you upgraded *from* is written fresh at its default, not carried over. Coming from pre-v1.2.0, expect SCART mode, output driver preference and VGA mode to be at defaults; coming from pre-v1.1.1, device mode resets too. Everything older survives. See [Firmware Architecture > Configuration Storage](Firmware-Architecture#configuration-storage).
