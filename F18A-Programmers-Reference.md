@@ -1752,6 +1752,8 @@ A transfer copies `Height` rows of `Width` bytes each. After each row both addre
 
 Both counts are loop counters the engine decrements and tests against one, so a count of 0 walks the whole byte before it gets there and means **256**, not nothing. The largest transfer is therefore 256 x 256, the whole 64KB map. A 256-wide row is contiguous when `Stride` is 0, which is the same rule as `Stride` equal to `Width` read in eight bits.
 
+**(F18A)** The stride an F18A can reach is bounded, because it does not add `Stride` at the end of a row. It has already stepped forward `Width - 1` times getting there, so it adds `Stride - (Width - 1)` instead, as an 8 bit **signed** value. The two sum to `Stride` only while that difference fits in a signed byte, which makes the row pitch exact for `Width - 129` <= `Stride` <= `Width + 126` and out by 256 either side of that. An 8 byte wide window strided 200 walks *back* 56 bytes per row on an F18A rather than forward 200. The bound covers every ordinary name table and bitmap pitch (0 to 134 at `Width` 8, 0 to 158 at 32, 0 to 254 at 128), so it only bites on a deliberately wide stride over a narrow window.
+
 #### Params
 
 | Bit | Name | Effect |
@@ -1768,7 +1770,7 @@ The two combine, and FILL takes precedence over DEC at the source end - a held s
 | `0x02` (DEC) | backwards | backwards |
 | `0x03` (FILL+DEC) | held | backwards |
 
-With DEC set, `Dest` is the address of the **last** byte written and the region runs downwards from it; rows likewise step back by `Stride`. That is what makes DEC useful for overlapping moves, such as scrolling a buffer: pick the direction that reads each byte before the copy overwrites it. Under FILL, `Stride` still applies at the destination, so a fill can paint a rectangle inside a larger bitmap just as a copy can.
+With DEC set, `Dest` is the **highest** address of the destination region and the first byte written; the region runs downwards from it, and rows likewise step back by `Stride`. That is what makes DEC useful for overlapping moves, such as scrolling a buffer: pick the direction that reads each byte before the copy overwrites it. Under FILL, `Stride` still applies at the destination, so a fill can paint a rectangle inside a larger bitmap just as a copy can.
 
 #### Triggering and completion
 
@@ -1916,9 +1918,8 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 * The 9900 core implements some instructions an F18A leaves out, including `LWPI`, `STWP`, `LIMI`, `BLWP` and `RTWP`. Code written for the PICO9918 GPU using those will not run on an F18A.
 * CRU instructions (`LDCR`, `STCR`, `CKON`, `CKOF`) are accepted and ignored; there is no SPI port for a GPU program to drive.
 * `0xA000` is ordinary RAM. An F18A decodes the whole `0xA000`-`0xAFFF` page as its version number, major in bits 7-4 and minor in bits 3-0, so a GPU program that identifies its host by reading `0xA000` gets back whatever it last wrote there. Read [S14](#status-register-14---version) from the host side instead, or [S1](#status-register-1---f18a-identification) to detect the device at all.
-* DMA reaches the whole 64KB address space. An F18A masks the DMA source and destination to 14 bits, confining a transfer to the 16KB of base VRAM; here the full 16-bit address is used, so GRAM, palette RAM, the registers and the status file are all valid at either end. A transfer written for an F18A, whose high address bits the mask discarded, lands wherever the unmasked address points instead.
 * The DMA command block is not mirrored. An F18A decodes the DMA registers as `8xx0` to `8xx8` throughout `0x8000`-`0x8FFF`, so `0x8F00` and `0x8010` serve as well as `0x8000`. Here only `0x8000`-`0x8008` is the command block; the rest of the write-protected `0x8000`-`0x801F` page traps but does nothing, and `0x8020` upward is ordinary RAM where a DMA write never starts a transfer.
-* **DMA reaches the whole 64KB address space.** Source and destination are used as full 16-bit addresses, so a transfer can move data into and out of GRAM, palette RAM, the VDP registers and the status page, not just VRAM. An F18A truncates both addresses to 14 bits and wires the engine to the 16KB of VRAM alone, so the same command there stays inside `0x0000`-`0x3FFF`. A GPU program that relies on this will not run on an F18A, and an address that would have wrapped harmlessly there can land on a GPU program living in GRAM here. A transfer that runs past `0xFFFF`, or below `0x0000` with DEC set, wraps around to the other end of the map rather than leaving it, since the address the engine forms is 16 bits either way.
+* **DMA reaches the whole 64KB address space.** Source and destination are used as full 16-bit addresses, so a transfer can move data into and out of GRAM, palette RAM, the VDP registers and the status page, not just VRAM. An F18A truncates both addresses to 14 bits and wires the engine to the 16KB of VRAM alone, so the same command there stays inside `0x0000`-`0x3FFF`. A GPU program that relies on this will not run on an F18A, and a transfer written for an F18A, whose high address bits the mask discarded, lands wherever the unmasked address points here instead.
 * A DMA transfer runs when the GPU core is re-entered after the trigger write, not as part of that instruction. The normal write-then-poll sequence behaves identically, but the trigger is cleared with a 16-bit store, so `0x8009` is zeroed along with `0x8008`. Do not keep anything at `0x8009`.
 
 **Status and timing**
