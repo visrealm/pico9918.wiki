@@ -23,6 +23,14 @@ The VDP is marked **TMS9918ANL** on examined Japanese Pyuuta and US Tutor boards
 5. Connect video output (VGA dongle, [Digital AV Dongle](Digital-AV-(HDMI)-Dongle), or SCART)
 6. Reassemble and power on
 
+![PICO9918 PRO fitted in the VDP socket of a Tomy Pyuuta, FFC cable attached](images/pyuuta-pro.jpg)
+
+Audio does not travel over the FFC cable, so a [Digital AV dongle](Digital-AV-(HDMI)-Dongle) needs a separate two-wire lead soldered to the mainboard before the HDMI output carries sound. Below, that lead runs from the solder side of the Pyuuta board to the dongle's 2-pin `AUDIO` header. The [SCART RGB A/V dongle](SCART-RGB-AV-Dongle) takes its audio from the same points, into its own 2-pin `AUDIO` header.
+
+![Digital AV (HDMI) dongle beside the Pyuuta mainboard, its two-wire audio lead soldered to the solder side of the board and plugged into the dongle's AUDIO header](images/pyuuta-audio-hdmi.jpg)
+
+*Image credits: @gXPmzVsPFZI8sVm on X*
+
 ## Configurator
 
 There is no native configurator ROM for the Tomy Tutor. Use the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html) to generate configuration and firmware update UF2 files.
