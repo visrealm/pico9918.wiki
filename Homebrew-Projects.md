@@ -10,6 +10,13 @@ The PICO9918 is compatible with modern homebrew computers that use the [TMS9918A
 
 The HBC-56 (Home Brew Computer - 56) is a 6502-based homebrew computer designed by the PICO9918 creator. It uses a TMS9918A for video output and was one of the primary development platforms for the PICO9918.
 
+### MECB
+* **Designer**: Digicool Things
+* **CPU**: Various
+* **Link**: [https://digicoolthings.com/minimalist-europe-card-bus-mecb](https://digicoolthings.com/minimalist-europe-card-bus-mecb)
+
+Backplane system using the Europe Card Bus (ECB) is a Retro CPU Bus standard from the late 1970’s / early 1980’s. The “Minimalist Europe Card Bus” (as Greg has called it), is a Retro 8-bit CPU Bus and PCB design standard that he decided to define & document
+
 ### TM990
 
 * **Designer**: Stuart Connor
