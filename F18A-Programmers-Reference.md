@@ -41,7 +41,7 @@ When F18A mode is active, the GPU can access a 16-bit address space. The followi
 | Address Range | Size | Contents |
 |---------------|------|----------|
 | `0x0000`-`0x3FFF` | 16 KB | Base VRAM (standard TMS9918A compatible) |
-| `0x4000`-`0x4FFF` | 4 KB | GRAM - GPU RAM. All 4KB is real RAM here **(PICO9918)**; on an F18A only the low 2KB exists and `0x4800`-`0x4FFF` is a mirror of it. **It boots blank here (PICO9918)**; an F18A boots with an undocumented resident program in it, reachable at both addresses through the mirror |
+| `0x4000`-`0x4FFF` | 4 KB | GRAM - GPU RAM. All 4KB is real RAM here **(PICO9918)**; on an F18A only the low 2KB exists and `0x4800`-`0x4FFF` is a mirror of it. **Nothing initialises it here (PICO9918)**, so it powers up holding whatever the RAM came up with; an F18A boots with an undocumented resident program in it, reachable at both addresses through the mirror |
 | `0x5000`-`0x507F` | 128 B | PRAM - Palette RAM (64 entries x 2 bytes) |
 | `0x5080`-`0x5FFF` | ~4 KB | GRAM1b - free RAM **(PICO9918)** |
 | `0x6000`-`0x603F` | 64 B | VREG - VDP Registers (memory-mapped, read/write) |
@@ -76,7 +76,7 @@ Only the top 6 bits of the value are tested, so `0x1C`, `0x1D`, `0x1E` and `0x1F
 
 The value was picked because on a real TMS9918A, writing to register 57 maps to register 1 (only the low 3 bits of the register number are used). The value `0x1C` in register 1 selects 4K VRAM, blanks the screen, disables interrupts, selects an illegal mode (both M1 and M2 set) and sets the unused bit 2: a combination no working software would ever use, let alone write twice consecutively.
 
-> **Important:** After unlocking, you should immediately restore register 1 to a sane value (e.g. `0xE0`), since on non-F18A hardware the unlock writes landed in register 1. That aliasing is also what the [GPU detection](#vdp-detection-code) trick relies on: on a stock VDP the register number is masked to 3 bits, so writes to registers 8-63 land in registers 0-7. On the PICO9918, writes to registers above 7 are ignored while locked, with register 57 the one exception so that unlocking is always possible.
+> **Important:** After unlocking, you should immediately restore register 1 to a sane value (e.g. `0xE0`), since on non-F18A hardware the unlock writes landed in register 1. That aliasing is also what the [GPU detection](#vdp-detection-code) trick relies on: on a stock VDP the register number is masked to 3 bits, so writes to registers 8-63 land in registers 0-7. While locked, both the PICO9918 and an F18A keep that aliasing only with R00 bit 1 (M4) clear; with M4 set, writes to registers above 7 are ignored instead. Register 57 is the one exception either way, so that unlocking is always possible.
 
 **Effects of unlocking:**
 * Register write mask changes from `0x07` (registers 0-7 only) to `0x3F` (registers 0-63)
@@ -88,7 +88,7 @@ The value was picked because on a real TMS9918A, writing to register 57 maps to 
 
 **Locking (reset to standard TMS9918A):**
 
-Writing any value with bit 7 set to register 50 performs a reset: it re-locks the F18A and restores every register to its power-on default, leaving VRAM and the palette untouched. If bit 6 is also set (`0xC0`), palette 0 is additionally restored from the configured startup palette **(PICO9918)**. Register 50 is the only way to re-lock: further writes to register 57 do not.
+Writing any value with bit 7 set to register 50 performs a reset: it re-locks the F18A and restores every register to its power-on default, leaving VRAM and the palette untouched. If bit 6 is also set (`0xC0`), palette 0 is additionally restored from the configured startup palette **(PICO9918)**. A register 57 write whose top six bits are not the unlock pattern also re-locks, immediately, without touching the other registers.
 
 **Detection:**
 
@@ -145,7 +145,7 @@ All 64 registers at a glance. Registers marked *unused* are decoded but ignored:
 | 60-62 | `0x3C`-`0x3E` | *unused* | - | |
 | 63 | `0x3F` | [Flash Operation Control](#register-63-0x3f---flash-operation-control-pico9918) | `0x00` | **(PICO9918)** |
 
-The GPU can read and write all of them at `0x6000`-`0x603F`. From the host side, an F18A can read a register back through S15: set a *read* address of `0xrr00` and then read S15, which returns register `rr`. **On the PICO9918 that path does not exist** - S15 mirrors the R15 select value instead, so host code that recovers VDP state this way will not work. See [Differences from the F18A](#differences-from-the-f18a).
+The GPU can read and write all of them at `0x6000`-`0x603F`. From the host side, a register can be read back through S15: set a *read* address of `0xrr00` and then read S15, which returns register `rr`. See [Status Register 15](#status-register-15---register-value).
 
 ## Standard Registers (R00-R07)
 
@@ -618,11 +618,11 @@ Low byte of the GPU program start address. **Writing this register triggers GPU 
 |-----|-------------|
 | 0 | 0 = load the PC from R54/R55 without running, 1 = trigger execution |
 
-The register also carries the GPU's run state: it reads as 1 while the GPU is running and 0 when it stops. A GPU program sees that by reading its own memory-mapped copy at `0x6038`, and can stop itself by clearing bit 0 there. From the host side, use S2 bit 7 - on an F18A you could also read R56 back through S15, but the PICO9918 does not implement that path.
+The register also carries the GPU's run state: it reads as 1 while the GPU is running and 0 when it stops. A GPU program sees that by reading its own memory-mapped copy at `0x6038`, and can stop itself by clearing bit 0 there. From the host side, use S2 bit 7, or set a read address of `0x3800` and read R56 back through [S15](#status-register-15---register-value).
 
 ### Register 57 (0x39) - F18A Unlock
 
-Write `0x1C` twice consecutively to unlock F18A enhanced features. Any other register write between the two writes cancels the sequence. Writing register 57 again once unlocked has no effect - use R50 bit 7 to re-lock. See [Unlock Sequence](#unlock-sequence).
+Write `0x1C` twice consecutively to unlock F18A enhanced features. Any other register write between the two writes cancels the sequence. Once unlocked, writing `0x1C` again has no effect, but any other value re-locks immediately. See [Unlock Sequence](#unlock-sequence).
 
 ### Register 58 (0x3A) - Configuration Option Index (PICO9918)
 
@@ -717,7 +717,7 @@ Status register 0 is always accessible. Registers 1-15 require [selecting the st
 | S12 | [Configuration option value](#status-register-12---configuration-mirror-pico9918) **(PICO9918)** | - |
 | S13 | [Temperature](#status-register-13---temperature-pico9918) **(PICO9918)** | - |
 | S14 | [Version](#status-register-14---version) | - |
-| S15 | [Status register select mirror](#status-register-15---register-select-mirror-pico9918) **(PICO9918)** | - |
+| S15 | [Register value](#status-register-15---register-value) | - |
 
 Every status read also clears the data port palette mode and resets the write flip-flop, regardless of which register is selected. See [Side effects of a status read](#side-effects-of-a-status-read).
 
@@ -852,9 +852,9 @@ Contains the RP2040/RP2350 core temperature encoded as `(tempC * 4 + 0.5)` as a 
 
 Returns `0x1A`: the F18A feature level the PICO9918 implements, expressed as major/minor nibbles (version 1.A). A real F18A returns its own firmware version here instead, so treat this as a version number to compare against, not a constant to match: the final F18A release, v1.9, returns `0x19`.
 
-### Status Register 15 - Register Select Mirror (PICO9918)
+### Status Register 15 - Register Value
 
-Mirrors the status register select value (bits 3-0) written to R15.
+Returns the VDP register named by the most recent *read* address setup: write a read address whose high byte is the register number (`0x00`-`0x3F`), select S15, then read the status port. This is the host's only way to read a VDP register back. The value is captured when the address is set, so a later write to that register is not seen until the address is set again. The stored byte is returned as it is; see [Differences from the F18A](#differences-from-the-f18a).
 
 ## Enhanced Color Modes (ECM)
 
@@ -1596,7 +1596,7 @@ xas99.py -18 -b -R -o gpu.bin gpu.a99
 | R56 = `0x00` | Loads the PC from R54/R55 **without** starting |
 | R56 = `0x01` | Starts the GPU at whatever the PC currently holds |
 
-The program counter is always forced even, so an odd start address is rounded down. R54 resets to `>40`, so a bare `R56 = 0x01` with nothing else written starts the GPU at `>4000`. On an F18A that is where its own resident program sits; **GRAM boots blank here (PICO9918)**, so the same write runs whatever GRAM holds. Load a program and set an address rather than relying on either.
+The program counter is always forced even, so an odd start address is rounded down. R54 resets to `>40`, so a bare `R56 = 0x01` with nothing else written starts the GPU at `>4000`. On an F18A that is where its own resident program sits; **GRAM is not initialised here (PICO9918)**, so the same write runs whatever the RAM powered up with. Load a program and set an address rather than relying on either.
 
 #### IDLE is a yield, not just an exit
 
@@ -1708,7 +1708,7 @@ The alternative is not to use auto-trigger at all and let the program run contin
 
 ### GPU Status
 
-* **From the host:** S2 bit 7 is set while the GPU is executing. On the PICO9918 this is the only host-side route, because the F18A's S15 register read-back is not implemented. Reading it means selecting S2, so the caution under [Waiting for it](#waiting-for-it) applies to every such read.
+* **From the host:** S2 bit 7 is set while the GPU is executing. Reading it means selecting S2, so the caution under [Waiting for it](#waiting-for-it) applies to every such read.
 * **From a GPU program:** bit 0 of the memory-mapped R56 at `>6038`, which is also how a program stops itself.
 
 The GPU reports arbitrary progress to the host through the low 7 bits of S2. See [Status Register 2](#status-register-2---gpu--flash-status).
@@ -1907,8 +1907,8 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 
 **Registers and control**
 
-* Writes to registers above R7 are always ignored while locked. An F18A's locked behaviour depends on R00 bit 1 (M4): with M4 set it also ignores them, but with M4 clear it masks the register number down onto R0-R7. Register 57 is still always writable here so that unlocking works. See the note under [Unlock Sequence](#unlock-sequence).
-* Writing register 57 again while unlocked does not re-lock the VDP; use R50 bit 7. On an F18A **any** R57 write whose top six bits are not the unlock pattern re-locks immediately.
+* A second control byte with bits 7 and 6 both set is discarded. An F18A treats any second byte with bit 7 set as a register write, bit 6 included, so `0xC5` writes R05 there. Code that keeps bit 6 clear, as the [register write](#register-write-two-stage-write) table requires, sees no difference.
+* The first byte of a control pair waits for the second. An F18A loads each control byte into the address register as it arrives, so a data access slipped between the two bytes already uses the new low address byte; here it still uses the previous address.
 * R50 bit 6 combined with the reset bit (`0xC0`) also restores palette 0 from the configured startup palette.
 * R58, R59 and R63 expose configuration and firmware update, which do not exist on an F18A.
 
@@ -1920,17 +1920,16 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 * `0xA000` is ordinary RAM. An F18A decodes the whole `0xA000`-`0xAFFF` page as its version number, major in bits 7-4 and minor in bits 3-0, so a GPU program that identifies its host by reading `0xA000` gets back whatever it last wrote there. Read [S14](#status-register-14---version) from the host side instead, or [S1](#status-register-1---f18a-identification) to detect the device at all.
 * The DMA command block is not mirrored. An F18A decodes the DMA registers as `8xx0` to `8xx8` throughout `0x8000`-`0x8FFF`, so `0x8F00` and `0x8010` serve as well as `0x8000`. Here only `0x8000`-`0x8008` is the command block; the rest of the write-protected `0x8000`-`0x801F` page traps but does nothing, and `0x8020` upward is ordinary RAM where a DMA write never starts a transfer.
 * **DMA reaches the whole 64KB address space.** Source and destination are used as full 16-bit addresses, so a transfer can move data into and out of GRAM, palette RAM, the VDP registers and the status page, not just VRAM. An F18A truncates both addresses to 14 bits and wires the engine to the 16KB of VRAM alone, so the same command there stays inside `0x0000`-`0x3FFF`. A GPU program that relies on this will not run on an F18A, and a transfer written for an F18A, whose high address bits the mask discarded, lands wherever the unmasked address points here instead.
-* A DMA transfer runs when the GPU core is re-entered after the trigger write, not as part of that instruction. The normal write-then-poll sequence behaves identically, but the trigger is cleared with a 16-bit store, so `0x8009` is zeroed along with `0x8008`. Do not keep anything at `0x8009`.
+* A DMA transfer runs when the GPU core is re-entered after the trigger write, not as part of that instruction. The normal write-then-poll sequence behaves identically, but the trigger is cleared with a 16-bit store, so `0x8009` is zeroed along with `0x8008`. Do not keep anything at `0x8009`; an F18A holds nothing there either.
 
 **Status and timing**
 
-* **S15 is not a register read-back port.** On an F18A, setting a read address of `0xrr00` latches register `rr` into S15, giving the host its only way to read a VDP register. Here S15 mirrors the R15 select value instead.
 * **The GPU's `0xB000` page is decoded differently.** An F18A treats a write anywhere in `0xB000`-`0xBFFF` as setting the 7 user status bits of S2. Here the sixteen status registers are mapped individually, so `0xB000` is S0 and writing it destroys the host's interrupt and collision flags.
 * **The elapsed-time counter cannot be started or stopped.** R15 bit 4 (CNT_START) does not work - see the caution under [Status Registers 8-9](#status-registers-8-9---millisecond-counter). The counter also samples only on an R15 write, so a 16-bit pair can straddle a carry.
 * **The horizontal interrupt only fires inside the active display.** An F18A compares R19 against a scanline counter that keeps running through the borders, so a line number past the last displayed row still triggers. Here the comparison is made only while rendering active lines.
 * **S3 is parked at 255 through vertical blanking** rather than continuing to count and wrap.
 * **The fifth-sprite number is not a transparent latch.** An F18A lets the number follow the sprite being scanned while the 5S flag is clear, so a program polling S0 across a scanline can watch the scan progress. Here the number is merged once per line, so it reads 0 - the value an F18A returns whenever its sprite scan is not running, which is most of the frame - and only a fifth-sprite condition ever puts a sprite number there. No program should be able to tell: the field carries no defined value while 5S is clear, and it differs across real VDPs too. See [Status Register 0](#status-register-0---standard-status).
-* **R07's power-on value is `0x00`**, and a register reset sets it to `0xF2`. An F18A resets it to `0x1F` in both cases.
+* **R01 and R07 power up as `0x00`.** A register reset sets them to `0x40` and `0xF2`. An F18A powers up with R01 = `0x40` and R07 = `0x1F`, and a register reset restores R07 to `0x1F` as well.
 * **R30 handling differs at the edges.** Completing the unlock overwrites it with 31; writing 0 restores 31 rather than the configured default; 31 is not a no-limit sentinel, so the 32nd sprite is dropped; and values 1-4 do not reduce the count below 4.
 * **R50 bit 2 (simulated scanlines) is effectively read-only** - the video output follows the configuration option, so a host write changes the register byte and nothing else.
 * **Palette RAM reads back 12 bits, not 16, once written by the host.** A host palette write masks the high nibble, so an entry reads back `0x0RGB` - but the power-on defaults are stored raw and read back `0xFRGB`. An F18A is always `0x0RGB`.
@@ -1939,4 +1938,4 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 * **A bitmap layer width that is not a multiple of four draws up to three pixels too many.** The row stride matches an F18A at `(R35 + 3) >> 2` whole bytes, but every byte of a row is emitted as four pixels, where an F18A stops at column `R35` and leaves the rest of the last byte to the layers below. Widths that are a multiple of four behave identically.
 * **A full-width opaque priority bitmap suppresses both tile layers.** With BML_EN and BML_PRI set, BML_TRANS clear and R35 = 0, neither T1 nor T2 renders.
 * **A colour-0 ECM0 sprite blanks a later sprite's overlapping pixels** instead of letting the later sprite draw through.
-* **GPU register read-back is raw.** An F18A forces unimplemented bits to 0 when a register is read back; here the stored byte is returned verbatim.
+* **Register read-back is raw.** An F18A forces unimplemented bits to 0 when a register is read back, through S15 or by a GPU program; here the stored byte is returned verbatim, so R01 written as `0xE0` reads `0xE0` where an F18A returns `0x60`.
