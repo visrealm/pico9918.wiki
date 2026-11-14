@@ -33,7 +33,11 @@ The largest F18A release since F18A support arrived. Every display mode now runs
 * GPU fixes: `PIX` addresses the bitmap layer the way the F18A does, `SLC` executes with an immediate shift count above 3, DMA reads a width or height of 0 as 256 and wraps a transfer that runs past the end of the 64 KB map, and a palette write from a GPU program now reaches the picture
 * The resident GPU program image is dropped. It is an SPI flash command server, and there is no SPI flash here to serve, so four of its five handlers could never do anything and the fifth duplicated the DMA engine. No configurator ROM or released software used it
 * The TMS9918A and F18A emulation is published as [pico9918-core](https://github.com/visrealm/pico9918-core), a library in its own right for emulator authors. The firmware builds the same code, so this changes nothing about the device
-* The host bus PIO programs are byte for byte v1.2.0's, so nothing here changes bus timing. The host interface work is v1.2.1's, on a separate branch
+* SCART 288p @ 50 Hz and 240p @ 60 Hz, progressive modes beside 576i and 480i, in both configurators
+* Host bus fixes: the interface runs at the same rate on every clock preset, MODE is sampled at the /CSW edge, a brief HIGH on /CSR during a read no longer counts as a second read, a /CSW glitch under 35 ns is ignored, a status read can no longer be handled as a data read, a read drives the data bus as soon as /CSR falls so read data is valid about 40 ns sooner, and sustained back-to-back reads are faster
+* A display or clock change waiting for confirmation survives a host reset, so the configurator can still confirm it
+* More F18A fixes: a status read leaves palette data-port mode, status register 15 returns the value of the register a read-address write names, and the GPU DMA registers power up zeroed so a cold boot cannot fire a stray transfer
+* A settings block made for the other board model is kept and re-stamped rather than reset, the configurator ROM is sized to the firmware it carries, and the diagnostic clock row shows the clock actually running
 
 ### v1.2.0 (2026-07-12)
 
@@ -108,7 +112,7 @@ The original piggy-backed Pi Pico releases, for the v0.3 board only. **v0.3.1** 
 
 Neither v1.3.0 above nor anything here has shipped, and none of it is downloadable yet.
 
-* **v1.2.1** is a maintenance release for the host bus interface, addressing intermittent failures on specific machines. A **lite (settings-only) configurator ROM for the CreatiVision** is planned with it; no CreatiVision ROM has appeared in any release so far.
+* **v1.2.1** is a maintenance release for the host bus interface, addressing intermittent failures on specific machines, and also brings the SCART 288p and 240p modes.
 * Separately, and not a branch matter: the cycle tables on [[Host Bus Timing]] were derived from a development state that predates v1.2.0, and do not describe any release. That page says so at the top.
 
 ## Settings by First Version
@@ -125,7 +129,7 @@ Each configurable byte carries the version it was introduced in: `configFields[]
 | Palette diagnostic overlay | 19 | 1.0.0 |
 | Address diagnostic overlay | 20 | 1.0.0 |
 | Device mode (GROMCLK / CPUCLK behaviour) | 12 | 1.1.1 |
-| SCART display mode (PAL 576i / NTSC 480i) | 11 | 1.2.0 |
+| SCART display mode (PAL 576i / NTSC 480i, and 288p / 240p from 1.3.0) | 11 | 1.2.0 |
 | Output driver preference (Auto / VGA / SCART) | 13 | 1.2.0 |
 | VGA mode | 14 | 1.2.0 |
 | Render base (TMS9918A / V9938) | 15 | 1.3.0 |
