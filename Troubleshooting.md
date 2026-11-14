@@ -96,7 +96,7 @@ Applying a configuration over USB with the [web configurator](Configurator#web-b
 ## The configurator will not load
 
 * **`PICO9918 not found`.** The ROM probes for a PICO9918 by unlocking F18A mode and running a small TMS9900 program on the on-board GPU. If it finds nothing F18A-compatible at all it adds `PICO9918 firmware too old` / `Firmware v1.0+ required` and points you at a USB update. See [VDP Detection](Configurator#vdp-detection).
-* **`FIRMWARE OUT OF DATE`.** The ROM refuses to run against firmware older than the firmware it carries, and shows both versions. A full-tier ROM (TI-99, ColecoVision, MSX) updates the board for you and then asks for a power cycle; a lite ROM (SG-1000, NABU) tells you to update over USB and stops. No CreatiVision ROM ships yet: a lite one is planned for v1.2.1. See [Supported Platforms](Configurator#supported-platforms).
+* **`FIRMWARE OUT OF DATE`.** The ROM refuses to run against firmware older than the firmware it carries, and shows both versions. A full-tier ROM (TI-99, ColecoVision, MSX) updates the board for you and then asks for a power cycle; a lite ROM (SG-1000, NABU) tells you to update over USB and stops. No CreatiVision ROM ships yet: a lite one is planned. See [Supported Platforms](Configurator#supported-platforms).
 * **TI-99: the ROM needs the 32KB Memory Expansion.** Loading it without one gets you nowhere.
 * **MSX: wrong mapper.** ASCII16 is the more widely compatible build; try the Konami build if your flash cart prefers it. See [MSX Configurator](MSX#configurator).
 * **Looking for device mode and not finding it.** It is web-only on purpose, so it cannot be changed by accident from inside a working system.

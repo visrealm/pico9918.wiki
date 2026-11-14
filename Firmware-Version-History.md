@@ -6,7 +6,7 @@ All releases and their `.uf2` and configurator ROM downloads live on the [Releas
 
 Four ways, in order of convenience:
 
-* **The boot splash.** The logo that slides into the lower border at power-on has the version baked into it - `PICO9918 v1.2.0`. It holds for about three seconds. Builds made with `PICO9918_NO_SPLASH` have no splash at all.
+* **The boot splash.** The logo that slides into the lower border at power-on has the version baked into it - `PICO9918 v1.2.1`. It holds for about three seconds. Builds made with `PICO9918_NO_SPLASH` have no splash at all.
 * **The performance diagnostic overlay**, `FWVER` row - see [Diagnostic Overlays > Performance Overlay](Diagnostic-Overlays#performance-overlay). That row exists from v1.0.3 onwards.
 * **The native configurator's info screen**, which prints `Firmware version` alongside the hardware and F18A versions. Present since the configurator itself, v1.0.1. See [Configurator > Native Configurator](Configurator#native-configurator).
 * **Config bytes 2 and 3** if you are reading the device from host software: byte 2 packs major and minor as one nibble each, byte 3 holds the patch number. See [Configuration Byte Map](Configurator-Technical-Reference#configuration-byte-map).
@@ -14,7 +14,7 @@ Four ways, in order of convenience:
 The web configurator is not one of them. It always targets the newest firmware and displays *that* version, regardless of what the connected device is running.
 
 > [!IMPORTANT]
-> **"v2.0" is a board revision, not a firmware version.** The PICO9918 PRO is hardware v2.0; the newest firmware release is **v1.2.0**. There is no v2.0 firmware, and one universal `.uf2` covers every board from v0.3 to PRO v2.0.
+> **"v2.0" is a board revision, not a firmware version.** The PICO9918 PRO is hardware v2.0; the newest firmware release is **v1.2.1**. There is no v2.0 firmware, and one universal `.uf2` covers every board from v0.3 to PRO v2.0.
 
 ## Release History
 
@@ -29,15 +29,24 @@ The largest F18A release since F18A support arrived. Every display mode now runs
 * Scanline interrupts become an interrupt source of their own, enabled by R0 bit 4 and latched in status register 1 until the host reads it, instead of borrowing the frame flag and R1's interrupt enable
 * Faster per-scanline rendering in every mode, faster GPU execution on the PRO, and GPU block copies that no longer move a byte at a time
 * A `RENDER` row on the [performance overlay](Diagnostic-Overlays#performance-overlay), giving the average per-scanline render time in microseconds beside the frame time, and a redrawn overlay font
-* F18A behaviour fixes: the backdrop and 40-column text take the tile palette select; a text cell above an ECM0 layer draws as the ECM tile it is; text takes no vertical page swap; the bitmap layer's row stride rounds up, so a layer whose width is not a multiple of four pixels stops reading each row from the wrong address; a locked device masks a register write above R7 to three bits and aliases it onto R0-R7 rather than ignoring it; SR0 reports a fifth-sprite number of 0 where there is no fifth sprite
-* GPU fixes: `PIX` addresses the bitmap layer the way the F18A does, `SLC` executes with an immediate shift count above 3, DMA reads a width or height of 0 as 256 and wraps a transfer that runs past the end of the 64 KB map, and a palette write from a GPU program now reaches the picture
+* F18A behaviour fixes: the backdrop and 40-column text take the tile palette select; a text cell above an ECM0 layer draws as the ECM tile it is; text takes no vertical page swap; a locked device masks a register write above R7 to three bits and aliases it onto R0-R7 rather than ignoring it; SR0 reports a fifth-sprite number of 0 where there is no fifth sprite
+* GPU fixes: DMA reads a width or height of 0 as 256 and wraps a transfer that runs past the end of the 64 KB map, and a palette write from a GPU program now reaches the picture
 * The resident GPU program image is dropped. It is an SPI flash command server, and there is no SPI flash here to serve, so four of its five handlers could never do anything and the fifth duplicated the DMA engine. No configurator ROM or released software used it
 * The TMS9918A and F18A emulation is published as [pico9918-core](https://github.com/visrealm/pico9918-core), a library in its own right for emulator authors. The firmware builds the same code, so this changes nothing about the device
-* SCART 288p @ 50 Hz and 240p @ 60 Hz, progressive modes beside 576i and 480i, in both configurators
-* Host bus fixes: the interface runs at the same rate on every clock preset, MODE is sampled at the /CSW edge, a brief HIGH on /CSR during a read no longer counts as a second read, a /CSW glitch under 35 ns is ignored, a status read can no longer be handled as a data read, a read drives the data bus as soon as /CSR falls so read data is valid about 40 ns sooner, and sustained back-to-back reads are faster
-* A display or clock change waiting for confirmation survives a host reset, so the configurator can still confirm it
-* More F18A fixes: a status read leaves palette data-port mode, status register 15 returns the value of the register a read-address write names, and the GPU DMA registers power up zeroed so a cold boot cannot fire a stray transfer
+* Host bus fixes beyond v1.2.1: a brief HIGH on /CSR during a read no longer counts as a second read, and sustained back-to-back reads are faster
+* More F18A fixes: status register 15 returns the value of the register a read-address write names, and the GPU DMA registers power up zeroed so a cold boot cannot fire a stray transfer
 * A settings block made for the other board model is kept and re-stamped rather than reset, the configurator ROM is sized to the firmware it carries, and the diagnostic clock row shows the clock actually running
+
+### v1.2.1 (2026-11-14)
+
+A maintenance release for the host bus interface, addressing intermittent failures on specific machines, which also brings progressive SCART modes.
+
+* SCART 288p @ 50 Hz and 240p @ 60 Hz, progressive modes beside 576i and 480i, in both configurators. These match the non-interlaced output of the original TMS9918A. CRT scanlines are no longer applied to SCART output
+* Host bus fixes: the interface runs at the same rate on every clock preset, MODE is sampled at the /CSW edge and the sampled value is the one acted on, so a status read can no longer be handled as a data read, a /CSW glitch is rejected before a write cycle is accepted, and a read drives the data bus sooner
+* A display or clock change waiting for confirmation survives a host reset, so the configurator can still confirm it
+* F18A fixes: a status read leaves palette data-port mode, the position-based tile attribute address is corrected, and the bitmap layer's row stride and 14-bit address wrap match the F18A
+* GPU fixes: `PIX` addresses the bitmap layer the way the F18A does, and `SLC` executes with an immediate shift count above 3. GPU execution on the PRO is faster
+* Configurator ROMs can be built for a single board, carrying only the firmware for that board
 
 ### v1.2.0 (2026-07-12)
 
@@ -112,7 +121,6 @@ The original piggy-backed Pi Pico releases, for the v0.3 board only. **v0.3.1** 
 
 Neither v1.3.0 above nor anything here has shipped, and none of it is downloadable yet.
 
-* **v1.2.1** is a maintenance release for the host bus interface, addressing intermittent failures on specific machines, and also brings the SCART 288p and 240p modes.
 * Separately, and not a branch matter: the cycle tables on [[Host Bus Timing]] were derived from a development state that predates v1.2.0, and do not describe any release. That page says so at the top.
 
 ## Settings by First Version
@@ -129,7 +137,7 @@ Each configurable byte carries the version it was introduced in: `configFields[]
 | Palette diagnostic overlay | 19 | 1.0.0 |
 | Address diagnostic overlay | 20 | 1.0.0 |
 | Device mode (GROMCLK / CPUCLK behaviour) | 12 | 1.1.1 |
-| SCART display mode (PAL 576i / NTSC 480i, and 288p / 240p from 1.3.0) | 11 | 1.2.0 |
+| SCART display mode (PAL 576i / NTSC 480i, and 288p / 240p from 1.2.1) | 11 | 1.2.0 |
 | Output driver preference (Auto / VGA / SCART) | 13 | 1.2.0 |
 | VGA mode | 14 | 1.2.0 |
 | Render base (TMS9918A / V9938) | 15 | 1.3.0 |

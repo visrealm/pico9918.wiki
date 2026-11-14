@@ -9,7 +9,7 @@ The following devices have been tested and confirmed to work. Each device family
 | ColecoVision (+ ADAM, CV-NUC+, Dina) | TMS9928A | Full (with firmware update) | [[ColecoVision]] |
 | Sega SG-1000 / SC-3000 | TMS9918A | Lite (settings only) | [Sega SG-1000](Sega-SG‐1000) |
 | Sega SG-1000 II | TMS9918A | Lite (settings only) | [Sega SG-1000](Sega-SG‐1000) |
-| VTech CreatiVision / Dick Smith Wizzard | [TMS9929A](TMS9918-Family#tms9929a) | Planned (v1.2.1) | [[CreatiVision]] |
+| VTech CreatiVision / Dick Smith Wizzard | [TMS9929A](TMS9918-Family#tms9929a) | Planned | [[CreatiVision]] |
 | Tomy Pyuuta / Tomy Tutor / Pyuuta Jr | [TMS9918A](TMS9918-Family#tms9918a) | - | [[Tomy Tutor]] |
 
 ## Personal Computers
@@ -43,7 +43,7 @@ The PICO9918 [[Configurator]] is available in different tiers depending on the p
 | **Web only** | Via [web configurator](https://visrealm.github.io/pico9918/config/index.html) | All other devices |
 
 > [!NOTE]
-> A lite configurator for the [[CreatiVision]] is planned for firmware **v1.2.1**; it does not ship yet. Until then, use the web configurator over USB.
+> A lite configurator for the [[CreatiVision]] is planned; it does not ship yet. Until then, use the web configurator over USB.
 
 ## Unsupported Devices
 

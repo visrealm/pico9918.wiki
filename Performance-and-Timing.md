@@ -99,7 +99,7 @@ The development branch therefore carries two tiers, chosen by board at build tim
 | Sprites, both scroll axes, position attributes, tile layer 2, tile layer 1 disable in T80 | yes | yes |
 
 > [!IMPORTANT]
-> **The 8bpp tier is not in any release.** `PICO9918_TEXT80_8BPP` exists only on the development branch (`v1.2.0`, the newest release, has no such option) so every downloadable build, PRO included, takes the 4bpp path. The table above describes where the firmware is going, not what is on the Releases page today.
+> **The 8bpp tier is not in any release.** `PICO9918_TEXT80_8BPP` exists only on the development branch (`v1.2.1`, the newest release, has no such option) so every downloadable build, PRO included, takes the 4bpp path. The table above describes where the firmware is going, not what is on the Releases page today.
 
 The full capability list, including the two features that need R50 bit 1 set on the 4bpp tier, is in [Text Modes](F18A-Programmers-Reference#text-modes).
 

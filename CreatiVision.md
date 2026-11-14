@@ -45,7 +45,7 @@ Both STLs are in [`nocut/creativision/stl/`](https://github.com/visrealm/pico991
 ## Configurator
 
 > [!NOTE]
-> **No CreatiVision configurator ROM has shipped yet.** A lite version (`.bin`, settings only, no firmware updates, sprite test disabled) is planned for firmware **v1.2.1**.
+> **No CreatiVision configurator ROM has shipped yet.** A lite version (`.bin`, settings only, no firmware updates, sprite test disabled) is planned, once it fits a 16 KB cartridge. Until then, use the web configurator over USB.
 
 Until it ships, configure the board over USB with the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html), which also handles firmware updates. See [[Configurator]] for details.
 

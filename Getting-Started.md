@@ -86,7 +86,7 @@ For anything else, see [[Troubleshooting]].
 
 ## 7. Configure it
 
-Day-to-day settings (clock rate, CRT scanlines, sprite limit, palette, [[Diagnostic Overlays]]) are set from the machine itself wherever a native configurator ROM exists: TI-99/4A, ColecoVision, MSX, SG-1000/SC-3000 and NABU. See [Supported Platforms](Configurator#supported-platforms) for the tiers. (A CreatiVision ROM is planned for firmware v1.2.1 and does not ship yet.) The full-tier ROMs can also update the firmware from the retro machine, so once you have one there is no further need for USB.
+Day-to-day settings (clock rate, CRT scanlines, sprite limit, palette, [[Diagnostic Overlays]]) are set from the machine itself wherever a native configurator ROM exists: TI-99/4A, ColecoVision, MSX, SG-1000/SC-3000 and NABU. See [Supported Platforms](Configurator#supported-platforms) for the tiers. (A CreatiVision ROM is planned and does not ship yet.) The full-tier ROMs can also update the firmware from the retro machine, so once you have one there is no further need for USB.
 
 Every other machine uses the [web configurator](https://visrealm.github.io/pico9918/config/index.html) over USB: the same route as step 2. See [[Configurator]].
 
