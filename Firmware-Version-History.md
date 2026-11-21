@@ -11,31 +11,34 @@ Four ways, in order of convenience:
 * **The native configurator's info screen**, which prints `Firmware version` alongside the hardware and F18A versions. Present since the configurator itself, v1.0.1. See [Configurator > Native Configurator](Configurator#native-configurator).
 * **Config bytes 2 and 3** if you are reading the device from host software: byte 2 packs major and minor as one nibble each, byte 3 holds the patch number. See [Configuration Byte Map](Configurator-Technical-Reference#configuration-byte-map).
 
+From v1.3.0, a pre-release build says so in all four places: a **BETA 1** badge beside the splash logo, `1.3.0 B1` on the `FWVER` row, `BETA 1` after the version in the configurator, and the stage in config byte 7. A final release shows none of these.
+
 The web configurator is not one of them. It always targets the newest firmware and displays *that* version, regardless of what the connected device is running.
 
 > [!IMPORTANT]
-> **"v2.0" is a board revision, not a firmware version.** The PICO9918 PRO is hardware v2.0; the newest firmware release is **v1.2.1**. There is no v2.0 firmware, and one universal `.uf2` covers every board from v0.3 to PRO v2.0.
+> **"v2.0" is a board revision, not a firmware version.** The PICO9918 PRO is hardware v2.0; the newest firmware release is **v1.2.1**, with v1.3.0 in beta. There is no v2.0 firmware, and one universal `.uf2` covers every board from v0.3 to PRO v2.0.
 
 ## Release History
 
-### v1.3.0 (unreleased)
+### v1.3.0 (beta 1, 2026-11-21)
 
-**Not released.** This work lives on a branch and none of it is downloadable. It is listed because the settings table below stamps a config byte with it; every other entry on this page describes shipped firmware.
+**In beta.** [v1.3.0 beta 1](https://github.com/visrealm/pico9918/releases/tag/v1.3.0-beta1) is on the Releases page as a pre-release; the final release is not out yet. The library inside it is published alongside as [pico9918-core v1.3.0 beta 1](https://github.com/visrealm/pico9918-core/releases/tag/v1.3.0-beta1).
 
 The largest F18A release since F18A support arrived. Every display mode now runs through one shared tile pipeline instead of carrying its own special case, so features that existed in only some modes exist in all of them, and the shared path is faster than the per-mode code it replaced.
 
 * Tile layer 2, horizontal and vertical scrolling, Enhanced Color Mode and position-based attributes in **every** display mode: Graphics II, Multicolor and 40-column text included, where before they reached only Graphics I and 80-column text
 * 80-column text at eight bits a pixel on the **PICO9918 PRO**, which brings the tile palette select, ECM and the bitmap layer to TEXT80. Four bits a pixel cannot carry those, so it is a PRO capability; the RP2040 board keeps the packed 80-column line
 * Scanline interrupts become an interrupt source of their own, enabled by R0 bit 4 and latched in status register 1 until the host reads it, instead of borrowing the frame flag and R1's interrupt enable
-* Faster per-scanline rendering in every mode, faster GPU execution on the PRO, and GPU block copies that no longer move a byte at a time
+* Faster per-scanline rendering in every mode, faster GPU execution on both boards, and GPU block copies that no longer move a byte at a time
 * A `RENDER` row on the [performance overlay](Diagnostic-Overlays#performance-overlay), giving the average per-scanline render time in microseconds beside the frame time, and a redrawn overlay font
-* F18A behaviour fixes: the backdrop and 40-column text take the tile palette select; a text cell above an ECM0 layer draws as the ECM tile it is; text takes no vertical page swap; a locked device masks a register write above R7 to three bits and aliases it onto R0-R7 rather than ignoring it; SR0 reports a fifth-sprite number of 0 where there is no fifth sprite
-* GPU fixes: DMA reads a width or height of 0 as 256 and wraps a transfer that runs past the end of the 64 KB map, and a palette write from a GPU program now reaches the picture
+* F18A behaviour fixes: the backdrop and 40-column text take the tile palette select; a locked device masks a register write above R7 to three bits and aliases it onto R0-R7 rather than ignoring it; SR0 reports a fifth-sprite number of 0 where there is no fifth sprite
+* GPU fixes: DMA reads a width or height of 0 as 256, wraps a transfer that runs past the end of the 64 KB map, and clears only its trigger byte at 0x8008 when it finishes
+* Layering and register fixes: ECM0 tile layer 2 covers sprites when R50 bit 0 is clear, a full-width opaque priority bitmap layer no longer hides tile layer 2, R50 bit 2 drives the simulated scanlines with the configurator setting as its power-on default, R30 holds five bits with 31 as no limit and 0 restoring the configured sprite limit, R7 resets to 0x1F, and the elapsed-time counter holds its count while stopped
 * The resident GPU program image is dropped. It is an SPI flash command server, and there is no SPI flash here to serve, so four of its five handlers could never do anything and the fifth duplicated the DMA engine. No configurator ROM or released software used it
 * The TMS9918A and F18A emulation is published as [pico9918-core](https://github.com/visrealm/pico9918-core), a library in its own right for emulator authors. The firmware builds the same code, so this changes nothing about the device
 * Host bus fixes beyond v1.2.1: a brief HIGH on /CSR during a read no longer counts as a second read, and sustained back-to-back reads are faster
-* More F18A fixes: status register 15 returns the value of the register a read-address write names, and the GPU DMA registers power up zeroed so a cold boot cannot fire a stray transfer
-* A settings block made for the other board model is kept and re-stamped rather than reset, the configurator ROM is sized to the firmware it carries, and the diagnostic clock row shows the clock actually running
+* More F18A fixes: status register 15 returns the value of the register a read-address write names
+* The configurator ROM is sized to the firmware it carries
 
 ### v1.2.1 (2026-11-14)
 
@@ -119,7 +122,7 @@ The original piggy-backed Pi Pico releases, for the v0.3 board only. **v0.3.1** 
 
 ### Other unreleased work
 
-Neither v1.3.0 above nor anything here has shipped, and none of it is downloadable yet.
+Nothing here has shipped, and none of it is downloadable yet.
 
 * Separately, and not a branch matter: the cycle tables on [[Host Bus Timing]] were derived from a development state that predates v1.2.0, and do not describe any release. That page says so at the top.
 

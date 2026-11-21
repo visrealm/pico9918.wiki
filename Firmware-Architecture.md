@@ -305,7 +305,7 @@ Configuration survives firmware updates because a firmware write only ever touch
 
 ### Configuration Structure (256 bytes)
 
-**Hardware detection (read-only, bytes 0-6):**
+**Hardware detection (read-only, bytes 0-7):**
 
 | Byte | Name | Values |
 |------|------|--------|
@@ -316,6 +316,7 @@ Configuration survives firmware updates because a firmware write only ever touch
 | 4 | `CONF_CLOCK_TESTED` | Legacy. Zeroed on a full config reset, never read |
 | 5 | `CONF_DISP_DRIVER` | 0 = VGA, 1 = NTSC SCART, 2 = PAL SCART |
 | 6 | `CONF_FLASH_STATUS` | Reserved for flash operations |
+| 7 | `CONF_SW_PRERELEASE` | v1.3.0 on. 0 = final release; otherwise the stage in bits 5-6 (1 = alpha, 2 = beta, 3 = rc) and its number, 1-31, in bits 0-4. Beta 1 is `0x41` |
 
 **User-configurable (bytes 8+):**
 
