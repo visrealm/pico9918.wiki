@@ -74,4 +74,4 @@ MDE1 carries MODE1, the V9938's second mode line, which with MODE selects one of
 
 With nothing connected the pin floats, because existing boards have no pull on it. The configurator tests the pin rather than trusting it (see [Testing the MDE1 Pin](V9938-Emulation#testing-the-mde1-pin)). A 10k resistor from MDE1 to the GND pin beside it, DIP position 12, makes an unconnected pin read low every time and does no harm when a host drives it. Boards built from now on carry one.
 
-On PCB v0.3 this pin is GROMCLK, so a v0.3 board cannot use the V9938 base.
+On PCB v0.3 this pin is GROMCLK, so a v0.3 board can run the V9938 base in limited mode only.

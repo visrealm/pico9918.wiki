@@ -33,7 +33,7 @@ A second VDP underneath the F18A: the board can be a Yamaha V9938, the MSX2 VDP,
 * The F18A unlock still works with the V9938 selected, so F18A software and the configurator keep working
 * A **Base VDP** row at the top of the native configurator's main menu, shown only when the firmware has the V9938
 * The configurator's Output menu becomes **Video**, and CRT scanlines and Scanline sprites move into it. Saving an output driver, VGA mode or SCART mode change now says a reboot is required, as a clock change already did
-* Needs PCB v0.4 or later, and a host that drives MODE1 for ports 2 and 3. See [Known Limitations](V9938-Emulation#known-limitations)
+* Runs on every board. Ports 2 and 3 need a host that drives MODE1, and PCB v0.4 or later, since v0.3 carries GROMCLK on that pin. See [Known Limitations](V9938-Emulation#known-limitations)
 
 ### v1.3.0 (beta 1, 2026-11-21)
 

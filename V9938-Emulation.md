@@ -24,9 +24,9 @@ The V9938 is a separate firmware image, with `v9938` in its file name. The stand
 | Base VDP | TMS9918A | V9938 or TMS9918A, chosen in the configurator |
 | F18A on unlock | Yes | Yes, from either base |
 | VRAM seen by a V9938 program | - | 128 KB; 192 KB on the PICO9918 PRO, which adds the V9938's 64 KB expansion RAM |
-| Boards | All | PCB v0.4 and later, including the PRO |
+| Boards | All | All, including the PRO. PCB v0.3 runs limited mode only |
 
-PCB v0.3 cannot run the V9938 base. On that board the pin that carries MODE1 on later revisions is GROMCLK, and the firmware drives it as a clock.
+On PCB v0.3 the pin that carries MODE1 on later revisions is GROMCLK, which the firmware drives as a clock. The V9938 base still runs there in limited mode: the configurator's MDE1 test fails on a pin that is toggling, so ports 2 and 3 are never turned on.
 
 ## Selecting the Base
 
@@ -134,6 +134,7 @@ On a TMS9918A or a locked F18A, a write to R#15 lands on R#7, which is why step 
 
 * The palette and indirect register writes need MODE1 wired, active high. The PRO has no pull on MODE1, so a board with nothing connected leaves it floating, which is why the configurator tests the pin rather than offering a setting.
 * Full mode can only be turned on from the TI-99/4A and MSX configurators.
+* PCB v0.3 runs limited mode only, because its MDE1 position carries GROMCLK.
 * Active-low MODE1 is detected but not supported yet.
 * A read of port 2 or 3 returns what a read of port 0 or 1 would.
 * R#18 (display adjust) moves the picture sideways but not up or down, and only on outputs with a border to move into.
