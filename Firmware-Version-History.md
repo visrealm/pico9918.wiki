@@ -16,9 +16,24 @@ From v1.3.0, a pre-release build says so in all four places: a **BETA 1** badge 
 The web configurator is not one of them. It always targets the newest firmware and displays *that* version, regardless of what the connected device is running.
 
 > [!IMPORTANT]
-> **"v2.0" is a board revision, not a firmware version.** The PICO9918 PRO is hardware v2.0; the newest firmware release is **v1.2.1**, with v1.3.0 in beta. There is no v2.0 firmware, and one universal `.uf2` covers every board from v0.3 to PRO v2.0.
+> **The PRO's "v2.0" is a board revision, not a firmware version.** The PICO9918 PRO is hardware v2.0; the newest firmware release is **v1.2.1**, with v1.3.0 in beta. Firmware v2.0.0, which adds [[V9938 Emulation]], is in development and shares the number by coincidence: it is not tied to the PRO, and one universal `.uf2` still covers every board from v0.3 to PRO v2.0.
 
 ## Release History
+
+### v2.0.0 (in development)
+
+**Not released.** Nothing in this entry is downloadable yet, and details may change before release.
+
+A second VDP underneath the F18A: the board can be a Yamaha V9938, the MSX2 VDP, instead of a TMS9918A. The V9938 is a separate firmware image; the standard image stays exactly as v1.3.0. See [[V9938 Emulation]] for the whole picture.
+
+* The V9938 as a selectable base, with 128 KB of VRAM, or 192 KB on the PICO9918 PRO with the 64 KB expansion RAM
+* GRAPHIC4 to GRAPHIC7 (SCREEN 5 to 8) in 192 or 212 lines, with vertical scroll, page select, page blinking and interlace with even/odd pages, woven into one 424-line picture on VGA
+* TEXT2 with blinking, and the TMS9918A modes on the V9938's wider table addresses
+* Sprite mode 2 in GRAPHIC3 to GRAPHIC7, the full command engine, palette writes through port 2 and indirect register writes through port 3, the line interrupt and status registers S#0 to S#9
+* The F18A unlock still works with the V9938 selected, so F18A software and the configurator keep working
+* A **Base VDP** row at the top of the native configurator's main menu, shown only when the firmware has the V9938
+* The configurator's Output menu becomes **Video**, and CRT scanlines and Scanline sprites move into it. Saving an output driver, VGA mode or SCART mode change now says a reboot is required, as a clock change already did
+* Needs PCB v0.4 or later, and a host that drives MODE1 for ports 2 and 3. See [Known Limitations](V9938-Emulation#known-limitations)
 
 ### v1.3.0 (beta 1, 2026-11-21)
 
@@ -143,11 +158,11 @@ Each configurable byte carries the version it was introduced in: `configFields[]
 | SCART display mode (PAL 576i / NTSC 480i, and 288p / 240p from 1.2.1) | 11 | 1.2.0 |
 | Output driver preference (Auto / VGA / SCART) | 13 | 1.2.0 |
 | VGA mode | 14 | 1.2.0 |
-| Render base (TMS9918A / V9938) | 15 | 1.3.0 |
+| Base VDP (TMS9918A / V9938) | 15 | 1.3.0 |
 
 The 16 custom palette entries (bytes 128-159) are not version-stamped - they are validated on their own terms and carry across every upgrade.
 
-Byte 15 is the one entry above that nothing can set. v1.3.0 claims it and stamps it, so a unit upgrading from any older release has it written fresh at the TMS9918A base rather than inheriting whatever was there, and reserves it for the V9938 render base planned for v2.0.0. No configurator exposes it and no firmware acts on its value yet.
+Byte 15 is claimed and stamped by v1.3.0, so a unit upgrading from any older release has it written fresh at the TMS9918A base rather than inheriting whatever was there. v1.3.0 and the standard v2.0.0 image never act on it. The v2.0.0 V9938 image is the first firmware that does, and the first whose configurator shows it; see [Selecting the Base](V9938-Emulation#selecting-the-base).
 
 > [!NOTE]
 > A setting newer than the firmware you upgraded *from* is written fresh at its default, not carried over. Coming from pre-v1.2.0, expect SCART mode, output driver preference and VGA mode to be at defaults; coming from pre-v1.1.1, device mode resets too. Everything older survives. See [Firmware Architecture > Configuration Storage](Firmware-Architecture#configuration-storage).

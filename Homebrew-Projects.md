@@ -56,7 +56,7 @@ The PICO9918 can serve as a VDP in any new design that follows the standard TMS9
 | 37 | GROMCLK | Output | ~447 kHz clock (crystal / 24) |
 | 38 | CPUCLK | Output | ~3.58 MHz clock (crystal / 3) |
 
-The PICO9918 additionally provides the **MDE1** pin (reserved for future V9938 support) and has the VGA/FFC connector for video output.
+The PICO9918 additionally provides the **MDE1** pin (MODE1, used by the [[V9938 Emulation]] in firmware v2.0.0 for ports 2 and 3) and has the VGA/FFC connector for video output.
 
 ## Configurator
 

@@ -53,7 +53,7 @@ Both provide the same functionality. Pre-built ROMs for both mappers are availab
 
 ## MSX2 Note
 
-The PICO9918 replaces the MSX1 VDP only. MSX2 and later systems use the V9938/V9958 which have a different (and incompatible) pinout. The **MDE1 pin** on the PICO9918 v1.x is reserved for future V9938 support - see [MDE1 Pin](Hardware-Setup#mde1-pin).
+The PICO9918 replaces the MSX1 VDP only. MSX2 and later systems use the V9938/V9958 which have a different (and incompatible) pinout. Firmware v2.0.0 (in development) adds [[V9938 Emulation]], but the board still fits the TMS9918A socket only: it brings V9938 features to TMS9918A-socket machines rather than replacing the VDP in an MSX2. Its ports 2 and 3 need the [MDE1 pin](Hardware-Setup#mde1-pin) driven by the host.
 
 ## Related
 

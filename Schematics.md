@@ -62,7 +62,7 @@ The board plugs into a DIP-40 TMS9918A socket. H1 to H4 are four lengths snapped
 
 Positions 3-10 and 25-32 have no pin fitted at all. The board implements the CPU interface only, so the original part's VRAM bus and analogue video pins are simply not connected.
 
-`MODE1` on position 11 is not one of the TMS9918A CPU interface pins. It is read like the others but no host drives it as part of a normal bus cycle.
+`MODE1` on position 11 is not one of the TMS9918A CPU interface pins. It is read like the others but no host drives it as part of a normal bus cycle. It is the V9938's second mode line, which the [[V9938 Emulation]] in firmware v2.0.0 uses to select ports 2 and 3.
 
 SB1 and SB2 are solder bridges. Cut one to stop the board driving `CPUCLK` or `GROMCLK` into a host that already generates its own.
 

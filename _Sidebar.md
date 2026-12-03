@@ -36,6 +36,7 @@
 **Firmware**
 * [[Firmware]]
 * [[Firmware Version History]]
+* [[V9938 Emulation]]
 * [[Display Output]]
 * [[Building from Source]]
 * [[Firmware Architecture]]

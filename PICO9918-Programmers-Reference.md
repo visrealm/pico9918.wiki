@@ -89,7 +89,7 @@ Returns the current value of the configuration option selected by R58. Updated w
 
 ### Configuration Option Map
 
-**Read-only hardware info (indices 0-6):**
+**Read-only hardware info (indices 0-7):**
 
 | Index | Name | Values |
 |-------|------|--------|
@@ -100,6 +100,7 @@ Returns the current value of the configuration option selected by R58. Updated w
 | 4 | Last tested clock preset | 0-2 |
 | 5 | Display driver | 0 = VGA, 1 = NTSC SCART, 2 = PAL SCART |
 | 6 | Flash status | Reserved |
+| 7 | Pre-release stage | v1.3.0 on. 0 = final release; otherwise the stage in bits 5-6 (1 = alpha, 2 = beta, 3 = rc) and its number in bits 0-4 |
 
 **User-configurable (indices 8+):**
 
@@ -108,12 +109,20 @@ Returns the current value of the configuration option selected by R58. Updated w
 | 8 | CRT scanlines | 0-1 | 0 (off) |
 | 9 | Scanline sprite limit | 0-3 | 0 (4 sprites; the limit is `1 << (value + 2)`) |
 | 10 | Clock preset | 0-2 | 0 (252 MHz) |
+| 11 | SCART display mode | 0-3 | 0 = PAL 576i, 1 = NTSC 480i, 2 = PAL 288p, 3 = NTSC 240p (2 and 3 from v1.2.1) |
+| 12 | Device mode | 0-3 | 0 = TMS9918A, 1 = TMS992xA, 2 = TMS9118, 3 = TMS912x |
+| 13 | Output driver preference | 0-2 | 0 = auto-detect dongle, 1 = force VGA, 2 = force SCART |
+| 14 | VGA mode | 0 | 0 = 480p60 |
+| 15 | Base VDP | 0-1 | 0 = TMS9918A, 1 = V9938. Acted on only by the v2.0.0 V9938 image; see [[V9938 Emulation]] |
 | 16 | Diagnostic overlays master | 0-1 | 0 (off) |
 | 17 | Diagnostic overlay: registers | 0-1 | 0 |
 | 18 | Diagnostic overlay: performance | 0-1 | 0 |
 | 19 | Diagnostic overlay: palette | 0-1 | 0 |
 | 20 | Diagnostic overlay: address | 0-1 | 0 |
+| 21 | MDE1 mode | 0-1 | 0 = limited (V9938 ports 0 and 1 only), 1 = full (MODE1 wired active high, so ports 2 and 3 work). Set by the configurator's MDE1 test, not offered as a choice. V9938 image only; see [Selecting the Base](V9938-Emulation#selecting-the-base) |
 | 128-159 | Palette entries 0-15 | 16 x 2 bytes | Default TMS9918A palette |
+| 205 | Capabilities (read-only) | Bit 0 | Bit 0 set: the firmware has the V9938. 0xFF: unknown, as older firmware reads. See [Detecting a PICO9918 with V9938 Support](V9938-Emulation#detecting-a-pico9918-with-v9938-support) |
+| 206 | MDE1 test | Write 1-63 | Arms the MDE1 test for that many port writes, which the firmware swallows rather than acting on. Once they have arrived it reads `0x40` (active high), `0x80` (active low) or `0xC0` (neither). V9938 image only; see [Testing the MDE1 Pin](V9938-Emulation#testing-the-mde1-pin) |
 | 255 | Save to flash | Write 1 to trigger | 0 |
 
 ### Save / Load Mechanism

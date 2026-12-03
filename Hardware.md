@@ -4,7 +4,7 @@ There are three main variants of the PICO9918 hardware. Schematics and Gerbers f
 
 ### PRO v2.x (RP2350)
 
-The latest version, powered by the more powerful RP2350 (RP2354A with integrated flash). This hardware upgrade enables additional VRAM and display modes in the future, including V9938 support.
+The latest version, powered by the more powerful RP2350 (RP2354A with integrated flash). This hardware upgrade leaves room for additional VRAM and display modes: under the [[V9938 Emulation]] in firmware v2.0.0 (in development), the PRO also carries the V9938's 64 KB expansion RAM.
 
 ![PICO9918 PRO v2.0](images/pico9918pro_800_1.jpg)
 

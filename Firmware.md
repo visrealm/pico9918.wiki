@@ -9,6 +9,7 @@ For deep technical details about the firmware internals, see [[Firmware Architec
 * [Video Output Modes](#video-output-modes)
 * [TMS9918A Emulation](#tms9918a-emulation)
 * [F18A Compatibility](#f18a-compatibility)
+* [V9938 Emulation](#v9938-emulation)
 * [Configuration](#configuration)
 * [Clock Presets](#clock-presets)
 * [Build Status](#build-status)
@@ -132,6 +133,10 @@ The PICO9918 has included F18A-compatible features since firmware v1.0.1 (they f
 The F18A GPU was hand-crafted in ARM assembly by JasonACT (AtariAge), with separate implementations for Cortex-M0+ (RP2040) and Cortex-M33 (RP2350).
 
 [![PICO9918 F18A mode demo](https://img.visualrealmsoftware.com/youtube/thumb/TabTIPL1xQY)](https://youtu.be/TabTIPL1xQY)
+
+## V9938 Emulation
+
+Firmware v2.0.0, in development and not yet released, adds a separate firmware image in which the board can be a Yamaha V9938 instead of a TMS9918A, with the F18A still available on unlock. The standard image is unchanged from v1.3.0. See [[V9938 Emulation]].
 
 ## Configuration
 

@@ -325,17 +325,21 @@ Configuration survives firmware updates because a firmware write only ever touch
 | 8 | `CONF_CRT_SCANLINES` | 0-1 | 0 (off) |
 | 9 | `CONF_SCANLINE_SPRITES` | 0-3 | 0 (4 sprites; the limit is `1 << (value + 2)`) |
 | 10 | `CONF_CLOCK_PRESET_ID` | 0-2 | 0 (252 MHz VGA / 270 MHz SCART) |
-| 11 | `CONF_SCART_MODE` | 0-1 | 0 (PAL 576i); 1 = NTSC 480i |
+| 11 | `CONF_SCART_MODE` | 0-3 | 0 (PAL 576i); 1 = NTSC 480i, 2 = PAL 288p, 3 = NTSC 240p |
 | 12 | `CONF_VDP_DEVICE` | 0-3 | 0 = TMS9918A, 1 = TMS992xA, 2 = TMS9118, 3 = TMS912x |
 | 13 | `CONF_DISP_DRIVER_PREF` | 0-2 | 0 = auto-detect dongle, 1 = force VGA, 2 = force SCART |
 | 14 | `CONF_VGA_MODE` | 0 | 0 = 480p60 (extensible) |
+| 15 | `CONF_VDP_BASE` | 0-1 | 0 = TMS9918A, 1 = V9938. Stamped from v1.3.0, acted on only by the v2.0.0 V9938 image |
 | 16 | `CONF_DIAG` | 0-1 | Derived: the OR of bytes 17-20. Not settable |
 | 17 | `CONF_DIAG_REGISTERS` | 0-1 | 0 |
 | 18 | `CONF_DIAG_PERFORMANCE` | 0-1 | 0 |
 | 19 | `CONF_DIAG_PALETTE` | 0-1 | 0 |
 | 20 | `CONF_DIAG_ADDRESS` | 0-1 | 0 |
+| 21 | `CONF_MDE1_MODE` | 0-1 | 0 = limited (V9938 ports 0 and 1 only), 1 = MODE1 wired active high. v2.0.0 on, set by the configurator's MDE1 test |
 | 128-159 | `CONF_PALETTE_IDX_0..15` | 16 x 2 bytes | Default TMS9918A palette |
 | 200-204 | `CONF_PENDING_*` | - | Read-only mirror of the pending display block |
+| 205 | `CONF_CAPS` | - | Read-only capability bits, v2.0.0 on. Bit 0 = the V9938 base is available. Written only by the V9938 image |
+| 206 | `CONF_MDE1_PROBE` | 1-63 | Arms the MDE1 test for that many writes; then reads `0x40` (active high), `0x80` (active low) or `0xC0` (neither). V9938 image only, cleared on every load and save |
 | 252 | `CONF_SAVE_FORCED` | - | Command |
 | 253 | `CONF_PENDING_CANCEL` | - | Command |
 | 254 | `CONF_PENDING_CONFIRM` | - | Command |

@@ -26,6 +26,7 @@ The PICO9918 replaces the [TMS9918A, TMS9918, TMS9928A, TMS9929A and compatible 
 * **[[Troubleshooting]]** - Symptom-first index: no video, host won't boot, wrong colour, flicker, failed updates
 * **[[Firmware]]** - Installation, updates, output modes and F18A compatibility
 * **[[Firmware Version History]]** - Every firmware release, and which version each setting arrived in
+* **[[V9938 Emulation]]** - The V9938 base coming in firmware v2.0.0: modes, MODE1 wiring and detection
 * **[[Display Output]]** - How VGA vs SCART is chosen, and changing it without losing your picture
 * **[[Configurator]]** - Native and web-based configuration tools
 * **[[Configurator Technical Reference]]** - configuration byte layout and ROM internals

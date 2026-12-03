@@ -11,6 +11,7 @@ All configurators support the following settings:
 | **Scanline sprite limit** | 0-3 | 4 (0), 8 (1), 16 (2) or 32 (3) sprites per scanline |
 | **Default palette** | Preset or custom | TMS9918A, V9938, EGA, Greyscale, Sepia, or 16 custom 12-bit RGB colors |
 | **Diagnostic overlays** | 4 individual flags | Registers, Performance, Palette, Address |
+| **Base VDP** | TMS9918A / V9938 | Native configurator, shown only when the firmware has the V9938 (v2.0.0 V9938 image, in development). Requires a reboot. On the TI-99/4A and MSX, picking V9938 tests the MDE1 pin and reports full or limited mode; other configurators list it as V9938L, limited. See [Selecting the Base](V9938-Emulation#selecting-the-base) |
 | **Device mode** | TMS9918A / TMS992xA / TMS9118 / TMS912x | Web configurator only. Sets GROMCLK/CPUCLK pin behaviour to match the original VDP. See [Device Mode Configuration](TMS9918-Family#device-mode-configuration) |
 
 See [[Diagnostic Overlays]] for detailed information about each overlay type.
