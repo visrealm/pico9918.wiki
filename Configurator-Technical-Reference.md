@@ -25,7 +25,7 @@ The UF2 firmware data is converted to CVBasic DATA statements and organized into
 
 ### VDP Detection Sequence
 
-1. Writes the F18A unlock sequence to register 57
+1. Writes the F18A unlock sequence to register 57, preceded from v2.0.0 by the `0x99` key that gets past [F18A mode](PICO9918-Programmers-Reference#f18a-mode-pico9918) Block
 2. Triggers a GPU operation at address `>3F00`
 3. Reads status register 1 to check for F18A mode bit
 4. Reports whether a standard TMS9918A, F18A, PICO9918, or V9938 is detected

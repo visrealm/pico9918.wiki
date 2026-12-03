@@ -7,6 +7,7 @@ For the full F18A-compatible register set, see [[F18A Programmers Reference]].
 * [Extended Row Modes (PICO9918)](#extended-row-modes-pico9918)
 * [Opaque Sprites (PICO9918)](#opaque-sprites-pico9918)
 * [Reset (PICO9918)](#reset-pico9918)
+* [F18A Mode (PICO9918)](#f18a-mode-pico9918)
 * [Configuration Registers (PICO9918)](#configuration-registers-pico9918)
 * [Register 63 (0x3F) - Flash Control (PICO9918)](#register-63-0x3f---flash-control-pico9918)
 * [Program Data Storage (PICO9918)](#program-data-storage-pico9918)
@@ -71,6 +72,23 @@ Bit 6 of R50 is the GPU horizontal trigger enable on an F18A, not an unused bit.
 
 After a reset, the F18A is locked again. The [unlock sequence](F18A-Programmers-Reference#unlock-sequence) must be repeated to access enhanced features.
 
+## F18A Mode (PICO9918)
+
+From firmware v2.0.0, the F18A unlock can be blocked: config byte 22, **F18A mode** in the [[Configurator]]. Much F18A-aware software switches to its F18A version whenever it detects one, leaving no way to see the standard version on a PICO9918. With F18A mode set to Block, the board answers that software as a plain TMS9918A, because the `0x1C` unlock writes do nothing.
+
+Software that should still reach the F18A with the unlock blocked writes `0x99` to register 57 immediately before the unlock:
+
+```
+Write 0x99 to register 57    ; PICO9918 key
+Write 0x1C to register 57    ; unlock
+Write 0x1C to register 57    ; unlock again
+```
+
+On a PICO9918, the key and the first `0x1C` unlock it whatever the setting, and the second `0x1C` is the usual redundant write. On a real F18A, `0x99` is just another value that is not the unlock, and the two `0x1C` writes unlock as normal, so this form works on both. As with the standard sequence, the writes land in register 1 on a stock VDP, so restore it afterwards. The configurator unlocks this way, which is how it still reaches a board set to Block.
+
+> [!IMPORTANT]
+> Configurators older than v2.0.0 do not send the key, so they cannot reach a board set to Block. Set it back to Allow with a v2.0.0 or later configurator, or with the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html) over USB, which always writes Allow.
+
 ## Configuration Registers (PICO9918)
 
 The PICO9918 exposes its configuration settings through two F18A extended registers (R58 and R59) and a status register (SR12), allowing software to read and modify configuration at runtime.
@@ -120,6 +138,7 @@ Returns the current value of the configuration option selected by R58. Updated w
 | 19 | Diagnostic overlay: palette | 0-1 | 0 |
 | 20 | Diagnostic overlay: address | 0-1 | 0 |
 | 21 | MDE1 mode | 0-1 | 0 = limited (V9938 ports 0 and 1 only), 1 = full (MODE1 wired active high, so ports 2 and 3 work). Set by the configurator's MDE1 test, not offered as a choice. V9938 image only; see [Selecting the Base](V9938-Emulation#selecting-the-base) |
+| 22 | F18A mode | 0-1 | 0 = Allow, 1 = Block: the F18A unlock is refused unless [`0x99` precedes it](#f18a-mode-pico9918). v2.0.0 on |
 | 128-159 | Palette entries 0-15 | 16 x 2 bytes | Default TMS9918A palette |
 | 205 | Capabilities (read-only) | Bit 0 | Bit 0 set: the firmware has the V9938. 0xFF: unknown, as older firmware reads. See [Detecting a PICO9918 with V9938 Support](V9938-Emulation#detecting-a-pico9918-with-v9938-support) |
 | 206 | MDE1 test | Write 1-63 | Arms the MDE1 test for that many port writes, which the firmware swallows rather than acting on. Once they have arrived it reads `0x40` (active high), `0x80` (active low) or `0xC0` (neither). V9938 image only; see [Testing the MDE1 Pin](V9938-Emulation#testing-the-mde1-pin) |

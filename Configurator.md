@@ -12,6 +12,7 @@ All configurators support the following settings:
 | **Default palette** | Preset or custom | TMS9918A, V9938, EGA, Greyscale, Sepia, or 16 custom 12-bit RGB colors |
 | **Diagnostic overlays** | 4 individual flags | Registers, Performance, Palette, Address |
 | **Base VDP** | TMS9918A / V9938 | Native configurator, shown only when the firmware has the V9938 (v2.0.0 V9938 image, in development). Requires a reboot. On the TI-99/4A and MSX, picking V9938 tests the MDE1 pin and reports full or limited mode; other configurators list it as V9938L, limited. See [Selecting the Base](V9938-Emulation#selecting-the-base) |
+| **F18A mode** | Allow / Block | Native configurator, v2.0.0 on. Block makes the board refuse the F18A unlock, so software that switches to F18A features whenever it finds them runs in its standard mode. The configurator still gets in. Configurators older than v2.0.0 do not: set it back with this one or the web configurator. See [F18A Mode](PICO9918-Programmers-Reference#f18a-mode-pico9918) |
 | **Device mode** | TMS9918A / TMS992xA / TMS9118 / TMS912x | Web configurator only. Sets GROMCLK/CPUCLK pin behaviour to match the original VDP. See [Device Mode Configuration](TMS9918-Family#device-mode-configuration) |
 
 See [[Diagnostic Overlays]] for detailed information about each overlay type.

@@ -336,6 +336,7 @@ Configuration survives firmware updates because a firmware write only ever touch
 | 19 | `CONF_DIAG_PALETTE` | 0-1 | 0 |
 | 20 | `CONF_DIAG_ADDRESS` | 0-1 | 0 |
 | 21 | `CONF_MDE1_MODE` | 0-1 | 0 = limited (V9938 ports 0 and 1 only), 1 = MODE1 wired active high. v2.0.0 on, set by the configurator's MDE1 test |
+| 22 | `CONF_F18A_MODE` | 0-1 | 0 = Allow, 1 = Block: the F18A unlock needs `0x99` written to R57 first. v2.0.0 on |
 | 128-159 | `CONF_PALETTE_IDX_0..15` | 16 x 2 bytes | Default TMS9918A palette |
 | 200-204 | `CONF_PENDING_*` | - | Read-only mirror of the pending display block |
 | 205 | `CONF_CAPS` | - | Read-only capability bits, v2.0.0 on. Bit 0 = the V9938 base is available. Written only by the V9938 image |

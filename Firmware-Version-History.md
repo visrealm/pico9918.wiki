@@ -32,6 +32,7 @@ A second VDP underneath the F18A: the board can be a Yamaha V9938, the MSX2 VDP,
 * Sprite mode 2 in GRAPHIC3 to GRAPHIC7, the full command engine, palette writes through port 2 and indirect register writes through port 3, the line interrupt and status registers S#0 to S#9
 * The F18A unlock still works with the V9938 selected, so F18A software and the configurator keep working
 * A **Base VDP** row at the top of the native configurator's main menu, shown only when the firmware has the V9938
+* An **F18A mode** setting, in both images: Block refuses the F18A unlock, so software that switches to F18A features whenever it finds them shows its standard mode. The configurator still reaches the board through a PICO9918 key; older configurators cannot. See [F18A Mode](PICO9918-Programmers-Reference#f18a-mode-pico9918)
 * The configurator's Output menu becomes **Video**, and CRT scanlines and Scanline sprites move into it. Saving an output driver, VGA mode or SCART mode change now says a reboot is required, as a clock change already did
 * Runs on every board. Ports 2 and 3 need a host that drives MODE1, and PCB v0.4 or later, since v0.3 carries GROMCLK on that pin. See [Known Limitations](V9938-Emulation#known-limitations)
 
@@ -159,6 +160,7 @@ Each configurable byte carries the version it was introduced in: `configFields[]
 | Output driver preference (Auto / VGA / SCART) | 13 | 1.2.0 |
 | VGA mode | 14 | 1.2.0 |
 | Base VDP (TMS9918A / V9938) | 15 | 1.3.0 |
+| F18A mode (Allow / Block) | 22 | 2.0.0 |
 
 The 16 custom palette entries (bytes 128-159) are not version-stamped - they are validated on their own terms and carry across every upgrade.
 

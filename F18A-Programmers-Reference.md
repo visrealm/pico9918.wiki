@@ -74,6 +74,8 @@ Write 0x1C to register 57    ; second unlock step - F18A now unlocked
 
 Only the top 6 bits of the value are tested, so `0x1C`, `0x1D`, `0x1E` and `0x1F` are all accepted. `0x1C` is the conventional choice.
 
+A PICO9918 can be set to refuse this sequence, so that software which switches to F18A features whenever it finds them shows its standard mode instead. See [F18A Mode](PICO9918-Programmers-Reference#f18a-mode-pico9918) for the PICO9918 key that unlocks it anyway.
+
 The value was picked because on a real TMS9918A, writing to register 57 maps to register 1 (only the low 3 bits of the register number are used). The value `0x1C` in register 1 selects 4K VRAM, blanks the screen, disables interrupts, selects an illegal mode (both M1 and M2 set) and sets the unused bit 2: a combination no working software would ever use, let alone write twice consecutively.
 
 > **Important:** After unlocking, you should immediately restore register 1 to a sane value (e.g. `0xE0`), since on non-F18A hardware the unlock writes landed in register 1. That aliasing is also what the [GPU detection](#vdp-detection-code) trick relies on: on a stock VDP the register number is masked to 3 bits, so writes to registers 8-63 land in registers 0-7. While locked, both the PICO9918 and an F18A keep that aliasing only with R00 bit 1 (M4) clear; with M4 set, writes to registers above 7 are ignored instead. Register 57 is the one exception either way, so that unlocking is always possible.
@@ -623,6 +625,8 @@ The register also carries the GPU's run state: it reads as 1 while the GPU is ru
 ### Register 57 (0x39) - F18A Unlock
 
 Write `0x1C` twice consecutively to unlock F18A enhanced features. Any other register write between the two writes cancels the sequence. Once unlocked, writing `0x1C` again has no effect, but any other value re-locks immediately. See [Unlock Sequence](#unlock-sequence).
+
+**(PICO9918)** With [F18A mode](PICO9918-Programmers-Reference#f18a-mode-pico9918) set to Block, only `0x99` followed by `0x1C` unlocks.
 
 ### Register 58 (0x3A) - Configuration Option Index (PICO9918)
 
