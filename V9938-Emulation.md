@@ -6,6 +6,7 @@ From firmware v2.0.0, the PICO9918 can be a Yamaha V9938, the MSX2 VDP, instead 
 ## Contents
 
 * [Two Firmware Images](#two-firmware-images)
+* [The Two Layers](#the-two-layers)
 * [Selecting the Base](#selecting-the-base)
 * [Testing the MDE1 Pin](#testing-the-mde1-pin)
 * [MODE1 and the Four Ports](#mode1-and-the-four-ports)
@@ -27,6 +28,29 @@ The V9938 is a separate firmware image, with `v9938` in its file name. The stand
 | Boards | All | All, including the PRO. PCB v0.3 runs limited mode only |
 
 On PCB v0.3 the pin that carries MODE1 on later revisions is GROMCLK, which the firmware drives as a clock. The V9938 base still runs there in limited mode: the configurator's MDE1 test fails on a pin that is toggling, so ports 2 and 3 are never turned on.
+
+## The Two Layers
+
+![The PICO9918 as two layers. At power on, and after any relock, software sees the base VDP: a TMS9918A, or on the V9938 image a V9938, chosen by the Base VDP setting, config byte 15, after a reboot. Writes to register 57 lift it to the F18A layer from either base. The standard unlock, 0x1C twice, passes through the F18A mode setting, config byte 22: Allow lets it through and Block shuts it. The PICO9918 key, 0x99 then 0x1C, bypasses F18A mode and is how the configurator gets in. Any other register 57 value, or an R50 reset, drops back to the base.](images/pico9918-vdp-layers.svg)
+
+A PICO9918 is two VDPs stacked. Two configurator settings decide what each layer is, and so what a program finds when it looks:
+
+* **The base VDP** is what every program meets at power on: a TMS9918A, or on the V9938 image a V9938 if **Base VDP** says so. It is a full chip in its own right. TMS9918A software runs on either, and V9938 software needs the V9938.
+* **The F18A** sits on top. A program reaches it by unlocking, writing `0x1C` to register 57 twice, from either base. It stays there until register 57 gets any other value or R50 resets the VDP, which drops it back to the base.
+* **F18A mode** decides whether that unlock is allowed. On **Allow**, the default, it works as it always has. On **Block**, it does nothing, so the board answers as the base VDP alone.
+
+Block exists for software that checks for an F18A and, finding one, runs only its F18A version. On a PICO9918 there is otherwise no way to see what such a program does on the standard chip. With Block set, it finds a TMS9918A or a V9938, whichever base is selected, and runs as it would there.
+
+The configurator still has to reach the F18A to do its work, so it unlocks with a key, writing `0x99` to register 57 just before the `0x1C` writes. That gets through whatever F18A mode says. See [F18A Mode](PICO9918-Programmers-Reference#f18a-mode-pico9918) for the sequence. Configurators older than v2.0.0 do not send the key, so they cannot reach a board set to Block; set it back to Allow with a current configurator or the [web-based configurator](https://visrealm.github.io/pico9918/config/index.html), which always writes Allow.
+
+| Base VDP | F18A mode | A program probing the board finds |
+|---|---|---|
+| TMS9918A | Allow | A TMS9918A that unlocks to an F18A: any PICO9918 or F18A |
+| TMS9918A | Block | A TMS9918A |
+| V9938 | Allow | A V9938 that unlocks to an F18A, which no real chip does |
+| V9938 | Block | A V9938 |
+
+F18A mode is in both firmware images and needs no reboot. Base VDP is in the V9938 image only and takes effect after a reboot.
 
 ## Selecting the Base
 
@@ -96,7 +120,7 @@ MODE1 must be active high: high selects ports 2 and 3. A host that drives it inv
 With the V9938 base selected:
 
 * **TMS9918A software runs as normal.** Until a program writes a register or mode bit only a V9938 has, R#0 to R#6 decode at TMS9918A widths. That is a little more forgiving than a real V9938 of software that leaves stray bits set in its table addresses.
-* **F18A software still works.** The F18A unlock is honoured from the V9938 base, so the GPU, enhanced modes and configurator are all there.
+* **F18A software still works.** The F18A unlock is honoured from the V9938 base, so the GPU, enhanced modes and configurator are all there. With [F18A mode](#the-two-layers) on Block, only the configurator gets in.
 * **A VRAM run past `>3FFF` does not change R#14.** In TEXT2 and the bitmap modes the run carries on into the next 16 KB, but the next address set lands back in the bank R#14 was set to. The V9938 data book says R#14 itself increments, but TI-99/4A disk DSRs write up to `>3FFF` and expect their next access in bank 0, and FunnelWeb's FW80 editor hangs on a real TI if R#14 moves. Software that sets R#14 before each address, as MSX software does, sees no difference.
 * **The one gotcha** is TMS9918A software that writes registers 8 to 15 and relies on them wrapping onto R#0 to R#7. A V9938 has real registers there.
 
@@ -117,7 +141,7 @@ On a TMS9918A or a locked F18A, a write to R#15 lands on R#7, which is why step 
 
 ## Detecting a PICO9918 with V9938 Support
 
-* **On the V9938 base**, the check above reports a V9938, and the F18A unlock test then also passes. No real V9938 does both, so the pair identifies a PICO9918 running as a V9938.
+* **On the V9938 base**, the check above reports a V9938, and the F18A unlock test then also passes. No real V9938 does both, so the pair identifies a PICO9918 running as a V9938. With [F18A mode](#the-two-layers) on Block the unlock test fails, and the board is indistinguishable from a V9938, which is the point of that setting.
 * **On the TMS9918A base**, a PICO9918 with the V9938 image looks like any other PICO9918, but it can be asked through the [configuration registers](PICO9918-Programmers-Reference#configuration-registers-pico9918):
   1. Unlock the F18A.
   2. Write R15 = 12, selecting status register 12.
@@ -146,6 +170,7 @@ On a TMS9918A or a locked F18A, a write to R#15 lands on R#7, which is why step 
 
 * [[Firmware Version History]]: what v2.0.0 adds, and its status
 * [MDE1 Pin](Hardware-Setup#mde1-pin): where MODE1 enters the board
-* [Configuration Option Map](PICO9918-Programmers-Reference#configuration-option-map): config bytes 15, 21 and 205
-* [[Configurator]]: the Base VDP row
+* [Configuration Option Map](PICO9918-Programmers-Reference#configuration-option-map): config bytes 15, 21, 22 and 205
+* [F18A Mode](PICO9918-Programmers-Reference#f18a-mode-pico9918): the unlock key, for programmers
+* [[Configurator]]: the Base VDP and F18A mode rows
 * [[TMS9918 Family]]: the chips the standard base emulates
