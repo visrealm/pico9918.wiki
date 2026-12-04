@@ -858,7 +858,7 @@ Returns `0x1A`: the F18A feature level the PICO9918 implements, expressed as maj
 
 ### Status Register 15 - Register Value
 
-Returns the VDP register named by the most recent *read* address setup: write a read address whose high byte is the register number (`0x00`-`0x3F`), select S15, then read the status port. This is the host's only way to read a VDP register back. The value is captured when the address is set, so a later write to that register is not seen until the address is set again. The stored byte is returned as it is; see [Differences from the F18A](#differences-from-the-f18a).
+Returns the VDP register named by the most recent *read* address setup: write a read address whose high byte is the register number (`0x00`-`0x3F`), select S15, then read the status port. This is the host's only way to read a VDP register back. The value is captured when the address is set, so a later write to that register is not seen until the address is set again. The stored byte is returned as it is, where an F18A forces unimplemented bits to 0.
 
 ## Enhanced Color Modes (ECM)
 
@@ -1890,56 +1890,45 @@ int detect_f18a(void)
 
 ## Differences from the F18A
 
-Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. The items below are the places where the PICO9918 deliberately does something *differently* rather than simply adding to it, collected here for anyone porting F18A software.
+The places where software written for an F18A can see the PICO9918 behave differently, or where a feature here has no F18A equivalent.
 
-**Identification**
+**Detection and memory**
 
-* S1 bit 3 is set, so S1 reads `0xE8` instead of `0xE0`. Software that insists on exactly `0xE0` will not recognise the device.
-* S14 reports `0x1A`, one feature level above the final F18A release (`0x19` for v1.9).
+* **S1 reads `0xE8`, not `0xE0`.** Bit 3 is set, so software that tests for exactly `0xE0` will not recognise the device.
+* **S14 reports `0x1A`.** An F18A v1.9 reports `0x19`.
+* **GPU `0xA000` is ordinary RAM.** An F18A returns its version number anywhere in `0xA000`-`0xAFFF`. Read [S14](#status-register-14---version) from the host instead.
+* **Nothing is mirrored.** On an F18A, GRAM repeats every 2KB through `0x4FFF`, the palette every 128 bytes through `0x5FFF`, and the DMA registers throughout `0x8000`-`0x8FFF`. Here those addresses are ordinary RAM, and only `0x8000`-`0x8008` is the DMA command block.
+* **GPU R0 lives at `0xFFFE`-`0xFFFF`.** An F18A's GPU registers are internal and never appear in memory. Here R0 occupies the last two bytes of GRAM4, and writing there corrupts it.
+* **GPU `0xB000` is S0.** An F18A treats a GPU write anywhere in `0xB000`-`0xBFFF` as setting the user bits of S2. Here the status registers are mapped individually, so writing `0xB000` destroys the host's interrupt and collision flags.
 
-**Memory**
+**Registers and palette**
 
-* The GPU's whole 64KB address space is backed by RAM, so nothing is mirrored. On the F18A, GRAM repeats every 2KB through `0x4FFF` and the palette repeats every 128 bytes through `0x5FFF`; here those addresses are ordinary RAM you can use for anything. Code that relies on reading a mirror will read whatever it last wrote there instead.
-* An F18A's GPU registers are internal to the FPGA and never appear in VRAM. Here they are held in memory through a workspace pointer of `0xFFFE`, so R0 occupies VRAM `0xFFFE`-`0xFFFF` and writing there corrupts it.
-
-**Sprites and display**
-
-* Sprite attribute bit 4 keeps its F18A meaning (force 16x16) unless R01 already selects 16x16 sprites, in which case it marks the sprite opaque.
-* R00 bit 3 selects [double-row mode](#double-row-mode), which has no F18A equivalent.
-* R30's power-on value comes from a [[Configurator]] option rather than a hardware jumper. The other jumper-selected F18A options are likewise configuration options.
-* While unlocked, a sprite whose four attribute bytes are all zero is skipped. An F18A processes it normally: at ECM0 it is invisible because its colour is 0, but it still occupies a slot against R30 and still takes part in fifth-sprite reporting, and at ECM1-3 its pattern bits carry colour, so it can be visible. A sprite deliberately parked at 0,0 with pattern 0 and colour 0 therefore behaves differently here.
-
-**Registers and control**
-
-* A second control byte with bits 7 and 6 both set is discarded. An F18A treats any second byte with bit 7 set as a register write, bit 6 included, so `0xC5` writes R05 there. Code that keeps bit 6 clear, as the [register write](#register-write-two-stage-write) table requires, sees no difference.
-* The first byte of a control pair waits for the second. An F18A loads each control byte into the address register as it arrives, so a data access slipped between the two bytes already uses the new low address byte; here it still uses the previous address.
-* R50 bit 6 combined with the reset bit (`0xC0`) also restores palette 0 from the configured startup palette.
-* R58, R59 and R63 expose configuration and firmware update, which do not exist on an F18A.
+* **R50 bit 6 with the reset bit (`0xC0`)** also restores palette 0 from the configured startup palette.
+* **R58, R59 and R63** expose configuration and firmware update, which do not exist on an F18A.
+* **Power-on palette entries read back as `0xFRGB`.** An entry written by the host reads back `0x0RGB`, as on an F18A.
 
 **GPU**
 
-* The GPU runs alongside the host interface instead of being paused for each host access, so host accesses do not stall it and GPU accesses are not serialised against host accesses.
-* The 9900 core implements some instructions an F18A leaves out, including `LWPI`, `STWP`, `LIMI` and `BLWP`. An F18A's `RTWP` restores PC from R14 and status from R15 but has no workspace pointer to restore; here it also loads the workspace pointer from R13. Code written for the PICO9918 GPU using those will not run on an F18A.
-* CRU instructions (`LDCR`, `STCR`, `CKON`, `CKOF`) are accepted and ignored; there is no SPI port for a GPU program to drive.
-* `0xA000` is ordinary RAM. An F18A decodes the whole `0xA000`-`0xAFFF` page as its version number, major in bits 7-4 and minor in bits 3-0, so a GPU program that identifies its host by reading `0xA000` gets back whatever it last wrote there. Read [S14](#status-register-14---version) from the host side instead, or [S1](#status-register-1---f18a-identification) to detect the device at all.
-* The DMA command block is not mirrored. An F18A decodes the DMA registers as `8xx0` to `8xx8` throughout `0x8000`-`0x8FFF`, so `0x8F00` and `0x8010` serve as well as `0x8000`. Here only `0x8000`-`0x8008` is the command block; the rest of the write-protected `0x8000`-`0x801F` page traps but does nothing, and `0x8020` upward is ordinary RAM where a DMA write never starts a transfer.
-* **DMA reaches the whole 64KB address space.** Source and destination are used as full 16-bit addresses, so a transfer can move data into and out of GRAM, palette RAM, the VDP registers and the status page, not just VRAM. An F18A truncates both addresses to 14 bits and wires the engine to the 16KB of VRAM alone, so the same command there stays inside `0x0000`-`0x3FFF`. A GPU program that relies on this will not run on an F18A, and a transfer written for an F18A, whose high address bits the mask discarded, lands wherever the unmasked address points here instead.
-* A DMA transfer runs when the GPU core is re-entered after the trigger write, not as part of that instruction. The normal write-then-poll sequence behaves identically, but the trigger is cleared with a 16-bit store, so `0x8009` is zeroed along with `0x8008`. Do not keep anything at `0x8009`; an F18A holds nothing there either.
+* **`LWPI`, `STWP`, `LIMI` and `BLWP` are implemented.** An F18A leaves them out, so a GPU program using them will not run there.
+* **`RTWP` also loads the workspace pointer from R13.** An F18A's `RTWP` restores only PC from R14 and status from R15.
+* **DMA uses full 16-bit addresses.** An F18A masks both to 14 bits and reaches only VRAM, so an F18A transfer whose addresses carry high bits lands somewhere else here.
+* **CRU instructions are ignored.** There is no SPI port for a GPU program to drive.
 
-**Status and timing**
+**Display**
 
-* **The GPU's `0xB000` page is decoded differently.** An F18A treats a write anywhere in `0xB000`-`0xBFFF` as setting the 7 user status bits of S2. Here the sixteen status registers are mapped individually, so `0xB000` is S0 and writing it destroys the host's interrupt and collision flags.
-* **The elapsed-time counter cannot be started or stopped.** R15 bit 4 (CNT_START) does not work - see the caution under [Status Registers 8-9](#status-registers-8-9---millisecond-counter). The counter also samples only on an R15 write, so a 16-bit pair can straddle a carry.
-* **The horizontal interrupt only fires inside the active display.** An F18A compares R19 against a scanline counter that keeps running through the borders, so a line number past the last displayed row still triggers. Here the comparison is made only while rendering active lines.
-* **S3 is parked at 255 through vertical blanking** rather than continuing to count and wrap.
-* **The fifth-sprite number is not a transparent latch.** An F18A lets the number follow the sprite being scanned while the 5S flag is clear, so a program polling S0 across a scanline can watch the scan progress. Here the number is merged once per line, so it reads 0 - the value an F18A returns whenever its sprite scan is not running, which is most of the frame - and only a fifth-sprite condition ever puts a sprite number there. No program should be able to tell: the field carries no defined value while 5S is clear, and it differs across real VDPs too. See [Status Register 0](#status-register-0---standard-status).
-* **R01 and R07 power up as `0x00`.** A register reset sets them to `0x40` and `0xF2`. An F18A powers up with R01 = `0x40` and R07 = `0x1F`, and a register reset restores R07 to `0x1F` as well.
-* **R30 handling differs at the edges.** Completing the unlock overwrites it with 31; writing 0 restores 31 rather than the configured default; 31 is not a no-limit sentinel, so the 32nd sprite is dropped; and values 1-4 do not reduce the count below 4.
-* **R50 bit 2 (simulated scanlines) is effectively read-only** - the video output follows the configuration option, so a host write changes the register byte and nothing else.
-* **Palette RAM reads back 12 bits, not 16, once written by the host.** A host palette write masks the high nibble, so an entry reads back `0x0RGB` - but the power-on defaults are stored raw and read back `0xFRGB`. An F18A is always `0x0RGB`.
-* **T2_PRI is ignored in ECM0** (including the text modes), so T2 always loses to sprites there. An F18A applies it at every ECM level.
-* **The bitmap layer wraps at the right edge of the screen** rather than being cropped. The screen column is held in a byte, so a layer whose width carries it past column 255 continues at column 0 of the same scanline. An F18A drops those pixels. See [Position and Cropping](#position-and-cropping).
-* **A bitmap layer width that is not a multiple of four draws up to three pixels too many.** The row stride matches an F18A at `(R35 + 3) >> 2` whole bytes, but every byte of a row is emitted as four pixels, where an F18A stops at column `R35` and leaves the rest of the last byte to the layers below. Widths that are a multiple of four behave identically.
-* **A full-width opaque priority bitmap suppresses both tile layers.** With BML_EN and BML_PRI set, BML_TRANS clear and R35 = 0, neither T1 nor T2 renders.
-* **A colour-0 ECM0 sprite blanks a later sprite's overlapping pixels** instead of letting the later sprite draw through.
-* **Register read-back is raw.** An F18A forces unimplemented bits to 0 when a register is read back, through S15 or by a GPU program; here the stored byte is returned verbatim, so R01 written as `0xE0` reads `0xE0` where an F18A returns `0x60`.
+* **R00 bit 3 selects [double-row mode](#double-row-mode),** which has no F18A equivalent.
+* **R30's power-on value comes from a [[Configurator]] option** rather than a jumper, as do the other jumper-selected F18A options.
+* **Sprite attribute bit 4 marks a sprite opaque when R01 already selects 16x16 sprites.** Otherwise it keeps its F18A meaning, force 16x16.
+* **A sprite whose four attribute bytes are all zero is skipped** while unlocked. On an F18A it still counts against R30 and, at ECM1-3, can be visible.
+* **R30 = 31 is not a no-limit setting,** so the 32nd sprite on a line is dropped, and values 1-4 do not reduce the limit below 4.
+* **A colour-0 ECM0 sprite blanks a later sprite's overlapping pixels** instead of letting it draw through.
+* **T2_PRI is ignored in ECM0** and the text modes, so T2 always loses to sprites there.
+* **The bitmap layer wraps at the right edge of the screen** rather than being cropped. See [Position and Cropping](#position-and-cropping).
+* **A bitmap layer width that is not a multiple of four draws up to three extra pixels,** the rest of the last byte.
+* **A full-width opaque priority bitmap hides both tile layers,** not only T1.
+
+**Timing**
+
+* **The horizontal interrupt fires only on displayed lines.** An F18A also fires for an R19 value in the border.
+* **S3 reads 255 through vertical blanking** rather than counting on.
+* **The elapsed-time counter cannot be started or stopped** with R15 bit 4. See [Status Registers 8-9](#status-registers-8-9---millisecond-counter).
