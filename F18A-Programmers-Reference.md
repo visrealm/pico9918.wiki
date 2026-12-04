@@ -1482,7 +1482,7 @@ On the PICO9918 the GPU runs on core 0 while the display renderer and the host b
 
 The GPU is a TMS9900 core, with these differences from a full 9900:
 
-* **Workspace:** the workspace pointer is `>FFFE`, so R0 lives at `>FFFE`-`>FFFF` and R1-R15 sit in memory above the visible 64KB. Treat the top two bytes of GRAM4 as reserved.
+* **Registers:** on an F18A, R0-R15 are internal to the GPU and no VRAM address reaches them. On the PICO9918 the workspace pointer is `>FFFE`, so R0 lives at `>FFFE`-`>FFFF` and R1-R15 sit in memory above the visible 64KB. Treat the top two bytes of GRAM4 as reserved **(PICO9918)**.
 * **No interrupts and no vectors.** Nothing preempts a GPU program; it runs until it stops itself.
 * **Stopping:** `IDLE` halts the GPU. Clearing bit 0 of the memory-mapped R56 at `>6038` also stops it **(PICO9918)**. Either way S2 bit 7 clears and the GPU waits for the next trigger.
 * **Extra instructions:** `PIX` (in the `XOP` encoding) for bitmap and Graphics II pixel addressing, plus `SLC` (circular left shift), and `CALL`, `RET`, `PUSH` and `POP`, which use R15 as a stack pointer.
@@ -1900,7 +1900,7 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 **Memory**
 
 * The GPU's whole 64KB address space is backed by RAM, so nothing is mirrored. On the F18A, GRAM repeats every 2KB through `0x4FFF` and the palette repeats every 128 bytes through `0x5FFF`; here those addresses are ordinary RAM you can use for anything. Code that relies on reading a mirror will read whatever it last wrote there instead.
-* The GPU workspace pointer is `0xFFFE` rather than 0, so the workspace registers are not aliased into low VRAM.
+* An F18A's GPU registers are internal to the FPGA and never appear in VRAM. Here they are held in memory through a workspace pointer of `0xFFFE`, so R0 occupies VRAM `0xFFFE`-`0xFFFF` and writing there corrupts it.
 
 **Sprites and display**
 
@@ -1919,7 +1919,7 @@ Everything marked **(PICO9918)** above is an addition on top of F18A behaviour. 
 **GPU**
 
 * The GPU runs alongside the host interface instead of being paused for each host access, so host accesses do not stall it and GPU accesses are not serialised against host accesses.
-* The 9900 core implements some instructions an F18A leaves out, including `LWPI`, `STWP`, `LIMI`, `BLWP` and `RTWP`. Code written for the PICO9918 GPU using those will not run on an F18A.
+* The 9900 core implements some instructions an F18A leaves out, including `LWPI`, `STWP`, `LIMI` and `BLWP`. An F18A's `RTWP` restores PC from R14 and status from R15 but has no workspace pointer to restore; here it also loads the workspace pointer from R13. Code written for the PICO9918 GPU using those will not run on an F18A.
 * CRU instructions (`LDCR`, `STCR`, `CKON`, `CKOF`) are accepted and ignored; there is no SPI port for a GPU program to drive.
 * `0xA000` is ordinary RAM. An F18A decodes the whole `0xA000`-`0xAFFF` page as its version number, major in bits 7-4 and minor in bits 3-0, so a GPU program that identifies its host by reading `0xA000` gets back whatever it last wrote there. Read [S14](#status-register-14---version) from the host side instead, or [S1](#status-register-1---f18a-identification) to detect the device at all.
 * The DMA command block is not mirrored. An F18A decodes the DMA registers as `8xx0` to `8xx8` throughout `0x8000`-`0x8FFF`, so `0x8F00` and `0x8010` serve as well as `0x8000`. Here only `0x8000`-`0x8008` is the command block; the rest of the write-protected `0x8000`-`0x801F` page traps but does nothing, and `0x8020` upward is ordinary RAM where a DMA write never starts a transfer.
