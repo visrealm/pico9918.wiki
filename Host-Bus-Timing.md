@@ -8,9 +8,10 @@ This page documents what the PICO9918 actually does on the TMS9918A host bus, cy
 >   252 MHz whatever the system clock preset, so every nanosecond figure on this page is a single
 >   number. v1.2.0 sets `clkdiv = 1.0`, running them at the full system clock, so on a v1.2.0 board
 >   every figure below scales with the selected preset: multiply by 252/preset.
-> * **The read path confirms the release edge.** The development firmware requires `/CSR` to stay
->   high for 35.7 ns before it will start another read. v1.2.0 takes a single sample, so a brief HIGH
->   inside an asserted strobe can start a second read.
+> * **Every strobe edge is confirmed.** The development firmware ignores a `/CSW` pulse, or a high
+>   blip inside either strobe, shorter than about 60 ns, and a `/CSR` pulse shorter than about 36 ns.
+>   v1.2.0 takes a single sample on most of these edges, so a brief HIGH inside an asserted strobe
+>   can start a second read.
 >
 > Everything else, the signal path, the settle-then-commit sequence, the read-ahead FIFO word and the
 > reason MODE and write data are sampled at opposite ends of a write, holds on both.
@@ -49,28 +50,25 @@ The same delayed `/CSR_L` also drives U5's `DIR` pin, which has a consequence fo
 
 ![Read cycle timing, from the host CSR edge to valid data on the MCU pins](images/pico9918-read-cycle.svg)
 
-U5's direction pin is wired straight to `/CSR_L`, so **the transceiver turns toward the host on the strobe edge whether or not the MCU is ready**. For the first 70-odd nanoseconds of a read it is forwarding MCU pins that nothing is driving yet.
+U5's direction pin is wired straight to `/CSR_L`, so **the transceiver turns toward the host on the strobe edge whether or not the MCU is ready**. Any delay before the MCU drives `CD0-7` would leave it forwarding pins that nothing is driving yet.
 
-The PIO gets there in its own time, and it settles before it commits to anything: it confirms the strobe is still low, then samples MODE, then turns `CD0-7` around and drives.
+So the PIO drives first and settles afterwards: it turns `CD0-7` around and puts the data byte out as soon as it sees the strobe, then confirms the strobe is still low, and only then samples MODE.
 
-| Event | After the host's `/CSR` edge | Cycles after `/CSR_L` |
-|---|---|---|
-| `/CSR_L` reaches the MCU | 14-26 ns | - |
-| GPIO synchroniser | 22-38 ns | 2-3 |
-| Poll loop detects the strobe | 22-46 ns | 2-5 |
-| Settling check passes | 58-82 ns | 11-14 |
-| MODE sampled | 62-86 ns | 12-15 |
-| `pindirs` set to outputs | 70-94 ns | 14-17 |
-| Data byte on the MCU pins | 74-98 ns | 15-18 |
-| Status byte on the MCU pins | 82-105 ns | 17-20 |
+| Event | After the host's `/CSR` edge |
+|---|---|
+| `/CSR_L` reaches the MCU | 14-26 ns |
+| Data byte on the MCU pins | 30-54 ns |
+| Data byte at the host socket | 43-84 ns derived, **65 ns measured** (p50 58) |
+| Settling check passes, MODE sampled | 62-86 ns |
+| Status byte replaces the data byte | 87-127 ns |
 
-End to end, a data read takes **87-128 ns** from the host's `/CSR` edge to a valid byte back at the socket, adding U5 (13-30 ns) to the last row but one. On v1.3 boards add U4, a further 4-7 ns, for 91-135 ns. A Z80 at 4 MHz allows roughly 375 ns, so the margin is comfortable.
+On v1.3 boards add U4, a further 4-7 ns, to the socket figures. A Z80 at 4 MHz allows roughly 375 ns, so the margin is comfortable.
 
-At the other end of the cycle, the MCU releases `CD0-7` one cycle after it sees `/CSR` rise, but that is not when the host bus is released. U5 turns away from the host when `DIR` follows `/CSR_L`, 14-26 ns after the host's edge, well ahead of the MCU.
+At the other end of the cycle, the MCU releases `CD0-7` one cycle after it sees `/CSR` rise, but that is not when the host bus is released. U5 turns away from the host when `DIR` follows `/CSR_L`, 14-26 ns after the host's edge, well ahead of the MCU. Measured at the socket, the byte is gone 15-22 ns after `/CSR` rises.
 
 ### Status reads show the data byte first
 
-The read program cannot know which byte the host wants until it has sampled MODE, and `CD0-7` is turned around one cycle after that. So on a status read the data byte appears at 87-128 ns and is replaced by the status byte at 95-135 ns.
+The read program cannot know which byte the host wants until it has sampled MODE, and it drives the data byte before that. So on a status read the data byte appears first and is replaced by the status byte about 40 ns later.
 
 Against any real host's sampling point this is invisible, but it is worth knowing when probing the bus with an analyser: a status read genuinely does show two different bytes during the cycle.
 
@@ -80,17 +78,18 @@ Against any real host's sampling point this is invisible, but it is worth knowin
 
 The two halves of a write are sampled at opposite ends on purpose:
 
-* **MODE is only guaranteed for `th(WL-A)` = 30 ns after `/CSW` falls.** It is sampled 8 PIO cycles in, 31.7 ns. That is 1.7 ns past the datasheet's guarantee, so it relies on hosts holding MODE longer than the minimum, which every supported machine does: MODE comes off an address line held for the whole I/O cycle.
-* **Write data is only guaranteed for `tsu(D-WH)` = 100 ns before `/CSW` rises.** It is taken from the poll loop's last sample, which reads the host bus somewhere between 35 ns before the rising edge and 1.5 ns after it.
+* **MODE is only guaranteed for `th(WL-A)` = 30 ns after `/CSW` falls.** It is sampled one PIO cycle after the strobe is seen, 4 ns in. MODE and `/CSW` take the same single buffer hop, so that lands inside the guarantee whatever the buffers' delay. Measured, MODE raised as `/CSW` falls is a control write and raised 25 ns later is not, exactly as on an original TMS9918A.
+* **Write data is only guaranteed for `tsu(D-WH)` = 100 ns before `/CSW` rises.** It is taken from the poll loop's last sample, which reads the host bus somewhere between 35 ns before the rising edge and 1.5 ns after it. Measured, a byte changed 25 ns before the rise is written and one changed at the rise is not, again matching the original.
 
 Sampling either one at the other's moment would be a spec violation, which is why the program captures MODE once at the start and then polls the bus continuously until the strobe releases.
 
 | Event | Timing | Budget |
 |---|---|---|
-| MODE sampled | 31.7 ns after the fall | `th(WL-A)` = 30 ns |
-| Data taken from the host bus | -35 to +1.5 ns around the rise | `tsu(D-WH)` = 100 ns, `th(WH-D)` = 30 ns |
-| Rising edge confirmed | `/CSW` must stay high for 35.7 ns | - |
-| Word reaches the FIFO | 51-66 ns after the rise | `tw(CS-H2)` = 2 us |
+| MODE sampled | 4 ns after the fall | `th(WL-A)` = 30 ns |
+| Falling edge confirmed | `/CSW` must stay low for 59.5 ns | - |
+| Data taken from the host bus | -35 to +1.5 ns around the rise, measured -25 to 0 | `tsu(D-WH)` = 100 ns, `th(WH-D)` = 30 ns |
+| Rising edge confirmed | `/CSW` must stay high for 59.5 ns | - |
+| Word reaches the FIFO | 75-90 ns after the rise | `tw(CS-H2)` = 2 us |
 
 On v1.3 boards the data window moves one buffer earlier, to between 42 ns and 2.5 ns before the rising edge.
 
@@ -98,29 +97,60 @@ The confirm check sits past the 30 ns data hold time, which looks wrong at first
 
 ## Glitch rejection
 
-A few nanoseconds of ringing on a strobe is enough to look like a cycle, and the result is a phantom access: a VRAM byte, a register write, or a desynchronised address flip-flop, depending on what MODE and the data bus happened to hold. Three of the four strobe edges are checked for settling before the firmware acts on them.
+A few nanoseconds of ringing on a strobe is enough to look like a cycle, and the result is a phantom access: a VRAM byte, a register write, or a desynchronised address flip-flop, depending on what MODE and the data bus happened to hold. All four strobe edges are checked for settling before the firmware acts on them.
 
 ![A short glitch on CSW is discarded while a real cycle proceeds](images/pico9918-glitch-rejection.svg)
 
-| Edge | Excursion rejected |
-|---|---|
-| `/CSR` falling, a read starts | shorter than 35.7 ns |
-| `/CSR` rising, the read path re-arms | shorter than 35.7 ns |
-| `/CSW` rising, a write commits | shorter than 35.7 ns |
-| `/CSW` falling, a write starts | none |
+| Edge | PICO9918, measured: ignored up to / always taken from | Original TMS9918A, measured |
+|---|---|---|
+| `/CSW` falling, a write starts | 55 ns / 65 ns | 55 ns / 70 ns |
+| `/CSW` rising, a write commits | 55 ns / 75 ns | no filter, see below |
+| `/CSR` rising, the read path re-arms | 60 ns / 70 ns | no filter, see below |
+| `/CSR` falling, a read starts | 35 ns / 50 ns | 50 ns / 60 ns |
 
-Each check is the same shape: wait 8 PIO cycles, read the strobe again, and go back to waiting if it has changed back. 35.7 ns is about 18% of the 200 ns a real write cycle holds `/CSW` low, so a genuine cycle from any supported host clears it by an order of magnitude.
+Each check is the same shape: wait a fixed number of PIO cycles, read the strobe again, and go back to waiting if it has changed back. A real write cycle holds `/CSW` low for 200 ns, so a genuine cycle from any supported host clears every threshold several times over.
 
-The read path's two checks are what stop a noisy `/CSR` from producing a second read, and the rising-edge one is newer than v1.2.0. On the read path the check happens before MODE is sampled and before `CD0-7` is turned around, so a rejected strobe leaves no trace at all.
+The write start matches the original part almost exactly, and the two end edges use the same threshold. The original has no end-edge filter of its own: a high blip inside a strobe splits the access in two only once the blip is longer than its own gap between accesses, 1.0-1.6 us for a read and 1.6-2 us for a write. Copying that would mean copying its access rate, so the board settles for the same 60 ns as the start edge.
 
-The `/CSW` falling edge is the exception. The write program delays 8 PIO cycles before it samples, but nothing re-reads the strobe after that delay, so a low excursion long enough to clock the input synchroniser starts a write that runs to completion. This is derived from the program text and has not been measured on hardware.
+The read start is the exception, and on purpose. Its check happens before MODE is sampled, and the read cycle has no address hold time in the datasheet, so lengthening it would move the status-or-data decision past the 25-50 ns at which the original makes it.
+
+On the read path a rejected strobe leaves nothing behind but a byte driven for a few nanoseconds; on the write path it leaves nothing at all.
+
+## An original TMS9918A, measured
+
+The same host-bus probe that measures the PICO9918 was pointed at an original TMS9918A, driving the chip's pins directly. Everything below is from that one chip, with the display blanked unless stated, on the probe's 5 ns grid.
+
+![An original TMS9918A measured on the host bus: what each strobe needs, when the read data appears, how long MODE must be held, and how far apart accesses must be](images/tms9918a-measured-cycles.svg)
+
+| Measurement | Original TMS9918A | Notes |
+|---|---|---|
+| `/CSR` or `/CSW` pulse ignored | shorter than 50 ns | a 60 ns `/CSR` is always a read |
+| Read data valid | 95 ns after `/CSR` falls | p50 92.5 ns |
+| Read data held | 0-20 ns after `/CSR` rises | per bit, from the bus's decay through the probe's pull-ups against the probe releasing the same byte itself; about 10 ns resolution |
+| Read status or data decided | 25-50 ns after `/CSR` falls | MODE raised by 25 ns reads status, by 50 ns reads data |
+| Shortest read strobe | 160 ns | 140 ns reads nothing correctly |
+| Shortest write strobe | 70 ns | 65 ns writes 41 times in 48, 60 ns 7 in 48, 55 ns never |
+| Write MODE sampled | within 25 ns of `/CSW` falling | MODE raised at the fall works, raised 25 ns later does not; it may drop as late as 100 ns after the rise |
+| Write data latched | at the `/CSW` rise | a byte changed 25 ns before the rise is written, one changed at the rise is not; a 25 ns window ending at the rise never latches |
+| Second control byte | 1.2 us after the first byte's `/CSW` rise | 0.8 us loses it every time, 1.0 us most of the time |
+| Gap between reads | 1.36 us | with a 4 us strobe |
+| Gap between writes | 1.6 us | with a 4 us strobe |
+| Datasheet worst-case cycles | all pass | `tsu(A-WL)`, `th(WL-A)`, `tsu(A-RL)` at 0 ns, `tsu(D-WH)` with `th(WH-D)`, and `tw(WL)` |
+
+Every supported machine's tightest VDP loop ran clean in both directions with the display blanked: a 4 MHz Z80 `OUTI` at 4 us per access, a 3.58 MHz Z80 `OUTI` at 4.47 us, a 4 MHz `OTIR` at 5.25 us and a 3 MHz TMS9900 at 5.33 us. All of them are well inside the datasheet's 8 us. Only an 8 MHz Z80 at 2 us failed.
+
+Three behaviours differ from the PICO9918 in ways a host could see:
+
+* **A read decides status or data 25-50 ns into the strobe, but drives whatever MODE says now.** Drop MODE partway through a status read and the bus shows the data byte, yet the read-ahead does not advance: the read still counts as a status read. The PICO9918 makes the byte it drives and the read it performs agree.
+* **The address flip-flop survives a data read.** A control write interrupted by a data access completes normally on the original part; the F18A's rule, which the PICO9918 follows, resets it.
+* **The control port is slow.** The two bytes of an address or register write need over a microsecond between them, far more than a data access.
 
 ## Notes
 
 * All nanosecond figures are at the pinned 252 MHz host PIO clock and do **not** move with the system clock preset. On v1.2.0, which does not pin it, multiply every figure by 252 divided by the preset in MHz.
 * Buffer delays are taken from the 74LVC245A and 74HC245 datasheets and vary with temperature and supply voltage; the ranges given are typical, not worst case.
 * A range in the tables is the poll loop's own phase, three PIO cycles, plus the buffer spread. None of it is clock spread.
-* `tw(CS-H1)` = 8 us is the datasheet's minimum interval between accesses. Fast hosts violate it routinely, a 4 MHz Z80 running `OTIR` manages about 5.25 us, and the original part drops or corrupts accesses under that condition. The PICO9918 does not.
+* `tw(CS-H1)` = 8 us is the datasheet's minimum interval between accesses. Fast hosts violate it routinely, a 4 MHz Z80 running `OTIR` manages about 5.25 us. With the display blanked the original part copes with every stock host's tightest loop, down to 4 us (see [above](#an-original-tms9918a-measured)); the 8 us is the datasheet's figure for an active display, which has not been measured here yet. The PICO9918 needs neither.
 * The board revisions differ in the data path only. v1.3 has two buffer hops (U5 and U4), v2.0 has one (U5). MODE and strobe timing is identical on both.
 
 ## Related

@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 690" width="1680" height="1380" role="img" aria-label="An original TMS9918A measured on the host bus with the display blanked. Read: a CSR pulse shorter than 50 nanoseconds is ignored and one of 60 nanoseconds or more is always a read; the byte is valid 95 nanoseconds after CSR falls and released 0 to 20 nanoseconds after it rises, and a 160 nanosecond strobe is the shortest that reads correctly; MODE decides status or data between 25 and 50 nanoseconds after the fall, while the byte driven follows MODE live. Write: a CSW pulse shorter than 50 nanoseconds is ignored, 60 nanoseconds writes one time in eight and 70 always writes; MODE is sampled in the first 25 nanoseconds, so holding it 25 nanoseconds or raising it at the fall both work, and it may drop as late as 100 nanoseconds after the rise; the data byte is latched at the rising edge, so a byte changed 25 nanoseconds before the rise is written and one changed at the rise is not. Between accesses: the second control byte needs 1.2 microseconds after the first, reads need 1.36 microseconds of gap and writes 1.6, against the 8 microseconds the datasheet asks for. Each stock machine's tightest loop, from 4 to 5.33 microseconds per access, runs clean; an 8 MHz Z80 at 2 microseconds fails">
+<style>
+:root{--panel:#ffffff;--ink:#191d21;--muted:#5f686f;--faint:#8a929a;--grid:#c9c6be;--rule:#dedcd6;--signal:#b26a12;--alt:#2f6d7d}
+@media (prefers-color-scheme:dark){:root{--panel:#1a1e22;--ink:#e7e9eb;--muted:#98a0a8;--faint:#6e777f;--grid:#333940;--rule:#272c32;--signal:#dfa152;--alt:#6ba9b8}}
+.bg{fill:var(--panel)}.t{fill:var(--ink)}.tm{fill:var(--muted)}.tf{fill:var(--faint)}.ts{fill:var(--signal)}.ta{fill:var(--alt)}
+.w{fill:none;stroke:var(--ink)}.wa{fill:none;stroke:var(--alt)}.ws{fill:none;stroke:var(--signal)}.wf{fill:none;stroke:var(--faint)}
+.g{stroke:var(--grid)}.bx{fill:none;stroke:var(--rule)}.fs{fill:var(--signal)}.fa{fill:var(--alt)}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<rect class="bg" width="840" height="690" fill="#ffffff"/>
+
+<text class="tm" x="20" y="22" font-size="11" fill="#5f686f">original TMS9918A, display blanked, 5 ns probe grid, edges no closer than 25 ns</text>
+
+<!-- cycle panels: x = 150 + t*2.6, 0..250 ns after the strobe falls -->
+<g class="g" stroke="#c9c6be" stroke-width="1" stroke-dasharray="2 4">
+<line x1="280" y1="56" x2="280" y2="436"/><line x1="410" y1="56" x2="410" y2="436"/>
+<line x1="540" y1="56" x2="540" y2="436"/><line x1="670" y1="56" x2="670" y2="436"/>
+<line x1="800" y1="56" x2="800" y2="436"/>
+</g>
+<g class="tf" font-size="10" text-anchor="middle" fill="#8a929a">
+<text x="150" y="48">0</text><text x="280" y="48">50</text><text x="410" y="48">100</text>
+<text x="540" y="48">150</text><text x="670" y="48">200</text><text x="800" y="48">250 ns</text>
+</g>
+
+<!-- READ -->
+<text class="t" x="20" y="70" font-size="11" font-weight="700" fill="#191d21">READ</text>
+<g class="t" font-size="12" text-anchor="end" fill="#191d21">
+<text x="140" y="100">/CSR</text>
+<text x="140" y="154">MODE</text>
+<text x="140" y="198">CD0-7</text>
+</g>
+
+<rect x="150" y="84" width="130" height="24" fill="#b26a12" fill-opacity="0.14"/>
+<rect class="bx" x="150" y="84" width="130" height="24" fill="none" stroke="#b26a12"/>
+<text class="ts" x="215" y="100" font-size="10" text-anchor="middle" fill="#b26a12">&lt; 50 ns: ignored</text>
+<polyline class="w" points="60,84 150,84 150,108 670,108 670,84 830,84" fill="none" stroke="#191d21" stroke-width="2"/>
+<line class="ws" x1="306" y1="80" x2="306" y2="114" stroke="#b26a12" stroke-width="1.4"/>
+<text class="ts" x="312" y="126" font-size="10.5" fill="#b26a12">60 ns: always a read</text>
+<line class="wa" x1="566" y1="100" x2="566" y2="114" stroke="#2f6d7d" stroke-width="1.4"/>
+<text class="ta" x="572" y="126" font-size="10.5" fill="#2f6d7d">160 ns: shortest clean strobe</text>
+
+<rect x="215" y="138" width="65" height="24" fill="#b26a12" fill-opacity="0.22"/>
+<polygon class="w" points="150,150 158,138 820,138 820,162 158,162" fill="none" stroke="#191d21" stroke-width="1.6"/>
+<text class="ts" x="288" y="154" font-size="10.5" font-weight="700" fill="#b26a12">status or data decided at 25-50 ns</text>
+<text class="tm" x="810" y="154" font-size="10.5" text-anchor="end" fill="#5f686f">the byte driven follows MODE live</text>
+
+<line class="wf" x1="150" y1="194" x2="397" y2="194" stroke="#8a929a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="670" y="178" width="52" height="32" fill="#b26a12" fill-opacity="0.20"/>
+<polygon class="w" points="397,194 405,182 696,182 708,194 696,206 405,206" fill="none" stroke="#191d21" stroke-width="2"/>
+<line class="wf" x1="708" y1="194" x2="820" y2="194" stroke="#8a929a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text class="t" x="550" y="198" font-size="11" text-anchor="middle" fill="#191d21">data or status byte</text>
+<line class="ws" x1="397" y1="176" x2="397" y2="214" stroke="#b26a12" stroke-width="1.6"/>
+<text class="ts" x="403" y="226" font-size="11" font-weight="700" fill="#b26a12">valid 95 ns, p50 92.5</text>
+<text class="ts" x="830" y="226" font-size="10.5" text-anchor="end" fill="#b26a12">released 0-20 ns after the rise</text>
+
+<line class="bx" x1="60" y1="244" x2="830" y2="244" stroke="#dedcd6" stroke-width="1"/>
+
+<!-- WRITE -->
+<text class="t" x="20" y="262" font-size="11" font-weight="700" fill="#191d21">WRITE</text>
+<g class="t" font-size="12" text-anchor="end" fill="#191d21">
+<text x="140" y="290">/CSW</text>
+<text x="140" y="342">MODE</text>
+<text x="140" y="394">CD0-7</text>
+</g>
+
+<rect x="150" y="274" width="130" height="24" fill="#b26a12" fill-opacity="0.14"/>
+<rect class="bx" x="150" y="274" width="130" height="24" fill="none" stroke="#b26a12"/>
+<text class="ts" x="215" y="290" font-size="10" text-anchor="middle" fill="#b26a12">&lt; 50 ns: ignored</text>
+<polyline class="w" points="60,274 150,274 150,298 670,298 670,274 830,274" fill="none" stroke="#191d21" stroke-width="2"/>
+<line class="ws" x1="306" y1="270" x2="306" y2="304" stroke="#b26a12" stroke-width="1.4"/>
+<line class="wa" x1="332" y1="290" x2="332" y2="304" stroke="#2f6d7d" stroke-width="1.4"/>
+<text x="312" y="316" font-size="10.5"><tspan class="ts" fill="#b26a12">60 ns: 1 in 8; </tspan><tspan class="ta" fill="#2f6d7d">70 ns: always writes</tspan></text>
+
+<rect x="150" y="326" width="78" height="24" fill="#2f6d7d" fill-opacity="0.16"/>
+<rect class="bx" x="150" y="326" width="78" height="24" fill="none" stroke="#2f6d7d"/>
+<line class="wf" x1="228" y1="326" x2="820" y2="326" stroke="#8a929a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line class="wf" x1="228" y1="350" x2="820" y2="350" stroke="#8a929a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text class="tf" x="530" y="342" font-size="10.5" text-anchor="middle" fill="#8a929a">may drop anywhere to 100 ns past the rise</text>
+<line class="ws" x1="215" y1="320" x2="215" y2="356" stroke="#b26a12" stroke-width="1.6"/>
+<circle class="fs" cx="215" cy="338" r="4.5" fill="#b26a12"/>
+<text class="ts" x="221" y="368" font-size="11" font-weight="700" fill="#b26a12">sampled in the first 25 ns: held 25, or raised at the fall</text>
+<text class="ta" x="150" y="320" font-size="10" fill="#2f6d7d">th(WL-A) 30</text>
+
+<polygon points="410,378 740,378 748,392 740,406 410,406" fill="#2f6d7d" fill-opacity="0.16"/>
+<polygon class="w" points="202,392 210,378 740,378 748,392 740,406 210,406" fill="none" stroke="#191d21" stroke-width="2"/>
+<text class="t" x="300" y="396" font-size="11" text-anchor="middle" fill="#191d21">write data</text>
+<text class="ta" x="540" y="396" font-size="10.5" text-anchor="middle" fill="#2f6d7d">100 ns before, 30 after: latches</text>
+<rect x="605" y="412" width="65" height="8" fill="#b26a12" fill-opacity="0.40"/>
+<line class="ws" x1="670" y1="372" x2="670" y2="424" stroke="#b26a12" stroke-width="1.6"/>
+<text class="ts" x="215" y="434" font-size="10.5" fill="#b26a12">latched at the rise: a byte changed 25 ns before it is written, one changed at it is not</text>
+
+<line class="bx" x1="60" y1="450" x2="830" y2="450" stroke="#dedcd6" stroke-width="1"/>
+
+<!-- BETWEEN ACCESSES: x = 150 + t_us*80 -->
+<text class="t" x="20" y="470" font-size="11" font-weight="700" fill="#191d21">BETWEEN ACCESSES</text>
+<text class="tm" x="190" y="470" font-size="10.5" fill="#5f686f">microseconds, a different scale; read and write gaps measured with a 4 us strobe</text>
+<g class="g" stroke="#c9c6be" stroke-width="1" stroke-dasharray="2 4">
+<line x1="150" y1="492" x2="150" y2="650"/><line x1="230" y1="492" x2="230" y2="650"/>
+<line x1="310" y1="492" x2="310" y2="650"/><line x1="390" y1="492" x2="390" y2="650"/>
+<line x1="470" y1="492" x2="470" y2="650"/><line x1="550" y1="492" x2="550" y2="650"/>
+<line x1="630" y1="492" x2="630" y2="650"/><line x1="710" y1="492" x2="710" y2="650"/>
+</g>
+<g class="tf" font-size="10" text-anchor="middle" fill="#8a929a">
+<text x="150" y="488">0</text><text x="230" y="488">1</text><text x="310" y="488">2</text>
+<text x="390" y="488">3</text><text x="470" y="488">4</text><text x="550" y="488">5</text>
+<text x="630" y="488">6</text><text x="710" y="488">7</text><text x="790" y="488">8 us</text>
+</g>
+<g class="t" font-size="12" text-anchor="end" fill="#191d21">
+<text x="140" y="510">control pair</text>
+<text x="140" y="540">read gap</text>
+<text x="140" y="570">write gap</text>
+</g>
+<g fill="#2f6d7d" fill-opacity="0.30">
+<rect x="150" y="499" width="96" height="14"/>
+<rect x="150" y="529" width="109" height="14"/>
+<rect x="150" y="559" width="128" height="14"/>
+</g>
+<g class="wa" fill="none" stroke="#2f6d7d" stroke-width="1.2">
+<rect x="150" y="499" width="96" height="14"/>
+<rect x="150" y="529" width="109" height="14"/>
+<rect x="150" y="559" width="128" height="14"/>
+</g>
+<g class="ta" font-size="10.5" fill="#2f6d7d">
+<text x="254" y="510">1.2 us, rise to fall; at 0.8 us the second byte is lost</text>
+<text x="267" y="540">1.36 us</text>
+<text x="286" y="570">1.6 us</text>
+</g>
+
+<text class="t" x="140" y="604" font-size="12" text-anchor="end" fill="#191d21">host loops</text>
+<line class="bx" x1="150" y1="600" x2="780" y2="600" stroke="#dedcd6" stroke-width="1"/>
+<g stroke="#b26a12" stroke-width="2.2">
+<line class="ws" x1="304" y1="594" x2="316" y2="606"/><line class="ws" x1="304" y1="606" x2="316" y2="594"/>
+</g>
+<g class="fa" fill="#2f6d7d">
+<circle cx="470" cy="600" r="5"/><circle cx="508" cy="600" r="5"/>
+<circle cx="570" cy="600" r="5"/><circle cx="576" cy="600" r="5"/>
+</g>
+<text class="ts" x="310" y="624" font-size="10.5" text-anchor="middle" fill="#b26a12">Z80 8 MHz OUTI: fails</text>
+<g class="ta" font-size="10.5" text-anchor="middle" fill="#2f6d7d">
+<text x="462" y="624">4 MHz OUTI</text>
+<text x="508" y="640">3.58 MHz OUTI</text>
+<text x="594" y="624">4 MHz OTIR, TI-99</text>
+</g>
+<text class="tm" x="150" y="660" font-size="10.5" fill="#5f686f">each machine's tightest loop, both directions, 1024-byte bursts</text>
+<line class="ws" x1="790" y1="492" x2="790" y2="650" stroke="#b26a12" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text class="ts" x="784" y="676" font-size="10.5" text-anchor="end" fill="#b26a12">tw(CS-H1) = 8 us, what the datasheet asks a host for</text>
+</svg>
