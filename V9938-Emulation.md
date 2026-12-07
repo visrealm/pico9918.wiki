@@ -85,7 +85,7 @@ The test sends the PICO9918 32 writes to pseudo-randomly chosen ports. Each writ
 
 A floating pin could in principle land every one of the 32 writes on its named port by chance, about one in four billion. A 10k resistor from the MDE1 pin to GND removes that case: an unconnected pin then always reads low and always fails. A host that drives MODE1 overrides the resistor, so it does no harm on a wired board. Boards built from now on carry the resistor. On an existing board one can be fitted by hand, since MDE1 (DIP position 11) sits beside GND (position 12). See [Socket map](Schematics#socket-map).
 
-The test writes to the V9938's palette port, which is why only the TI-99/4A and MSX configurators have it: on those machines those writes are known to be harmless. On other machines the same address can reach a different device.
+The test writes to the V9938's ports 2 and 3, the palette and indirect register ports, which is why only the TI-99/4A and MSX configurators have it: on those machines those writes are known to be harmless. On other machines the same address can reach a different device.
 
 ## MODE1 and the Four Ports
 
@@ -100,7 +100,7 @@ A TMS9918A has two ports, chosen by the MODE pin. A V9938 has four, chosen by MO
 
 The PICO9918 brings MODE1 in on the [MDE1 pin](Hardware-Setup#mde1-pin), DIP position 11, through the same bus buffer as MODE. Ports 0 and 1 work without it, so most V9938 features do too. The palette and indirect register writes need the host to drive MODE1 from the address line above the one driving MODE.
 
-On a TI-99/4A that line is A13: MODE is A14, which separates `>8C00` from `>8C02`, and A13 separates `>8C04`/`>8C06` (ports 2 and 3) from them. How the signal gets to the MDE1 position depends on the machine and the board; nothing on this page is a tested modification for any particular host.
+On a TI-99/4A that line is A13: MODE is A14, which separates `>8C00` from `>8C02`, and A13 separates `>8C04`/`>8C06` (ports 2 and 3) from them.
 
 MODE1 must be active high: high selects ports 2 and 3. A host that drives it inverted is not supported yet. The test above recognises it and leaves the V9938 in limited mode.
 
