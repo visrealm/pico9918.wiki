@@ -24,9 +24,12 @@ The PICO9918 is fully compatible with the ColecoVision family of consoles. The o
 ## Expansion Module 1 Compatibility
 
 > [!CAUTION]
-> The ColecoVision Expansion Module 1 (Atari 2600 adapter) may require the **CPU jumper** to be cut on PICO9918 v1.x boards, so that the PICO9918 stops driving CPUCLK: a signal the TMS9928A never had. Cutting a jumper is destructive. From firmware v1.1.1 the same result is available in software by selecting **TMS992xA** [device mode](TMS9918-Family#device-mode-configuration); try that first and cut only if the signal has to be physically disconnected.
+> The ColecoVision Expansion Module 1 (Atari 2600 adapter) may require the **CPU jumper** to be cut on PICO9918 v1.x boards, so that the PICO9918 stops driving CPUCLK: a signal the TMS9928A never had. Cutting a jumper is destructive. 
 
 See [CPU and GRM Jumpers](Hardware-Setup#cpu-and-grm-jumpers) for instructions on cutting and restoring jumpers.
+
+> [!IMPORTANT]
+> The Expansion module 1 will output video to the ColecoVision's standard video output. The PICO9918 will be disabled while using the Atari 2600 adapter.
 
 ## Configurator
 
